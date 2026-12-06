@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热学 · 公式速查</title>
+<link rel="stylesheet" href="./katex/katex.min.css">
+<script defer src="./katex/katex.min.js"></script>
+<script defer src="./katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8ecf3;--dim:#9aa4b2;--key:#4d8dff;--warn:#ffc94d;--bad:#ff5c72;--ok:#2ecc8f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:9;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{margin:0;font-size:16px;flex:1}
+  header a{color:var(--dim);font-size:13px;text-decoration:none}
+  header a:hover{color:var(--txt)}
+  main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+  h2{font-size:15px;margin:22px 0 8px;padding-left:9px;border-left:4px solid var(--key)}
+  h3{font-size:13px;color:var(--dim);margin:14px 0 6px;font-weight:500}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin-bottom:6px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#12151b;color:var(--dim);font-weight:500;font-size:12.5px}
+  td.f{width:42%;white-space:normal}
+  td.c{width:30%;color:#c9d2df;font-size:12.5px}
+  td.p{width:28%;color:#e3b6bd;font-size:12.5px}
+  .tip{background:#12151b;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:13.5px}
+  .tip b{color:var(--warn)}
+  .katex-display{margin:.4em 0;overflow-x:auto}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .bar a{background:#12151b;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--txt);text-decoration:none}
+  @media print{
+    :root{--bg:#fff;--card:#fff;--line:#bbb;--txt:#000;--dim:#444;--key:#000;--warn:#000;--bad:#000;--ok:#000}
+    body{background:#fff;color:#000;font-size:10.5pt}
+    header{display:none}
+    main{padding:0;max-width:none}
+    h2{page-break-after:avoid;border-left-color:#000}
+    table{font-size:9pt}
+    td.c{color:#222}
+    td.p{color:#600}
+    .tip{background:#fff;border-color:#bbb}
+    .bar{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>热学 · 公式速查</h1>
+  <a href="./index.html">刷题</a>
+  <a href="./figures.html">图示</a>
+  <a href="javascript:window.print()">打印</a>
+</header>
+<main>
+
+<div class="tip">
+<b>怎么用</b>：考前 10 分钟只看「条件」和「常错点」两列 —— 公式本身你多半记得，丢分都在条件上。
+符号全表统一：<b>Q&gt;0 吸热</b>、<b>W&gt;0 系统对外做功</b>、<b>Q = ΔU + W</b>；温度一律用开尔文。
+</div>
+
+<div class="bar">
+  <a href="#ch1">1 温度</a><a href="#ch2">2 统计规律</a><a href="#ch3">3 第一定律</a><a href="#ch4">4 第二定律</a><a href="#ch5">5 输运</a><a href="#ch6">6 相变</a><a href="#ch7">7 非常规温度</a>
+</div>
+
+<h2 id="ch1">第 1 章 · 温度</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$T/\mathrm K=t/^\circ\mathrm C+273.15$</td><td class="c">所有换算的起点</td><td class="p">算<b>温差</b>时不要再加 273（数值不变）</td></tr>
+<tr><td class="f">$t_F=\frac95t+32$</td><td class="c">华氏↔摄氏</td><td class="p">反解时忘了先减 32</td></tr>
+<tr><td class="f">$\beta=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,\ \Delta V=\beta V\Delta T$</td><td class="c">小温差、线性近似</td><td class="p">$\beta\approx3\alpha$（固体），混用差 3 倍</td></tr>
+<tr><td class="f">$\kappa=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T$</td><td class="c">同上</td><td class="p">负号不能丢；理想气体 $\kappa=1/p$、$\beta=1/T$</td></tr>
+<tr><td class="f">$pV=nRT,\quad p=n_0kT$</td><td class="c">理想气体（低压高温）</td><td class="p">$n_0$ 是分子数密度，不是摩尔数</td></tr>
+<tr><td class="f">$p=\frac13nm\overline{v^2}$</td><td class="c">理想气体分子模型</td><td class="p">这里的 $v^2$ 是方均根速率平方</td></tr>
+<tr><td class="f">$p_i=\frac{n_i}{V}RT,\ p_{总}=\sum p_i$</td><td class="c">混合理想气体</td><td class="p">分压分摊总压，不是另加</td></tr>
+<tr><td class="f">$p_N=p_0\left(\frac{V_0}{V_0+\Delta V}\right)^N$</td><td class="c">抽气机，等温，每次抽 $\Delta V$</td><td class="p">等比不是等差</td></tr>
+<tr><td class="f">$\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT$</td><td class="c">真实气体（高压/低温）</td><td class="p">$V_m$ 是摩尔体积，不是容器体积</td></tr>
+</table>
+
+<h2 id="ch2">第 2 章 · 热运动统计规律</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$\lambda=\dfrac{1}{\sqrt2\pi d^2n_0}=\dfrac{kT}{\sqrt2\pi d^2p}$</td><td class="c">平衡态理想气体，硬球</td><td class="p">漏 $\sqrt2$；$n_0$ 不是 mol/m³</td></tr>
+<tr><td class="f">$v_p=\sqrt{\dfrac{2kT}{m}},\ \bar v=\sqrt{\dfrac{8kT}{\pi m}},\ v_{rms}=\sqrt{\dfrac{3kT}{m}}$</td><td class="c">麦克斯韦分布</td><td class="p">$v_p:\bar v:v_{rms}=1:1.128:1.225$，系数别张冠李戴</td></tr>
+<tr><td class="f">$\overline{\varepsilon_k}=\frac32kT$</td><td class="c">平动，三个自由度</td><td class="p">能量分布的峰在 $kT/2$，与此不同</td></tr>
+<tr><td class="f">$n=n_0e^{-mgh/kT}$，$H=\dfrac{kT}{mg}$</td><td class="c">重力场、等温大气</td><td class="p">$m$ 是单分子质量；用 $M$ 时把 $k$ 换成 $R$</td></tr>
+<tr><td class="f">$v_{esc}=\sqrt{2GM/R}$</td><td class="c">逃逸判据</td><td class="p">和 $v_{rms}$ 比，不是和 $\bar v$ 比</td></tr>
+<tr><td class="f">泻流：$\Phi=\dfrac{pA}{\sqrt{2\pi mkT}}$，逸出分子 $\bar\varepsilon=2kT$</td><td class="c">小孔泻流、平衡态</td><td class="p">等压下 $\Phi\propto1/\sqrt T$；等容下 $\propto\sqrt T$</td></tr>
+<tr><td class="f">每自由度 $\frac12kT$；$C_{V,m}=\frac i2R$，$C_{p,m}=C_{V,m}+R$</td><td class="c">能量均分</td><td class="p">常温双原子 $i=5$，振动"冻结"</td></tr>
+</table>
+
+<h2 id="ch3">第 3 章 · 热力学第一定律</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$Q=\Delta U+W$</td><td class="c">一切热力学过程</td><td class="p">符号约定全卷统一，先声明再算</td></tr>
+<tr><td class="f">$\Delta U=nC_{V,m}\Delta T$</td><td class="c"><b>任何过程</b>（$U$ 是态函数）</td><td class="p">等压也用 $C_V$ 算 $\Delta U$</td></tr>
+<tr><td class="f">等容：$W=0,\ Q_V=nC_{V,m}\Delta T$</td><td class="c">体积不变</td><td class="p">"不膨胀"不等于"不吸热"</td></tr>
+<tr><td class="f">等压：$W=p\Delta V=nR\Delta T,\ Q_p=nC_{p,m}\Delta T$</td><td class="c">压强不变</td><td class="p">等压用 $C_V$ 会少算 $nR\Delta T$</td></tr>
+<tr><td class="f">等温：$\Delta U=0,\ Q=W=nRT\ln\frac{V_2}{V_1}$</td><td class="c">必须缓慢 + 导热良好</td><td class="p">等温线的功不是直线面积</td></tr>
+<tr><td class="f">绝热准静态：$pV^\gamma=C,\ TV^{\gamma-1}=C,\ W=-\Delta U$</td><td class="c"><b>准静态</b>绝热</td><td class="p">打气筒、自由膨胀<b>不能用</b></td></tr>
+<tr><td class="f">循环：$\Delta U=0$，$W_{净}=Q_{净}=$ 环路面积</td><td class="c">闭合循环</td><td class="p">顺时针为正（对外做功）</td></tr>
+<tr><td class="f">$\eta=\dfrac{|W|}{Q_{吸}}$</td><td class="c">任何热机</td><td class="p">分母只能是"吸进的热"</td></tr>
+<tr><td class="f">$\eta_{卡诺}=1-\dfrac{T_2}{T_1}$</td><td class="c">两热源可逆</td><td class="p">与工质无关；温度用 K</td></tr>
+<tr><td class="f">$\varepsilon=\dfrac{Q_2}{W}=\dfrac{T_2}{T_1-T_2}$，$\mathrm{COP}=\varepsilon+1$</td><td class="c">制冷机 / 热泵</td><td class="p">$\varepsilon$ 可大于 1，不是效率</td></tr>
+</table>
+
+<h2 id="ch4">第 4 章 · 热力学第二定律</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$\mathrm dS=\dfrac{\mathrm dQ_{rev}}{T}$</td><td class="c"><b>可逆</b>路径</td><td class="p">不可逆过程不能直接积 $\mathrm dQ/T$</td></tr>
+<tr><td class="f">$\Delta S_{总}\ge0$（$=0$ 可逆，$<0$ 不可能）</td><td class="c">孤立系统 / 系统+环境</td><td class="p">判据看<b>总</b>熵变，不是系统熵变</td></tr>
+<tr><td class="f">$\Delta S=nC_{V,m}\ln\dfrac{T_2}{T_1}+nR\ln\dfrac{V_2}{V_1}$</td><td class="c">理想气体任意过程</td><td class="p">漏第二项；或与 $C_p$ 版重复加项</td></tr>
+<tr><td class="f">$\Delta S=\dfrac{Q}{T_{相变}}$</td><td class="c">相变</td><td class="p">$T$ 必须是相变温度，不是室温</td></tr>
+<tr><td class="f">$\Delta S_{混合}=-nR\sum x_i\ln x_i$</td><td class="c">不同理想气体混合</td><td class="p">同种气体混合 $\Delta S=0$（吉布斯佯谬）</td></tr>
+<tr><td class="f">$\Delta S_{总}=Q\left(\dfrac{1}{T_2}-\dfrac{1}{T_1}\right)$</td><td class="c">恒温热源间传热</td><td class="p">只算一个物体 = 错</td></tr>
+<tr><td class="f">$\mathrm dU=T\mathrm dS-p\mathrm dV$</td><td class="c">状态函数关系，对不可逆也成立</td><td class="p">别拿它算不可逆过程的 $\mathrm dQ$</td></tr>
+<tr><td class="f">$W_{\max}=-\Delta U+T_0\Delta S$（忽略体积功）</td><td class="c">环境 $T_0$，过程可逆</td><td class="p">$T_0$ 是环境温度，不是系统温度</td></tr>
+<tr><td class="f">$\left(\dfrac{\partial S}{\partial V}\right)_T=\left(\dfrac{\partial p}{\partial T}\right)_V$ 等四条</td><td class="c">麦克斯韦关系</td><td class="p">偏导"固定谁"和负号易错</td></tr>
+</table>
+
+<h2 id="ch5">第 5 章 · 输运现象</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$\eta=\frac13\rho\bar v\lambda,\ D=\frac13\bar v\lambda,\ \kappa=\frac13\rho c_V\bar v\lambda$</td><td class="c">理想气体微观估计</td><td class="p">互推：$\eta=\rho D$，$\kappa=\eta c_V$（$c_V$ 是比热）</td></tr>
+<tr><td class="f">$\dfrac{Q}{t}=\kappa A\dfrac{\Delta T}{d}$</td><td class="c">一维稳态导热</td><td class="p">面积与路径别搞反</td></tr>
+<tr><td class="f">热阻 $R=\dfrac{d}{\kappa A}$，串联 $R=\sum R_i$</td><td class="c">多层墙</td><td class="p">串联不是并联</td></tr>
+<tr><td class="f">$x=\sqrt{\dfrac{2\kappa\Delta T\,t}{\rho L}}$</td><td class="c">冰层增长（准稳态）</td><td class="p">$x\propto\sqrt t$，越厚越慢</td></tr>
+<tr><td class="f">$P=\varepsilon\sigma AT^4$（黑体 $\varepsilon=1$）</td><td class="c">热辐射</td><td class="p">$T$ 必须开尔文</td></tr>
+<tr><td class="f">$\lambda_D=\sqrt{\dfrac{\varepsilon_0kT}{ne^2}},\ \omega_p=\sqrt{\dfrac{ne^2}{\varepsilon_0m}}$</td><td class="c">等离子体</td><td class="p">$\omega_p$ 与温度无关，只与 $n$ 有关</td></tr>
+</table>
+
+<h2 id="ch6">第 6 章 · 相变与潜热</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">$\Delta p=\dfrac{2\alpha}{r}$</td><td class="c">液滴、液体中的气泡（1 个界面）</td><td class="p">肥皂泡<b>两个界面</b>，是 $4\alpha/r$</td></tr>
+<tr><td class="f">$h=\dfrac{2\alpha\cos\theta}{\rho g r}$</td><td class="c">毛细上升</td><td class="p">$r$ 是<b>半径</b>；水银 $\theta>90°$ 液面下降</td></tr>
+<tr><td class="f">$\dfrac{\mathrm dp}{\mathrm dT}=\dfrac{L}{T\Delta V}$</td><td class="c">克拉珀龙方程</td><td class="p">$L$ 与 $\Delta V$ 必须同基准</td></tr>
+<tr><td class="f">汽化/升华：$\ln\dfrac{p_2}{p_1}=-\dfrac{L_m}{R}\left(\dfrac1{T_2}-\dfrac1{T_1}\right)$</td><td class="c">$\Delta V\approx V_g$</td><td class="p">熔化<b>不能</b>忽略 $\Delta V$</td></tr>
+<tr><td class="f">$RH=\dfrac{p_{水汽}}{p_s(T)}$，露点 $p_s(T_d)=p_{水汽}$</td><td class="c">相对湿度</td><td class="p">$p_s$ 只由温度决定</td></tr>
+<tr><td class="f">沸腾：$p_s(T_b)=p_{外}$</td><td class="c">沸点定义</td><td class="p">高原气压低 → 沸点低</td></tr>
+<tr><td class="f">三相点：水 273.16 K / 611 Pa</td><td class="c">纯物质</td><td class="p">不是 1 atm 的 0 ℃ 冰点</td></tr>
+</table>
+
+<h2 id="ch7">第 7 章 · 非常规温度</h2>
+<table>
+<tr><th>公式</th><th>适用条件</th><th>常错点</th></tr>
+<tr><td class="f">液化氦最小功 $W_{\min}=T_0\Delta s-\Delta h$</td><td class="c">可逆制冷，环境 $T_0$</td><td class="p">不是汽化潜热，是它的数百倍</td></tr>
+<tr><td class="f">$f_p\approx9\sqrt{n}\ \mathrm{Hz}$（$n$ 用 m⁻³）</td><td class="c">等离子体振荡</td><td class="p">与温度无关</td></tr>
+<tr><td class="f">劳森判据 $n\tau\gtrsim10^{20}\ \mathrm{s/m^3}$</td><td class="c">聚变点火</td><td class="p">还要满足温度门槛</td></tr>
+</table>
+
+<div class="tip">
+<b>最后三句</b><br>
+1. 看到「绝热」先问：<b>准静态吗</b>？不是就不能用 $pV^\gamma$。<br>
+2. 看到「熵」先问：算的是<b>谁</b>的熵？总熵变才是判据。<br>
+3. 看到「效率/系数」先问：分母是<b>吸的热</b>还是<b>做的功</b>？
+</div>
+
+</main>
+<script>
+window.addEventListener('load', function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+      throwOnError: false, strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>
