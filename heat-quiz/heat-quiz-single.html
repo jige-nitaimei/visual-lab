@@ -78,8 +78,8 @@
 <header>
   <h1>热学 · 刷题</h1>
   <div class="sub" id="sub">—</div>
-  
-  
+  <a href="../heat-lab/figures.html" id="navFig" style="position:absolute;right:16px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">图示 →</a>
+  <a href="../heat-lab/formula.html" id="navFormula" style="position:absolute;right:76px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">公式 →</a>
 </header>
 <main>
 
@@ -673,8 +673,8 @@ $('#restoreBtn').onclick = () => {
   inp.click();
 };
 const navF = $('#navFig'), navM = $('#navFormula');
-if (navF) navF.onclick = (e) => { e.preventDefault(); openOverlay('./figures.html'); };
-if (navM) navM.onclick = (e) => { e.preventDefault(); openOverlay('./formula.html'); };
+if (navF) navF.onclick = (e) => { e.preventDefault(); openOverlay('../heat-lab/figures.html'); };
+if (navM) navM.onclick = (e) => { e.preventDefault(); openOverlay('../heat-lab/formula.html'); };
 /* 关闭按钮用事件委托：覆盖层 DOM 可能在脚本之后，直接取会拿到 null */
 document.addEventListener('click', (e) => {
   const t = e.target;
