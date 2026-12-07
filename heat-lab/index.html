@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热学图谱 · 推导 / 公式 / 图示</title>
+<link rel="stylesheet" href="./katex/katex.min.css">
+<script defer src="./katex/katex.min.js"></script>
+<script defer src="./katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{--bg:#0e1014;--card:#161a21;--line:#262b36;--txt:#e8ecf3;--dim:#96a0ae;--key:#4d8dff;--ok:#2ecc8f;--warn:#ffc94d;--bad:#ff7a8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:20;background:rgba(14,16,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px}
+  .hrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h1{margin:0;font-size:16px}
+  .hsub{font-size:12px;color:var(--dim)}
+  .hlinks{margin-left:auto;display:flex;gap:12px;font-size:13px}
+  .hlinks a{color:var(--dim);text-decoration:none}
+  .hlinks a:hover{color:var(--txt)}
+  .tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  input#q{flex:1;min-width:160px;background:#12151b;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--txt);font-size:13.5px;outline:none}
+  input#q:focus{border-color:var(--key)}
+  .chip{background:#12151b;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:#17325c;border-color:var(--key)}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 80px}
+  .meta{font-size:12.5px;color:var(--dim);margin:6px 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .ctop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .ctitle{font-size:15px;font-weight:600;flex:1;min-width:180px}
+  .cch{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .formula{margin:10px 0 4px;background:#10131a;border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow-x:auto}
+  .given{font-size:12.5px;color:var(--dim);margin-top:6px}
+  .toggle{margin-top:10px;background:#12151b;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer;width:100%;text-align:left}
+  .toggle:hover{border-color:var(--key)}
+  .body{display:none;margin-top:12px}
+  .body.open{display:block}
+  ol.steps{margin:8px 0;padding-left:22px}
+  ol.steps li{margin:6px 0}
+  .sec{margin-top:12px}
+  .sec h4{margin:0 0 4px;font-size:13px;color:var(--dim);font-weight:500}
+  .sec.cor h4{color:var(--ok)}
+  .sec.pit h4{color:var(--warn)}
+  ul.cors{margin:4px 0;padding-left:20px}
+  ul.cors li{margin:4px 0}
+  .result{background:#10202a;border:1px solid #1d3a4a;border-radius:9px;padding:9px 12px;margin-top:10px;overflow-x:auto}
+  .result b{color:var(--key);font-weight:500;font-size:12.5px}
+  .empty{color:var(--dim);text-align:center;padding:40px 0}
+  #overlay{position:fixed;inset:0;z-index:60;background:rgba(6,8,12,.8)}
+  #overlay[hidden]{display:none!important}
+  #overlay iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+  #ovClose{position:absolute;right:12px;top:10px;z-index:61;background:#1b1f28;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+  .katex-display{overflow-x:auto}
+  @media print{
+    header{display:none}
+    .card{break-inside:avoid;border-color:#bbb}
+    .body{display:block!important}
+    .toggle{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>热学图谱</h1>
+    <span class="hsub" id="sub">推导 · 公式 · 图示</span>
+    <nav class="hlinks">
+      <a href="./figures.html" id="navFig">图示</a>
+      <a href="./formula.html" id="navFormula">公式</a>
+      <a href="../heat-quiz/">刷题</a>
+    </nav>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜知识点、公式里的词，比如「绝热」「自由程」「卡诺」">
+    <button class="chip" data-ch="all" aria-pressed="true">全部</button>
+  </div>
+</header>
+<main>
+  <div class="meta" id="meta">—</div>
+  <div id="list"></div>
+</main>
+<div id="overlay" hidden>
+  <button id="ovClose" type="button">关闭 ✕</button>
+  <iframe id="ovFrame" title="图示与公式"></iframe>
+</div>
+<script src="./data-lab.js"></script>
+<script>
+const LAB = window.LAB_DATA || { items: [], chapters: [] };
+const $ = (s) => document.querySelector(s);
+
+let curCh = 'all';
+let kw = '';
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function md(s){ return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'); }
+
+function renderChips(){
+  const box = $('.tools');
+  LAB.chapters.forEach((c) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.dataset.ch = c.key; b.textContent = c.short || c.name;
+    b.onclick = () => { curCh = c.key; markChips(); render(); };
+    box.appendChild(b);
+  });
+  const all = box.querySelector('[data-ch="all"]');
+  all.onclick = () => { curCh = 'all'; markChips(); render(); };
+}
+function markChips(){
+  document.querySelectorAll('.tools .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ch === curCh)));
+}
+function hit(it){
+  if (curCh !== 'all' && it.ch !== curCh) return false;
+  if (!kw) return true;
+  const hay = [it.title, it.knowledge, it.given, it.formula, it.result, (it.steps || []).join(' '), (it.corollaries || []).join(' '), (it.pitfalls || []).join(' ')].join(' ');
+  return hay.toLowerCase().includes(kw);
+}
+function render(){
+  const list = $('#list');
+  const items = LAB.items.filter(hit);
+  $('#meta').textContent = `共 ${LAB.items.length} 条推导 · 当前显示 ${items.length} 条 · 点开看步骤、推论、常错点`;
+  if (!items.length){ list.innerHTML = '<div class="empty">没有匹配的条目，换个关键词或点「全部」。</div>'; return; }
+  list.innerHTML = items.map((it) => `
+    <article class="card" data-id="${esc(it.id)}">
+      <div class="ctop">
+        <div class="ctitle">${md(it.title)}</div>
+        <span class="cch">${esc(it.chName)}</span>
+      </div>
+      <div class="formula">${'$' + esc(it.formula) + '$'}</div>
+      ${it.given ? `<div class="given">已知：${md(it.given)}</div>` : ''}
+      <button class="toggle" data-toggle="${esc(it.id)}">展开推导（${(it.steps || []).length} 步）▾</button>
+      <div class="body" id="body-${esc(it.id)}">
+        <ol class="steps">${(it.steps || []).map((s) => `<li>${md(s)}</li>`).join('')}</ol>
+        ${it.result ? `<div class="result"><b>结论</b><br>${'$' + esc(it.result) + '$'}</div>` : ''}
+        ${(it.corollaries || []).length ? `<div class="sec cor"><h4>能推出什么 / 能拿来算什么</h4><ul class="cors">${it.corollaries.map((c) => `<li>${md(c)}</li>`).join('')}</ul></div>` : ''}
+        ${(it.pitfalls || []).length ? `<div class="sec pit"><h4>最容易错在哪</h4><ul class="cors">${it.pitfalls.map((c) => `<li>${md(c)}</li>`).join('')}</ul></div>` : ''}
+      </div>
+    </article>`).join('');
+  renderMath(list);
+  list.querySelectorAll('.toggle').forEach((b) => {
+    b.onclick = () => {
+      const id = b.dataset.toggle;
+      const body = $('#body-' + id);
+      const open = body.classList.toggle('open');
+      b.textContent = (open ? '收起 ▴' : `展开推导（${b.textContent.match(/\d+/)?.[0] || ''} 步）▾`);
+    };
+  });
+}
+function renderMath(root, tries){
+  if (!window.renderMathInElement) {
+    if ((tries || 0) < 30) setTimeout(() => renderMath(root, (tries || 0) + 1), 200);
+    return;
+  }
+  try {
+    renderMathInElement(root || document.body, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+      throwOnError: false, strict: false,
+    });
+  } catch (e) {}
+}
+
+/* 覆盖层：图示 / 公式 */
+const OV = { open: false };
+function openOverlay(page){
+  $('#ovFrame').src = page + '?embed=1';
+  $('#overlay').hidden = false; OV.open = true;
+  try { history.pushState({ ov: 1 }, '', location.href); } catch (e) {}
+}
+function closeOverlay(fromPop){
+  if (!OV.open) return;
+  OV.open = false; $('#overlay').hidden = true; $('#ovFrame').src = 'about:blank';
+  if (!fromPop) { try { history.back(); } catch (e) {} }
+}
+window.addEventListener('popstate', () => { if (OV.open) closeOverlay(true); });
+document.addEventListener('click', (e) => {
+  const t = e.target; if (!t) return;
+  if (t.id === 'ovClose') { e.preventDefault(); closeOverlay(false); }
+  if (t.id === 'navFig') { e.preventDefault(); openOverlay('./figures.html'); }
+  if (t.id === 'navFormula') { e.preventDefault(); openOverlay('./formula.html'); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && OV.open) closeOverlay(false); });
+$('#q').oninput = (e) => { kw = e.target.value.trim().toLowerCase(); render(); };
+
+renderChips();
+render();
+window.addEventListener('load', () => renderMath(document.body));
+</script>
+</body>
+</html>
