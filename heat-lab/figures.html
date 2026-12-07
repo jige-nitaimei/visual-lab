@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热学 · 可视化</title>
+<link rel="stylesheet" href="./katex/katex.min.css">
+<script defer src="./katex/katex.min.js"></script>
+<script defer src="./katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8ecf3;--dim:#9aa4b2;--key:#4d8dff;--ok:#2ecc8f;--warn:#ffc94d;--bad:#ff5c72}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:9;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header h1{margin:0;font-size:16px}
+  header a{color:var(--dim);font-size:13px;text-decoration:none}
+  main{max-width:820px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:15px}
+  .card .hint{color:var(--dim);font-size:12.5px;margin:0 0 10px}
+  canvas{width:100%;height:auto;display:block;border-radius:10px;background:#0b0d11}
+  .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:13px;color:var(--dim)}
+  input[type=range]{width:150px;accent-color:var(--key)}
+  .val{color:var(--txt);font-variant-numeric:tabular-nums}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#12151b;color:var(--txt);padding:6px 11px;border-radius:999px;font-size:12.5px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--key);border-color:var(--key);color:#fff}
+  .foot{text-align:center;color:#5b6472;font-size:12px;margin:24px 0}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>热学 · 可视化</h1>
+  <a href="./index.html">← 回刷题</a>
+</header>
+<main>
+
+<div class="card" id="fig-maxwell">
+  <h2>1 · 麦克斯韦速率分布</h2>
+  <p class="hint">三条竖线是 $v_p$（最概然）、$\bar v$（平均）、$v_{rms}$（方均根）。升温 → 曲线右移、变矮，面积恒为 1。</p>
+  <canvas id="cvMax" width="800" height="360"></canvas>
+  <div class="row">
+    温度 <input id="maxT" type="range" min="100" max="1200" value="300" step="10"><span class="val" id="maxTv">300 K</span>
+    <span>| 气体：</span>
+    <div class="chips" id="maxGas">
+      <button class="chip" data-m="28" aria-pressed="true">N₂ (28)</button>
+      <button class="chip" data-m="2">H₂ (2)</button>
+      <button class="chip" data-m="44">CO₂ (44)</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="fig-pv">
+  <h2>2 · pV 图：三种过程与做功</h2>
+  <p class="hint">从同一初态到同一末体积，曲线下面积就是做功。等压 > 等温 > 绝热（面积）；等容不做功。点按钮切换。</p>
+  <canvas id="cvPV" width="800" height="420"></canvas>
+  <div class="chips" id="pvProc">
+    <button class="chip" data-p="all" aria-pressed="true">全部</button>
+    <button class="chip" data-p="isoP">等压</button>
+    <button class="chip" data-p="isoT">等温</button>
+    <button class="chip" data-p="adi">绝热</button>
+    <button class="chip" data-p="isoV">等容</button>
+  </div>
+  <div class="row"><span id="pvRead" class="val"></span></div>
+</div>
+
+<div class="card" id="fig-ts">
+  <h2>3 · 卡诺循环的 T–S 图</h2>
+  <p class="hint">矩形面积就是净功，$\eta=1-T_2/T_1$ 与工质无关。拖动两个温度看效率怎么变。</p>
+  <canvas id="cvTS" width="800" height="380"></canvas>
+  <div class="row">
+    $T_1$ <input id="tsT1" type="range" min="320" max="900" value="600" step="10"><span class="val" id="tsT1v">600 K</span>
+    $T_2$ <input id="tsT2" type="range" min="200" max="580" value="300" step="10"><span class="val" id="tsT2v">300 K</span>
+    <span>η = <b class="val" id="tsEta">50.0%</b></span>
+  </div>
+</div>
+
+<div class="card" id="fig-phase">
+  <h2>4 · 相图：为什么冰的熔点随压强"降低"</h2>
+  <p class="hint">三相点 + 临界点 + 三条线。水的固–液线斜率为负（水反常，$\Delta V<0$），CO₂ 为正。</p>
+  <canvas id="cvPhase" width="800" height="420"></canvas>
+  <div class="chips" id="phaseSel">
+    <button class="chip" data-k="water" aria-pressed="true">水 H₂O</button>
+    <button class="chip" data-k="co2">CO₂</button>
+  </div>
+</div>
+
+<div class="card" id="fig-wall">
+  <h2>5 · 多层墙导热：热阻串联与温度梯度</h2>
+  <p class="hint">$q=\Delta T/\sum(d_i/\kappa_i)$，稳定后热流处处相等，温度在每层内线性下降、斜率 $q/\kappa$。</p>
+  <canvas id="cvWall" width="800" height="360"></canvas>
+  <div class="chips" id="wallSel">
+    <button class="chip" data-w="3" aria-pressed="true">砖 24cm + 保温 5cm + 砖 12cm</button>
+    <button class="chip" data-w="2">双层玻璃 4mm + 空气 12mm + 4mm</button>
+  </div>
+</div>
+
+<div class="card" id="fig-lambda">
+  <h2>6 · 平均自由程与压强</h2>
+  <p class="hint">$\lambda=kT/(\sqrt2\pi d^2p)$，与压强成反比（双对数坐标下是直线）。抽到多少 Pa 才算"高真空"？</p>
+  <canvas id="cvLambda" width="800" height="360"></canvas>
+  <div class="row">
+    温度 <input id="lamT" type="range" min="100" max="1000" value="300" step="10"><span class="val" id="lamTv">300 K</span>
+  </div>
+</div>
+
+<div class="card" id="fig-dof">
+  <h2>7 · 能量均分与自由度</h2>
+  <p class="hint">每个平动/转动自由度分 $\frac12kT$。常温双原子的振动自由度"冻结"，所以 $C_V=\frac52R$ 而不是 $\frac72R$。</p>
+  <canvas id="cvDof" width="800" height="220"></canvas>
+  <div class="chips" id="dofSel">
+    <button class="chip" data-d="3" aria-pressed="true">单原子（3）</button>
+    <button class="chip" data-d="5">刚性双原子（5）</button>
+    <button class="chip" data-d="7">高温双原子（7）</button>
+    <button class="chip" data-d="6">非直线多原子（6）</button>
+  </div>
+  <div class="row"><span id="dofRead" class="val"></span></div>
+</div>
+
+<div class="card" id="fig-ps">
+  <h2>8 · 饱和蒸气压与沸点</h2>
+  <p class="hint">$p_s(T)$ 只由温度决定，按 $\ln p\propto-1/T$ 快速增长；沸腾条件是 $p_s(T)=p_{外}$。拖动看什么时候"顶破"1 atm。</p>
+  <canvas id="cvPs" width="800" height="340"></canvas>
+  <div class="row">
+    温度 <input id="psT" type="range" min="273" max="373" value="300" step="1"><span class="val" id="psTv">300 K</span>
+  </div>
+</div>
+
+<div class="foot">纯前端 · 无后端 · 图画是现算的，不是截图</div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const K = 1.380649e-23, NA = 6.02214076e23, R = 8.314, d_air = 3.5e-10;
+
+function setupCanvas(cv, h) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 800;
+  cv.width = w * dpr; cv.height = h * dpr;
+  cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+const COL = { grid:'#20252f', axis:'#5b6472', txt:'#9aa4b2', k:'#4d8dff', ok:'#2ecc8f', warn:'#ffc94d', bad:'#ff5c72', dim:'#39414f' };
+
+function axes(ctx, x0, y0, x1, y1, xl, yl) {
+  ctx.strokeStyle = COL.axis; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(xl, x1 - 46, y0 + 18);
+  ctx.save(); ctx.translate(x0 - 10, y1 + 30); ctx.rotate(-Math.PI/2); ctx.fillText(yl, 0, 0); ctx.restore();
+}
+
+/* ---------- 1 麦克斯韦 ---------- */
+let maxState = { T: 300, M: 28 };
+function drawMax() {
+  const { ctx, w, h } = setupCanvas($('#cvMax'), 360);
+  const M = maxState.M / 1000, T = maxState.T, C = Math.sqrt(2 * R * T / M);
+  const vmax = 3.2 * C;
+  const f = (v) => 4 * Math.PI * Math.pow(M / (2 * Math.PI * R * T), 1.5) * v * v * Math.exp(-M * v * v / (2 * R * T));
+  let fmax = 0;
+  for (let v = 0; v <= vmax; v += vmax / 400) fmax = Math.max(fmax, f(v));
+  const x0 = 54, y0 = h - 34, x1 = w - 18, y1 = 18;
+  const X = (v) => x0 + (v / vmax) * (x1 - x0);
+  const Y = (y) => y0 - (y / (fmax * 1.08)) * (y0 - y1);
+
+  axes(ctx, x0, y0, x1, y1, '速率 v', 'f(v)');
+  ctx.strokeStyle = COL.k; ctx.lineWidth = 2.2; ctx.beginPath();
+  for (let i = 0; i <= 400; i++) { const v = vmax * i / 400; const px = X(v), py = Y(f(v)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke();
+  ctx.lineTo(X(vmax), y0); ctx.lineTo(X(0), y0); ctx.closePath();
+  ctx.fillStyle = 'rgba(77,141,255,.12)'; ctx.fill();
+
+  const marks = [['vp', C, COL.ok], ['v̄', C * 1.128, COL.warn], ['vrms', C * 1.225, COL.bad]];
+  ctx.font = '12px sans-serif';
+  marks.forEach(([name, v, col]) => {
+    ctx.strokeStyle = col; ctx.setLineDash([4, 4]); ctx.beginPath();
+    ctx.moveTo(X(v), y0); ctx.lineTo(X(v), Y(f(v))); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(name, X(v), Y(f(v)) - 6);
+  });
+  ctx.fillStyle = COL.txt; ctx.textAlign = 'right';
+  ctx.fillText((fmax * 1e3).toFixed(1) + '×10⁻³', x0 - 6, y1 + 10);
+}
+/* ---------- 2 pV ---------- */
+let pvMode = 'all';
+function drawPV() {
+  const { ctx, w, h } = setupCanvas($('#cvPV'), 420);
+  const x0 = 62, y0 = h - 40, x1 = w - 20, y1 = 26;
+  const V0 = 1, p0 = 1, V1 = 2.6, g = 1.4;
+  const pIsot = (V) => p0 * V0 / V;
+  const pAdi  = (V) => p0 * Math.pow(V0 / V, g);
+  const X = (V) => x0 + (V / 3.3) * (x1 - x0);
+  const Y = (p) => y0 - (p / 2.2) * (y0 - y1);
+
+  axes(ctx, x0, y0, x1, y1, 'V', 'p');
+  ctx.setLineDash([4,4]); ctx.strokeStyle = COL.dim;
+  ctx.beginPath(); ctx.moveTo(X(0), Y(p0)); ctx.lineTo(X(3.8), Y(p0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X(V0), Y(0)); ctx.lineTo(X(V0), Y(2.1)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif';
+  ctx.fillText('初态 (V₀, p₀)', X(V0) + 8, Y(p0) - 10);
+
+  const area = (fn, color, label) => {
+    ctx.beginPath(); ctx.moveTo(X(V0), Y(p0));
+    for (let i = 0; i <= 200; i++) { const V = V0 + (V1 - V0) * i / 200; ctx.lineTo(X(V), Y(fn(V))); }
+    ctx.lineTo(X(V1), y0); ctx.lineTo(X(V0), y0); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  };
+  const line = (fn, color, label, W) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = W || 2.2;
+    for (let i = 0; i <= 200; i++) { const V = V0 + (V1 - V0) * i / 200; const px = X(V), py = Y(fn(V)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke();
+    ctx.fillStyle = color; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, X(V1) + 4, Y(fn(V1)) + 4);
+  };
+  const show = (k) => pvMode === 'all' || pvMode === k;
+  let txt = [];
+  if (show('isoP')) { area(() => p0, 'rgba(255,201,77,.14)'); line(() => p0, COL.warn, '等压 W=p₀ΔV'); txt.push('等压 W=p₀(V₁−V₀)'); }
+  if (show('isoT')) { area(pIsot, 'rgba(77,141,255,.14)'); line(pIsot, COL.k, '等温 W=nRT ln(V₁/V₀)'); txt.push('等温 W=nRT ln(V₁/V₀)'); }
+  if (show('adi'))  { line(pAdi, COL.ok, '绝热 pV^γ=C'); txt.push('绝热 W=(p₀V₀−p₁V₁)/(γ−1)'); }
+  if (show('isoV')) { ctx.strokeStyle = COL.bad; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(X(V0), Y(p0)); ctx.lineTo(X(V0), Y(2.05)); ctx.stroke(); ctx.fillStyle = COL.bad; ctx.fillText('等容 W=0', X(V0) - 46, Y(2.05) - 6); txt.push('等容 W=0'); }
+  $('#pvRead').textContent = txt.join('　|　');
+}
+/* ---------- 3 T-S ---------- */
+let ts = { T1: 600, T2: 300 };
+function drawTS() {
+  const { ctx, w, h } = setupCanvas($('#cvTS'), 380);
+  const x0 = 58, y0 = h - 36, x1 = w - 20, y1 = 24;
+  const Tmax = 950;
+  const X = (S) => x0 + (S / 4.2) * (x1 - x0);
+  const Y = (T) => y0 - (T / Tmax) * (y0 - y1);
+  const { T1, T2 } = ts;
+  axes(ctx, x0, y0, x1, y1, 'S', 'T / K');
+  ctx.strokeStyle = COL.k; ctx.lineWidth = 2.4; ctx.fillStyle = 'rgba(77,141,255,.12)';
+  ctx.beginPath();
+  ctx.moveTo(X(0.6), Y(T1)); ctx.lineTo(X(3.0), Y(T1)); ctx.lineTo(X(3.0), Y(T2)); ctx.lineTo(X(0.6), Y(T2)); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('吸热 Q₁=T₁·ΔS', X(1.8), Y(T1) - 8);
+  ctx.fillText('放热 Q₂=T₂·ΔS', X(1.8), Y(T2) + 16);
+  ctx.fillStyle = COL.ok; ctx.textAlign = 'left';
+  ctx.font = '13px sans-serif';
+  ctx.fillText(`净功 ∝ 矩形面积`, X(0.6) + 8, Y((T1 + T2) / 2));
+  if (T2 >= T1) { ctx.fillStyle = COL.bad; ctx.fillText('T₂ 必须小于 T₁', X(1.2), Y(600)); }
+}
+/* ---------- 4 相图 ---------- */
+let phaseKind = 'water';
+function drawPhase() {
+  const { ctx, w, h } = setupCanvas($('#cvPhase'), 420);
+  const x0 = 60, y0 = h - 38, x1 = w - 24, y1 = 26;
+  axes(ctx, x0, y0, x1, y1, 'T', 'p');
+  const water = phaseKind === 'water';
+  // 归一化坐标
+  const Ttr = water ? 0.30 : 0.26, Ptr = 0.18, Tc = water ? 0.80 : 0.70, Pc = 0.72;
+  const X = (t) => x0 + t * (x1 - x0), Y = (p) => y0 - p * (y0 - y1);
+
+  // 三相点
+  const tx = X(Ttr), ty = Y(Ptr);
+  // 升华线（三相点左下方）
+  ctx.strokeStyle = COL.ok; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(tx, ty); ctx.lineTo(X(0.02), Y(0.02)); ctx.stroke();
+  // 汽化线（三相点到临界点，凸向右）
+  ctx.strokeStyle = COL.k; ctx.beginPath();
+  ctx.moveTo(tx, ty);
+  ctx.quadraticCurveTo(X(Ttr + 0.22), Y(Ptr + 0.24), X(Tc), Y(Pc));
+  ctx.stroke();
+  // 熔化线
+  ctx.strokeStyle = COL.warn; ctx.lineWidth = 2.4; ctx.beginPath();
+  ctx.moveTo(tx, ty);
+  if (water) ctx.lineTo(X(Ttr - 0.06), Y(1.05));   // 负斜率
+  else ctx.lineTo(X(Ttr + 0.06), Y(1.05));         // 正斜率
+  ctx.stroke();
+  // 点
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tx, ty, 4, 0, 7); ctx.fill();
+  const cx = X(Tc), cy = Y(Pc);
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.fill();
+
+  ctx.font = '12px sans-serif'; ctx.fillStyle = COL.txt;
+  ctx.fillText('三相点', tx + 8, ty + 16);
+  ctx.fillText('临界点', cx - 20, cy - 10);
+  ctx.fillStyle = COL.ok; ctx.fillText('固', X(0.10), Y(0.75));
+  ctx.fillStyle = COL.k; ctx.fillText('液', water ? X(Ttr + 0.18) : X(Ttr + 0.12), Y(0.55));
+  ctx.fillStyle = COL.warn; ctx.fillText('气', X(Ttr + 0.35), Y(0.18));
+  ctx.fillStyle = COL.dim; ctx.textAlign = 'center'; ctx.font = '12px sans-serif';
+  ctx.fillText(water ? '水的固–液线：负斜率（熔化时体积变小）' : 'CO₂ 的固–液线：正斜率', (x0 + x1) / 2, y1 + 4);
+  ctx.textAlign = 'left';
+}
+/* ---------- 5 多层墙 ---------- */
+let wallKind = 3;
+function drawWall() {
+  const { ctx, w, h } = setupCanvas($('#cvWall'), 360);
+  const layers = wallKind === 3
+    ? [['砖', 0.24, 0.8], ['保温', 0.05, 0.04], ['砖', 0.12, 0.8]]
+    : [['玻璃', 0.004, 1.0], ['空气', 0.012, 0.026], ['玻璃', 0.004, 1.0]];
+  const Tin = 20, Tout = -5;
+  const Rtot = layers.reduce((s, [, d, k]) => s + d / k, 0);
+  const q = (Tin - Tout) / Rtot;                     // W/m²
+  const x0 = 40, x1 = w - 40, y0 = 190, y1 = 60;
+  const totalD = layers.reduce((s, [, d]) => s + d, 0);
+  let x = x0, T = Tin;
+  const pts = [[x0, Tin]];
+  layers.forEach(([name, d, k], i) => {
+    const wpx = (d / totalD) * (x1 - x0);
+    const dT = q * (d / k);
+    const yA = y0 + (Tin - T) / (Tin - Tout) * (y1 - y0) * -1 + (y0 - y1) * 0;
+    // 温度轴映射：T in [Tout,Tin] → y in [y0,y1]
+    const TY = (t) => y0 - (t - Tout) / (Tin - Tout) * (y0 - y1);
+    ctx.fillStyle = `rgba(77,141,255,${0.06 + 0.08 * (2 - i)})`;
+    ctx.fillRect(x, y1 - 10, wpx, y0 - y1 + 10);
+    ctx.strokeStyle = COL.line; ctx.strokeRect(x, y1 - 10, wpx, y0 - y1 + 10);
+    ctx.fillStyle = COL.txt; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(name, x + wpx / 2, y1 - 16);
+    ctx.beginPath(); ctx.strokeStyle = COL.warn; ctx.lineWidth = 2.4;
+    ctx.moveTo(x, TY(T)); ctx.lineTo(x + wpx, TY(T - dT)); ctx.stroke();
+    T -= dT; x += wpx; pts.push([x, T]);
+  });
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(`内侧 ${Tin} ℃`, x0, 24);
+  ctx.fillText(`外侧 ${Tout} ℃`, x1 - 70, 24);
+  ctx.fillStyle = COL.ok;
+  ctx.fillText(`热流密度 q = ${q.toFixed(1)} W/m²`, x0, y0 + 34);
+  ctx.fillStyle = COL.dim;
+  ctx.fillText(`总热阻 Σ(d/κ) = ${Rtot.toFixed(2)} m²·K/W`, x0, y0 + 54);
+}
+/* ---------- 6 自由程 ---------- */
+let lamT = 300;
+function drawLambda() {
+  const { ctx, w, h } = setupCanvas($('#cvLambda'), 360);
+  const x0 = 62, y0 = h - 38, x1 = w - 60, y1 = 26;
+  // p: 1e-4 .. 1e6 Pa；λ = kT/(√2 π d² p)
+  const lmin = Math.log10(1e-4), lmax = Math.log10(1e6);
+  const lam = (p) => K * lamT / (Math.SQRT2 * Math.PI * d_air * d_air * p);
+  const ymin = -12, ymax = 5;
+  const X = (p) => x0 + (Math.log10(p) - lmin) / (lmax - lmin) * (x1 - x0);
+  const Y = (l) => y0 - (Math.log10(l) - ymin) / (ymax - ymin) * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'p / Pa（对数）', 'λ / m（对数）');
+  ctx.strokeStyle = COL.k; ctx.lineWidth = 2.2; ctx.beginPath();
+  for (let i = 0; i <= 240; i++) {
+    const p = Math.pow(10, lmin + (lmax - lmin) * i / 240);
+    const px = X(p), py = Y(lam(p));
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.stroke();
+  // 参考点
+  const refs = [[1e5, '常压 1 atm'], [1, '低真空 1 Pa'], [1e-3, '高真空 1 mPa']];
+  ctx.font = '11px sans-serif';
+  refs.forEach(([p, label]) => {
+    const l = lam(p);
+    ctx.fillStyle = COL.warn; ctx.beginPath(); ctx.arc(X(p), Y(l), 3.5, 0, 7); ctx.fill();
+    ctx.fillStyle = COL.txt; ctx.textAlign = 'left';
+    ctx.fillText(`${label}：λ≈${l.toExponential(1)} m`, X(p) + 6, Y(l) - 6);
+  });
+  ctx.fillStyle = COL.dim; ctx.textAlign = 'right';
+  ctx.fillText('λ = kT / (√2 π d² p)，d=0.35 nm', x1, y1 - 8);
+}
+/* ---------- 7 自由度 ---------- */
+let dofN = 3;
+function drawDof(){
+  const { ctx, w, h } = setupCanvas($('#cvDof'), 220);
+  const n = dofN;
+  const rot = n === 3 ? 0 : (n === 5 || n === 7) ? 2 : (n === 6 ? 3 : 0);
+  const vib = n === 7 ? 2 : 0;
+  const cells = [];
+  for (let i = 0; i < 3; i++) cells.push(['平动', COL.k]);
+  for (let i = 0; i < rot; i++) cells.push(['转动', COL.ok]);
+  for (let i = 0; i < vib; i++) cells.push(['振动', COL.warn]);
+  const pad = 8, cw = Math.min(110, (w - 40 - pad * (cells.length - 1)) / Math.max(cells.length, 1));
+  const y = 70, ch = 64;
+  cells.forEach(([label, col], i) => {
+    const x = 20 + i * (cw + pad);
+    ctx.fillStyle = col + '22'; ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, cw, ch, 10) : ctx.rect(x, y, cw, ch);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(label, x + cw / 2, y + ch / 2 + 2);
+    ctx.fillStyle = COL.txt; ctx.font = '11px sans-serif';
+    ctx.fillText('½kT', x + cw / 2, y + ch / 2 + 20);
+  });
+  const Cv = n / 2, Cp = Cv + 1, g = Cp / Cv;
+  $('#dofRead').textContent = `自由度 i=${n}　C_V=${Cv} R　C_p=${Cp} R　γ=${g.toFixed(2)}`;
+  ctx.fillStyle = COL.dim; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('每个平动/转动自由度 ½kT；一个振动模式算 2 个自由度（动能+势能）', 20, h - 22);
+}
+
+/* ---------- 8 饱和蒸气压 ---------- */
+let psT = 300;
+const psat = (T) => 101325 * Math.exp(-(2.26e6 / 461.5) * (1 / T - 1 / 373.15));
+function drawPs(){
+  const { ctx, w, h } = setupCanvas($('#cvPs'), 340);
+  const x0 = 62, y0 = h - 38, x1 = w - 20, y1 = 24;
+  const X = (T) => x0 + (T - 273) / 100 * (x1 - x0);
+  const Y = (p) => y0 - Math.min(p, 115000) / 110000 * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'T / K', 'p_s / Pa');
+  ctx.beginPath(); ctx.strokeStyle = COL.k; ctx.lineWidth = 2.2;
+  for (let i = 0; i <= 240; i++) { const T = 273 + 100 * i / 240; const px = X(T), py = Y(psat(T)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke();
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = COL.warn;
+  ctx.beginPath(); ctx.moveTo(x0, Y(101325)); ctx.lineTo(x1, Y(101325)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = COL.warn; ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('1 atm（沸腾线）', x1 - 4, Y(101325) - 6);
+  const p = psat(psT);
+  ctx.fillStyle = COL.ok; ctx.beginPath(); ctx.arc(X(psT), Y(p), 4.5, 0, 7); ctx.fill();
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif';
+  const over = p >= 101325 ? '（已沸腾）' : '';
+  const label = `T=${psT} K → p_s≈${(p / 1000).toFixed(1)} kPa ${over}`;
+  const lx = Math.min(X(psT) + 8, x1 - 150);
+  const ly = Math.max(Y(p) - 12, y1 + 14);
+  ctx.textAlign = 'left';
+  ctx.fillText(label, lx, ly);
+  ctx.fillStyle = COL.dim; ctx.textAlign = 'right';
+  ctx.fillText('373 K 时恰好 101 kPa（1 atm）', x1 - 6, y1 + 12);
+  ctx.textAlign = 'left';
+}
+
+/* ---------- 交互 ---------- */
+let dofWire = true;
+$('#maxT').oninput = (e) => { maxState.T = +e.target.value; $('#maxTv').textContent = maxState.T + ' K'; drawMax(); };
+$('#maxGas').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('#maxGas').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); maxState.M = +b.dataset.m; drawMax();
+});
+$('#pvProc').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('#pvProc').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); pvMode = b.dataset.p; drawPV();
+});
+$('#tsT1').oninput = (e) => { ts.T1 = +e.target.value; if (ts.T2 > ts.T1 - 20) { ts.T2 = ts.T1 - 20; $('#tsT2').value = ts.T2; } $('#tsT1v').textContent = ts.T1 + ' K'; updEta(); };
+$('#tsT2').oninput = (e) => { ts.T2 = Math.min(+e.target.value, ts.T1 - 20); $('#tsT2v').textContent = ts.T2 + ' K'; updEta(); };
+function updEta(){ const eta = (1 - ts.T2 / ts.T1) * 100; $('#tsEta').textContent = eta.toFixed(1) + '%'; drawTS(); }
+$('#phaseSel').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('#phaseSel').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); phaseKind = b.dataset.k; drawPhase();
+});
+$('#wallSel').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('#wallSel').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); wallKind = +b.dataset.w; drawWall();
+});
+$('#lamT').oninput = (e) => { lamT = +e.target.value; $('#lamTv').textContent = lamT + ' K'; drawLambda(); };
+$('#dofSel').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('#dofSel').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); dofN = +b.dataset.d; drawDof();
+});
+$('#psT').oninput = (e) => { psT = +e.target.value; $('#psTv').textContent = psT + ' K'; drawPs(); };
+
+function drawAll(){ drawMax(); drawPV(); drawTS(); drawPhase(); drawWall(); drawLambda(); drawDof(); drawPs(); }
+function renderPageMath(){
+  if (!window.renderMathInElement) return;
+  renderMathInElement(document.body, {
+    delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+    throwOnError: false, strict: false,
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'canvas'],
+  });
+}
+drawAll();
+window.addEventListener('load', renderPageMath);
+window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(drawAll, 180); });
+</script>
+<script>
+(function () {
+  if (!new URLSearchParams(location.search).has('embed')) return;
+  document.querySelectorAll('header a').forEach(function (a) { a.style.display = 'none'; });
+  var b = document.createElement('button');
+  b.textContent = '关闭 ✕';
+  b.style.cssText = 'position:fixed;right:14px;top:12px;z-index:99;background:#1b1f28;color:#e8ecf3;border:1px solid #2a3040;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer';
+  b.onclick = function () { try { parent.postMessage('close-overlay', '*'); } catch (e) {} };
+  document.body.appendChild(b);
+  if (location.hash) {
+    var t = document.getElementById(location.hash.slice(1));
+    if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
+  }
+})();
+</script>
+</body>
+</html>
