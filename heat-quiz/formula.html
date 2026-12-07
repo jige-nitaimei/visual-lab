@@ -165,5 +165,16 @@ window.addEventListener('load', function () {
   }
 });
 </script>
+<script>
+(function () {
+  if (!new URLSearchParams(location.search).has('embed')) return;
+  document.querySelectorAll('header a').forEach(function (a) { a.style.display = 'none'; });
+  var b = document.createElement('button');
+  b.textContent = '关闭 ✕';
+  b.style.cssText = 'position:fixed;right:14px;top:12px;z-index:99;background:#1b1f28;color:#e8ecf3;border:1px solid #2a3040;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer';
+  b.onclick = function () { try { parent.postMessage('close-overlay', '*'); } catch (e) {} };
+  document.body.appendChild(b);
+})();
+</script>
 </body>
 </html>
