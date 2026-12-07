@@ -27,6 +27,16 @@
   .btn.ghost{background:#1d2230;color:var(--txt);border:1px solid var(--line)}
   .btn:disabled{opacity:.45}
   [hidden]{display:none !important}
+  /* 覆盖层：图示 / 公式在页面内打开，底下刷题页不销毁 */
+  #overlay{position:fixed;inset:0;z-index:60;background:rgba(6,8,12,.78);backdrop-filter:blur(4px)}
+  #overlay iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1115}
+  #ovClose{position:absolute;right:12px;top:10px;z-index:61;background:#1b1f28;color:#e8ecf3;border:1px solid #2a3040;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+  #ovClose:hover{border-color:#4d8dff}
+  .prog{display:flex;align-items:center;gap:8px;font-size:12px;color:#9aa4b2;margin:5px 0}
+  .prog .pn{flex:0 0 120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog .pb{flex:1;height:6px;background:#1d222c;border-radius:99px;overflow:hidden}
+  .prog .pb i{display:block;height:100%;background:#4d8dff}
+  .prog .pv{flex:0 0 auto;font-variant-numeric:tabular-nums}
   .bar{height:6px;background:#1d2230;border-radius:999px;overflow:hidden;margin:10px 0}
   .bar > i{display:block;height:100%;background:var(--key);width:0;transition:width .2s}
   .qno{font-size:12px;color:var(--dim);margin-bottom:8px}
@@ -57,8 +67,8 @@
 <header>
   <h1>热学 · 刷题</h1>
   <div class="sub" id="sub">—</div>
-  <a href="./figures.html" style="position:absolute;right:16px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">图示 →</a>
-  <a href="./formula.html" style="position:absolute;right:76px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">公式 →</a>
+  <a href="./figures.html" id="navFig" style="position:absolute;right:16px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">图示 →</a>
+  <a href="./formula.html" id="navFormula" style="position:absolute;right:76px;top:16px;color:#9aa4b2;font-size:13px;text-decoration:none">公式 →</a>
 </header>
 <main>
 
@@ -76,7 +86,14 @@
     </div>
   </div>
   <div class="card">
-    <label class="lbl">题量与顺序</label>
+    <label class="lbl">范围</label>
+    <div class="row" id="filterChips">
+      <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="new">没做过</button>
+      <button class="chip" data-filter="wrong">错过（<span id="wrongCount">0</span>）</button>
+      <button class="chip" data-filter="unmastered">未掌握</button>
+    </div>
+    <label class="lbl" style="margin-top:16px">题量与顺序</label>
     <div class="row" id="countChips">
       <button class="chip" data-count="10">10 题</button>
       <button class="chip" data-count="20" aria-pressed="true">20 题</button>
@@ -85,18 +102,24 @@
     </div>
     <div class="row" style="margin-top:10px">
       <button class="chip" id="shuffleChip" data-shuffle="1" aria-pressed="true">随机顺序</button>
-      <button class="chip" id="wrongOnlyChip" data-wrongonly="0">只刷错题（<span id="wrongCount">0</span>）</button>
     </div>
   </div>
   <button class="btn" id="startBtn">开始</button>
-  <button class="btn ghost" id="examBtn" style="margin-top:10px">模拟考（65 题 · 60 分钟）</button>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" id="examBtn" style="flex:1">模拟考 65 题 · 60 分</button>
+    <button class="btn ghost" id="quickExamBtn" style="flex:1">快速考 30 题 · 30 分</button>
+  </div>
   <div class="card" style="margin-top:14px">
     <label class="lbl">本机进度</label>
     <div class="muted" id="stats">—</div>
-    <div class="row" style="margin-top:8px">
+    <div class="muted" id="notice" style="color:#2ecc8f"></div>
+    <div id="chapProg" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px">
       <button class="chip" id="allWrongBtn">刷全部错题（<span id="wrongCount2">0</span>）</button>
-      <button class="chip" id="exportWrongBtn">导出错题本 .md</button>
-      <button class="chip" id="clearWrongBtn">清空错题记录</button>
+      <button class="chip" id="exportWrongBtn">导出错题本</button>
+      <button class="chip" id="backupBtn">备份存档</button>
+      <button class="chip" id="restoreBtn">恢复存档</button>
+      <button class="chip" id="clearWrongBtn">清空记录</button>
     </div>
   </div>
   <div class="foot">公式已本地打包（断网也能渲染）· 进度存在本机浏览器 · 电脑上可用 1–4 / A–D 选选项、回车下一题</div>
@@ -147,12 +170,12 @@ const FIG = {
 };
 function figHint(it){
   const list = FIG[it.ch] || [];
-  return list.map(([id, name]) => `<a href="./figures.html#${id}" style="color:#4d8dff;text-decoration:none">${name}</a>`).join('　·　');
+  return list.map(([id, name]) => `<a href="./figures.html#${id}" onclick="openOverlay('./figures.html','${id}');return false" style="color:#4d8dff;text-decoration:none">${name}</a>`).join('　·　');
 }
 const D = (window.QUIZ_DATA && window.QUIZ_DATA.items) || [];
 
 let state = {
-  selCh: new Set(), selType: new Set(['single','judge','fill']),
+  selCh: new Set(), selType: new Set(['single','judge','fill']), filter: 'all',
   count: 20, shuffle: true, wrongOnly: false,
   queue: [], idx: 0, right: 0, answered: false, wrongIds: []
 };
@@ -168,14 +191,84 @@ let wrongSet = store.load();
 const KEY_STATS = 'heat_quiz_stats_v1';
 let statsMap = (() => { try { return JSON.parse(localStorage.getItem(KEY_STATS) || '{}'); } catch (e) { return {}; } })();
 function saveStats(){ try { localStorage.setItem(KEY_STATS, JSON.stringify(statsMap)); } catch (e) {} }
+/* ---------- v2 进度：每题记「对几次 / 错几次 / 连对」，连对 2 次算已掌握 ---------- */
+const KEY_P2 = 'heat_quiz_progress_v2';
+let P2 = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY_P2) || 'null');
+    if (raw && raw.v === 2 && raw.items) return raw;
+  } catch (e) {}
+  return { v: 2, items: {}, sessions: [], migratedAt: 0 };
+})();
+function saveP2(){ try { localStorage.setItem(KEY_P2, JSON.stringify(P2)); } catch (e) {} }
+function rec(it, ok){
+  const id = it.id;
+  const r = P2.items[id] || (P2.items[id] = { r: 0, w: 0, streak: 0, last: null, firstAt: Date.now() });
+  if (ok) { r.r = (r.r || 0) + 1; r.streak = (r.streak || 0) + 1; }
+  else { r.w = (r.w || 0) + 1; r.streak = 0; }
+  r.last = ok ? 'right' : 'wrong'; r.lastAt = Date.now();
+  saveP2();
+}
+function mastered(id){ const r = P2.items[id]; return !!r && (r.streak || 0) >= 2; }
+function seenIt(id){ return !!P2.items[id]; }
+/* 从 v1 的两个键迁移一次 */
+(function migrateV1(){
+  if (P2.migratedAt) return;
+  try {
+    wrongSet.forEach((id) => {
+      const r = P2.items[id] || (P2.items[id] = { r: 0, w: 0, streak: 0, last: 'wrong' });
+      r.w = Math.max(r.w || 0, 1); r.last = 'wrong';
+    });
+    Object.keys(statsMap).forEach((id) => {
+      const r = P2.items[id] || (P2.items[id] = { r: 0, w: 0, streak: 0 });
+      if (statsMap[id]) { r.r = Math.max(r.r || 0, 1); r.streak = Math.max(r.streak || 0, 1); r.last = 'right'; }
+      else { r.w = Math.max(r.w || 0, 1); r.last = 'wrong'; r.streak = 0; }
+    });
+    P2.migratedAt = Date.now(); saveP2();
+  } catch (e) {}
+})();
+
 function markStat(id, ok){ statsMap[id] = ok ? 1 : 0; saveStats(); renderStats(); }
+
+/* 一次性修复：v1.1 之前，第 4 章(20) 与第 5·7 章(15) 的判断题答案格式是「对。/错」「对/错」，
+   与按钮的 √/× 不匹配，导致无论选什么都判错。这些题的旧记录是假的，清掉。 */
+const KEY_KEYFIX = 'heat_quiz_keyfix_v1';
+let repairNotice = '';
+(function repairBrokenJudgeRecords(){
+  try {
+    if (localStorage.getItem(KEY_KEYFIX) === 'done') return;
+    let n = 0;
+    [...wrongSet].forEach((id) => { if (/^(ch4|ch57)-judge-/.test(id)) { wrongSet.delete(id); n++; } });
+    Object.keys(statsMap).forEach((id) => { if (/^(ch4|ch57)-judge-/.test(id)) { delete statsMap[id]; n++; } });
+    store.save(wrongSet); saveStats();
+    localStorage.setItem(KEY_KEYFIX, 'done');
+    if (n > 0) repairNotice = `已修正判断题判分问题（第 4 章 20 道、第 5·7 章 15 道），这些题的旧错题记录已清除（${n} 条）。`;
+  } catch (e) { /* 修复失败不影响刷题 */ }
+})();
 function renderStats(){
-  const ids = Object.keys(statsMap);
-  const ok = ids.filter((k) => statsMap[k]).length;
-  const pct = ids.length ? Math.round(ok / ids.length * 100) : 0;
+  const items = P2.items || {};
+  const ids = Object.keys(items);
+  const rightAll = ids.reduce((s, id) => s + (items[id].r || 0), 0);
+  const wrongAll = ids.reduce((s, id) => s + (items[id].w || 0), 0);
+  const mast = ids.filter((id) => mastered(id)).length;
+  const acc = (rightAll + wrongAll) ? Math.round(rightAll / (rightAll + wrongAll) * 100) : 0;
   const el = $('#stats');
-  if (el) el.textContent = `做过 ${ids.length} / ${D.length} 题 · 历史正确率 ${pct}%`;
+  if (el) el.textContent = `做过 ${ids.length} / ${D.length} 题 · 对 ${rightAll} · 错 ${wrongAll} · 正确率 ${acc}% · 已掌握 ${mast}`;
+  const box = $('#chapProg');
+  if (box) {
+    const chs = (window.QUIZ_DATA.chapters || []);
+    box.innerHTML = chs.map((c) => {
+      const list = D.filter((x) => x.ch === c.key);
+      const all = list.length;
+      const done = list.filter((x) => seenIt(x.id)).length;
+      const m = list.filter((x) => mastered(x.id)).length;
+      const pct = all ? Math.round(done / all * 100) : 0;
+      return `<div class="prog"><span class="pn">${c.name}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="pv">${done}/${all}${m ? ` · 掌握 ${m}` : ''}</span></div>`;
+    }).join('');
+  }
   const w2 = $('#wrongCount2'); if (w2) w2.textContent = wrongSet.size;
+  const wc = $('#wrongCount'); if (wc) wc.textContent = wrongSet.size;
+  const nt = $('#notice'); if (nt && repairNotice) nt.textContent = repairNotice;
 }
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -207,12 +300,11 @@ function initSetup(){
     state.shuffle = !state.shuffle;
     $('#shuffleChip').setAttribute('aria-pressed', String(state.shuffle));
   };
-  $('#wrongOnlyChip').onclick = () => {
-    state.wrongOnly = !state.wrongOnly;
-    $('#wrongOnlyChip').setAttribute('aria-pressed', String(state.wrongOnly));
-  };
   $('#wrongCount').textContent = wrongSet.size;
   one($('#countChips'), $('#countChips').querySelector('[data-count="20"]'));
+  $('#filterChips').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    one($('#filterChips'), b); state.filter = b.dataset.filter;
+  });
   $('#startBtn').onclick = () => start(buildPool(null));
 }
 function toggleChip(btn, set, key){
@@ -224,22 +316,38 @@ function one(box, btn){ if(!box||!btn) return; box.querySelectorAll('.chip').for
 function buildPool(onlyIds){
   let pool = D.filter(it => state.selCh.has(it.ch) && state.selType.has(it.type));
   if (onlyIds) pool = D.filter(it => onlyIds.includes(it.id));
-  else if (state.wrongOnly) pool = pool.filter(it => wrongSet.has(it.id));
+  else {
+    if (state.filter === 'new') pool = pool.filter(it => !seenIt(it.id));
+    else if (state.filter === 'wrong') pool = pool.filter(it => ((P2.items[it.id] || {}).w || 0) > 0);
+    else if (state.filter === 'unmastered') pool = pool.filter(it => !mastered(it.id));
+  }
   if (state.shuffle) pool = pool.slice().sort(() => Math.random() - .5);
   if (!onlyIds && state.count > 0) pool = pool.slice(0, state.count);
   return pool;
 }
+/* 模拟考：full = 65 题 / 60 分；quick = 30 题 / 30 分 */
+function buildExamPool(kind){
+  const quick = kind === 'quick';
+  const want = quick ? { single: 14, judge: 10, fill: 6 } : { single: 30, judge: 20, fill: 15 };
+  const byType = (t) => D.filter((x) => x.type === t).sort(() => Math.random() - .5);
+  let pool = [];
+  for (const t of Object.keys(want)) pool = pool.concat(byType(t).slice(0, want[t]));
+  return pool.sort(() => Math.random() - .5);
+}
+function examMinutes(pool){ return pool.length <= 30 ? 30 : 60; }
 
 /* ---------- quiz ---------- */
-function start(pool, exam){
+function start(pool, exam, minutes){
   if (!pool.length){ alert('这个筛选下没有题，换个条件试试。'); return; }
   state.queue = pool; state.idx = 0; state.right = 0; state.wrongIds = [];
   state.exam = !!exam;
-  state.deadline = exam ? Date.now() + 60 * 60 * 1000 : 0;
+  state.pausedTotal = 0;
+  state.deadline = exam ? Date.now() + (minutes || 60) * 60 * 1000 : 0;
   state.t0 = Date.now();
   if (state.timer) clearInterval(state.timer);
   state.timer = setInterval(() => {
-    const left = state.exam ? Math.max(0, state.deadline - Date.now()) : Date.now() - state.t0;
+    const paused = (state.pausedTotal || 0) + (OV.pausedAt ? Date.now() - OV.pausedAt : 0);
+    const left = state.exam ? Math.max(0, state.deadline + paused - Date.now()) : Date.now() - state.t0 - paused;
     const s = Math.floor(left / 1000);
     const el = $('#timer');
     if (el) el.textContent = (state.exam ? '剩 ' : '已用 ') + Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
@@ -249,13 +357,7 @@ function start(pool, exam){
   show();
 }
 /* 模拟考：单选 30 + 判断 20 + 填空 15，按各章题量比例抽 */
-function buildExamPool(){
-  const byType = (t) => D.filter((x) => x.type === t).sort(() => Math.random() - .5);
-  const want = { single: 30, judge: 20, fill: 15 };
-  let pool = [];
-  for (const t of Object.keys(want)) pool = pool.concat(byType(t).slice(0, want[t]));
-  return pool.sort(() => Math.random() - .5);
-}
+/* 模拟考实现见上方 buildExamPool(kind) */
 function show(){
   const it = state.queue[state.idx];
   state.answered = false;
@@ -296,16 +398,56 @@ function show(){
   }
   if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+/* 判断题答案归一：对/√/正确 → √；错/×/错误 → ×。防止数据里混入「对/错。 」这类写法导致判错 */
+function normAns(v){
+  const s = String(v == null ? '' : v).replace(/[\s。.．、,，:：]/g, '');
+  if (/^(√|✓|✔|对|正确|是|T|t|true)$/.test(s)) return '√';
+  if (/^(×|✗|✘|错|错误|否|F|f|false)$/.test(s)) return '×';
+  return s;
+}
+
+/* ---------- 覆盖层：图示 / 公式在页内打开，刷题页不销毁、计时可暂停 ---------- */
+const OV = { open: false, pausedAt: 0, pushed: false };
+function pauseTimer(){ if (!OV.pausedAt) OV.pausedAt = Date.now(); }
+function resumeTimer(){
+  if (!OV.pausedAt) return;
+  state.pausedTotal = (state.pausedTotal || 0) + (Date.now() - OV.pausedAt);
+  OV.pausedAt = 0;
+}
+function openOverlay(page, anchor){
+  if (!page || window.__SINGLE__) return;
+  const fr = $('#ovFrame');
+  if (!fr) return;
+  fr.src = page + '?embed=1' + (anchor ? '#' + anchor : '');
+  $('#overlay').hidden = false;
+  OV.open = true;
+  pauseTimer();
+  if (!OV.pushed) { try { history.pushState({ ov: 1 }, '', location.href); OV.pushed = true; } catch (e) {} }
+}
+function closeOverlay(fromPop){
+  if (!OV.open) return;
+  OV.open = false;
+  $('#overlay').hidden = true;
+  const fr = $('#ovFrame'); if (fr) fr.src = 'about:blank';
+  resumeTimer();
+  const wasPushed = OV.pushed; OV.pushed = false;
+  if (!fromPop && wasPushed) { try { history.back(); } catch (e) {} }
+}
+window.addEventListener('popstate', () => { if (OV.open) closeOverlay(true); });
+window.addEventListener('message', (e) => { if (e && e.data === 'close-overlay') closeOverlay(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && OV.open) closeOverlay(false); });
+
 function choose(k, btn, it){
   if (state.answered) return;
   state.answered = true;
-  const right = k === it.ans;
+  const right = normAns(k) === normAns(it.ans);
   document.querySelectorAll('#opts .opt').forEach(b => {
-    if (b.dataset.k === it.ans) b.classList.add('right');
+    if (normAns(b.dataset.k) === normAns(it.ans)) b.classList.add('right');
     else if (b === btn && !right) b.classList.add('wrong');
     b.onclick = null;
   });
   if (right) state.right++; else { state.wrongIds.push(it.id); wrongSet.add(it.id); store.save(wrongSet); }
+  rec(it, right);
   markStat(it.id, right);
   feedback(right, it);
 }
@@ -321,6 +463,7 @@ function revealFill(it){
     b.onclick = () => {
       box.querySelectorAll('button').forEach(x => x.disabled = true);
       if (v === '1') state.right++; else { state.wrongIds.push(it.id); wrongSet.add(it.id); store.save(wrongSet); }
+      rec(it, v === '1');
       markStat(it.id, v === '1');
       feedback(v === '1', it);
     };
@@ -405,7 +548,28 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* 可分享的预设链接：?ch=ch4&type=judge&n=20&start=1 */
+function applyQueryPreset(){
+  const qp = new URLSearchParams(location.search);
+  const ch = qp.get('ch'), ty = qp.get('type'), n = qp.get('n'), auto = qp.get('start') === '1';
+  const setPressed = (sel, attr, want) => {
+    document.querySelectorAll(sel).forEach((b) => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      if (on !== want.has(b.dataset[attr])) b.click();
+    });
+  };
+  if (ch) setPressed('#chapterChips .chip', 'ch', new Set(ch.split(',')));
+  if (ty) setPressed('#typeChips .chip', 'type', new Set(ty.split(',')));
+  if (n) {
+    const sel = n === 'all' ? '#countChips [data-count="0"]' : `#countChips [data-count="${n}"]`;
+    const el = document.querySelector(sel);
+    if (el) el.click();
+  }
+  if (auto) setTimeout(() => { if (!$('#quiz').hidden) return; start(buildPool(null)); }, 0);
+}
+
 initSetup();
+applyQueryPreset();
 $('#allWrongBtn').onclick = () => {
   const ids = [...wrongSet];
   if (!ids.length) { alert('还没有错题记录。'); return; }
@@ -431,8 +595,52 @@ $('#exportWrongBtn').onclick = () => {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
-$('#examBtn').onclick = () => start(buildExamPool(), true);
+$('#examBtn').onclick = () => { const p = buildExamPool('full'); start(p, true, 60); };
+const qeBtn = $('#quickExamBtn');
+if (qeBtn) qeBtn.onclick = () => { const p = buildExamPool('quick'); start(p, true, 30); };
+
+/* 存档：把 v1 + v2 一起导出，换浏览器/清缓存前先备份 */
+$('#backupBtn').onclick = () => {
+  const data = { exportedAt: new Date().toISOString(), wrong: [...wrongSet], stats: statsMap, p2: P2 };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = '热学刷题-存档.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$('#restoreBtn').onclick = () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const o = JSON.parse(String(fr.result));
+        if (o.p2 && o.p2.items) { P2 = o.p2; P2.v = 2; saveP2(); }
+        if (Array.isArray(o.wrong)) { wrongSet = new Set(o.wrong); store.save(wrongSet); }
+        if (o.stats) { statsMap = o.stats; saveStats(); }
+        renderStats();
+        alert('已恢复：' + Object.keys(P2.items || {}).length + ' 题记录');
+      } catch (e) { alert('存档读不出来：' + e.message); }
+    };
+    fr.readAsText(f);
+  };
+  inp.click();
+};
+const navF = $('#navFig'), navM = $('#navFormula');
+if (navF) navF.onclick = (e) => { e.preventDefault(); openOverlay('./figures.html'); };
+if (navM) navM.onclick = (e) => { e.preventDefault(); openOverlay('./formula.html'); };
+/* 关闭按钮用事件委托：覆盖层 DOM 可能在脚本之后，直接取会拿到 null */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t && t.id === 'ovClose') { e.preventDefault(); closeOverlay(false); }
+});
 renderStats();
 </script>
+<div id="overlay" hidden>
+  <button id="ovClose" type="button">关闭 ✕</button>
+  <iframe id="ovFrame" title="图示与公式"></iframe>
+</div>
 </body>
 </html>
