@@ -127,6 +127,59 @@
   </div>
 </div>
 
+<div class="card" id="fig-carnotpv">
+  <h2>9 · 卡诺循环的 pV 图</h2>
+  <p class="hint">两条等温线夹两条绝热线，围出的面积就是净功。$\eta=1-T_2/T_1$ 与工质无关，只由两个温度定。</p>
+  <canvas id="cvCarnot" width="800" height="360"></canvas>
+  <div class="row">
+    <span>$T_1$</span> <input id="cT1" type="range" min="400" max="900" value="600" step="10"><span class="val" id="cT1v">600 K</span>
+    <span>$T_2$</span> <input id="cT2" type="range" min="250" max="800" value="300" step="10"><span class="val" id="cT2v">300 K</span>
+  </div>
+  <div class="row"><span class="val" id="cEta"></span></div>
+</div>
+
+<div class="card" id="fig-iso-adi">
+  <h2>10 · 等温线与绝热线：绝热更陡</h2>
+  <p class="hint">同一起点出发，绝热线比等温线陡。在起点处两条线斜率的比值<strong>正好是 $\gamma$</strong>——这就是为什么绝热膨胀比等温降得多。</p>
+  <canvas id="cvIsoAdi" width="800" height="340"></canvas>
+  <div class="chips" id="iaSel">
+    <button class="chip" data-g="1.67" aria-pressed="false">单原子 γ=1.67</button>
+    <button class="chip" data-g="1.40" aria-pressed="true">双原子 γ=1.40</button>
+    <button class="chip" data-g="1.33" aria-pressed="false">多原子 γ=1.33</button>
+  </div>
+</div>
+
+<div class="card" id="fig-range">
+  <h2>11 · 麦克斯韦分布：落在某个速率区间的比例</h2>
+  <p class="hint">拖两条竖线，看有多少分子落在 $v_1\sim v_2$ 之间。曲线下总面积恒为 1；高温时曲线右移变矮，但面积不变。</p>
+  <canvas id="cvRange" width="800" height="330"></canvas>
+  <div class="row">
+    <span>$v_1$</span> <input id="rgA" type="range" min="0" max="3000" value="300" step="10"><span class="val" id="rgAv">300</span>
+    <span>$v_2$</span> <input id="rgB" type="range" min="0" max="3000" value="900" step="10"><span class="val" id="rgBv">900</span>
+  </div>
+  <div class="row"><span class="val" id="rgOut"></span></div>
+</div>
+
+<div class="card" id="fig-vdw">
+  <h2>12 · 范德瓦尔斯气体的等温线</h2>
+  <p class="hint">临界温度以上是光滑曲线；以下出现 S 形，实际发生相变时走<strong>水平段</strong>（麦克斯韦等面积法则）。约化式：$p_r=\dfrac{8T_r}{3V_r-1}-\dfrac{3}{V_r^2}$。</p>
+  <canvas id="cvVdw" width="800" height="360"></canvas>
+  <div class="row">
+    温度 <input id="vdwT" type="range" min="70" max="150" value="90" step="1"><span class="val" id="vdwTv">T_r = 0.90</span>
+  </div>
+</div>
+
+<div class="card" id="fig-cap">
+  <h2>13 · 毛细上升：接触角决定升还是降</h2>
+  <p class="hint">$h=\dfrac{2\alpha\cos\theta}{\rho g r}$。水$\theta\approx0^\circ$ 液面上升且凹；水银 $\theta\approx140^\circ$ 液面下降且凸。</p>
+  <canvas id="cvCap" width="800" height="340"></canvas>
+  <div class="row">
+    接触角 <input id="capT" type="range" min="0" max="180" value="0" step="5"><span class="val" id="capTv">θ=0°</span>
+    半径 <input id="capR" type="range" min="5" max="100" value="30" step="1"><span class="val" id="capRv">0.30 mm</span>
+  </div>
+  <div class="row"><span class="val" id="capOut"></span></div>
+</div>
+
 <div class="foot">纯前端 · 无后端 · 图画是现算的，不是截图</div>
 </main>
 
@@ -416,6 +469,224 @@ function drawPs(){
   ctx.textAlign = 'left';
 }
 
+/* ---------- 9 卡诺循环 pV ---------- */
+let cT1 = 600, cT2 = 300;
+function drawCarnotPV(){
+  const { ctx, w, h } = setupCanvas($('#cvCarnot'), 360);
+  const x0 = 58, y0 = h - 38, x1 = w - 18, y1 = 22;
+  const nR = 8.314, g = 1.4;
+  const T1 = cT1, T2 = Math.min(cT2, cT1 - 40);
+  const V1 = 1, V2 = 2;
+  const k = Math.pow(T1 / T2, 1 / (g - 1));
+  const V3 = V2 * k, V4 = V1 * k;
+  const P = (T, V) => nR * T / V;
+  const p1 = P(T1, V1);
+  const Vmax = V4 * 1.06, Pmax = p1 * 1.18;
+  const X = (V) => x0 + (V / Vmax) * (x1 - x0);
+  const Y = (p) => y0 - (p / Pmax) * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'V', 'p');
+  const pts = [];
+  const seg = (Va, Vb, fn) => { for (let i = 0; i <= 50; i++) { const V = Va + (Vb - Va) * i / 50; pts.push([V, fn(V)]); } };
+  seg(V1, V2, (V) => P(T1, V));
+  seg(V2, V3, (V) => { const C = P(T1, V2) * Math.pow(V2, g); return C / Math.pow(V, g); });
+  seg(V3, V4, (V) => P(T2, V));
+  seg(V4, V1, (V) => { const C = P(T2, V4) * Math.pow(V4, g); return C / Math.pow(V, g); });
+  ctx.beginPath();
+  pts.forEach(([V, p], i) => { const px = X(V), py = Y(p); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(77,141,255,.16)'; ctx.fill();
+  ctx.strokeStyle = COL.k; ctx.lineWidth = 2.2; ctx.stroke();
+  const mark = (V, p, label) => {
+    ctx.fillStyle = COL.warn; ctx.beginPath(); ctx.arc(X(V), Y(p), 3.4, 0, 7); ctx.fill();
+    ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, X(V) + 6, Y(p) - 6);
+  };
+  mark(V1, p1, '1');
+  mark(V2, P(T1, V2), '2');
+  mark(V3, P(T2, V3), '3');
+  mark(V4, P(T2, V4), '4');
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('1→2 等温膨胀（吸热）', X(V1) + 6, y1 + 16);
+  ctx.fillText('2→3 绝热膨胀', X(V3) - 30, y0 - 8);
+  ctx.fillText('3→4 等温压缩（放热）', X(V4) - 120, Y(P(T2, V4)) + 26);
+  const eta = (1 - T2 / T1) * 100;
+  $('#cEta').textContent = `η = 1 − ${T2}/${T1} = ${eta.toFixed(1)}%　（面积 = 净功）`;
+}
+
+/* ---------- 10 等温线 vs 绝热线 ---------- */
+let iaGamma = 1.40;
+function drawIsoAdi(){
+  const { ctx, w, h } = setupCanvas($('#cvIsoAdi'), 340);
+  const x0 = 58, y0 = h - 38, x1 = w - 18, y1 = 22;
+  const V0 = 1, p0 = 2, Vmax = 3.4, Pmax = 5.2;
+  const X = (V) => x0 + (V / Vmax) * (x1 - x0);
+  const Y = (p) => y0 - (Math.min(p, Pmax) / Pmax) * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'V', 'p');
+  const draw = (fn, color, label, dy) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+    let started = false;
+    for (let i = 0; i <= 120; i++) {
+      const V = 0.35 + (Vmax - 0.35) * i / 120;
+      const p = fn(V);
+      if (!isFinite(p) || p <= 0 || p > Pmax * 1.6) { started = false; continue; }
+      const px = X(V), py = Y(p);
+      started ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      started = true;
+    }
+    ctx.stroke();
+    ctx.fillStyle = color; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, X(1.55) + 4, Y(fn(1.55)) - dy);
+  };
+  draw((V) => p0 * V0 / V, COL.k, '等温 pV=const', 8);
+  draw((V) => p0 * Math.pow(V0 / V, iaGamma), COL.ok, `绝热 pV^γ=const（γ=${iaGamma.toFixed(2)}）`, -6);
+  // 起点处两条切线
+  ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+  const slopeT = -p0 / V0;
+  ctx.strokeStyle = COL.k; ctx.beginPath();
+  ctx.moveTo(X(0.6), Y(p0 + slopeT * (0.6 - V0)));
+  ctx.lineTo(X(1.6), Y(p0 + slopeT * (1.6 - V0)));
+  ctx.stroke();
+  const slopeA = -iaGamma * p0 / V0;
+  ctx.strokeStyle = COL.ok; ctx.beginPath();
+  ctx.moveTo(X(0.6), Y(p0 + slopeA * (0.6 - V0)));
+  ctx.lineTo(X(1.6), Y(p0 + slopeA * (1.6 - V0)));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = COL.warn; ctx.beginPath(); ctx.arc(X(V0), Y(p0), 4, 0, 7); ctx.fill();
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif';
+  ctx.fillText('同一起点', X(V0) + 8, Y(p0) - 8);
+  ctx.fillText(`起点处斜率之比 = γ = ${iaGamma.toFixed(2)}`, x0 + 8, y1 + 14);
+}
+
+/* ---------- 11 麦克斯韦区间占比 ---------- */
+let rgA = 300, rgB = 900;
+function drawRange(){
+  const { ctx, w, h } = setupCanvas($('#cvRange'), 330);
+  const x0 = 58, y0 = h - 38, x1 = w - 18, y1 = 22;
+  const k = 1.38e-23, m = 28 * 1.66e-27, T = 300;
+  const f = (v) => 4 * Math.PI * Math.pow(m / (2 * Math.PI * k * T), 1.5) * v * v * Math.exp(-m * v * v / (2 * k * T));
+  const vp = Math.sqrt(2 * k * T / m);
+  const vmaxPlot = 3000;
+  let fmax = 0;
+  for (let v = 0; v <= vmaxPlot; v += 5) fmax = Math.max(fmax, f(v));
+  const X = (v) => x0 + (v / vmaxPlot) * (x1 - x0);
+  const Y = (y) => y0 - (y / (fmax * 1.08)) * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'v / (m/s)', 'f(v)');
+  const a = Math.min(rgA, rgB), b = Math.max(rgA, rgB);
+  // 区间填充
+  ctx.beginPath();
+  ctx.moveTo(X(a), y0);
+  for (let v = a; v <= b; v += 2) ctx.lineTo(X(v), Y(f(v)));
+  ctx.lineTo(X(b), y0); ctx.closePath();
+  ctx.fillStyle = 'rgba(255,201,77,.28)'; ctx.fill();
+  // 曲线
+  ctx.beginPath(); ctx.strokeStyle = COL.k; ctx.lineWidth = 2.2;
+  for (let v = 0; v <= vmaxPlot; v += 4) { const px = X(v), py = Y(f(v)); v ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke();
+  // 边界线
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = COL.warn; ctx.lineWidth = 1.4;
+  [a, b].forEach((v) => { ctx.beginPath(); ctx.moveTo(X(v), y0); ctx.lineTo(X(v), Y(f(v))); ctx.stroke(); });
+  ctx.setLineDash([]);
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(`v_p = ${vp.toFixed(0)} m/s（N₂，300 K）`, X(vp) + 6, Y(f(vp)) - 14);
+  // 数值积分
+  let sum = 0;
+  const dv = 1;
+  for (let v = a; v < b; v += dv) sum += (f(v) + f(v + dv)) / 2 * dv;
+  const pct = (sum * 100).toFixed(1);
+  $('#rgOut').textContent = `${a} ~ ${b} m/s 之间：约 ${pct}% 的分子`;
+}
+
+/* ---------- 12 vdW 等温线 ---------- */
+let vdwTr = 0.90;
+function drawVdw(){
+  const { ctx, w, h } = setupCanvas($('#cvVdw'), 360);
+  const x0 = 58, y0 = h - 38, x1 = w - 18, y1 = 22;
+  const Vmin = 0.4, Vmax = 4.2, Pmax = 1.9;
+  const X = (Vr) => x0 + ((Vr - Vmin) / (Vmax - Vmin)) * (x1 - x0);
+  const Y = (pr) => y0 - (Math.max(0, Math.min(pr, Pmax)) / Pmax) * (y0 - y1);
+  axes(ctx, x0, y0, x1, y1, 'V_r', 'p_r');
+  const pOf = (Vr, Tr) => 8 * Tr / (3 * Vr - 1) - 3 / (Vr * Vr);
+  const curve = (Tr, color, lw, dashed) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = lw || 2;
+    ctx.setLineDash(dashed ? [5, 5] : []);
+    let started = false;
+    for (let i = 0; i <= 260; i++) {
+      const Vr = Vmin + (Vmax - Vmin) * i / 260;
+      const pr = pOf(Vr, Tr);
+      if (!isFinite(pr) || pr > Pmax * 1.05 || pr < -0.3) { started = false; continue; }
+      const px = X(Vr), py = Y(Math.max(pr, 0));
+      started ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      started = true;
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  [0.85, 1.0, 1.15].forEach((t) => curve(t, COL.dim, 1.2, true));
+  curve(vdwTr, vdwTr < 1 ? COL.warn : COL.ok, 2.4, false);
+  // 临界点
+  ctx.fillStyle = COL.bad; ctx.beginPath(); ctx.arc(X(1), Y(1), 4, 0, 7); ctx.fill();
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('临界点 (1,1)', X(1) + 6, Y(1) - 8);
+  ctx.fillStyle = COL.dim;
+  ctx.fillText('虚线：T_r = 0.85 / 1.00 / 1.15', x0 + 8, y1 + 14);
+  ctx.fillStyle = vdwTr < 1 ? COL.warn : COL.ok;
+  ctx.fillText(vdwTr < 1 ? 'S 形 → 实际走水平段（气液共存）' : 'T_r > 1：单调下降，无相变', x0 + 8, y1 + 30);
+}
+
+/* ---------- 13 毛细上升 ---------- */
+let capTheta = 0, capR = 0.30; // mm
+function drawCap(){
+  const { ctx, w, h } = setupCanvas($('#cvCap'), 340);
+  const alpha = 0.072, rho = 1000, g = 9.8;
+  const r = Math.max(capR, 0.05) * 1e-3;
+  const th = capTheta * Math.PI / 180;
+  const hM = 2 * alpha * Math.cos(th) / (rho * g * r);
+  const scale = 2.2; // 1 m -> 像素比例(基本)
+  const pxPerM = (h - 80) / 0.30;
+  const cx = w / 2;
+  const tubeW = Math.max(16, Math.min(90, r * 1e5));
+  const top = 30, bottom = h - 30;
+  const level = bottom - 40; // 液面（容器内）
+  // 容器
+  ctx.fillStyle = 'rgba(77,141,255,.10)';
+  ctx.fillRect(cx - tubeW * 2.6, level, tubeW * 5.2, bottom - level);
+  ctx.strokeStyle = COL.axis; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx - tubeW * 2.6, level); ctx.lineTo(cx + tubeW * 2.6, level); ctx.stroke();
+  // 管壁
+  ctx.strokeStyle = '#7f8a99'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx - tubeW / 2, top); ctx.lineTo(cx - tubeW / 2, bottom); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + tubeW / 2, top); ctx.lineTo(cx + tubeW / 2, bottom); ctx.stroke();
+  // 管内液柱
+  const dY = -hM * pxPerM;
+  const surf = level + dY;
+  ctx.fillStyle = 'rgba(77,141,255,.28)';
+  ctx.fillRect(cx - tubeW / 2, surf, tubeW, bottom - surf);
+  // 弯月面
+  ctx.strokeStyle = COL.k; ctx.lineWidth = 2.4;
+  const curveH = Math.abs(tubeW * 0.45) * Math.cos(th);
+  ctx.beginPath();
+  if (Math.cos(th) >= 0) {
+    ctx.moveTo(cx - tubeW / 2, surf);
+    ctx.quadraticCurveTo(cx, surf + curveH * 1.6, cx + tubeW / 2, surf);
+  } else {
+    ctx.moveTo(cx - tubeW / 2, surf);
+    ctx.quadraticCurveTo(cx, surf - Math.abs(curveH) * 1.6, cx + tubeW / 2, surf);
+  }
+  ctx.stroke();
+  // 标注
+  ctx.fillStyle = COL.txt; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+  const arrowX = cx + tubeW / 2 + 16;
+  ctx.strokeStyle = COL.warn; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(arrowX, level); ctx.lineTo(arrowX, surf); ctx.stroke();
+  ctx.beginPath(); ctx.arc(arrowX, level, 2.5, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(arrowX, surf, 2.5, 0, 7); ctx.fill();
+  ctx.fillStyle = COL.warn;
+  ctx.fillText(`h = ${(hM * 100).toFixed(2)} cm`, arrowX + 6, (level + surf) / 2);
+  ctx.fillStyle = COL.txt;
+  ctx.fillText(`θ=${capTheta}° · r=${capR.toFixed(2)} mm`, cx - tubeW * 2.6, top - 10);
+  $('#capOut').textContent = `h = 2αcosθ/(ρgr) = ${(hM * 100).toFixed(2)} cm（${hM > 0 ? '上升' : hM < 0 ? '下降' : '齐平'}）`;
+}
+
 /* ---------- 交互 ---------- */
 let dofWire = true;
 $('#maxT').oninput = (e) => { maxState.T = +e.target.value; $('#maxTv').textContent = maxState.T + ' K'; drawMax(); };
@@ -444,8 +715,20 @@ $('#dofSel').querySelectorAll('.chip').forEach(b => b.onclick = () => {
   b.setAttribute('aria-pressed', 'true'); dofN = +b.dataset.d; drawDof();
 });
 $('#psT').oninput = (e) => { psT = +e.target.value; $('#psTv').textContent = psT + ' K'; drawPs(); };
+$('#cT1').oninput = (e) => { cT1 = +e.target.value; $('#cT1v').textContent = cT1 + ' K'; drawCarnotPV(); };
+$('#cT2').oninput = (e) => { cT2 = +e.target.value; $('#cT2v').textContent = cT2 + ' K'; drawCarnotPV(); };
+$('#iaSel').querySelectorAll('.chip').forEach((b) => b.onclick = () => {
+  $('#iaSel').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+  iaGamma = +b.dataset.g; drawIsoAdi();
+});
+$('#rgA').oninput = (e) => { rgA = +e.target.value; $('#rgAv').textContent = rgA; drawRange(); };
+$('#rgB').oninput = (e) => { rgB = +e.target.value; $('#rgBv').textContent = rgB; drawRange(); };
+$('#vdwT').oninput = (e) => { vdwTr = +e.target.value / 100; $('#vdwTv').textContent = 'T_r = ' + vdwTr.toFixed(2); drawVdw(); };
+$('#capT').oninput = (e) => { capTheta = +e.target.value; $('#capTv').textContent = 'θ=' + capTheta + '°'; drawCap(); };
+$('#capR').oninput = (e) => { capR = +e.target.value / 100; $('#capRv').textContent = capR.toFixed(2) + ' mm'; drawCap(); };
 
-function drawAll(){ drawMax(); drawPV(); drawTS(); drawPhase(); drawWall(); drawLambda(); drawDof(); drawPs(); }
+function drawAll(){ drawMax(); drawPV(); drawTS(); drawPhase(); drawWall(); drawLambda(); drawDof(); drawPs(); drawCarnotPV(); drawIsoAdi(); drawRange(); drawVdw(); drawCap(); }
 function renderPageMath(){
   if (!window.renderMathInElement) return;
   renderMathInElement(document.body, {
