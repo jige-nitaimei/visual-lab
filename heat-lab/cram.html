@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>热学 · 考前总纲 v4</title>
+<title>热学 · 考前总纲 v5</title>
 <link rel="stylesheet" href="./katex/katex.min.css">
 <script defer src="./katex/katex.min.js"></script>
 <script defer src="./katex/contrib/auto-render.min.js"></script>
@@ -55,6 +55,11 @@
   .eg .q{color:#cfe0ff}
   .eg .s{color:#c9d2df;margin:3px 0}
   .eg .t{color:#ffb7c0}
+  details.qa{border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin:5px 0;background:#12151b;font-size:12.3px}
+  details.qa summary{cursor:pointer;color:#cfe0ff;outline:none}
+  details.qa .ans{color:#ffd98a;margin-top:5px}
+  body.onlynew .st-ok{display:none}
+  body.onlynew .isweak{display:block}
   @media print{ .lk{border:none;color:#000} .kk{color:#000} .acts{display:none} }
   @media print{
     :root{--bg:#fff;--card:#fff;--line:#999;--txt:#000;--dim:#333;--key:#000;--ok:#000;--warn:#000;--bad:#000}
@@ -74,9 +79,10 @@
 </head>
 <body>
 <header>
-  <h1>热学 · 考前总纲 v4</h1>
+  <h1>热学 · 考前总纲 v5</h1>
   <span id="prog">已看 0</span>
   <button id="weakBtn" type="button">只看薄弱</button>
+  <button id="newBtn" type="button">只看没看过</button>
   <button id="printBtn" type="button">打印 / PDF</button>
   <button id="markBtn" type="button">抄写勾选</button>
   <a href="./index.html">图谱</a>
@@ -319,6 +325,30 @@
 <tr><td>只写答案不写单位</td><td>填“4.1”不写 K</td><td>填空的物理量一律带单位</td></tr>
 </table>
 
+<h3>十分钟自测（二十题，先答再看）</h3>
+<p class="small">做法：拿张纸，只写答案的关键词，每题 20 秒。答完再点开对。答不上的，回去把对应卡片标成 ⚑。</p>
+
+<details class="qa"><summary>1. 绝热自由膨胀，$\Delta S$ 等于多少？</summary><div class="ans">$nR\ln\frac{V_2}{V_1}&gt;0$（不是 0！绝热≠等熵）</div></details>
+<details class="qa"><summary>2. 循环效率的分母写什么？</summary><div class="ans">只写<b>吸进</b>的热量之和，放热段不进分母</div></details>
+<details class="qa"><summary>3. 两块热容 $C$、温度 $T_1&gt;T_2$ 的物体间做可逆卡诺，共同温度？</summary><div class="ans">$T_f=\sqrt{T_1T_2}$，输出功 $C(\sqrt{T_1}-\sqrt{T_2})^2$</div></details>
+<details class="qa"><summary>4. 临界系数 $\frac{RT_c}{p_cv_c}$ 是多少？是纯数吗？</summary><div class="ans">$8/3$，是纯数、普适，与物质无关</div></details>
+<details class="qa"><summary>5. 每个振动模式对 $C_V$ 贡献多少？</summary><div class="ans">$R$（=2 个自由度各 $\frac12kT$），不是 $\frac12R$</div></details>
+<details class="qa"><summary>6. 两相共存时哪三个量发散？</summary><div class="ans">等压热容 $C_p$、等温压缩系数 $\kappa_T$、等压膨胀系数 $\alpha$</div></details>
+<details class="qa"><summary>7. 泻流逸出分子的平均平动动能？</summary><div class="ans">$2kT$（按 $v$ 加权，偏快分子）</div></details>
+<details class="qa"><summary>8. 逸出气体重新平衡后温度？剩余气体呢？</summary><div class="ans">逸出：$T'=\frac43T$；剩余：<b>降低</b></div></details>
+<details class="qa"><summary>9. 稀薄气体（$\lambda\gg d$）的黏滞力与板间距的关系？</summary><div class="ans">与间距<b>无关</b>——这是它区别于连续介质的判据</div></details>
+<details class="qa"><summary>10. $T&lt;T_t$ 能升华吗？$p&gt;p_c$ 一定是液体吗？</summary><div class="ans">能升华；$p&gt;p_c$ 是<b>超临界流体</b>，没有气液之分</div></details>
+<details class="qa"><summary>11. 冰的熔点随压强如何变？为什么？</summary><div class="ans"><b>降低</b>；因 $\Delta V=V_水-V_冰&lt;0$，克拉珀龙斜率为负</div></details>
+<details class="qa"><summary>12. 饱和蒸气压由什么决定？</summary><div class="ans">只由<b>温度</b>决定，与体积、压强无关</div></details>
+<details class="qa"><summary>13. $v_p:\bar v:v_{rms}$ 的比值？</summary><div class="ans">$1:1.128:1.225$</div></details>
+<details class="qa"><summary>14. $\lambda=\frac{1}{\sqrt2\pi d^2n_0}$ 里的 $\sqrt2$ 从哪来？</summary><div class="ans">其他分子也在动，用<b>相对速率</b> $\bar v_{rel}=\sqrt2\bar v$</div></details>
+<details class="qa"><summary>15. 等压过程算 $\Delta U$ 用哪个热容？</summary><div class="ans">$C_V$！$\Delta U=nC_V\Delta T$ 对任何过程都成立</div></details>
+<details class="qa"><summary>16. 等温可逆膨胀的功？</summary><div class="ans">$W=nRT\ln\frac{V_2}{V_1}$（用 $p$ 时写成 $\ln\frac{p_1}{p_2}$）</div></details>
+<details class="qa"><summary>17. 卡诺效率与工质有关吗？</summary><div class="ans">无关，只由两个热源温度定：$\eta=1-\frac{T_2}{T_1}$</div></details>
+<details class="qa"><summary>18. 制冷系数能大于 1 吗？违反能量守恒吗？</summary><div class="ans">能，远大于 1 也正常；它<b>不是效率</b>，不违反守恒</div></details>
+<details class="qa"><summary>19. 水的三相点数值？</summary><div class="ans">$273.16$ K / $611$ Pa（不是 1 atm 的 0 ℃）</div></details>
+<details class="qa"><summary>20. 理想气体熵变公式的两项分别是什么？</summary><div class="ans">$nC_V\ln\frac{T_2}{T_1}+nR\ln\frac{V_2}{V_1}$（漏第二项是最高频错误）</div></details>
+
 <h2>七 · 大题步骤模板（保步骤分）</h2>
 <div class="grid">
   <div class="tcard"><b>循环题</b><div class="row">① 画 pV 图，标 4 个状态点</div><div class="row">② 逐段写清是什么过程 + $Q$ 正负</div><div class="row">③ $W_{净}$ 用面积或 $\sum W_i$</div><div class="row">④ $\eta=W_{净}/Q_{吸}$（只吸热）</div><div class="row">⑤ 检查：$\eta&lt;1$，且与卡诺上限比</div></div>
@@ -326,6 +356,18 @@
   <div class="tcard"><b>相变题</b><div class="row">① 定 $T$、$p$（饱和/克拉珀龙）</div><div class="row">② 用 $L$ 关系拆阶段</div><div class="row">③ 列能量账（含显热与潜热）</div><div class="row">④ 解出质量分配 / 温度</div><div class="row">⑤ 检查：质量守恒、体积一致</div></div>
   <div class="tcard"><b>偏导证明题</b><div class="row">① 写出 $\mathrm dU=T\mathrm dS-p\mathrm dV$</div><div class="row">② 用麦克斯韦换掉 $\mathrm dS$ 项</div><div class="row">③ 用 $\alpha,\beta$ 把偏导换成可测量</div><div class="row">④ 整理成题目要的形式</div><div class="row">⑤ 检查：量纲、符号、下标</div></div>
 </div>
+
+<h3>一题多解：同一道题的两条路（选你更稳的那条）</h3>
+
+<div class="eg"><div class="q"><b>例 A · 循环净功</b>　三角形循环 ABCA：A(1,1)、B(2,1)、C(1,2)（单位随意），求净功。</div>
+<div class="s"><b>解法一（面积法）</b>：三角形面积 $=\frac12\times(2-1)\times(2-1)=0.5$；顺时针 → $W=+0.5$。</div>
+<div class="s"><b>解法二（逐段累加）</b>：$A\to B$ 等压 $W_1=p\Delta V=1\times1=1$；$B\to C$ 斜线 $W_2=\frac{1+2}{2}\times(-1)=-1.5$；$C\to A$ 等容 $W_3=0$。合计 $W=1-1.5=-0.5$，按 A→B→C→A 方向为<b>逆时针</b>故净功为负。</div>
+<div class="t">两条路要对上。若对不上，八成是“斜线段的功”算错——斜线用梯形面积，别用矩形。</div></div>
+
+<div class="eg"><div class="q"><b>例 B · 两物体传热的熵变</b>　质量 $m$、比热 $c$ 相同的两块金属，初温 $T_1&gt;T_2$，直接接触至共温，求总熵变。</div>
+<div class="s"><b>解法一（定义式）</b>：各物体用可逆路径 $\Delta S_i=mc\ln\frac{T_f}{T_i}$（共温 $T_f=\frac{T_1+T_2}{2}$），再相加。</div>
+<div class="s"><b>解法二（先用卡诺结果判断）</b>：先算可逆极限 $T_f'=\sqrt{T_1T_2}$，因为 $T_f\ne T_f'$，说明过程不可逆 → 总熵一定 $&gt;0$；数值仍按解法一算。</div>
+<div class="t">注意：直接接触是<b>不可逆</b>，所以共温是算术平均；只有在两物体间接卡诺热机时才是几何平均 $\sqrt{T_1T_2}$。</div></div>
 
 <h2>八 · 该背死的数与量</h2>
 <div class="box mini">$R=8.31$ J/(mol·K)；$k=1.38\times10^{-23}$ J/K；$N_A=6.02\times10^{23}$；$\sigma=5.67\times10^{-8}$；1 atm $=1.013\times10^5$ Pa $=760$ mmHg；1 cal $=4.18$ J。<br>
@@ -371,6 +413,25 @@ $\gamma$：单原子 1.67／双原子 1.40／多原子 1.33；$v_p:\bar v:v_{rms
 </table>
 <div class="box mini">复盘顺序：先重做 <b>选1、选2、解答5</b>（纯概念错），再看 <b>解答3、解答4</b>（半对，丢的是过程分）。</div>
 
+<h3>2026 卷逐题地图（带解答版，看题型不背答案）</h3>
+<table>
+<tr><th style="width:12%">题号</th><th style="width:40%">考点</th><th style="width:16%">与 24 卷</th><th>这道题在教什么</th></tr>
+<tr><td>选 1</td><td>等温自由膨胀的熵变</td><td>重叠（24 选1）</td><td>绝热自由膨胀 → 用等温可逆算熵</td></tr>
+<tr><td>选 2</td><td>两物体间卡诺热机的功</td><td>新增</td><td>$T_f=\sqrt{T_1T_2}$，$W=C(\sqrt{T_1}-\sqrt{T_2})^2$</td></tr>
+<tr><td>选 3</td><td>第二定律表述（**与 24 选2 同一道**）</td><td>重叠</td><td>四个选项都不严格，靠排除法</td></tr>
+<tr><td>选 4</td><td>正四面体分子的 $C_V$</td><td>新增</td><td>振动 $3N-6$ 个，每个贡献 $R$</td></tr>
+<tr><td>选 5</td><td>相图判断</td><td>新增</td><td>$T&lt;T_t$ 可升华；解答给的 D 我判错</td></tr>
+<tr><td>简答 1</td><td>氢气球浮力随高度</td><td>新增</td><td>$F=nMg$ 与高度无关（$V\propto1/p$、$\rho\propto p$ 抵消）</td></tr>
+<tr><td>简答 2</td><td>相变时三个系数发散</td><td>新增</td><td>$p=p_{sat}(T)$ 带来的必然结果</td></tr>
+<tr><td>计算 1</td><td>由 $pV=f(T)$ 反求 $f(T)$</td><td>新增</td><td>D6 的直接应用</td></tr>
+<tr><td>计算 2</td><td>vdW 多方过程状态方程</td><td>新增</td><td>vdW 的 $dU=C_VdT+\frac{a}{V^2}dV$</td></tr>
+<tr><td>计算 3</td><td>vdW 等温相变的 $\Delta S$、$T_1$、$W$</td><td>新增</td><td>三量要自洽：$W+\Delta U=T\Delta S$</td></tr>
+<tr><td>计算 4</td><td>重力场平均势能（含 $\alpha\ll1$ 展开）</td><td>新增</td><td>展开要到二阶才有 $\frac16$</td></tr>
+<tr><td>计算 5</td><td>稀薄气体两板黏滞力</td><td>新增</td><td>自由分子流；与间距无关</td></tr>
+<tr><td>计算 6</td><td>三相点加 150 cal 后的平衡态</td><td>新增</td><td>两阶段 + 等容汽化速率</td></tr>
+</table>
+<div class="box mini"><b>两卷风格差异</b>：24 卷偏“数值 + 循环计算”；26 卷偏“推导 + 非理想物态方程”，而且 26 卷的计算题几乎都能用 D6/D8 两条主线串起来。<b>两种都要会，但 26 卷的思路更像“证明题”，24 卷更像“计算题”。</b></div>
+
 <h2>十二 · 考场应急</h2>
 <table>
 <tr><th style="width:22%">情况</th><th>动作</th></tr>
@@ -381,6 +442,19 @@ $\gamma$：单原子 1.67／双原子 1.40／多原子 1.33；$v_p:\bar v:v_{rms
 <tr><td>最后 10 分钟</td><td>查四样：<b>量纲、正负、方向、单位</b>；再看有没有漏答的小问</td></tr>
 <tr><td>心里发慌</td><td>深呼吸一次，先做 1 道最简单的选择题找回节奏</td></tr>
 </table>
+
+<h3>今晚（12-09）三小时排法</h3>
+<table>
+<tr><th style="width:22%">时间</th><th style="width:44%">做什么</th><th>完成打勾</th></tr>
+<tr><td>18:10–18:40</td><td>十分钟自测 20 题（不对答案先做）</td><td>☐</td></tr>
+<tr><td>18:40–19:20</td><td>对答案 → 答不上的开 ⚑ → 点「只看薄弱」刷一遍</td><td>☐</td></tr>
+<tr><td>19:20–20:00</td><td>2024 卷：选择题 5 + 简答 2 <b>闭卷重做</b></td><td>☐</td></tr>
+<tr><td>20:00–20:40</td><td>2024 卷：解答 3、4、5 重做（就是你上次半对的三道）</td><td>☐</td></tr>
+<tr><td>20:40–21:10</td><td>六道例题：遮住解答，自己写三步骨架</td><td>☐</td></tr>
+<tr><td>21:10–21:40</td><td>手写一页纸（骨架 + 12 条套路 + 12 种失误）</td><td>☐</td></tr>
+<tr><td>21:40–22:00</td><td>只看那一页纸，然后收工</td><td>☐</td></tr>
+</table>
+<div class="box mini">如果 18:10 还没开始，就从“十分钟自测”开始——<b>不要重新规划，直接做</b>。</div>
 
 <h2>十三 · 考前一小时只做这三件</h2>
 <div class="box">
@@ -449,7 +523,16 @@ units.forEach((el, i) => {
 paintProg();
 document.getElementById('weakBtn').onclick = (e) => {
   const on = document.body.classList.toggle('onlyweak');
+  if (on) document.body.classList.remove('onlynew');
   e.target.textContent = on ? '显示全部' : '只看薄弱';
+  document.getElementById('newBtn').textContent = '只看没看过';
+  if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+document.getElementById('newBtn').onclick = (e) => {
+  const on = document.body.classList.toggle('onlynew');
+  if (on) document.body.classList.remove('onlyweak');
+  e.target.textContent = on ? '显示全部' : '只看没看过';
+  document.getElementById('weakBtn').textContent = '只看薄弱';
   if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 </script>
