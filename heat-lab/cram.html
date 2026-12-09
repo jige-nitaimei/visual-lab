@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>热学 · 考前总纲 v2</title>
+<title>热学 · 考前总纲 v3</title>
 <link rel="stylesheet" href="./katex/katex.min.css">
 <script defer src="./katex/katex.min.js"></script>
 <script defer src="./katex/contrib/auto-render.min.js"></script>
@@ -37,6 +37,11 @@
   body.mark .box,body.mark .tcard,body.mark .dstep{cursor:pointer}
   .katex-display{overflow-x:hidden;margin:.3em 0}
   .mini{font-size:11.5px;color:var(--dim)}
+  .kk{font-size:12.5px;color:#ffd98a}
+  .lk{color:#7fb2ff;text-decoration:none;font-size:12px;border-bottom:1px dotted #46618f}
+  .ok{color:#2ecc8f;font-weight:600}.bad{color:#ff7a8a;font-weight:600}.half{color:#ffc94d;font-weight:600}
+  .small{font-size:12px;color:var(--dim)}
+  @media print{ .lk{border:none;color:#000} .kk{color:#000} }
   @media print{
     :root{--bg:#fff;--card:#fff;--line:#999;--txt:#000;--dim:#333;--key:#000;--ok:#000;--warn:#000;--bad:#000}
     body{background:#fff;color:#000;font-size:8.3pt;line-height:1.33}
@@ -55,7 +60,7 @@
 </head>
 <body>
 <header>
-  <h1>热学 · 考前总纲 v2</h1>
+  <h1>热学 · 考前总纲 v3</h1>
   <button id="printBtn" type="button">打印 / PDF</button>
   <button id="markBtn" type="button">抄写勾选</button>
   <a href="./index.html">图谱</a>
@@ -133,6 +138,23 @@
 <b>起点</b>：准稳态导热 $\frac{\mathrm dQ}{\mathrm dt}=\frac{\kappa A\Delta T}{x}$。<b>关键一步</b>：设 $\mathrm dx$ 厚冰需热 $\rho L A\,\mathrm dx$，两式相等得 $x\,\mathrm dx=\frac{\kappa\Delta T}{\rho L}\mathrm dt$，积分 $x^2=\frac{2\kappa\Delta T}{\rho L}t$。<br>
 <span class="brk">断点：漏 $\rho L$（量级差好几个数量级）；把 $x$ 当常数。</span></div>
 
+<h3>D1–D12 一句话口诀（抄这 12 行就够）</h3>
+<table>
+<tr><th style="width:12%">编号</th><th>口诀</th><th style="width:34%">对应断点</th></tr>
+<tr><td>D1</td><td class="kk">撞壁算冲量，各向同性除三</td><td>漏 $\frac12$、忘了换 $\frac13$</td></tr>
+<tr><td>D2</td><td class="kk">绝热消 $\mathrm dT$，$\gamma$ 自己跳出来</td><td>把 $p\mathrm dV+V\mathrm dp=0$ 当结果</td></tr>
+<tr><td>D3</td><td class="kk">积 $V^{-\gamma}$，分母是 $\gamma-1$</td><td>写成 $1-\gamma$</td></tr>
+<tr><td>D4</td><td class="kk">两绝热相除，体积比相等，$Q$ 比 = $T$ 比</td><td>直接假设、用摄氏</td></tr>
+<tr><td>D5</td><td class="kk">熵变两条腿：温度一条，体积一条</td><td>漏体积项</td></tr>
+<tr><td>D6</td><td class="kk">定温除 $\mathrm dV$，麦克斯韦换 $\mathrm dS$</td><td>下标固定谁搞混</td></tr>
+<tr><td>D7</td><td class="kk">定容走一圈，$\alpha/\beta=(\partial p/\partial T)_V$</td><td>$\alpha/\beta$ 方向反</td></tr>
+<tr><td>D8</td><td class="kk">化学势相等，沿相界线走一小步</td><td>基准不一致；熔化忽略 $\Delta V$</td></tr>
+<tr><td>D9</td><td class="kk">三个系数同一个 $\frac13\bar v\lambda$，差别在“带什么”</td><td>$c_V$ 当摩尔热容</td></tr>
+<tr><td>D10</td><td class="kk">逸出按 $v$ 加权，出口更热（$\frac43T$）</td><td>以为分布不变</td></tr>
+<tr><td>D11</td><td class="kk">相对运动乘 $\sqrt2$</td><td>漏 $\sqrt2$ 差 41%</td></tr>
+<tr><td>D12</td><td class="kk">冰长一薄层，热量乘 $\rho L$</td><td>漏 $\rho L$ 差几个量级</td></tr>
+</table>
+
 <h2>三 · 核心公式（★ = 只背结论，不推）</h2>
 <table>
 <tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
@@ -176,6 +198,21 @@
   <div class="tcard"><b>S5 过程判断</b> <span class="p1">P1</span><div class="row"><span class="tag">打法</span>四选一：等温/等压/等容/绝热 + 是否准静态</div><div class="row"><span class="tag">坑</span>“缓慢”=准静态，“绝热”≠准静态</div></div>
   <div class="tcard"><b>S6 单位、符号与方向</b> <span class="p0">P0</span><div class="row"><span class="tag">打法</span>算完立刻查三样：量纲、正负、方向写没写</div><div class="row"><span class="tag">坑</span>压强 mmHg↔Pa；温度 ℃↔K；熔点“降低”要写出来</div></div>
 </div>
+
+<h3>题型 → 立刻开刷（点开直接进对应题组）</h3>
+<table>
+<tr><th style="width:26%">题型</th><th>开刷</th><th style="width:30%">配套看图 / 推导</th></tr>
+<tr><td>T1 熵变</td><td><a class="lk" href="../heat-quiz/?ch=ch4&amp;type=single&amp;n=10&amp;start=1">第4章 单选 10</a> · <a class="lk" href="../heat-quiz/?ch=ch4&amp;type=judge&amp;start=1">第4章 判断</a></td><td><a class="lk" href="./index.html">图谱第4章 9 条推导</a></td></tr>
+<tr><td>T2 循环效率</td><td><a class="lk" href="../heat-quiz/?ch=ch3&amp;type=single&amp;n=10&amp;start=1">第3章 单选 10</a></td><td><a class="lk" href="./figures.html#fig-carnotpv">图9 卡诺 pV</a> · <a class="lk" href="./figures.html#fig-ts">图3 T-S</a></td></tr>
+<tr><td>T3 相变能量账</td><td><a class="lk" href="../heat-quiz/?ch=ch6&amp;type=judge&amp;start=1">第6章 判断</a> · <a class="lk" href="../heat-quiz/?ch=ch6&amp;type=fill&amp;start=1">填空</a></td><td><a class="lk" href="./figures.html#fig-ps">图8 蒸气压</a></td></tr>
+<tr><td>T4 克拉珀龙</td><td><a class="lk" href="../heat-quiz/?ch=ch6&amp;type=single&amp;n=10&amp;start=1">第6章 单选 10</a></td><td><a class="lk" href="./figures.html#fig-phase">图4 相图</a></td></tr>
+<tr><td>T5 非理想物态方程</td><td><a class="lk" href="../heat-quiz/?ch=ch6&amp;type=fill&amp;start=1">第6章 填空</a></td><td><a class="lk" href="./figures.html#fig-vdw">图12 vdW 等温线</a></td></tr>
+<tr><td>T6 统计分布</td><td><a class="lk" href="../heat-quiz/?ch=ch12&amp;type=fill&amp;start=1">第1–2章 填空</a></td><td><a class="lk" href="./figures.html#fig-range">图11 区间占比</a> · <a class="lk" href="./figures.html#fig-maxwell">图1 分布</a></td></tr>
+<tr><td>T7 输运</td><td><a class="lk" href="../heat-quiz/?ch=ch57&amp;type=judge&amp;start=1">第5·7章 判断</a></td><td><a class="lk" href="./figures.html#fig-lambda">图6 自由程</a> · <a class="lk" href="./figures.html#fig-wall">图5 多层墙</a></td></tr>
+<tr><td>T8 恒等式证明</td><td><a class="lk" href="../heat-quiz/?ch=ch3&amp;type=fill&amp;start=1">第3章 填空</a></td><td><a class="lk" href="./index.html">图谱第3章 D6/D7</a></td></tr>
+<tr><td>S1 表述辨析</td><td><a class="lk" href="../heat-quiz/?ch=ch4&amp;type=judge&amp;n=20&amp;start=1">第4章 判断 20</a></td><td>—</td></tr>
+<tr><td>S2 自由度热容</td><td><a class="lk" href="../heat-quiz/?ch=ch12&amp;type=single&amp;n=10&amp;start=1">第1–2章 单选 10</a></td><td><a class="lk" href="./figures.html#fig-dof">图7 自由度</a></td></tr>
+</table>
 
 <h2>五 · 十六条必辨（左对右错）</h2>
 <table>
@@ -228,7 +265,57 @@
 水：$\alpha=0.072$ N/m，$L_f=3.34\times10^5$，$L_v=2.26\times10^6$ J/kg，三相点 273.16 K / 611 Pa，$T_c=647$ K，$p_c=2.2\times10^7$ Pa。<br>
 $\gamma$：单原子 1.67／双原子 1.40／多原子 1.33；$v_p:\bar v:v_{rms}=1:1.128:1.225$；$H_{大气}\approx8.4$ km。</div>
 
-<h2>九 · 考前一小时只做这三件</h2>
+<h2>九 · 易混概念对照（八组，专治选择题）</h2>
+<table>
+<tr><th style="width:20%">一组</th><th>区别一句话</th></tr>
+<tr><td>温度 / 热量</td><td>温度是<b>状态量</b>（分子平均平动动能的量度）；热量是<b>过程量</b>（传递的能量），不能说“物体含有多少热”</td></tr>
+<tr><td>内能 / 焓</td><td>$U$ 只看状态；$H=U+pV$，等压过程吸热 $Q_p=\Delta H$。理想气体 $\Delta H=nC_p\Delta T$</td></tr>
+<tr><td>等温 / 绝热</td><td>等温＝<b>慢到</b>能与外界充分换热、$T$ 不变；绝热＝<b>快到</b>来不及换热、$Q=0$。一个是“温度不变”，一个是“不传热”</td></tr>
+<tr><td>准静态 / 可逆</td><td>准静态＝过程足够慢、每刻近似平衡；可逆＝准静态<b>且无耗散</b>。准静态不一定可逆（有摩擦就不是）</td></tr>
+<tr><td>饱和蒸气压 / 分压</td><td>$p_s(T)$ 只由温度定；分压 $p_v$ 是实际水汽压强。$p_v\le p_s$，等号时才饱和</td></tr>
+<tr><td>热容 / 比热 / 摩尔热容</td><td>$C$（J/K）、$c$（J/(kg·K)）、$C_m$（J/(mol·K)）。题目问哪个，单位就跟着哪个</td></tr>
+<tr><td>潜热 / 显热</td><td>相变时温度不变吸的热叫<b>潜热</b>；同相内温度变化吸的热叫显热</td></tr>
+<tr><td>热机 / 制冷机</td><td>热机看 $\eta=W/Q_1&lt;1$；制冷机看 $\varepsilon=Q_2/W$，可以远大于 1，<b>不是效率</b></td></tr>
+</table>
+
+<h2>十 · 量纲自检表（算完先对一眼）</h2>
+<table>
+<tr><td>$p$</td><td>Pa $=\mathrm{N/m^2}$</td><td>$U,Q,W$</td><td>J</td><td>$S$</td><td>J/K</td></tr>
+<tr><td>$C_V$（热容）</td><td>J/K</td><td>$c_V$（比热）</td><td>J/(kg·K)</td><td>$C_{V,m}$</td><td>J/(mol·K)</td></tr>
+<tr><td>$\alpha$（表面张力）</td><td>N/m</td><td>$\kappa$（导热）</td><td>W/(m·K)</td><td>$\eta$（黏滞）</td><td>Pa·s</td></tr>
+<tr><td>$\sigma$（斯特藩）</td><td>W/(m²·K⁴)</td><td>$R$</td><td>J/(mol·K)</td><td>$k$</td><td>J/K</td></tr>
+</table>
+<div class="box mini">判据：<b>凡是“纯数”的结论（如临界系数 $8/3$）带出量纲，一定是算错了。</b></div>
+
+<h2>十一 · 2024 卷逐题地图（你已经做过的，按这个复盘）</h2>
+<table>
+<tr><th style="width:12%">题号</th><th style="width:34%">考点</th><th style="width:14%">你的结果</th><th>病因（一句话）</th></tr>
+<tr><td>选 1</td><td>循环过程的熵判据</td><td class="bad">✗</td><td>把“不可逆”直接当成“系统熵增”，忘了循环回起点 $\Delta S_{系}=0$</td></tr>
+<tr><td>选 2</td><td>第二定律表述</td><td class="bad">✗</td><td>没逐项找反例；B 缺“不引起其他变化”</td></tr>
+<tr><td>选 3–5</td><td>$\overline{v_x^2}$、泻流、熔解热</td><td class="ok">✓✓✓</td><td>—</td></tr>
+<tr><td>简答 1</td><td>三过程熵变比较</td><td class="ok">✓</td><td>—</td></tr>
+<tr><td>简答 2</td><td>液体黏滞的反常</td><td class="ok">✓</td><td>方向对；可补“越过势垒”的说法</td></tr>
+<tr><td>解答 1</td><td>证 $C_p-C_V=TV_0\alpha^2/\beta$</td><td class="ok">✓</td><td>—</td></tr>
+<tr><td>解答 2</td><td>ABCA 循环、效率</td><td class="ok">✓</td><td>效率分母只取吸热，判断正确</td></tr>
+<tr><td>解答 3</td><td>橡皮筋三问</td><td class="half">半</td><td>第 3 问把 $X$ 写成 $T$（广义力＝$X$）</td></tr>
+<tr><td>解答 4</td><td>混合分布 + 泻流再平衡</td><td class="half">半</td><td>权重应用通量比；平衡后回到麦克斯韦，$T'=\frac43T$</td></tr>
+<tr><td>解答 5</td><td>Clausius 临界量</td><td class="half">半</td><td>临界系数应为 $8/3$；“性质是否相同”应答<b>相同</b></td></tr>
+<tr><td>解答 6</td><td>熔点随深度</td><td class="ok">✓</td><td>数值对，缺“降低”二字</td></tr>
+</table>
+<div class="box mini">复盘顺序：先重做 <b>选1、选2、解答5</b>（纯概念错），再看 <b>解答3、解答4</b>（半对，丢的是过程分）。</div>
+
+<h2>十二 · 考场应急</h2>
+<table>
+<tr><th style="width:22%">情况</th><th>动作</th></tr>
+<tr><td>时间分配</td><td>选择 15 分 → 约 15 分钟；简答 10 分 → 约 10 分钟；计算 75 分 → 约 85 分钟；<b>留 10 分钟检查</b></td></tr>
+<tr><td>答题顺序</td><td>先扫一遍全卷，<b>先做最会的计算题</b>保分，再回头啃难的</td></tr>
+<tr><td>一道题卡住</td><td><b>5 分钟规则</b>：5 分钟没思路 → 把已知条件和要用到的公式写上去 → 跳下一题</td></tr>
+<tr><td>完全不会</td><td>照样写“由 $Q=\Delta U+W$，等压时 $W=p\Delta V$…”——<b>公式本身有分</b></td></tr>
+<tr><td>最后 10 分钟</td><td>查四样：<b>量纲、正负、方向、单位</b>；再看有没有漏答的小问</td></tr>
+<tr><td>心里发慌</td><td>深呼吸一次，先做 1 道最简单的选择题找回节奏</td></tr>
+</table>
+
+<h2>十三 · 考前一小时只做这三件</h2>
 <div class="box">
 <div class="row"><b>1.</b> 默写「一 三层骨架」+「二 D1–D12 的断点」（只写断点，不写全推导）。</div>
 <div class="row"><b>2.</b> 把「四 十四题型」的<b>触发 → 第一步</b>过一遍，每个 8 秒。</div>
