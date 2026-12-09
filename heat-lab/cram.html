@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>热学 · 考前总纲 v3</title>
+<title>热学 · 考前总纲 v4</title>
 <link rel="stylesheet" href="./katex/katex.min.css">
 <script defer src="./katex/katex.min.js"></script>
 <script defer src="./katex/contrib/auto-render.min.js"></script>
@@ -41,7 +41,21 @@
   .lk{color:#7fb2ff;text-decoration:none;font-size:12px;border-bottom:1px dotted #46618f}
   .ok{color:#2ecc8f;font-weight:600}.bad{color:#ff7a8a;font-weight:600}.half{color:#ffc94d;font-weight:600}
   .small{font-size:12px;color:var(--dim)}
-  @media print{ .lk{border:none;color:#000} .kk{color:#000} }
+  .acts{display:flex;gap:6px;margin-top:7px;justify-content:flex-end;flex-wrap:wrap}
+  .act{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:#12151b;color:var(--dim);cursor:pointer}
+  .act:hover{border-color:var(--key)}
+  .act[data-on="ok"]{background:#12352a;color:#2ecc8f;border-color:#2ecc8f}
+  .act[data-on="weak"]{background:#3a1b22;color:#ff8fa3;border-color:#ff7a8a}
+  .isweak{outline:1px solid #ff7a8a}
+  body.onlyweak .st-ok{display:none}
+  #prog{font-size:12px;color:var(--dim);white-space:nowrap}
+  #prog b{color:var(--ok)}
+  #prog i{color:#ff8fa3;font-style:normal}
+  .eg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.3px;margin:8px 0}
+  .eg .q{color:#cfe0ff}
+  .eg .s{color:#c9d2df;margin:3px 0}
+  .eg .t{color:#ffb7c0}
+  @media print{ .lk{border:none;color:#000} .kk{color:#000} .acts{display:none} }
   @media print{
     :root{--bg:#fff;--card:#fff;--line:#999;--txt:#000;--dim:#333;--key:#000;--ok:#000;--warn:#000;--bad:#000}
     body{background:#fff;color:#000;font-size:8.3pt;line-height:1.33}
@@ -60,7 +74,9 @@
 </head>
 <body>
 <header>
-  <h1>热学 · 考前总纲 v3</h1>
+  <h1>热学 · 考前总纲 v4</h1>
+  <span id="prog">已看 0</span>
+  <button id="weakBtn" type="button">只看薄弱</button>
   <button id="printBtn" type="button">打印 / PDF</button>
   <button id="markBtn" type="button">抄写勾选</button>
   <a href="./index.html">图谱</a>
@@ -138,6 +154,19 @@
 <b>起点</b>：准稳态导热 $\frac{\mathrm dQ}{\mathrm dt}=\frac{\kappa A\Delta T}{x}$。<b>关键一步</b>：设 $\mathrm dx$ 厚冰需热 $\rho L A\,\mathrm dx$，两式相等得 $x\,\mathrm dx=\frac{\kappa\Delta T}{\rho L}\mathrm dt$，积分 $x^2=\frac{2\kappa\Delta T}{\rho L}t$。<br>
 <span class="brk">断点：漏 $\rho L$（量级差好几个数量级）；把 $x$ 当常数。</span></div>
 
+<h3>推导的变形与细节（考场上真正会问的那几种）</h3>
+<table>
+<tr><th style="width:20%">推导</th><th>常见变形 / 细节</th></tr>
+<tr><td>D2 绝热</td><td>三个等价式：$pV^\gamma=C$、$TV^{\gamma-1}=C$、$T^\gamma p^{1-\gamma}=C$。<b>给 (p,V) 用第一，给 (T,V) 用第二</b>。若题目给的是“绝热压缩到原来 1/2 体积”，直接用 $T_2=T_1(2)^{\gamma-1}$</td></tr>
+<tr><td>D3 绝热功</td><td>另一条路：$W=-\Delta U=-nC_V(T_2-T_1)$。<b>题目不给 $V$ 只给温度时用这条更快</b></td></tr>
+<tr><td>D4 卡诺</td><td>若把两个热源换成“两块热容 C 的物体”，效率公式不适用，要改用 $T_f=\sqrt{T_1T_2}$ 与 $W=C(\sqrt{T_1}-\sqrt{T_2})^2$</td></tr>
+<tr><td>D5 熵变</td><td>$(T,p)$ 版：$\Delta S=nC_p\ln\frac{T_2}{T_1}-nR\ln\frac{p_2}{p_1}$。<b>两版只选一版用，绝不能相加</b>（否则重复计项）</td></tr>
+<tr><td>D6 偏导</td><td>四种常见问法：① 求 $(\partial U/\partial V)_T$；② 求 $\Delta U$ 的表达式；③ 证某个恒等式；④ 已知物态方程求内能。<b>全都从同一个起点出发</b></td></tr>
+<tr><td>D7 热容差</td><td>理想气体把它退化成 $C_{p,m}-C_{V,m}=R$；固体用原式。做题先判是哪种体系</td></tr>
+<tr><td>D8 克拉珀龙</td><td>汽化/升华可近似 $\Delta V\approx V_g$，得 $\frac{\mathrm dp}{\mathrm dT}\approx\frac{Lp}{RT^2}$；<b>熔化不能这样近似</b></td></tr>
+<tr><td>D10 泻流</td><td>若问“剩余气体”，温度<b>降低</b>（能量被快分子带走）；问“逸出气体”，温度<b>升高到 $\frac43T$</b></td></tr>
+</table>
+
 <h3>D1–D12 一句话口诀（抄这 12 行就够）</h3>
 <table>
 <tr><th style="width:12%">编号</th><th>口诀</th><th style="width:34%">对应断点</th></tr>
@@ -213,6 +242,44 @@
 <tr><td>S1 表述辨析</td><td><a class="lk" href="../heat-quiz/?ch=ch4&amp;type=judge&amp;n=20&amp;start=1">第4章 判断 20</a></td><td>—</td></tr>
 <tr><td>S2 自由度热容</td><td><a class="lk" href="../heat-quiz/?ch=ch12&amp;type=single&amp;n=10&amp;start=1">第1–2章 单选 10</a></td><td><a class="lk" href="./figures.html#fig-dof">图7 自由度</a></td></tr>
 </table>
+
+<h3>六道例题：题干 → 三步 → 坑（照着这个结构写）</h3>
+
+<div class="eg"><div class="q"><b>例 1（T2 循环）</b> 1 mol 理想气体经 A→B 等温、B→C 等容、C→A 等压回到初态，求效率。</div>
+<div class="s">① A→B 等温：$\Delta U=0$，$Q_{AB}=W_{AB}=RT\ln\frac{V_B}{V_A}$（吸热）。</div>
+<div class="s">② B→C 等容：$W=0$，$Q_{BC}=C_V(T_C-T_B)<0$（放热）。C→A 等压压缩：$Q_{CA}=C_p(T_A-T_C)<0$（放热）。</div>
+<div class="s">③ 只有一段吸热 → $\eta=\frac{W_{净}}{Q_{AB}}=\frac{RT\ln\frac{V_B}{V_A}-\int\ldots}{RT\ln(V_B/V_A)}$，逐段算出 $W_{净}$ 即可。</div>
+<div class="t">坑：先判断哪几段吸热，再定分母；等容段 $W=0$ 别漏。</div></div>
+
+<div class="eg"><div class="q"><b>例 2（T1 熵变）</b> 1 mol 理想气体由 $V$ 绝热自由膨胀到 $2V$，求熵变。</div>
+<div class="s">① 绝热 + 不做外功 → $Q=0,W=0\Rightarrow\Delta U=0\Rightarrow T$ 不变。</div>
+<div class="s">② 熵要另选可逆路径：等温可逆膨胀。</div>
+<div class="s">③ $\Delta S=nR\ln\frac{2V}{V}=R\ln2>0$。</div>
+<div class="t">坑：绝热≠等熵；不要用 $\mathrm dQ/T=0$ 去算。</div></div>
+
+<div class="eg"><div class="q"><b>例 3（T3 相变账）</b> 1 g 冰在 0 ℃ 吸热 400 J，求末态。</div>
+<div class="s">① 熔化热 $L_f=334$ J/g → 先全熔，用掉 334 J，剩 66 J。</div>
+<div class="s">② 剩下给水升温：$\Delta T=\frac{66}{1\times4.18}\approx15.8$ K。</div>
+<div class="s">③ 末态：水 1 g，温度约 15.8 ℃。</div>
+<div class="t">坑：先判“够不够熔完”；$\Delta T$ 用比热 4.18 J/(g·K)。</div></div>
+
+<div class="eg"><div class="q"><b>例 4（T4 克拉珀龙）</b> 冰的熔点随压强如何变？</div>
+<div class="s">① $\frac{\mathrm dp}{\mathrm dT}=\frac{L}{T\Delta V}$，$\Delta V=V_水-V_冰&lt;0$（冰密度小）。</div>
+<div class="s">② 分母负 → 斜率为负 → 压强增大，熔点<b>降低</b>。</div>
+<div class="s">③ 数值代入：$h=1$ km 约降 4 K（岩层例子同理）。</div>
+<div class="t">坑：$\Delta V$ 符号；答案必须写“降低”。</div></div>
+
+<div class="eg"><div class="q"><b>例 5（T5 偏导）</b> 已知 $p=f(T)/V$，且 $(\partial U/\partial V)_T=bp$，求 $f(T)$。</div>
+<div class="s">① $\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_V-p=\frac{Tf'}{V}-\frac{f}{V}$。</div>
+<div class="s">② 令其等于 $bp=\frac{bf}{V}$，得 $Tf'=(b+1)f$。</div>
+<div class="s">③ 分离变量积分：$f=CT^{b+1}$。</div>
+<div class="t">坑：$f$ 是 $T$ 的函数不要当常数；别忘了积分常数 $C$。</div></div>
+
+<div class="eg"><div class="q"><b>例 6（T8 恒等式）</b> 证 $C_p-C_V=TV_0\alpha^2/\beta$。</div>
+<div class="s">① 由 $C_p=T(\partial S/\partial T)_p$ 与 D7 的桥 $\left(\frac{\partial p}{\partial T}\right)_V=\frac{\alpha}{\beta}$。</div>
+<div class="s">② $C_p-C_V=T\left(\frac{\partial p}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_p$（链式展开）。</div>
+<div class="s">③ 代 $(\partial V/\partial T)_p=\alpha V_0$，得 $TV_0\alpha^2/\beta$。</div>
+<div class="t">坑：$V_0$ 用初体积；$\alpha$ 与 $\beta$ 的下标（一个定 $p$、一个定 $T$）。</div></div>
 
 <h2>五 · 十六条必辨（左对右错）</h2>
 <table>
@@ -343,6 +410,48 @@ document.querySelectorAll('.box, .tcard, .dstep').forEach((el) => {
     el.classList.toggle('done');
   });
 });
+
+/* ---- 每块「已看过 / 重点薄弱」标记，存本机 ---- */
+const KEY_CST = 'cram_state_v1';
+let CST = {};
+try { CST = JSON.parse(localStorage.getItem(KEY_CST) || '{}'); } catch (e) { CST = {}; }
+function saveCST(){ try { localStorage.setItem(KEY_CST, JSON.stringify(CST)); } catch (e) {} }
+const units = [...document.querySelectorAll('.dstep, .tcard, .eg')];
+function paintUnit(el, id){
+  el.classList.toggle('st-ok', CST[id] === 'ok');
+  el.classList.toggle('isweak', CST[id] === 'weak');
+  el.querySelectorAll('.act').forEach((b) => { b.dataset.on = (CST[id] === b.dataset.k) ? b.dataset.k : ''; });
+}
+function paintProg(){
+  const ids = Object.keys(CST);
+  const ok = ids.filter((k) => CST[k] === 'ok').length;
+  const wk = ids.filter((k) => CST[k] === 'weak').length;
+  const p = document.getElementById('prog');
+  if (p) p.innerHTML = `已看 <b>${ok}</b>/${units.length} · 薄弱 <i>${wk}</i>`;
+}
+units.forEach((el, i) => {
+  const id = (el.classList.contains('dstep') ? 'd' : 'c') + (i + 1);
+  el.dataset.uid = id;
+  const bar = document.createElement('div');
+  bar.className = 'acts';
+  bar.innerHTML = '<button class="act" data-k="ok" type="button">✓ 已看过</button><button class="act" data-k="weak" type="button">⚑ 重点/薄弱</button>';
+  el.appendChild(bar);
+  bar.querySelectorAll('.act').forEach((b) => {
+    b.onclick = (ev) => {
+      ev.stopPropagation();
+      const k = b.dataset.k;
+      if (CST[id] === k) delete CST[id]; else CST[id] = k;
+      saveCST(); paintUnit(el, id); paintProg();
+    };
+  });
+  paintUnit(el, id);
+});
+paintProg();
+document.getElementById('weakBtn').onclick = (e) => {
+  const on = document.body.classList.toggle('onlyweak');
+  e.target.textContent = on ? '显示全部' : '只看薄弱';
+  if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 </script>
 </body>
 </html>
