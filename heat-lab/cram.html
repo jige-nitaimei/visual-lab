@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热学 · 考前总纲（两页半）</title>
+<link rel="stylesheet" href="./katex/katex.min.css">
+<script defer src="./katex/katex.min.js"></script>
+<script defer src="./katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{--bg:#0e1014;--card:#161a21;--line:#262b36;--txt:#e8ecf3;--dim:#96a0ae;--key:#4d8dff;--ok:#2ecc8f;--warn:#ffc94d;--bad:#ff7a8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:20;background:rgba(14,16,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  header h1{margin:0;font-size:15px;flex:1}
+  header a,header button{background:#12151b;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;text-decoration:none}
+  header button:hover,header a:hover{border-color:var(--key)}
+  main{max-width:980px;margin:0 auto;padding:12px 14px 80px}
+  h2{font-size:14.5px;margin:20px 0 8px;padding-left:9px;border-left:4px solid var(--key);scroll-margin-top:60px}
+  h3{font-size:13px;color:var(--dim);margin:12px 0 5px;font-weight:500}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 10px}
+  th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+  th{background:#12151b;color:var(--dim);font-weight:500}
+  .f{width:38%}
+  .c{width:26%;color:#c9d2df}
+  .p{width:36%;color:#ffb7c0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:10px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+  .tcard b{color:var(--key);font-weight:600}
+  .tcard .row{margin:3px 0}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--dim);margin-right:4px}
+  .tree{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;font-size:12.5px}
+  .tnode{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .tnode b{display:block;color:var(--key);font-size:12px;margin-bottom:4px}
+  .arrow{align-self:center;color:var(--dim);font-size:18px}
+  .done{opacity:.42}
+  .done::after{content:" ✓";color:var(--ok)}
+  body.mark .box,body.mark .tcard{cursor:pointer}
+  .katex-display{overflow-x:auto;margin:.35em 0}
+  .mini{font-size:11.5px;color:var(--dim)}
+  @media print{
+    :root{--bg:#fff;--card:#fff;--line:#999;--txt:#000;--dim:#333;--key:#000;--ok:#000;--warn:#000;--bad:#000}
+    body{background:#fff;color:#000;font-size:8.6pt;line-height:1.35}
+    header{display:none}
+    main{padding:0;max-width:none}
+    h2{font-size:10pt;margin:7px 0 3px;border-left:2px solid #000;page-break-after:avoid}
+    h3{font-size:8.6pt;margin:4px 0 2px}
+    table{font-size:7.6pt}
+    th,td{padding:2px 3px}
+    .box,.tcard{padding:5px 6px;break-inside:avoid;border-radius:0}
+    .grid{grid-template-columns:1fr 1fr;gap:5px}
+    .tree{display:block}
+    .tnode{margin-bottom:3px;padding:4px}
+    .arrow{display:none}
+    .mini{font-size:7.4pt}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>热学 · 考前总纲</h1>
+  <button id="printBtn" type="button">打印 / 存成 PDF</button>
+  <button id="markBtn" type="button">抄写勾选模式</button>
+  <a href="./index.html">图谱</a>
+  <a href="../heat-quiz/">刷题</a>
+</header>
+<main>
+
+<h2>〇 · 三层骨架（先把这个记住）</h2>
+<div class="tree">
+  <div class="tnode"><b>① 微观</b>分子模型：$p=\frac13nm\overline{v^2}$、$\bar\varepsilon=\frac32kT$、能量均分、麦克斯韦分布、$\lambda$、碰撞频率</div>
+  <div class="arrow">↔</div>
+  <div class="tnode"><b>② 桥梁</b>统计平均 → 宏观量：$pV=nRT$、$U=\frac{i}{2}nRT$、$S=k\ln\Omega$、温度＝平均平动动能的量度</div>
+  <div class="arrow">↔</div>
+  <div class="tnode"><b>③ 宏观</b>四条定律 + 热力学关系：第一定律（能量账）、第二定律（方向）、相变（$p$–$T$）、输运（三系数）</div>
+</div>
+<div class="box mini">口诀：<b>微观算“为什么”，桥梁换“怎么算”，宏观判“能不能”</b>。一道大题基本是这三层各取一样拼起来的。</div>
+
+<h2>一 · 核心公式（按“什么时候用”分组）</h2>
+
+<h3>1. 状态与温度</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$pV=nRT,\ p=n_0kT$</td><td class="c">理想气体</td><td class="p">$n_0$ 是分子数密度，不是摩尔数</td></tr>
+<tr><td class="f">$p=\frac13n_0m\overline{v^2}$</td><td class="c">分子模型</td><td class="p">$\overline{\varepsilon_k}=\frac12m\overline{v^2}=\frac32kT$</td></tr>
+<tr><td class="f">$\beta=\frac1V(\partial V/\partial T)_p,\ \beta\approx3\alpha$</td><td class="c">小温差线性</td><td class="p">算温差不要加 273</td></tr>
+<tr><td class="f">$\kappa_T=-\frac1V(\partial V/\partial p)_T$</td><td class="c">同</td><td class="p">负号不能丢</td></tr>
+<tr><td class="f">$C_p-C_V=TV_0\alpha^2/\beta$</td><td class="c">简单固体（近似）</td><td class="p">理想气体退化为 $nR$</td></tr>
+</table>
+
+<h3>2. 统计（第 2 章）</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$\lambda=\frac{1}{\sqrt2\pi d^2n_0}=\frac{kT}{\sqrt2\pi d^2p}$</td><td class="c">平衡态硬球</td><td class="p">漏 $\sqrt2$ 差 41%</td></tr>
+<tr><td class="f">$v_p:\bar v:v_{rms}=1:1.128:1.225$</td><td class="c">麦克斯韦分布</td><td class="p">$v_{rms}=\sqrt{3kT/m}$，$v_p=\sqrt{2kT/m}$</td></tr>
+<tr><td class="f">$n(h)=n_0e^{-mgh/kT}$</td><td class="c">等温大气</td><td class="p">$H=kT/mg$ 约 8.4 km</td></tr>
+<tr><td class="f">$\Phi=\frac14n\bar vA=\frac{pA}{\sqrt{2\pi mkT}}$</td><td class="c">小孔泻流</td><td class="p">逸出分子 $\bar\varepsilon=2kT$；平衡后 $T'=\frac43T$</td></tr>
+<tr><td class="f">$\bar\varepsilon=\frac i2kT,\ C_{V,m}=\frac i2R,\ C_{p,m}=\frac{i+2}{2}R$</td><td class="c">能量均分</td><td class="p">每个<b>振动</b>自由度贡献 $R$（不是 $\frac12R$）</td></tr>
+</table>
+
+<h3>3. 第一定律（第 3 章）</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$Q=\Delta U+W$</td><td class="c">一切过程</td><td class="p">符号约定先声明</td></tr>
+<tr><td class="f">$\Delta U=nC_{V,m}\Delta T$</td><td class="c"><b>任何</b>过程</td><td class="p">等压也用 $C_V$ 算 $\Delta U$</td></tr>
+<tr><td class="f">等压 $W=nR\Delta T$；等温 $W=nRT\ln\frac{V_2}{V_1}$</td><td class="c">—</td><td class="p">等温线的功不是直线面积</td></tr>
+<tr><td class="f">$pV^\gamma=C,\ TV^{\gamma-1}=C$</td><td class="c"><b>准静态</b>绝热</td><td class="p">自由膨胀、打气筒<b>不能</b>用</td></tr>
+<tr><td class="f">$W_{绝热}=\frac{p_1V_1-p_2V_2}{\gamma-1}$</td><td class="c">准静态绝热</td><td class="p">分母是 $\gamma-1$</td></tr>
+<tr><td class="f">$\eta=\frac{|W|}{Q_{吸}}$，$\eta_{卡诺}=1-\frac{T_2}{T_1}$</td><td class="c">循环 / 两热源可逆</td><td class="p">分母<b>只算吸热</b>；$T$ 用 K</td></tr>
+<tr><td class="f">$\mathrm{COP}=\varepsilon+1$</td><td class="c">同一台机</td><td class="p">$\varepsilon$ 可大于 1，不是效率</td></tr>
+</table>
+
+<h3>4. 第二定律与熵（第 4 章 · 你的薄弱点）</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$\Delta S=\int\frac{\mathrm dQ_{rev}}{T}$</td><td class="c"><b>可逆</b>路径</td><td class="p">不可逆要另找可逆路径算</td></tr>
+<tr><td class="f">$\Delta S_{总}\ge0$</td><td class="c">系统+环境</td><td class="p">只看系统会判错</td></tr>
+<tr><td class="f">$\Delta S=nC_V\ln\frac{T_2}{T_1}+nR\ln\frac{V_2}{V_1}$</td><td class="c">理想气体</td><td class="p">漏第二项是最高频错误</td></tr>
+<tr><td class="f">$\Delta S=\frac{L}{T}$</td><td class="c">相变</td><td class="p">$T$ 用相变温度</td></tr>
+<tr><td class="f">自由膨胀 $\Delta S=nR\ln\frac{V_2}{V_1}>0$</td><td class="c">绝热+不做外功</td><td class="p">绝热≠等熵！</td></tr>
+<tr><td class="f">两物体卡诺：$T_f=\sqrt{T_1T_2}$，$W=C(\sqrt{T_1}-\sqrt{T_2})^2$</td><td class="c">可逆运行至共温</td><td class="p">不是算术平均</td></tr>
+<tr><td class="f">$W_{max}=-\Delta U+T_0\Delta S$</td><td class="c">环境 $T_0$</td><td class="p">$T_0$ 是环境温度</td></tr>
+</table>
+
+<h3>5. 相变（第 6 章）</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$\Delta p=\frac{2\alpha}{r}$（液滴/液内气泡）</td><td class="c">单界面</td><td class="p">肥皂泡 $4\alpha/r$</td></tr>
+<tr><td class="f">$h=\frac{2\alpha\cos\theta}{\rho g r}$</td><td class="c">毛细</td><td class="p">$r$ 是半径；水银下降</td></tr>
+<tr><td class="f">$\frac{\mathrm dp}{\mathrm dT}=\frac{L}{T\Delta V}$</td><td class="c">克拉珀龙</td><td class="p">$L$ 与 $\Delta V$ 同基准</td></tr>
+<tr><td class="f">$\ln\frac{p_2}{p_1}=-\frac{L_m}{R}\left(\frac1{T_2}-\frac1{T_1}\right)$</td><td class="c">汽化/升华（忽略液体积）</td><td class="p">熔化<b>不能</b>忽略 $\Delta V$</td></tr>
+<tr><td class="f">$RH=\frac{p_v}{p_s(T)}$，露点 $p_s(T_d)=p_v$</td><td class="c">湿度</td><td class="p">$p_s$ 只由 $T$ 定</td></tr>
+<tr><td class="f">沸腾 $p_s(T_b)=p_{外}$</td><td class="c">—</td><td class="p">高原沸点低</td></tr>
+<tr><td class="f">$L_{升华}=L_{熔化}+L_{汽化}$</td><td class="c">同温度</td><td class="p">三相点算能量账常用</td></tr>
+<tr><td class="f">三相点：水 273.16 K / 611 Pa</td><td class="c">纯物质</td><td class="p">不是 1 atm 的 0 ℃</td></tr>
+<tr><td class="f">两相共存：$C_p,\ \kappa_T,\ \alpha$ 都发散</td><td class="c">—</td><td class="p">因为 $p=p_{sat}(T)$</td></tr>
+</table>
+
+<h3>6. 输运与非常规温度（第 5、7 章 · 低优先）</h3>
+<table>
+<tr><th class="f">公式</th><th class="c">条件</th><th class="p">坑</th></tr>
+<tr><td class="f">$\eta=\frac13\rho\bar v\lambda,\ D=\frac13\bar v\lambda,\ \kappa=\frac13\rho c_V\bar v\lambda$</td><td class="c">理想气体</td><td class="p">$\eta=\rho D$、$\kappa=\eta c_V$</td></tr>
+<tr><td class="f">热阻 $R=d/(\kappa A)$，串联相加</td><td class="c">稳态导热</td><td class="p">串联不是并联</td></tr>
+<tr><td class="f">$P=\varepsilon\sigma AT^4$</td><td class="c">辐射</td><td class="p">$T$ 必须开尔文</td></tr>
+<tr><td class="f">冰层 $x=\sqrt{2\kappa\Delta T\,t/(\rho L)}$</td><td class="c">准稳态</td><td class="p">$x\propto\sqrt t$</td></tr>
+<tr><td class="f">稀薄气体 $\tau=p\sqrt{\frac{M}{2\pi RT}}(u_b-u_a)$</td><td class="c">$\lambda\gg d$</td><td class="p">与板间距<b>无关</b></td></tr>
+<tr><td class="f">$\lambda_D=\sqrt{\frac{\varepsilon_0kT}{ne^2}}$，$\omega_p=\sqrt{\frac{ne^2}{\varepsilon_0m}}$</td><td class="c">等离子体</td><td class="p">$\omega_p$ 与温度无关</td></tr>
+</table>
+
+<h2>二 · 八个题型（看到题先认编号）</h2>
+<div class="grid">
+  <div class="tcard"><b>① 熵变计算</b><div class="row"><span class="tag">触发</span>“求熵变 / 判断熵增”</div><div class="row"><span class="tag">第一步</span>判过程可不可逆 → 找一条连接同样初末态的<b>可逆路径</b></div><div class="row"><span class="tag">坑</span>绝热自由膨胀熵增；不要用实际过程的 $\mathrm dQ/T$</div></div>
+  <div class="tcard"><b>② 循环与效率</b><div class="row"><span class="tag">触发</span>pV 图 / “求效率”</div><div class="row"><span class="tag">第一步</span>画图 → 标四段 → 逐段判 $Q$ 正负 → 分母只取吸热</div><div class="row"><span class="tag">坑</span>把放热段算进分母；不闭合却套面积</div></div>
+  <div class="tcard"><b>③ 定律表述辨析</b><div class="row"><span class="tag">触发</span>“下列说法正确的是”</div><div class="row"><span class="tag">第一步</span>给每个选项找一个<b>反例</b>，能反驳就划掉</div><div class="row"><span class="tag">坑</span>“热不能全部变功”缺“不引起其他变化”才成立</div></div>
+  <div class="tcard"><b>④ 自由度与热容</b><div class="row"><span class="tag">触发</span>“等体热容 / 比热比”</div><div class="row"><span class="tag">第一步</span>数自由度：平动 3 + 转动（直线 2／非直线 3）+ 2×(3N−6) 振动自由度</div><div class="row"><span class="tag">坑</span>每个<b>振动模式</b>贡献 $R$（=2 个自由度），不是 $\frac12R$</div></div>
+  <div class="tcard"><b>⑤ 相变与相图</b><div class="row"><span class="tag">触发</span>“熔点/沸点/湿度/三相点”</div><div class="row"><span class="tag">第一步</span>写克拉珀龙 → 判 $\Delta V$ 符号 → 定斜率正负</div><div class="row"><span class="tag">坑</span>$T&lt;T_t$ 可升华；$p&gt;p_c$ 是超临界流体，不是液体</div></div>
+  <div class="tcard"><b>⑥ 热力学关系推导</b><div class="row"><span class="tag">触发</span>“证明 / 已知物态方程求…”</div><div class="row"><span class="tag">第一步</span>写 $dU=T\,dS-p\,dV$ → 用麦克斯韦换成好测量</div><div class="row"><span class="tag">坑</span>偏导固定谁；$(\partial U/\partial V)_T=T(\partial p/\partial T)_V-p$ 是本类题的钥匙</div></div>
+  <div class="tcard"><b>⑦ 统计分布</b><div class="row"><span class="tag">触发</span>“速率区间占比 / 泻流 / 高度分布”</div><div class="row"><span class="tag">第一步</span>写分布 → 归一定常数 → 求积分或极值</div><div class="row"><span class="tag">坑</span>泻流按 $v$ 加权，不是按 $f(v)$</div></div>
+  <div class="tcard"><b>⑧ 输运</b><div class="row"><span class="tag">触发</span>“黏滞/扩散/导热/辐射”</div><div class="row"><span class="tag">第一步</span>套 $\frac13$ 系数式 → 看哪个量随 $T,p$ 变</div><div class="row"><span class="tag">坑</span>$\eta$ 与压强无关（常温常压）；稀薄时另套公式</div></div>
+</div>
+
+<h2>三 · 十二条必辨（左边对，右边是错误说法）</h2>
+<table>
+<tr><th style="width:50%">✓ 正确</th><th>✗ 错误（常被当对）</th></tr>
+<tr><td>绝热可逆 = 等熵；绝热不可逆熵增</td><td>绝热过程一定等熵</td></tr>
+<tr><td>循环效率分母只含吸热</td><td>分母是总热量 $Q_{吸}+|Q_{放}|$</td></tr>
+<tr><td>$\Delta U=nC_V\Delta T$ 对任何过程成立</td><td>等压要用 $C_p$ 算 $\Delta U$</td></tr>
+<tr><td>理想气体 $C_{p,m}-C_{V,m}=R$</td><td>总热容之差也是 $R$</td></tr>
+<tr><td>临界系数 $RT_c/(p_cv_c)=8/3$（纯数，普适）</td><td>它随气体不同而不同</td></tr>
+<tr><td>每个振动自由度贡献 $R$</td><td>每个振动自由度贡献 $\frac12R$</td></tr>
+<tr><td>两相共存时 $C_p,\kappa_T,\alpha$ 都发散</td><td>只是 $C_p$ 发散</td></tr>
+<tr><td>泻流逸出分子 $\bar\varepsilon=2kT$，平衡后 $T'=\frac43T$</td><td>逸出分子仍是 $\frac32kT$</td></tr>
+<tr><td>稀薄气体黏滞力与板间距无关</td><td>越近越大</td></tr>
+<tr><td>$T&lt;T_t$ 可以升华</td><td>三相点以下不能升华</td></tr>
+<tr><td>pV 图顺时针净功为正</td><td>逆时针也为正（只要面积大）</td></tr>
+<tr><td>两物体卡诺共温 $T_f=\sqrt{T_1T_2}$</td><td>共温是 $(T_1+T_2)/2$</td></tr>
+</table>
+
+<h2>四 · 两张真题卷的题型分布（押题用）</h2>
+<table>
+<tr><th>题型</th><th>2024 春</th><th>2026 春</th><th>要不要重点练</th></tr>
+<tr><td>熵变</td><td>选 1</td><td>选 1、2</td><td><b>必练</b></td></tr>
+<tr><td>循环效率</td><td>解答 2</td><td>选 2</td><td><b>必练</b></td></tr>
+<tr><td>定律表述辨析</td><td>选 2</td><td>选 3</td><td><b>必练</b>（两年都考）</td></tr>
+<tr><td>自由度热容</td><td>填空</td><td>选 4</td><td>练</td></tr>
+<tr><td>相变/克拉珀龙</td><td>解答 6</td><td>计算 3、6</td><td><b>必练</b></td></tr>
+<tr><td>热力学关系推导</td><td>解答 1、3</td><td>计算 1、2</td><td><b>必练</b>（你的强项，稳住）</td></tr>
+<tr><td>统计分布</td><td>解答 4</td><td>计算 4</td><td>练</td></tr>
+<tr><td>输运</td><td>简答 2</td><td>计算 5</td><td>看一眼</td></tr>
+<tr><td>相图/三相点</td><td>—</td><td>选 5</td><td>看一眼</td></tr>
+</table>
+
+<h2>五 · 该背死的常数与数值</h2>
+<div class="box mini">
+$R=8.31\ \mathrm{J/(mol\cdot K)}$；$k=1.38\times10^{-23}\ \mathrm{J/K}$；$N_A=6.02\times10^{23}$；$\sigma=5.67\times10^{-8}$；
+水：$\alpha=0.072\ \mathrm{N/m}$，$L_f=3.34\times10^5$，$L_v=2.26\times10^6\ \mathrm{J/kg}$，三相点 273.16 K/611 Pa，$T_c=647\ \mathrm K$；
+$\gamma$：单原子 1.67／双原子 1.40／多原子 1.33；$v_p:\bar v:v_{rms}=1:1.128:1.225$；
+1 atm $=1.013\times10^5$ Pa $=760$ mmHg；$1\ \mathrm{cal}=4.18\ \mathrm J$。
+</div>
+
+<h2>六 · 考前一小时只做三件事</h2>
+<div class="box">
+<div class="row"><b>1.</b> 默写「〇 三层骨架」+「一 核心公式」里标红的三条（熵变、效率分母、$\Delta U=nC_V\Delta T$）。</div>
+<div class="row"><b>2.</b> 把「八 个题型」的<b>触发词 → 第一步</b>默念一遍，每个 10 秒。</div>
+<div class="row"><b>3.</b> 看「十二 条必辨」的右列，逐条说出错在哪。</div>
+<div class="row mini">做题时永远先做三件检查：量纲对不对、正负对不对、方向写没写。</div>
+</div>
+
+</main>
+<script>
+function renderMath(){
+  if (!window.renderMathInElement) { setTimeout(renderMath, 200); return; }
+  try {
+    renderMathInElement(document.body, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+      throwOnError: false, strict: false,
+    });
+  } catch (e) {}
+}
+window.addEventListener('load', renderMath);
+document.getElementById('printBtn').onclick = () => window.print();
+document.getElementById('markBtn').onclick = () => document.body.classList.toggle('mark');
+document.querySelectorAll('.box, .tcard').forEach((el) => {
+  el.addEventListener('click', () => {
+    if (!document.body.classList.contains('mark')) return;
+    el.classList.toggle('done');
+  });
+});
+</script>
+</body>
+</html>
