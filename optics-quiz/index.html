@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>光学 · 选择题 200（手机版）</title>
+  <style>
+:root{
+  --bg:#070a0f; --panel:#111722; --panel2:#0d121b; --line:#202b3a; --txt:#edf3fb;
+  --dim:#93a2b7; --key:#5b9dff; --key2:#3f7fe0; --ok:#2ee6a6; --bad:#ff5f75;
+  --warn:#ffc857; --gold:#e9b45c; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:
+    radial-gradient(900px 500px at 50% -10%,rgba(91,157,255,.18),transparent 60%),
+    radial-gradient(700px 500px at 100% 16%,rgba(233,180,92,.08),transparent 58%),
+    var(--bg);
+  color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(760px,100%);margin:0 auto}
+header{position:sticky;top:0;z-index:30;background:rgba(7,10,15,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);padding-top:env(safe-area-inset-top)}
+.top{min-height:54px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;font-family:Georgia,serif;font-size:21px;color:#0a0e14;background:linear-gradient(145deg,#e9b45c,#e07b4a);box-shadow:0 6px 18px rgba(233,180,92,.25)}
+.brand .t{font-size:15px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .s{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.iconbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:7px 11px;font-size:13px;cursor:pointer}
+.iconbtn:active{background:#172131}
+main{padding:14px 12px 24px}
+.card{background:linear-gradient(180deg,rgba(17,23,34,.96),rgba(13,18,27,.96));border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.hero{padding:18px 16px;background:linear-gradient(155deg,rgba(20,29,44,.98),rgba(12,17,25,.96));border-color:#27364b}
+.kicker{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.hero h1{font-family:'Songti SC','STSong','SimSun',Georgia,serif;font-size:30px;line-height:1.15;margin:8px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--dim);font-size:13.5px}
+.hero .nums{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.num{min-width:68px}
+.num b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1;color:#fff;font-weight:500}
+.num span{font-size:11px;color:var(--dim)}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border:0;border-radius:14px;padding:11px 14px;background:linear-gradient(135deg,var(--key),var(--key2));color:#fff;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(70,125,240,.22)}
+.btn:active{transform:translateY(1px);filter:brightness(.96)}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--txt);box-shadow:none}
+.btn.ghost:active{background:#172131}
+.btn.soft{background:rgba(91,157,255,.13);border:1px solid rgba(91,157,255,.32);color:#cfe2ff;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{min-height:38px;padding:8px 11px;font-size:12.5px;border-radius:11px}
+.lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--dim);margin:0 0 8px}
+.lbl b{font-weight:600;color:#c7d3e3}
+.lbl .hint{font-size:11px;color:#657389}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:7px 11px;border-radius:999px;font-size:12.5px;line-height:1.3;cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--key);border-color:var(--key);color:#fff}
+.chip.lv[aria-pressed="true"]{background:#22324a;border-color:#355579;color:#dbe9ff}
+.chip.lv[data-lv="1"]{border-color:#245b4e}.chip.lv[data-lv="2"]{border-color:#27456e}.chip.lv[data-lv="3"]{border-color:#6b5a2a}.chip.lv[data-lv="4"]{border-color:#75452d}.chip.lv[data-lv="5"]{border-color:#6e2736}
+.chip.lv[data-lv="1"][aria-pressed="true"]{background:#123c32;border-color:#2ee6a6;color:#a9ffdf}
+.chip.lv[data-lv="2"][aria-pressed="true"]{background:#142c4a;border-color:#5b9dff;color:#cfe2ff}
+.chip.lv[data-lv="3"][aria-pressed="true"]{background:#3a3318;border-color:#e7c35a;color:#ffe8a3}
+.chip.lv[data-lv="4"][aria-pressed="true"]{background:#3c2419;border-color:#ff9c5e;color:#ffd0b2}
+.chip.lv[data-lv="5"][aria-pressed="true"]{background:#3b1822;border-color:#ff5f75;color:#ffc2cc}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.statsline{font-size:12.5px;color:var(--dim);line-height:1.7}
+.prog{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);margin:8px 0}
+.prog .pn{flex:0 0 90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog .pb{flex:1;height:6px;background:#1a2330;border-radius:99px;overflow:hidden}
+.prog .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--key),#7db5ff);border-radius:99px;transition:width .25s}
+.prog .pv{flex:0 0 auto;font-variant-numeric:tabular-nums;color:#cbd7e6}
+.foot{color:#647084;font-size:11.5px;text-align:center;line-height:1.7;margin:18px 4px}
+/* quiz */
+#quiz{padding-bottom:8px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qno{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tag{display:inline-flex;align-items:center;border:1px solid var(--line);background:#0e151f;color:#a9b8cc;border-radius:999px;padding:3px 8px;font-size:10.5px;line-height:1.4}
+.tag.lv1{color:#9ff5d7;border-color:#1f5a4b}.tag.lv2{color:#b9d6ff;border-color:#2e4c75}.tag.lv3{color:#ffe39a;border-color:#665426}.tag.lv4{color:#ffc4a0;border-color:#80462b}.tag.lv5{color:#ffb3c0;border-color:#7c2838}
+.bar{height:5px;background:#1a2330;border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--key),#77b0ff);transition:width .25s}
+.qtext{font-size:18px;line-height:1.78;letter-spacing:.005em;margin:0 0 15px;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;min-height:52px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:#0c121a;color:var(--txt);font-size:15px;line-height:1.55;cursor:pointer;touch-action:manipulation;transition:border-color .15s,background .15s,transform .08s}
+.opt:active{transform:scale(.995);background:#101926}
+.opt .k{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1a2330;color:#aebdd1;font-size:12px;font-weight:700;margin-top:1px}
+.opt .t{flex:1;min-width:0;text-wrap:pretty}
+.opt.right{border-color:var(--ok);background:rgba(46,230,166,.12)}
+.opt.right .k{background:rgba(46,230,166,.2);color:#aaffdf}
+.opt.wrong{border-color:var(--bad);background:rgba(255,95,117,.12)}
+.opt.wrong .k{background:rgba(255,95,117,.2);color:#ffc2cc}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:14px;border-radius:14px;padding:13px;font-size:13.5px;line-height:1.7;border:1px solid var(--line);background:#0c121a}
+.fb.show{display:block}
+.fb.ok{border-color:rgba(46,230,166,.4);background:rgba(46,230,166,.07)}
+.fb.bad{border-color:rgba(255,95,117,.42);background:rgba(255,95,117,.07)}
+.fb .tagline{font-weight:800;font-size:14px;margin-bottom:6px}
+.fb.ok .tagline{color:var(--ok)} .fb.bad .tagline{color:#ff9bab}
+.fb .ansline{color:#dfe8f5;margin-bottom:4px}
+.fb .exp{color:#becbdb}
+.fb .exp b{color:#fff}
+.actionbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:35;width:min(760px,100%);display:flex;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(7,10,15,.99) 55%,rgba(7,10,15,.78));border-top:1px solid rgba(255,255,255,.07)}
+.actionbar .btn{flex:1}
+.actionbar .btn.ghost{flex:.7}
+/* result */
+.result-top{text-align:center;padding:24px 14px}
+.score{font-family:Georgia,serif;font-size:64px;line-height:1;letter-spacing:-.04em;margin:6px 0 8px}
+.score.ok{color:var(--ok)} .score.mid{color:var(--warn)} .score.bad{color:var(--bad)}
+.result-sub{font-size:13px;color:var(--dim)}
+.wrong-list{margin:0;padding-left:20px}
+.wrong-list li{margin:10px 0;font-size:13px;line-height:1.65;color:#cfdae9}
+.wrong-list .wa{color:var(--ok);font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(760px,100%);max-height:88vh;overflow:auto;background:#0e141e;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:#0e141e;padding:6px 0 10px;z-index:2}
+.sheet-head h3{margin:0;font-size:16px}
+.rec{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:#0b1119;border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12.5px;cursor:pointer}
+.rec .rq{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .rt{flex:0 0 auto;color:var(--dim);font-size:11px}
+.rec .rb{flex:0 0 auto;font-size:10.5px;border-radius:99px;padding:2px 7px;background:#172131;color:var(--dim)}
+.rec .rb.ok{background:rgba(46,230,166,.15);color:#9ff5d7}.rec .rb.bad{background:rgba(255,95,117,.15);color:#ffc2cc}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100;background:#e9b45c;color:#171006;font-weight:700;font-size:12px;border-radius:999px;padding:9px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.big{font-size:18px} .big .qtext{font-size:20px} .big .opt{font-size:17px}
+@media(min-width:700px){
+  main{padding-top:20px} .hero h1{font-size:38px}
+  .quickgrid{grid-template-columns:repeat(4,1fr)}
+  .brand .t{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="logo">λ</div>
+      <div>
+        <div class="t">光学 · 选择题 200</div>
+        <div class="s">九章 + 综合 · L1–L5 · 手机刷题</div>
+      </div>
+    </div>
+    <button class="iconbtn" id="homeBtn" hidden>首页</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="setup">
+    <div class="card hero">
+      <div class="kicker">OPTICS · MCQ SPRINT</div>
+      <h1>碎片时间，<br>刷完就记住。</h1>
+      <p>200 道原创单选：从 L1 概念到 L5 压轴，覆盖九章 + 综合。答完立刻判分、给解析；错的自动进错题本。</p>
+      <div class="nums">
+        <div class="num"><b>200</b><span>题</span></div>
+        <div class="num"><b>45</b><span>L1 概念</span></div>
+        <div class="num"><b>37</b><span>L4/L5 难题</span></div>
+        <div class="num"><b>0</b><span>需联网</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl"><b>碎片模式</b><span class="hint">点一下就开始</span></div>
+      <div class="quickgrid">
+        <button class="btn" id="quick10">10 题一组</button>
+        <button class="btn ghost" id="quick1">随机 1 题</button>
+        <button class="btn ghost" id="quickWrong">错题重刷</button>
+        <button class="btn ghost" id="quickMix">综合 20 题</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl"><b>章节</b><span class="hint">点一下取消/恢复</span></div>
+      <div class="chips" id="chapterChips"></div>
+    </div>
+    <div class="card">
+      <div class="lbl"><b>难度</b><span class="hint">L1 概念 … L5 压轴</span></div>
+      <div class="chips" id="levelChips"></div>
+      <div class="lbl" style="margin-top:14px"><b>状态</b></div>
+      <div class="chips" id="statusChips">
+        <button class="chip" data-status="all" aria-pressed="true">全部</button>
+        <button class="chip" data-status="new" aria-pressed="false">没做过</button>
+        <button class="chip" data-status="wrong" aria-pressed="false">错题</button>
+        <button class="chip" data-status="unmastered" aria-pressed="false">未掌握</button>
+      </div>
+      <div class="lbl" style="margin-top:14px"><b>本轮题量</b><span class="hint">随机顺序</span></div>
+      <div class="chips" id="countChips">
+        <button class="chip" data-count="10" aria-pressed="true">10 题</button>
+        <button class="chip" data-count="20" aria-pressed="false">20 题</button>
+        <button class="chip" data-count="50" aria-pressed="false">50 题</button>
+        <button class="chip" data-count="0" aria-pressed="false">全部</button>
+      </div>
+    </div>
+    <button class="btn" id="startBtn">开始刷题</button>
+    <div class="card" style="margin-top:12px">
+      <div class="lbl"><b>本机进度</b><span class="hint">只存在这台设备</span></div>
+      <div class="statsline" id="stats">—</div>
+      <div id="chapProg" style="margin-top:8px"></div>
+      <div class="chips" style="margin-top:10px">
+        <button class="chip" id="recordsBtn">我的记录</button>
+        <button class="chip" id="exportWrongBtn">导出错题本</button>
+        <button class="chip" id="clearBtn">清空记录</button>
+      </div>
+    </div>
+    <div class="foot">单文件 · 无外部依赖 · 可离线/飞行模式<br>进度保存在本机浏览器；换设备/清缓存会丢</div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="qhead">
+        <div class="qno" id="qno">—</div>
+        <div class="qno" id="timer">00:00</div>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="qmeta" id="qmeta"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card result-top">
+      <div class="kicker">SESSION RESULT</div>
+      <div class="score" id="scoreBig">0%</div>
+      <div class="result-sub" id="scoreSub"></div>
+    </div>
+    <div class="card" id="wrongCard" hidden>
+      <div class="lbl"><b>这轮错的题</b><span class="hint">答案 + 解析</span></div>
+      <ol class="wrong-list" id="wrongList"></ol>
+    </div>
+    <div class="quickgrid">
+      <button class="btn" id="againBtn">再来一轮</button>
+      <button class="btn ghost" id="retryWrongBtn">只重做错题</button>
+    </div>
+    <button class="btn ghost" id="backBtn" style="margin-top:9px">回到首页</button>
+  </section>
+</main>
+
+<div class="actionbar" id="actionbar" hidden>
+  <button class="btn ghost" id="skipBtn">不会，看解析</button>
+  <button class="btn" id="nextBtn" hidden>下一题</button>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="modalTitle">我的记录</h3>
+      <button class="iconbtn" id="modalClose">关闭</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+window.QUIZ_DATA = {"generatedAt":"2026-12-18","total":200,"chapters":[{"key":"c1","name":"第 1 章 几何光学","short":"几何"},{"key":"c2","name":"第 2 章 波动基础","short":"波动"},{"key":"c3","name":"第 3 章 干涉","short":"干涉"},{"key":"c4","name":"第 4 章 衍射","short":"衍射"},{"key":"c5","name":"第 5 章 傅里叶光学","short":"傅里叶"},{"key":"c6","name":"第 6 章 全息","short":"全息"},{"key":"c7","name":"第 7 章 晶体光学","short":"偏振"},{"key":"c8","name":"第 8 章 吸收色散散射","short":"色散"},{"key":"c9","name":"第 9 章 量子与激光","short":"量子"},{"key":"mix","name":"综合压轴","short":"综合"}],"items":[{"id":"c1-01","ch":"c1","lv":1,"q":"光在折射率 n=1.50 的介质中传播，速度约为","opts":[["A","3.00×10⁸ m/s"],["B","2.00×10⁸ m/s"],["C","1.50×10⁸ m/s"],["D","4.50×10⁸ m/s"]],"ans":"B","exp":"v=c/n=(3.00×10⁸)/1.50=2.00×10⁸ m/s。"},{"id":"c1-02","ch":"c1","lv":1,"q":"光从空气斜射入玻璃，入射角增大时，折射角","opts":[["A","增大，但始终小于入射角"],["B","增大，且大于入射角"],["C","不变"],["D","减小"]],"ans":"A","exp":"n₁sin i₁=n₂sin i₂；n₂>n₁，故 i₂<i₁，且 i₁ 增大时 i₂ 也增大。"},{"id":"c1-03","ch":"c1","lv":1,"q":"发生全反射必须满足的条件是","opts":[["A","光从光疏介质射向光密介质，入射角任意"],["B","光从光密介质射向光疏介质，且入射角大于临界角"],["C","光从光密介质射向光疏介质，入射角小于临界角"],["D","光垂直入射到界面"]],"ans":"B","exp":"全反射：光密→光疏，且 sin i > n₂/n₁。"},{"id":"c1-04","ch":"c1","lv":1,"q":"薄透镜焦距 f=10 cm，物放在透镜前 20 cm（即 2f 处），像的性质是","opts":[["A","在 2f 处，倒立、等大、实像"],["B","在 f 处，正立、放大、虚像"],["C","在无穷远"],["D","在透镜前 10 cm，正立、缩小、虚像"]],"ans":"A","exp":"1/s′=1/10−1/20=1/20，s′=20 cm；V=−s′/s=−1。"},{"id":"c1-05","ch":"c1","lv":1,"q":"薄透镜横向放大率 V=−s′/s 中的负号表示","opts":[["A","像一定倒立"],["B","像一定正立"],["C","像一定虚"],["D","像一定实"]],"ans":"A","exp":"在空气、实物成实像的常用约定下，V<0 表示倒立；正负与虚实、倒正的关系要用符号法则判断。"},{"id":"c1-06","ch":"c1","lv":2,"q":"玻璃 n=1.50 对空气的临界角约为","opts":[["A","30.0°"],["B","41.8°"],["C","48.6°"],["D","56.3°"]],"ans":"B","exp":"sin i_c=1/1.50=0.6667，i_c≈41.8°。"},{"id":"c1-07","ch":"c1","lv":2,"q":"等边三棱镜 A=60°，n=√3。其最小偏向角为","opts":[["A","30°"],["B","45°"],["C","60°"],["D","90°"]],"ans":"C","exp":"n=sin[(A+δ_min)/2]/sin(A/2)；√3=sin[(60°+δ_min)/2]/0.5，得 δ_min=60°。"},{"id":"c1-08","ch":"c1","lv":2,"q":"单球面傍轴成像公式，按教材符号（物在左 s>0，像在右 s′>0，球心在右 r>0）是","opts":[["A","n′/s′+n/s=(n′−n)/r"],["B","n′/s′−n/s=(n′−n)/r"],["C","n/s′+n′/s=(n′−n)/r"],["D","n′/s′+n/s=(n−n′)/r"]],"ans":"A","exp":"教材公式：n′/s′+n/s=(n′−n)/r；符号法则是前提。"},{"id":"c1-09","ch":"c1","lv":2,"q":"双凸薄透镜 n=1.50，r₁=20 cm，r₂=−30 cm，其焦距为","opts":[["A","12 cm"],["B","20 cm"],["C","24 cm"],["D","60 cm"]],"ans":"C","exp":"1/f=(n−1)(1/r₁−1/r₂)=0.5×(1/20+1/30)=1/24，f=24 cm。"},{"id":"c1-10","ch":"c1","lv":2,"q":"两个薄透镜 f₁=20 cm、f₂=−20 cm 密接，组合后","opts":[["A","会聚，f=10 cm"],["B","发散，f=10 cm"],["C","光焦度为零，f=∞（无焦）"],["D","f=0"]],"ans":"C","exp":"1/f=1/20+(−1/20)=0，Φ=0，平行光出射仍平行。"},{"id":"c1-11","ch":"c1","lv":2,"q":"凸透镜 f=10 cm，物在透镜前 5 cm，像为","opts":[["A","实像，倒立，放大 2 倍"],["B","虚像，正立，放大 2 倍"],["C","虚像，正立，缩小为 1/2"],["D","不成像"]],"ans":"B","exp":"1/s′=1/10−1/5=−1/10，s′=−10 cm；V=−(−10)/5=+2。"},{"id":"c1-12","ch":"c1","lv":2,"q":"放大镜焦距 f=5 cm，明视距离取 25 cm，其角放大率约为","opts":[["A","2"],["B","5"],["C","10"],["D","25"]],"ans":"B","exp":"M≈25/f=25/5=5。"},{"id":"c1-13","ch":"c1","lv":2,"q":"望远镜物镜焦距 100 cm，目镜焦距 5 cm，角放大率约为","opts":[["A","5"],["B","20"],["C","95"],["D","500"]],"ans":"B","exp":"M=f_o/f_e=100/5=20。"},{"id":"c1-14","ch":"c1","lv":2,"q":"点光源发光强度 I=100 cd，距光源 2 m 处且光线垂直照射的屏上，照度约为","opts":[["A","25 lx"],["B","50 lx"],["C","100 lx"],["D","400 lx"]],"ans":"A","exp":"E=I/r²=100/4=25 lx。"},{"id":"c1-15","ch":"c1","lv":3,"q":"等边三棱镜 A=60°，n=1.50，最小偏向角约为","opts":[["A","30.0°"],["B","37.2°"],["C","41.8°"],["D","48.6°"]],"ans":"B","exp":"sin[(60°+δ_min)/2]=1.5×sin30°=0.75，得 δ_min≈37.2°。"},{"id":"c1-16","ch":"c1","lv":3,"q":"单球面折射：n₁=1.00，n₂=1.50，r=20 cm，物在顶点左 30 cm。像距 s′ 约为","opts":[["A","+60 cm"],["B","+180 cm"],["C","−60 cm"],["D","−180 cm"]],"ans":"D","exp":"1.5/s′+1/30=(1.5−1)/20=0.025，得 1.5/s′=−0.00833，s′=−180 cm，虚像。"},{"id":"c1-17","ch":"c1","lv":3,"q":"L₁(f₁=15 cm) 与 L₂(f₂=10 cm) 相距 20 cm，物在 L₁ 前 30 cm。最终像为","opts":[["A","在 L₂ 右 5 cm，倒立、缩小、实像"],["B","在 L₂ 右 5 cm，正立、放大、实像"],["C","在 L₂ 左 5 cm，正立、缩小、虚像"],["D","在 L₂ 右 10 cm，倒立、放大、实像"]],"ans":"A","exp":"L₁：s₁′=30 cm；对 L₂ 为虚物 s₂=−10 cm；1/s₂′=1/10−1/(−10)=0.2，s₂′=5 cm；V=(−1)×(+0.5)=−0.5，倒立、缩小。"},{"id":"c1-18","ch":"c1","lv":3,"q":"薄透镜空气中 f=20 cm、玻璃 n=1.50，浸入水 n=1.33 后焦距约为","opts":[["A","20 cm"],["B","26.7 cm"],["C","78 cm"],["D","100 cm"]],"ans":"C","exp":"Φ_w=(n_l/n_w−1)(1/r₁−1/r₂)，与空气中 Φ 之比为 (1.5/1.33−1)/0.5≈0.256，f_w≈78 cm。"},{"id":"c1-19","ch":"c1","lv":3,"q":"关于像差，下列说法正确的是","opts":[["A","球差由不同波长的光引起"],["B","色差可用不同色散材料的透镜组合来减小"],["C","球差只出现在轴外点"],["D","所有像差都可以用傍轴近似完全消除"]],"ans":"B","exp":"球差是单色像差、轴上也存在；色差才与波长有关，可用消色差双透镜减小。"},{"id":"c1-20","ch":"c1","lv":4,"q":"消色差双透镜：f₁=+30 cm（阿贝数 V₁=60），要配 f₂（V₂=30）使组合消色差。f₂ 与总焦距约为","opts":[["A","f₂=−30 cm，总 f=30 cm"],["B","f₂=−60 cm，总 f=60 cm"],["C","f₂=+60 cm，总 f=20 cm"],["D","f₂=−20 cm，总 f=60 cm"]],"ans":"B","exp":"密接消色差条件 (1/f₁)/V₁+(1/f₂)/V₂=0；得 f₂=−60 cm。总 1/f=1/30−1/60=1/60，f=60 cm。"},{"id":"c2-01","ch":"c2","lv":1,"q":"平面电磁波中，电场 E、磁场 B 与传播方向 k 的关系是","opts":[["A","E⊥B，E×B 指向 k"],["B","E∥B，且都沿 k"],["C","E∥k，B⊥k"],["D","B∥k，E⊥k"]],"ans":"A","exp":"平面电磁波是横波：E⊥k、B⊥k、E⊥B，且 E×B 给出能流方向。"},{"id":"c2-02","ch":"c2","lv":1,"q":"真空中波长 λ=600 nm 的光，频率约为","opts":[["A","5.0×10¹⁴ Hz"],["B","3.0×10¹⁴ Hz"],["C","5.0×10¹⁵ Hz"],["D","2.0×10¹⁴ Hz"]],"ans":"A","exp":"ν=c/λ=3.00×10⁸/(600×10⁻⁹)=5.00×10¹⁴ Hz。"},{"id":"c2-03","ch":"c2","lv":1,"q":"非磁性介质中平面波的光强 I 与电场振幅 E₀ 的关系是","opts":[["A","I∝E₀"],["B","I∝E₀²"],["C","I∝1/E₀²"],["D","I 与 E₀ 无关"]],"ans":"B","exp":"I=(1/2)ε₀cnE₀²，正比于振幅平方。"},{"id":"c2-04","ch":"c2","lv":1,"q":"布儒斯特角入射时，反射光的偏振状态是","opts":[["A","完全线偏振，振动垂直于入射面（s 光）"],["B","完全线偏振，振动平行于入射面（p 光）"],["C","自然光"],["D","圆偏振光"]],"ans":"A","exp":"p 光反射系数为零，反射光只有 s 光。"},{"id":"c2-05","ch":"c2","lv":1,"q":"光从空气垂直入射到玻璃表面，反射光相对入射光","opts":[["A","有 π 相位突变（半波损失）"],["B","没有相位突变"],["C","有 π/2 相位突变"],["D","相位随机"]],"ans":"A","exp":"从光疏到光密反射，r=(n₁−n₂)/(n₁+n₂)<0，等效 π 相位突变。"},{"id":"c2-06","ch":"c2","lv":2,"q":"真空中 λ₀=600 nm 的光进入 n=1.50 的玻璃，波长变为","opts":[["A","900 nm"],["B","600 nm"],["C","400 nm"],["D","200 nm"]],"ans":"C","exp":"λ=λ₀/n=600/1.50=400 nm。"},{"id":"c2-07","ch":"c2","lv":2,"q":"光从空气垂直入射到 n=1.50 的玻璃，反射率约为","opts":[["A","2%"],["B","4%"],["C","8%"],["D","96%"]],"ans":"B","exp":"R=[(1−1.5)/(1+1.5)]²=(−0.2)²=0.04。"},{"id":"c2-08","ch":"c2","lv":2,"q":"光从空气到 n=1.50 的玻璃，布儒斯特角约为","opts":[["A","33.7°"],["B","41.8°"],["C","48.6°"],["D","56.3°"]],"ans":"D","exp":"tan θ_B=n₂/n₁=1.50，θ_B≈56.3°。"},{"id":"c2-09","ch":"c2","lv":2,"q":"光从 n=1.50 的玻璃射向空气，临界角约为","opts":[["A","30.0°"],["B","41.8°"],["C","48.6°"],["D","56.3°"]],"ans":"B","exp":"sin i_c=1/1.50，i_c≈41.8°。"},{"id":"c2-10","ch":"c2","lv":2,"q":"群速度的正确表达式是","opts":[["A","v_g=c/n"],["B","v_g=dω/dk"],["C","v_g=λν"],["D","v_g=ω/k"]],"ans":"B","exp":"v_g=dω/dk；c/n 和 ω/k 是相速度。"},{"id":"c2-11","ch":"c2","lv":2,"q":"两束同频、等强、相干的光叠加，相位差 Δφ=π，合成光强为（单束光强 I₀）","opts":[["A","0"],["B","I₀"],["C","2I₀"],["D","4I₀"]],"ans":"A","exp":"I=2I₀+2I₀cosπ=0，相消。"},{"id":"c2-12","ch":"c2","lv":2,"q":"两列同频、等幅、相向传播的波叠加成驻波，相邻节点间距为","opts":[["A","λ/4"],["B","λ/2"],["C","λ"],["D","2λ"]],"ans":"B","exp":"驻波相邻节点相距半个波长。"},{"id":"c2-13","ch":"c2","lv":2,"q":"两束光的光程差为 λ/2 时，相位差为","opts":[["A","π/2"],["B","π"],["C","2π"],["D","0"]],"ans":"B","exp":"Δφ=2πΔ/λ=2π×(λ/2)/λ=π。"},{"id":"c2-14","ch":"c2","lv":3,"q":"某介质 n=1.50，dn/dω=2.0×10⁻¹⁶ s，ω=3.0×10¹⁵ s⁻¹，群速度约为","opts":[["A","1.43×10⁸ m/s"],["B","2.00×10⁸ m/s"],["C","3.00×10⁸ m/s"],["D","1.50×10⁸ m/s"]],"ans":"A","exp":"ωdn/dω=0.6；v_g=c/(n+0.6)=3.00×10⁸/2.1≈1.43×10⁸ m/s。"},{"id":"c2-15","ch":"c2","lv":3,"q":"光从空气垂直入射到 n=1.50 的玻璃，透射率约为","opts":[["A","4%"],["B","50%"],["C","96%"],["D","100%"]],"ans":"C","exp":"R=4%，无吸收时 T=1−R=96%。"},{"id":"c2-16","ch":"c2","lv":3,"q":"自然光以布儒斯特角入射到玻璃表面，反射光","opts":[["A","是完全线偏振的 s 光"],["B","是完全线偏振的 p 光"],["C","仍是自然光"],["D","是圆偏振光"]],"ans":"A","exp":"p 分量不反射，反射光只有 s 分量。"},{"id":"c2-17","ch":"c2","lv":3,"q":"关于全反射，下列说法正确的是","opts":[["A","反射率等于 1，第二介质中存在倏逝波"],["B","第二介质中完全没有电磁场"],["C","反射光没有相位变化"],["D","可以从光疏介质射向光密介质发生"]],"ans":"A","exp":"全反射时平均能流全部返回，但界面上有倏逝波；反射光有相位跳变。"},{"id":"c2-18","ch":"c2","lv":3,"q":"介质 n=1.45+0.0050/λ²（λ 以 μm 计），在 λ=0.50 μm 时 n 为","opts":[["A","1.450"],["B","1.460"],["C","1.470"],["D","1.490"]],"ans":"C","exp":"n=1.45+0.0050/0.25=1.470。"},{"id":"c2-19","ch":"c2","lv":4,"q":"自然光以布儒斯特角入射到 n=1.50 的玻璃，反射光强占入射光强的比例约为","opts":[["A","7.4%"],["B","14.8%"],["C","50%"],["D","100%"]],"ans":"A","exp":"布儒斯特角处 R_s≈0.148；自然光只有一半是 s 分量，故反射约 0.5×0.148≈7.4%。"},{"id":"c2-20","ch":"c2","lv":4,"q":"某介质中 n 随频率增大而增大（dn/dω>0），则","opts":[["A","v_g<v_p"],["B","v_g>v_p"],["C","v_g=v_p"],["D","无法比较"]],"ans":"A","exp":"v_g=c/(n+ωdn/dω)，分母大于 n，故 v_g<c/n=v_p。"},{"id":"c3-01","ch":"c3","lv":1,"q":"两束光要产生稳定的干涉条纹，不必满足的条件是","opts":[["A","频率相同"],["B","相位差保持恒定"],["C","振动方向有平行分量"],["D","光强必须完全相等"]],"ans":"D","exp":"相干条件：同频、相位差恒定、偏振有平行分量；光强不等只会降低可见度，不破坏相干。"},{"id":"c3-02","ch":"c3","lv":1,"q":"杨氏双缝干涉相邻亮纹间距为","opts":[["A","λD/d"],["B","λd/D"],["C","2λD/d"],["D","dD/λ"]],"ans":"A","exp":"Δy=λD/d（小角近似）。"},{"id":"c3-03","ch":"c3","lv":1,"q":"空气—肥皂膜—空气，光垂直入射，两个反射界面的相位突变是","opts":[["A","上表面 π，下表面 0"],["B","上表面 0，下表面 π"],["C","两个都是 π"],["D","两个都是 0"]],"ans":"A","exp":"上表面空气→膜（光疏→光密）有 π；下表面膜→空气（光密→光疏）无。"},{"id":"c3-04","ch":"c3","lv":1,"q":"牛顿环装置（空气膜）的中心是","opts":[["A","亮斑"],["B","暗斑"],["C","彩色圆环"],["D","没有条纹"]],"ans":"B","exp":"接触点 d=0，反射光有半波损失，光程差 λ/2，相消成暗斑。"},{"id":"c3-05","ch":"c3","lv":1,"q":"迈克尔孙干涉仪反射镜移动 Δd，视场中移过 N 条条纹，则","opts":[["A","N=Δd/λ"],["B","N=2Δd/λ"],["C","N=Δd/(2λ)"],["D","N=4Δd/λ"]],"ans":"B","exp":"光往返，光程变 2Δd，故 N=2Δd/λ。"},{"id":"c3-06","ch":"c3","lv":2,"q":"双缝 d=0.200 mm，D=1.00 m，λ=600 nm，相邻亮纹间距为","opts":[["A","0.30 mm"],["B","1.20 mm"],["C","3.00 mm"],["D","6.00 mm"]],"ans":"C","exp":"Δy=λD/d=600×10⁻⁹×1/(0.200×10⁻³)=3.00×10⁻³ m。"},{"id":"c3-07","ch":"c3","lv":2,"q":"空气—肥皂膜（n=1.33）—空气，d=338 nm，λ=600 nm 垂直入射，反射光","opts":[["A","相长，亮纹"],["B","相消，暗纹"],["C","既不相长也不相消"],["D","全反射"]],"ans":"A","exp":"Δ=2nd+λ/2=2×1.33×338+300≈1199 nm≈2λ，相长。"},{"id":"c3-08","ch":"c3","lv":2,"q":"空气劈尖 α=1.00×10⁻⁴ rad，λ=600 nm，相邻明纹间距为","opts":[["A","1.50 mm"],["B","3.00 mm"],["C","6.00 mm"],["D","0.30 mm"]],"ans":"B","exp":"Δx=λ/(2α)=600×10⁻⁹/(2×10⁻⁴)=3.00×10⁻³ m。"},{"id":"c3-09","ch":"c3","lv":2,"q":"牛顿环 R=1.00 m，λ=600 nm，空气膜，第 3 个暗环半径约为","opts":[["A","0.95 mm"],["B","1.34 mm"],["C","1.73 mm"],["D","2.45 mm"]],"ans":"B","exp":"r_k²=kλR，r₃=√(3×600×10⁻⁹×1)=1.34×10⁻³ m。"},{"id":"c3-10","ch":"c3","lv":2,"q":"迈克尔孙干涉仪 λ=500 nm，镜移 0.100 mm，条纹移过","opts":[["A","100 条"],["B","200 条"],["C","400 条"],["D","800 条"]],"ans":"C","exp":"N=2Δd/λ=2×0.100×10⁻³/(500×10⁻⁹)=400。"},{"id":"c3-11","ch":"c3","lv":2,"q":"法布里—珀罗干涉仪反射率 R=0.90，精细度约为","opts":[["A","3.0"],["B","9.4"],["C","29.8"],["D","300"]],"ans":"C","exp":"F*≈π√R/(1−R)=π×0.9487/0.10≈29.8。"},{"id":"c3-12","ch":"c3","lv":2,"q":"中心波长 600 nm，谱线宽度 0.100 nm，相干长度约为","opts":[["A","0.36 mm"],["B","3.6 mm"],["C","36 mm"],["D","3.6 m"]],"ans":"B","exp":"l_c≈λ²/Δλ=(600×10⁻⁹)²/(0.100×10⁻⁹)=3.6×10⁻³ m。"},{"id":"c3-13","ch":"c3","lv":2,"q":"干涉条纹可见度 V 的定义是","opts":[["A","(I_max+I_min)/(I_max−I_min)"],["B","(I_max−I_min)/(I_max+I_min)"],["C","I_max/I_min"],["D","√(I_max I_min)"]],"ans":"B","exp":"V=(I_max−I_min)/(I_max+I_min)，0≤V≤1。"},{"id":"c3-14","ch":"c3","lv":3,"q":"空气—MgF₂（n=1.38）—玻璃（n=1.52），λ=550 nm 垂直入射。反射极小的最小膜厚约为","opts":[["A","49.8 nm"],["B","99.6 nm"],["C","137 nm"],["D","199 nm"]],"ans":"B","exp":"两界面反射都有 π，合计无半波损失；2nd=λ/2，d=λ/(4n)=550/(4×1.38)≈99.6 nm。"},{"id":"c3-15","ch":"c3","lv":3,"q":"空气劈尖 α=2.00×10⁻⁴ rad，λ=600 nm；若充入 n=1.33 的液体，条纹间距","opts":[["A","变大，1.50 mm→2.00 mm"],["B","变小，1.50 mm→1.13 mm"],["C","不变，仍 1.50 mm"],["D","变为 0.75 mm"]],"ans":"B","exp":"Δx=λ/(2nα)；空气时 1.50 mm，液体时 1.50/1.33≈1.13 mm。"},{"id":"c3-16","ch":"c3","lv":3,"q":"F–P 干涉仪 R=0.95，d=2.00 mm，n=1，λ=589 nm，近垂直入射。自由光谱范围约为","opts":[["A","0.043 nm"],["B","0.0867 nm"],["C","0.173 nm"],["D","0.867 nm"]],"ans":"B","exp":"FSR≈λ²/(2nd)=(589×10⁻⁹)²/(2×2.00×10⁻³)=8.67×10⁻¹¹ m=0.0867 nm。"},{"id":"c3-17","ch":"c3","lv":3,"q":"用白光做杨氏双缝实验，中央亮纹和两侧条纹是","opts":[["A","中央白色，两侧彩色"],["B","中央彩色，两侧白色"],["C","全为白色"],["D","全为黑色"]],"ans":"A","exp":"中央各波长光程差为 0，复合成白色；两侧不同波长极大位置不同，出现彩色。"},{"id":"c3-18","ch":"c3","lv":3,"q":"牛顿环 R=2.00 m，λ=589 nm，空气膜。第 5、6 个暗环半径之差约为","opts":[["A","0.12 mm"],["B","0.23 mm"],["C","0.46 mm"],["D","2.66 mm"]],"ans":"B","exp":"r₅≈2.43 mm，r₆≈2.66 mm，差约 0.23 mm。"},{"id":"c3-19","ch":"c3","lv":4,"q":"F–P 干涉仪 R=0.95，d=1.00 cm，n=1，λ=600 nm。最小可分辨波长差约为","opts":[["A","2.9×10⁻⁴ nm"],["B","2.9×10⁻³ nm"],["C","1.8×10⁻² nm"],["D","8.7×10⁻² nm"]],"ans":"A","exp":"F*≈π√R/(1−R)≈61.2；FSR≈λ²/(2d)=0.0180 nm；Δλ≈FSR/F*=0.0180/61.2≈2.94×10⁻⁴ nm。"},{"id":"c3-20","ch":"c3","lv":4,"q":"迈克尔孙干涉仪一臂插入厚 t=0.100 mm、n=1.50 的玻璃片，λ=600 nm。视场中移过的条纹数约为","opts":[["A","83 条"],["B","167 条"],["C","250 条"],["D","333 条"]],"ans":"B","exp":"往返光程增加 2(n−1)t，N=2×0.50×0.100×10⁻³/(600×10⁻⁹)≈167。"},{"id":"c4-01","ch":"c4","lv":1,"q":"单缝夫琅禾费衍射的暗纹条件是","opts":[["A","a sinθ=mλ，m=±1,±2,…"],["B","a sinθ=(m+1/2)λ"],["C","d sinθ=mλ"],["D","a cosθ=mλ"]],"ans":"A","exp":"单缝暗纹：a sinθ=mλ（m=±1,±2,…）；中央是亮纹。"},{"id":"c4-02","ch":"c4","lv":1,"q":"圆孔夫琅禾费衍射第一暗环的角半径约为","opts":[["A","λ/D"],["B","1.22λ/D"],["C","2λ/D"],["D","0.61λ/D"]],"ans":"B","exp":"Airy 斑第一暗环 θ₁=1.22λ/D。"},{"id":"c4-03","ch":"c4","lv":1,"q":"光栅垂直入射时，主极大的条件是","opts":[["A","d sinθ=mλ"],["B","a sinθ=mλ"],["C","d cosθ=mλ"],["D","2d sinθ=mλ"]],"ans":"A","exp":"光栅方程 d sinθ=mλ，d 为光栅常数。"},{"id":"c4-04","ch":"c4","lv":1,"q":"光栅缺级发生在","opts":[["A","m a/d 为整数时"],["B","m 为偶数时"],["C","m 为奇数时"],["D","λ 为整数时"]],"ans":"A","exp":"第 m 级主极大落在单缝衍射零点上时缺级；d/a 为整数时，m 为 d/a 的整数倍缺级。"},{"id":"c4-05","ch":"c4","lv":1,"q":"光栅的分辨本领 R=λ/Δλ 等于","opts":[["A","m/N"],["B","mN"],["C","N/m"],["D","m+N"]],"ans":"B","exp":"R=mN，m 为级次，N 为总缝数。"},{"id":"c4-06","ch":"c4","lv":2,"q":"单缝 a=0.100 mm，λ=600 nm，屏距 D=1.00 m，中央明纹线宽度约为","opts":[["A","6.0 mm"],["B","12.0 mm"],["C","24.0 mm"],["D","1.2 mm"]],"ans":"B","exp":"角宽度 2λ/a=0.012 rad；线宽 ≈D×0.012=12.0 mm。"},{"id":"c4-07","ch":"c4","lv":2,"q":"光栅 d=2.00 μm，λ=500 nm 垂直入射，最高可见级次为","opts":[["A","2"],["B","3"],["C","4"],["D","5"]],"ans":"C","exp":"m_max=⌊d/λ⌋=⌊2.00/0.500⌋=4。"},{"id":"c4-08","ch":"c4","lv":2,"q":"光栅 d=2.00 μm，缝宽 a=0.500 μm，λ=500 nm 垂直入射，缺级是","opts":[["A","m=±2"],["B","m=±3"],["C","m=±4"],["D","没有缺级"]],"ans":"C","exp":"d/a=4，m=±4 缺级；m_max=4，所以最高级次也缺。"},{"id":"c4-09","ch":"c4","lv":2,"q":"光栅 d=2.00 μm，λ=500 nm 垂直入射，第一级衍射角约为","opts":[["A","7.2°"],["B","14.5°"],["C","25.0°"],["D","30.0°"]],"ans":"B","exp":"sinθ=λ/d=0.250，θ≈14.5°。"},{"id":"c4-10","ch":"c4","lv":2,"q":"光栅 N=10000，第 2 级的分辨本领为","opts":[["A","5000"],["B","10000"],["C","20000"],["D","40000"]],"ans":"C","exp":"R=mN=2×10000=20000。"},{"id":"c4-11","ch":"c4","lv":2,"q":"X 射线 Bragg 衍射：晶面间距 d=0.200 nm，θ=30°，m=1，波长约为","opts":[["A","0.100 nm"],["B","0.200 nm"],["C","0.400 nm"],["D","0.800 nm"]],"ans":"B","exp":"2d sinθ=mλ，λ=2×0.200×0.5=0.200 nm。"},{"id":"c4-12","ch":"c4","lv":2,"q":"菲涅耳波带片第一半波带半径 r₁=1.00 mm，λ=500 nm，焦距约为","opts":[["A","0.50 m"],["B","1.00 m"],["C","2.00 m"],["D","4.00 m"]],"ans":"C","exp":"f≈r₁²/λ=(1.00×10⁻³)²/(500×10⁻⁹)=2.00 m。"},{"id":"c4-13","ch":"c4","lv":2,"q":"N=6 的 N 缝衍射，相邻两个主极大之间有","opts":[["A","3 个次极大"],["B","4 个次极大"],["C","5 个次极大"],["D","6 个次极大"]],"ans":"B","exp":"相邻主极大之间有 N−2 个次极大；N=6 时为 4 个。"},{"id":"c4-14","ch":"c4","lv":3,"q":"光栅 d=3.00 μm，a=1.00 μm，λ=600 nm，N=5000。可见主极大级次为","opts":[["A","m=0,±1,±2,±3,±4,±5，无缺级"],["B","m=0,±1,±2,±4,±5，±3 缺级"],["C","m=0,±1,±2,±3，±4 缺级"],["D","只有 m=0,±1"]],"ans":"B","exp":"m_max=5；d/a=3，m=±3 缺级；可见 0,±1,±2,±4,±5。"},{"id":"c4-15","ch":"c4","lv":3,"q":"光栅的角色散 D_θ=dθ/dλ=m/(d cosθ)。当级次 m 增大时，角色散","opts":[["A","增大"],["B","减小"],["C","不变"],["D","与 m 无关"]],"ans":"A","exp":"同一光栅、同一入射条件下，D_θ 随 m 增大而增大（θ 增大也会使 cosθ 变小）。"},{"id":"c4-16","ch":"c4","lv":3,"q":"望远镜口径 D=0.200 m，λ=550 nm，最小分辨角约为","opts":[["A","1.68×10⁻⁶ rad"],["B","3.36×10⁻⁶ rad"],["C","6.72×10⁻⁶ rad"],["D","1.68×10⁻⁵ rad"]],"ans":"B","exp":"θ_min=1.22λ/D=1.22×550×10⁻⁹/0.200≈3.36×10⁻⁶ rad。"},{"id":"c4-17","ch":"c4","lv":3,"q":"关于单缝夫琅禾费衍射，下列说法错误的是","opts":[["A","中央明纹宽度是次级明纹的 2 倍"],["B","各级明纹的光强近似相等"],["C","暗纹位置由 a sinθ=mλ 决定"],["D","缝宽变小，中央明纹变宽"]],"ans":"B","exp":"单缝各级明纹光强不相等，中央最强，向外迅速减弱；其余说法正确。"},{"id":"c4-18","ch":"c4","lv":3,"q":"光栅 N=6，d=2.00 μm，λ=600 nm，垂直入射，可见主极大总数为","opts":[["A","5 个"],["B","6 个"],["C","7 个"],["D","11 个"]],"ans":"C","exp":"m_max=3；m=0,±1,±2,±3，共 7 个主极大。"},{"id":"c4-19","ch":"c4","lv":4,"q":"光栅 d=3.00 μm，a=1.50 μm，λ=600 nm，N=5000。第 3 级的分辨本领和最小可分辨波长差为","opts":[["A","R=15000，Δλ=0.040 nm"],["B","R=5000，Δλ=0.120 nm"],["C","R=15000，Δλ=0.400 nm"],["D","R=10000，Δλ=0.060 nm"]],"ans":"A","exp":"d/a=2，m=2,4 缺级；m=3 可见。R=mN=15000；Δλ=λ/R=600/15000=0.040 nm。"},{"id":"c4-20","ch":"c4","lv":4,"q":"光栅 N=1000，用第 2 级观察 λ=500.0 nm 和 501.0 nm 两条线，能否分辨？","opts":[["A","能，Δλ_min=0.25 nm<1.0 nm"],["B","能，Δλ_min=0.50 nm<1.0 nm"],["C","不能，Δλ_min=2.0 nm>1.0 nm"],["D","不能，因为第 2 级缺级"]],"ans":"A","exp":"R=mN=2000，Δλ_min=λ/R=500/2000=0.25 nm；1.0 nm 大于 0.25 nm，可分辨。"},{"id":"c5-01","ch":"c5","lv":1,"q":"宽为 a 的矩形孔的傅里叶变换是","opts":[["A","sinc(a f_x)"],["B","cos(a f_x)"],["C","Airy 函数"],["D","高斯函数"]],"ans":"A","exp":"rect(x/a) 的 FT ∝ a sinc(a f_x)，第一零点在 a f_x=1。"},{"id":"c5-02","ch":"c5","lv":1,"q":"薄透镜对光场的傅里叶变换作用，最干净地出现在","opts":[["A","物在透镜前焦面、观察透镜后焦面"],["B","物紧贴透镜、观察透镜表面"],["C","物在透镜后焦面"],["D","任意位置都严格成立"]],"ans":"A","exp":"物在前焦面、观察后焦面时，后焦面的复振幅是物场的傅里叶变换（忽略有限孔径等）。"},{"id":"c5-03","ch":"c5","lv":1,"q":"4f 系统中有两个透镜 L₁、L₂，物体放在 L₁ 前焦面，像面在 L₂ 后焦面，则 L₁ 与 L₂ 的间距约为","opts":[["A","f₁+f₂"],["B","f₁−f₂"],["C","f₁"],["D","2f₁+2f₂"]],"ans":"A","exp":"频谱面在 L₁ 后焦面、也在 L₂ 前焦面，故间距 f₁+f₂。"},{"id":"c5-04","ch":"c5","lv":1,"q":"在 4f 系统的频谱面放一个小孔（低通滤波），像会","opts":[["A","变清晰"],["B","变模糊"],["C","边缘增强"],["D","完全不变"]],"ans":"B","exp":"低通只保留低频、丢掉高频细节，像变模糊。"},{"id":"c5-05","ch":"c5","lv":1,"q":"相干成像系统的截止频率为","opts":[["A","D/(λf)"],["B","2D/(λf)"],["C","λf/D"],["D","D/(2λf)"]],"ans":"A","exp":"圆孔光瞳直径 D 时，相干截止 f_c=D/(λf)；非相干 OTF 截止为 2f_c。"},{"id":"c5-06","ch":"c5","lv":2,"q":"圆孔的夫琅禾费衍射图样是","opts":[["A","sinc² 型"],["B","Airy 斑"],["C","均匀亮斑"],["D","cos² 条纹"]],"ans":"B","exp":"圆孔 FT 给出 Airy 斑；矩形孔才给出 sinc 型。"},{"id":"c5-07","ch":"c5","lv":2,"q":"卷积定理指出，空间域卷积对应频域的","opts":[["A","乘积"],["B","卷积"],["C","相加"],["D","积分"]],"ans":"A","exp":"FT{f*g}=F·G。"},{"id":"c5-08","ch":"c5","lv":2,"q":"透镜后焦面坐标 x_f 与空间频率 f_x 的关系是","opts":[["A","f_x=x_f/(λf)"],["B","f_x=λf x_f"],["C","f_x=x_f λ/f"],["D","f_x=f/(λx_f)"]],"ans":"A","exp":"f_x=x_f/(λf)，f_y=y_f/(λf)。"},{"id":"c5-09","ch":"c5","lv":2,"q":"透镜 f=10.0 cm，λ=500 nm，后焦面 x_f=1.00 mm 处对应的空间频率约为","opts":[["A","2.0 mm⁻¹"],["B","20 mm⁻¹"],["C","200 mm⁻¹"],["D","2000 mm⁻¹"]],"ans":"B","exp":"f_x=x_f/(λf)=1.00×10⁻³/(500×10⁻⁹×0.100)=2.00×10⁴ m⁻¹=20 mm⁻¹。"},{"id":"c5-10","ch":"c5","lv":2,"q":"4f 系统光瞳直径 D=2.0 cm，f=10.0 cm，λ=600 nm，相干截止频率为","opts":[["A","33 mm⁻¹"],["B","83 mm⁻¹"],["C","333 mm⁻¹"],["D","667 mm⁻¹"]],"ans":"C","exp":"f_c=D/(λf)=0.02/(600×10⁻⁹×0.10)=3.33×10⁵ m⁻¹=333 mm⁻¹。"},{"id":"c5-11","ch":"c5","lv":2,"q":"非相干成像的 OTF 截止频率与相干截止频率的关系是","opts":[["A","等于 f_c"],["B","等于 2f_c"],["C","等于 f_c/2"],["D","没有截止"]],"ans":"B","exp":"非相干 OTF 截止为 2D/(λf)=2f_c。"},{"id":"c5-12","ch":"c5","lv":2,"q":"非相干成像中，OTF 等于","opts":[["A","点扩散函数的傅里叶变换"],["B","点扩散函数强度的傅里叶变换"],["C","光瞳函数本身"],["D","景物的傅里叶变换"]],"ans":"B","exp":"h 为振幅 PSF，非相干强度 PSF 为 |h|²，OTF=FT{|h|²}。"},{"id":"c5-13","ch":"c5","lv":2,"q":"阿贝成像理论把成像过程看成","opts":[["A","物→衍射分频→频谱滤波→干涉合成像"],["B","物直接被透镜放大"],["C","只有几何光学折射"],["D","只有吸收"]],"ans":"A","exp":"阿贝：物产生衍射谱，透镜在频谱面分频，再合成像；空间滤波改变像。"},{"id":"c5-14","ch":"c5","lv":3,"q":"在 4f 系统频谱面放一个高通滤波器，像会出现","opts":[["A","整体变亮"],["B","边缘增强"],["C","完全模糊"],["D","颜色反转"]],"ans":"B","exp":"高通保留高频、去掉直流和低频，边缘（高频）更突出。"},{"id":"c5-15","ch":"c5","lv":3,"q":"双缝（缝宽 a、中心距 d）后焦面的强度分布为","opts":[["A","sinc²(a f_x)cos²(π d f_x)"],["B","sinc²(a f_x)sin²(π d f_x)"],["C","cos²(π a f_x)"],["D","Airy 斑"]],"ans":"A","exp":"复振幅 ∝ sinc(a f_x)cos(π d f_x)，强度取平方。"},{"id":"c5-16","ch":"c5","lv":3,"q":"4f 系统频谱面只留中心极小孔（只过零频），像变为","opts":[["A","原物的高对比度像"],["B","近似均匀的亮斑（丢失细节）"],["C","边缘增强像"],["D","倒立缩小像"]],"ans":"B","exp":"只过零频相当于只保留平均值，细节全丢。"},{"id":"c5-17","ch":"c5","lv":3,"q":"与相干成像相比，非相干成像的截止频率","opts":[["A","更低"],["B","相同"],["C","约为其 2 倍"],["D","约为其 1/2"]],"ans":"C","exp":"相干截止 f_c=D/(λf)，非相干 OTF 截止 2f_c。"},{"id":"c5-18","ch":"c5","lv":3,"q":"有限大小圆孔光瞳的点扩散函数是","opts":[["A","Airy 斑"],["B","均匀圆斑"],["C","sinc 函数"],["D","δ 函数"]],"ans":"A","exp":"圆孔光瞳的 FT 是 Airy 斑；孔径越大，PSF 越窄。"},{"id":"c5-19","ch":"c5","lv":4,"q":"4f 系统中，物为周期 d 的光栅，频谱面只让 0、±1 级通过，像的强度分布为","opts":[["A","常数（均匀亮）"],["B","均匀亮背景叠加余弦调制（正弦光栅）"],["C","理想方波光栅"],["D","完全黑暗"]],"ans":"B","exp":"只保留 0、±1 级，相当于只保留傅里叶级数的前几项，像变成正弦型光栅。"},{"id":"c5-20","ch":"c5","lv":4,"q":"4f 系统 D=1.00 cm，f=20.0 cm，λ=632.8 nm，相干截止频率对应的最小周期约为","opts":[["A","3.2 μm"],["B","6.3 μm"],["C","12.7 μm"],["D","25.4 μm"]],"ans":"C","exp":"f_c=0.01/(632.8×10⁻⁹×0.200)≈7.90×10⁴ m⁻¹；周期 1/f_c≈1.27×10⁻⁵ m=12.7 μm。"},{"id":"c6-01","ch":"c6","lv":1,"q":"全息照相与普通照相的本质区别是","opts":[["A","全息记录了物光的振幅和相位信息"],["B","全息只记录强度"],["C","全息不需要光"],["D","全息只能记录平面物体"]],"ans":"A","exp":"全息用物光与参考光干涉，把相位编码进条纹，同时记录振幅和相位。"},{"id":"c6-02","ch":"c6","lv":1,"q":"全息记录中参考光的作用是","opts":[["A","提供相干相位基准，与物光干涉"],["B","只用来照明物体"],["C","吸收物光"],["D","把底片变黑"]],"ans":"A","exp":"参考光与物光相干叠加，形成可记录相位差的干涉条纹。"},{"id":"c6-03","ch":"c6","lv":1,"q":"全息底片用参考光再现时，主要产生","opts":[["A","原始虚像、共轭实像和零级光"],["B","只有原始虚像"],["C","只有共轭实像"],["D","只有零级光"]],"ans":"A","exp":"tR 展开得到 O|R|²（原始虚像）、O*R²（共轭实像）和零级项。"},{"id":"c6-04","ch":"c6","lv":1,"q":"制作全息图时，物光和参考光必须","opts":[["A","相干，光程差小于相干长度"],["B","完全非相干"],["C","频率差很大"],["D","互相垂直且不相干"]],"ans":"A","exp":"要形成稳定干涉条纹，两束光必须相干，且光程差在相干长度内。"},{"id":"c6-05","ch":"c6","lv":1,"q":"离轴全息的主要优点是","opts":[["A","把原始像、共轭像和零级光在空间上分开"],["B","不需要参考光"],["C","可以使用非相干光"],["D","不需要底片分辨率"]],"ans":"A","exp":"参考光偏轴使各再现项沿不同方向传播，避免重叠。"},{"id":"c6-06","ch":"c6","lv":2,"q":"全息底片处的光强表达式为","opts":[["A","|O+R|²=|O|²+|R|²+O*R+OR*"],["B","|O|²+|R|²"],["C","O+R"],["D","|O−R|"]],"ans":"A","exp":"物光 O 与参考光 R 相干叠加，交叉项 O*R+OR* 编码相位。"},{"id":"c6-07","ch":"c6","lv":2,"q":"物光与参考光夹角为 θ 时，全息条纹间距近似为","opts":[["A","λ/(2sin(θ/2))"],["B","λ/(2cos(θ/2))"],["C","2λ sin(θ/2)"],["D","λ/θ²"]],"ans":"A","exp":"两平面波夹角 θ 的干涉条纹间距 Λ≈λ/(2sin(θ/2))，小角时 ≈λ/θ。"},{"id":"c6-08","ch":"c6","lv":2,"q":"全息底片要求高分辨率，是因为","opts":[["A","干涉条纹很细，分辨率不够会丢失信息"],["B","底片越厚越好"],["C","需要记录颜色"],["D","参考光太强"]],"ans":"A","exp":"离轴角越大条纹越密；底片分辨率不足会使条纹对比度下降、像模糊。"},{"id":"c6-09","ch":"c6","lv":2,"q":"一张全息底片被打碎后，每一小块仍能看到整个物体的像，但","opts":[["A","分辨率/视场下降"],["B","只能看到一小块物体"],["C","完全没有像"],["D","像会变成黑色"]],"ans":"A","exp":"每小块都记录整个物体的波前信息，但空间带宽变小，分辨率/视场下降。"},{"id":"c6-10","ch":"c6","lv":2,"q":"同轴（inline）全息的主要问题是","opts":[["A","原始像与共轭像重叠（孪生像）"],["B","没有干涉条纹"],["C","必须使用非相干光"],["D","不能记录相位"]],"ans":"A","exp":"同轴时三个像在同一方向，原始像与共轭像重叠，观察受干扰。"},{"id":"c6-11","ch":"c6","lv":2,"q":"用参考光 R 再现全息图，项 O|R|² 对应","opts":[["A","原始物光的虚像"],["B","共轭实像"],["C","零级直射光"],["D","噪声"]],"ans":"A","exp":"O|R|² 与 O 同相位，给出原始虚像。"},{"id":"c6-12","ch":"c6","lv":2,"q":"再现项 O*R² 对应","opts":[["A","共轭实像"],["B","原始虚像"],["C","零级光"],["D","参考光"]],"ans":"A","exp":"O* 是物光的共轭，形成共轭实像（位置/大小与参考光几何有关）。"},{"id":"c6-13","ch":"c6","lv":2,"q":"全息再现中的 |R|²R 项是","opts":[["A","沿参考光方向的零级直射光"],["B","物光虚像"],["C","共轭实像"],["D","吸收项"]],"ans":"A","exp":"|R|²R 不携带物信息，是零级直射光，常需用离轴或光阑避开。"},{"id":"c6-14","ch":"c6","lv":3,"q":"物光与参考光夹角 30°，λ=633 nm，条纹间距约为","opts":[["A","0.63 μm"],["B","1.22 μm"],["C","2.45 μm"],["D","4.90 μm"]],"ans":"B","exp":"Λ=λ/(2sin15°)=633/(2×0.2588)≈1.22×10³ nm=1.22 μm。"},{"id":"c6-15","ch":"c6","lv":3,"q":"其他条件不变，物光与参考光夹角改为 60°，条纹间距变为","opts":[["A","1.22 μm"],["B","0.92 μm"],["C","0.633 μm"],["D","0.317 μm"]],"ans":"C","exp":"Λ=λ/(2sin30°)=633 nm=0.633 μm。"},{"id":"c6-16","ch":"c6","lv":3,"q":"全息记录中，若物光与参考光的光程差超过相干长度，会","opts":[["A","条纹可见度下降，甚至记录失败"],["B","条纹变细"],["C","像变亮"],["D","没有影响"]],"ans":"A","exp":"相干长度内才能保持稳定相位差；超出后干涉项平均掉。"},{"id":"c6-17","ch":"c6","lv":3,"q":"为使全息干涉条纹可见度最大，物光与参考光的强度应","opts":[["A","尽量相等"],["B","物光尽量强"],["C","参考光尽量强"],["D","都为零"]],"ans":"A","exp":"两束光强相等时干涉对比度最大；相差太大条纹可见度低。"},{"id":"c6-18","ch":"c6","lv":3,"q":"用不同波长再现全息图（记录与再现波长不同）通常会导致","opts":[["A","像的尺度变化和像差"],["B","完全没有像"],["C","条纹消失"],["D","物光变成非相干"]],"ans":"A","exp":"衍射角随波长变化，像的放大率和像差随之改变；几何配置也会影响。"},{"id":"c6-19","ch":"c6","lv":4,"q":"离轴全息中，为什么参考光角度不能太小？","opts":[["A","角度太小，原始像与零级/共轭像容易在空间上重叠"],["B","角度太小，条纹太细"],["C","角度太小，无法记录相位"],["D","角度太小，底片会曝光过度"]],"ans":"A","exp":"离轴是为了在空间上分开各再现项；角度太小分离不够，像会重叠。"},{"id":"c6-20","ch":"c6","lv":4,"q":"夹角 30°、λ=633 nm 的离轴全息，为记录条纹，底片分辨率至少应达到约","opts":[["A","80 线/mm"],["B","400 线/mm"],["C","820 线/mm"],["D","2000 线/mm"]],"ans":"C","exp":"条纹周期 1.22 μm；空间频率 1/1.22 μm≈0.82 线/μm=820 线/mm，实际需更高。"},{"id":"c7-01","ch":"c7","lv":1,"q":"自然光通过一块理想偏振片后，透射光强为","opts":[["A","I₀"],["B","I₀/2"],["C","I₀/4"],["D","0"]],"ans":"B","exp":"自然光各方向均匀，偏振片只过一个分量，强度减半。"},{"id":"c7-02","ch":"c7","lv":1,"q":"线偏振光通过偏振片，透射光强遵循","opts":[["A","I=I₀cos²θ"],["B","I=I₀sin²θ"],["C","I=I₀/2"],["D","I=I₀"]],"ans":"A","exp":"马吕斯定律 I=I₀cos²θ，θ 为入射线偏振方向与透振方向夹角。"},{"id":"c7-03","ch":"c7","lv":1,"q":"布儒斯特角入射时，反射光是","opts":[["A","s 偏振"],["B","p 偏振"],["C","自然光"],["D","圆偏振"]],"ans":"A","exp":"p 分量反射为零，反射光只有垂直于入射面的 s 分量。"},{"id":"c7-04","ch":"c7","lv":1,"q":"下列晶体中属于负晶体的是","opts":[["A","石英"],["B","方解石"],["C","云母"],["D","玻璃"]],"ans":"B","exp":"方解石 n_e<n_o，为负晶体；石英 n_e>n_o，为正晶体。"},{"id":"c7-05","ch":"c7","lv":1,"q":"四分之一波片产生的相位差是","opts":[["A","π/4"],["B","π/2"],["C","π"],["D","2π"]],"ans":"B","exp":"QWP 使 o/e 光相位差 π/2，故 d=λ/(4|Δn|)。"},{"id":"c7-06","ch":"c7","lv":2,"q":"自然光强 I₀ 通过两片偏振片，透振方向夹角 60°，透射光强为","opts":[["A","I₀/2"],["B","I₀/4"],["C","I₀/8"],["D","3I₀/4"]],"ans":"C","exp":"第一片后 I₀/2，第二片后 (I₀/2)cos²60°=I₀/8。"},{"id":"c7-07","ch":"c7","lv":2,"q":"线偏振光强 I₀ 通过偏振片，入射线偏振与透振方向夹角 30°，透射光强为","opts":[["A","3I₀/4"],["B","I₀/2"],["C","I₀/4"],["D","I₀"]],"ans":"A","exp":"I=I₀cos²30°=3I₀/4。"},{"id":"c7-08","ch":"c7","lv":2,"q":"方解石 |Δn|=0.172，λ=589.3 nm，四分之一波片最小厚度约为","opts":[["A","0.428 μm"],["B","0.857 μm"],["C","1.71 μm"],["D","3.43 μm"]],"ans":"B","exp":"d=λ/(4|Δn|)=589.3/(4×0.172)≈856.5 nm。"},{"id":"c7-09","ch":"c7","lv":2,"q":"线偏振光通过半波片，入射偏振方向与快轴成 30°，出射偏振方向相对入射转过","opts":[["A","30°"],["B","60°"],["C","90°"],["D","不变"]],"ans":"B","exp":"半波片使偏振方向关于快轴镜像，等价于转过 2θ=60°。"},{"id":"c7-10","ch":"c7","lv":2,"q":"线偏振光通过四分之一波片，若入射线偏振与快轴成 45°，出射光为","opts":[["A","线偏振"],["B","圆偏振"],["C","自然光"],["D","椭圆偏振"]],"ans":"B","exp":"等幅快/慢分量相位差 π/2，合成为圆偏振。"},{"id":"c7-11","ch":"c7","lv":2,"q":"自然光通过一块理想四分之一波片后","opts":[["A","变为圆偏振光"],["B","仍为自然光（偏振度不变）"],["C","变为线偏振光"],["D","完全消光"]],"ans":"B","exp":"QWP 只改变两正交分量间的相位，对非相干的自然光不产生新的偏振态。"},{"id":"c7-12","ch":"c7","lv":2,"q":"旋光与法拉第效应的关键区别是","opts":[["A","天然旋光往返抵消，法拉第往返加倍"],["B","两者都往返加倍"],["C","两者都往返抵消"],["D","法拉第只对自然光有效"]],"ans":"A","exp":"天然旋光互易；法拉第旋转由磁场方向决定，非互易，往返加倍。"},{"id":"c7-13","ch":"c7","lv":2,"q":"下列 Jones 矢量中，表示圆偏振光的是","opts":[["A","(1, 0)"],["B","(1, 1)/√2"],["C","(1, i)/√2"],["D","(1, −1)/√2"]],"ans":"C","exp":"两分量等幅、相位差 ±π/2，即 (1, ±i)/√2，为圆偏振。"},{"id":"c7-14","ch":"c7","lv":3,"q":"石英 Δn=0.0091，λ=589.3 nm，四分之一波片最小厚度约为","opts":[["A","8.1 μm"],["B","16.2 μm"],["C","32.4 μm"],["D","64.8 μm"]],"ans":"B","exp":"d=λ/(4Δn)=589.3/(4×0.0091) nm≈1.62×10⁴ nm=16.2 μm。"},{"id":"c7-15","ch":"c7","lv":3,"q":"自然光强 I₀ 通过：P₁（x）、半波片（快轴与 x 成 22.5°）、P₂（y）。透射光强为","opts":[["A","I₀/2"],["B","I₀/4"],["C","I₀/8"],["D","0"]],"ans":"B","exp":"P₁ 后 I₀/2，x 偏振；HWP 转 45°；P₂（y）透过 cos²45°=1/2，得 I₀/4。"},{"id":"c7-16","ch":"c7","lv":3,"q":"自然光强 I₀ 通过：P₁（x）、四分之一波片（快轴 45°）、P₂（y）。P₂ 前光为圆偏振，透射光强为","opts":[["A","I₀/2"],["B","I₀/4"],["C","I₀/8"],["D","0"]],"ans":"B","exp":"P₁ 后 I₀/2；QWP 后仍 I₀/2；圆偏振过 P₂ 透一半，得 I₀/4。"},{"id":"c7-17","ch":"c7","lv":3,"q":"格兰–汤姆逊偏振棱镜（方解石）中，o 光与 e 光的行为是","opts":[["A","o 光全反射，e 光透射"],["B","e 光全反射，o 光透射"],["C","两者都透射"],["D","两者都全反射"]],"ans":"A","exp":"方解石 n_o>n_e，o 光在空气隙界面满足全反射，e 光透射，得到线偏振光。"},{"id":"c7-18","ch":"c7","lv":3,"q":"判断一种材料的旋光是否由天然光学活性引起，下列哪项证据最有力？","opts":[["A","旋转角随波长变化"],["B","往返两次旋转抵消"],["C","旋转角与样品厚度有关"],["D","旋转角与光强有关"]],"ans":"B","exp":"天然旋光互易，往返抵消；法拉第非互易，往返加倍。A、C 两者都可能。"},{"id":"c7-19","ch":"c7","lv":4,"q":"自然光强 I₀ 通过：P₁（x）、半波片（快轴 22.5°）、P₂（y）。若把半波片换成全波片（其他不变），透射光强为","opts":[["A","I₀/2"],["B","I₀/4"],["C","I₀/8"],["D","0"]],"ans":"D","exp":"全波片不改变偏振方向，P₂ 与 P₁ 正交，完全消光；原 HWP 时则为 I₀/4。"},{"id":"c7-20","ch":"c7","lv":4,"q":"石英 Δn=0.0091，λ=589.3 nm，一块厚 32.4 μm 的晶片是","opts":[["A","四分之一波片"],["B","半波片"],["C","全波片"],["D","不满足相位片条件"]],"ans":"B","exp":"δ=2πΔn d/λ≈2π×0.0091×32.4×10⁻⁶/(589.3×10⁻⁹)≈π，故为半波片。"},{"id":"c8-01","ch":"c8","lv":1,"q":"光在吸收介质中传播，强度随距离 z 的变化遵循","opts":[["A","I=I₀e^{−αz}"],["B","I=I₀e^{+αz}"],["C","I=I₀(1−αz)"],["D","I=I₀/z"]],"ans":"A","exp":"Beer–Lambert 定律 I=I₀e^{−αz}，α 为吸收系数。"},{"id":"c8-02","ch":"c8","lv":1,"q":"复折射率 ñ=n+iκ 中，吸收系数 α 与 κ 的关系是","opts":[["A","α=2πκ/λ"],["B","α=4πκ/λ"],["C","α=κ/λ"],["D","α=4πκλ"]],"ans":"B","exp":"强度衰减来自 exp(−4πκz/λ)，故 α=4πκ/λ（λ 为真空波长）。"},{"id":"c8-03","ch":"c8","lv":1,"q":"正常色散是指","opts":[["A","dn/dλ<0"],["B","dn/dλ>0"],["C","n 与 λ 无关"],["D","α 与 λ 无关"]],"ans":"A","exp":"远离吸收带时，n 随波长增大而减小，dn/dλ<0，为正常色散。"},{"id":"c8-04","ch":"c8","lv":1,"q":"瑞利散射的强度与波长的关系是","opts":[["A","I∝1/λ"],["B","I∝1/λ²"],["C","I∝1/λ⁴"],["D","I∝λ⁴"]],"ans":"C","exp":"粒子线度远小于波长时，瑞利散射 I_s∝1/λ⁴。"},{"id":"c8-05","ch":"c8","lv":1,"q":"Raman 散射与瑞利散射的关键区别是","opts":[["A","Raman 是非弹性散射，有频移"],["B","Raman 是弹性散射"],["C","Raman 没有散射光"],["D","Raman 只发生在真空中"]],"ans":"A","exp":"瑞利是弹性散射（频率不变）；Raman 有频移，伴随分子振动/转动能级变化。"},{"id":"c8-06","ch":"c8","lv":2,"q":"某介质 α=0.500 cm⁻¹，厚 10.0 cm，透过率约为","opts":[["A","50%"],["B","6.74%"],["C","0.674%"],["D","0.0674%"]],"ans":"C","exp":"T=e^{−αl}=e^{−5}=6.74×10⁻³=0.674%。"},{"id":"c8-07","ch":"c8","lv":2,"q":"忽略表面反射，厚 2.00 mm 的样品透过率为 50%，吸收系数约为","opts":[["A","3.47 m⁻¹"],["B","34.7 m⁻¹"],["C","346.6 m⁻¹"],["D","3466 m⁻¹"]],"ans":"C","exp":"α=−ln0.5/(2.00×10⁻³)=346.6 m⁻¹。"},{"id":"c8-08","ch":"c8","lv":2,"q":"Cauchy 公式 n=1.45+0.0050/λ²（λ 以 μm 计），λ=0.50 μm 时 n 为","opts":[["A","1.460"],["B","1.470"],["C","1.480"],["D","1.500"]],"ans":"B","exp":"n=1.45+0.0050/0.25=1.470。"},{"id":"c8-09","ch":"c8","lv":2,"q":"对 n=A+B/λ²，dn/dλ 等于","opts":[["A","−2B/λ³"],["B","2B/λ³"],["C","−B/λ²"],["D","B/λ"]],"ans":"A","exp":"d(Bλ⁻²)/dλ=−2Bλ⁻³。"},{"id":"c8-10","ch":"c8","lv":2,"q":"群折射率 n_g 与 n 的关系是","opts":[["A","n_g=n"],["B","n_g=n−λ dn/dλ"],["C","n_g=n+λ dn/dλ"],["D","n_g=1/n"]],"ans":"B","exp":"n_g=n−λdn/dλ，故 v_g=c/n_g。"},{"id":"c8-11","ch":"c8","lv":2,"q":"同种颗粒，用 400 nm 和 800 nm 的光照射，瑞利散射强度之比 I₄₀₀/I₈₀₀ 为","opts":[["A","2"],["B","4"],["C","8"],["D","16"]],"ans":"D","exp":"I∝λ⁻⁴，比值=(800/400)⁴=16。"},{"id":"c8-12","ch":"c8","lv":2,"q":"当颗粒线度与波长可比时，应使用","opts":[["A","瑞利散射"],["B","Mie 散射"],["C","Raman 散射"],["D","几何光学"]],"ans":"B","exp":"Mie 散射适用于粒径与波长可比的情况；云呈白色即与 Mie 散射有关。"},{"id":"c8-13","ch":"c8","lv":2,"q":"消光系数 α_ext 等于","opts":[["A","α_abs+α_scat"],["B","α_abs−α_scat"],["C","α_abs α_scat"],["D","α_abs/α_scat"]],"ans":"A","exp":"总消光=吸收+散射。"},{"id":"c8-14","ch":"c8","lv":3,"q":"n=1.45+0.0050/λ²，λ=0.50 μm。群折射率和群速度约为","opts":[["A","n_g=1.51，v_g≈1.99×10⁸ m/s"],["B","n_g=1.47，v_g≈2.04×10⁸ m/s"],["C","n_g=1.55，v_g≈1.94×10⁸ m/s"],["D","n_g=1.47，v_g≈3.00×10⁸ m/s"]],"ans":"A","exp":"n=1.470，dn/dλ=−0.080 μm⁻¹；n_g=1.470−0.50×(−0.080)=1.510；v_g=c/1.510≈1.99×10⁸ m/s。"},{"id":"c8-15","ch":"c8","lv":3,"q":"在吸收带附近，折射率随波长增大而增大，这种色散称为","opts":[["A","正常色散"],["B","反常色散"],["C","无色散"],["D","瑞利色散"]],"ans":"B","exp":"dn/dλ>0 为反常色散，通常发生在吸收带附近。"},{"id":"c8-16","ch":"c8","lv":3,"q":"白天天空呈蓝色、日落时太阳偏红，主要原因是","opts":[["A","蓝光瑞利散射强，日落时光程长蓝光被散射掉"],["B","红光瑞利散射强"],["C","大气吸收蓝光"],["D","太阳温度变化"]],"ans":"A","exp":"I_s∝1/λ⁴，蓝光散射强；日落光程长，蓝光被散射掉，剩余红橙光。"},{"id":"c8-17","ch":"c8","lv":3,"q":"Raman 散射的频移量主要取决于","opts":[["A","入射光波长"],["B","分子振动/转动能级"],["C","样品颜色"],["D","散射角"]],"ans":"B","exp":"Raman 频移由分子能级差决定，与入射波长基本无关。"},{"id":"c8-18","ch":"c8","lv":3,"q":"关于复折射率 ñ=n+iκ，下列说法正确的是","opts":[["A","κ 描述吸收，α=4πκ/λ"],["B","n 描述吸收，κ 描述折射"],["C","κ 的单位是 m⁻¹"],["D","α 与 κ 无关"]],"ans":"A","exp":"n 描述相位速度，κ 描述衰减；α=4πκ/λ 有长度倒数单位。"},{"id":"c8-19","ch":"c8","lv":4,"q":"光脉冲在 n_g=1.50 的介质中传播 10.0 km，相对真空的群延迟约为","opts":[["A","1.67 μs"],["B","16.7 μs"],["C","33.3 μs"],["D","50.0 μs"]],"ans":"B","exp":"Δt=L(n_g−1)/c=10⁴×0.50/(3.00×10⁸)≈1.67×10⁻⁵ s=16.7 μs。"},{"id":"c8-20","ch":"c8","lv":4,"q":"某介质在 λ=500 nm 时 n=1.50、κ=1.00×10⁻⁴，其吸收系数约为","opts":[["A","251 m⁻¹"],["B","2513 m⁻¹"],["C","25130 m⁻¹"],["D","0.251 m⁻¹"]],"ans":"B","exp":"α=4πκ/λ=4π×1.00×10⁻⁴/(500×10⁻⁹)≈2.51×10³ m⁻¹。"},{"id":"c9-01","ch":"c9","lv":1,"q":"光子的能量与频率的关系是","opts":[["A","E=hν"],["B","E=hcν"],["C","E=h/ν"],["D","E=ν/h"]],"ans":"A","exp":"E=hν=hc/λ；h 为普朗克常数。"},{"id":"c9-02","ch":"c9","lv":1,"q":"光电效应方程是","opts":[["A","hν=W+eV_s"],["B","hν=W−eV_s"],["C","hν=eV_s"],["D","W=hν+eV_s"]],"ans":"A","exp":"hν=W+E_k,max，E_k,max=eV_s。"},{"id":"c9-03","ch":"c9","lv":1,"q":"康普顿散射的波长改变量 Δλ 与散射角 θ 的关系是","opts":[["A","Δλ=λ_C(1−cosθ)"],["B","Δλ=λ_C cosθ"],["C","Δλ=λ_C sinθ"],["D","Δλ=λ_C(1+cosθ)"]],"ans":"A","exp":"Δλ=λ_C(1−cosθ)，λ_C=2.426×10⁻¹² m。"},{"id":"c9-04","ch":"c9","lv":1,"q":"黑体辐射的峰值波长与温度的关系是","opts":[["A","λ_mT=b"],["B","λ_m/T=b"],["C","λ_mT²=b"],["D","λ_m=b/T²"]],"ans":"A","exp":"Wien 位移定律 λ_mT=b=2.898×10⁻³ m·K。"},{"id":"c9-05","ch":"c9","lv":1,"q":"激光介质实现粒子数反转的条件是","opts":[["A","N₂/g₂>N₁/g₁"],["B","N₂<N₁"],["C","N₂=N₁"],["D","N₂/g₂=N₁/g₁"]],"ans":"A","exp":"有简并度时 N₂/g₂>N₁/g₁；非简并时 N₂>N₁。"},{"id":"c9-06","ch":"c9","lv":2,"q":"波长 500 nm 的光子能量约为","opts":[["A","1.24 eV"],["B","2.48 eV"],["C","3.10 eV"],["D","4.96 eV"]],"ans":"B","exp":"E(eV)≈1240/λ(nm)=1240/500=2.48 eV。"},{"id":"c9-07","ch":"c9","lv":2,"q":"波长 500 nm 的光子动量约为","opts":[["A","1.33×10⁻²⁷ kg·m/s"],["B","1.33×10⁻²⁴ kg·m/s"],["C","6.63×10⁻³⁴ kg·m/s"],["D","2.48×10⁻¹⁹ kg·m/s"]],"ans":"A","exp":"p=h/λ=6.626×10⁻³⁴/(5.00×10⁻⁷)≈1.33×10⁻²⁷ kg·m/s。"},{"id":"c9-08","ch":"c9","lv":2,"q":"金属逸出功 2.00 eV，用 λ=400 nm 光照射，最大初动能约为","opts":[["A","1.10 eV"],["B","2.00 eV"],["C","3.10 eV"],["D","0.90 eV"]],"ans":"A","exp":"E=1240/400=3.10 eV；K_max=3.10−2.00=1.10 eV。"},{"id":"c9-09","ch":"c9","lv":2,"q":"逸出功 2.20 eV 的金属，红限波长约为","opts":[["A","364 nm"],["B","464 nm"],["C","564 nm"],["D","664 nm"]],"ans":"C","exp":"λ₀=1240/2.20≈564 nm。"},{"id":"c9-10","ch":"c9","lv":2,"q":"λ=0.100 nm 的 X 射线发生 90° 康普顿散射，波长改变量约为","opts":[["A","0.000243 nm"],["B","0.00243 nm"],["C","0.0243 nm"],["D","0.243 nm"]],"ans":"B","exp":"Δλ=λ_C(1−cos90°)=2.426×10⁻¹² m=0.00243 nm。"},{"id":"c9-11","ch":"c9","lv":2,"q":"T=6000 K 的黑体，峰值波长约为","opts":[["A","283 nm"],["B","483 nm"],["C","683 nm"],["D","883 nm"]],"ans":"B","exp":"λ_m=b/T=2.898×10⁻³/6000≈4.83×10⁻⁷ m=483 nm。"},{"id":"c9-12","ch":"c9","lv":2,"q":"激光腔长 L=30.0 cm，n=1，相邻纵模频率间隔约为","opts":[["A","250 MHz"],["B","500 MHz"],["C","1.00 GHz"],["D","2.00 GHz"]],"ans":"B","exp":"Δν=c/(2nL)=3.00×10⁸/(2×1×0.300)=5.00×10⁸ Hz。"},{"id":"c9-13","ch":"c9","lv":2,"q":"与四能级激光器相比，三能级激光器阈值较高的原因是","opts":[["A","下能级是基态，需要把超过一半粒子抽运到上能级"],["B","上能级寿命太短"],["C","没有谐振腔"],["D","没有受激辐射"]],"ans":"A","exp":"三能级下能级为基态，实现反转 N₂>N₁ 至少需 N₂>N/2，阈值高；四能级下能级可快速抽空。"},{"id":"c9-14","ch":"c9","lv":3,"q":"激光器阈值条件（往返增益=损耗）为","opts":[["A","R₁R₂e^{2(γ−α)L}≥1"],["B","R₁R₂e^{(γ−α)L}≥1"],["C","R₁R₂e^{2(γ+α)L}≥1"],["D","R₁R₂e^{−2γL}≥1"]],"ans":"A","exp":"往返 2L，增益 γ、损耗 α，反射率乘积 R₁R₂，故 R₁R₂exp[2(γ−α)L]≥1。"},{"id":"c9-15","ch":"c9","lv":3,"q":"腔长 L=0.500 m，α=0.010 m⁻¹，R₁=1.00，R₂=0.950，阈值增益 γ_th 约为","opts":[["A","0.010 m⁻¹"],["B","0.0613 m⁻¹"],["C","0.113 m⁻¹"],["D","0.510 m⁻¹"]],"ans":"B","exp":"γ_th=α+(1/(2L))ln(1/(R₁R₂))=0.010+1.00×0.0513≈0.0613 m⁻¹。"},{"id":"c9-16","ch":"c9","lv":3,"q":"逸出功 2.20 eV，λ=300 nm，截止电压约为","opts":[["A","1.93 V"],["B","2.20 V"],["C","4.13 V"],["D","0.93 V"]],"ans":"A","exp":"E=1240/300≈4.13 eV；K_max=4.13−2.20=1.93 eV；V_s=1.93 V。"},{"id":"c9-17","ch":"c9","lv":3,"q":"康普顿散射中，若散射角 θ=180°（背散射），波长改变量约为","opts":[["A","0.00243 nm"],["B","0.00485 nm"],["C","0.00728 nm"],["D","0"]],"ans":"B","exp":"Δλ=λ_C(1−cos180°)=2λ_C=4.85×10⁻¹² m=0.00485 nm。"},{"id":"c9-18","ch":"c9","lv":3,"q":"黑体温度由 T 升到 2T，总辐射功率（单位面积）变为原来的","opts":[["A","2 倍"],["B","4 倍"],["C","8 倍"],["D","16 倍"]],"ans":"D","exp":"M=σT⁴，温度加倍，功率乘 2⁴=16。"},{"id":"c9-19","ch":"c9","lv":4,"q":"激光腔 L=0.200 m，α=0.010 m⁻¹，R₁=0.990，R₂=0.950，阈值增益 γ_th 约为","opts":[["A","0.0613 m⁻¹"],["B","0.113 m⁻¹"],["C","0.163 m⁻¹"],["D","0.306 m⁻¹"]],"ans":"C","exp":"γ_th=0.010+(1/(0.400))ln(1/(0.990×0.950))≈0.010+2.5×0.06136≈0.163 m⁻¹。"},{"id":"c9-20","ch":"c9","lv":4,"q":"功率 1.00 mW、波长 500 nm 的激光，每秒发射的光子数约为","opts":[["A","2.52×10¹⁵"],["B","2.52×10¹⁶"],["C","2.52×10¹⁷"],["D","2.52×10¹⁸"]],"ans":"A","exp":"E_ph=hc/λ≈3.97×10⁻¹⁹ J；N=P/E_ph=1.00×10⁻³/(3.97×10⁻¹⁹)≈2.52×10¹⁵ s⁻¹。"},{"id":"mix-01","ch":"mix","lv":4,"q":"空气—MgF₂（n=1.38）—玻璃（n=1.52），λ=550 nm 垂直入射。下列说法正确的是","opts":[["A","最小膜厚约 99.6 nm；要完全消反射需 n≈1.23"],["B","最小膜厚约 199 nm；要完全消反射需 n=1.38"],["C","最小膜厚约 99.6 nm；任何 n 都能完全消反射"],["D","最小膜厚约 275 nm；与 n 无关"]],"ans":"A","exp":"相位条件 d=λ/(4n)≈99.6 nm；振幅完全抵消还要求 n=√n_glass≈1.23。"},{"id":"mix-02","ch":"mix","lv":4,"q":"光栅 d=2.40 μm，缝宽 a=0.800 μm，λ=600 nm，N=6000。下列正确的是","opts":[["A","m=±3 缺级；第 2 级 R=12000，Δλ=0.050 nm"],["B","m=±4 缺级；第 2 级 R=12000，Δλ=0.050 nm"],["C","无缺级；第 2 级 R=6000，Δλ=0.100 nm"],["D","m=±2 缺级；第 2 级 R=6000，Δλ=0.100 nm"]],"ans":"A","exp":"m_max=4；d/a=3，m=±3 缺级；R=mN=12000；Δλ=600/12000=0.050 nm。"},{"id":"mix-03","ch":"mix","lv":4,"q":"F–P 干涉仪 R=0.90，d=1.00 mm，n=1，λ=600 nm。最小可分辨波长差约为","opts":[["A","0.0015 nm"],["B","0.0060 nm"],["C","0.018 nm"],["D","0.18 nm"]],"ans":"B","exp":"F*=π√0.9/0.1≈29.8；FSR=λ²/(2d)=0.18 nm；Δλ≈FSR/F*=0.0060 nm。"},{"id":"mix-04","ch":"mix","lv":4,"q":"薄透镜空气中 f=20 cm、n=1.50，浸入水 n=1.33，焦距变为","opts":[["A","20 cm"],["B","26.7 cm"],["C","78 cm"],["D","100 cm"]],"ans":"C","exp":"Φ_w/Φ_air=(n_l/n_w−1)/(n_l−1)≈0.128/0.5≈0.256，f_w≈78 cm。"},{"id":"mix-05","ch":"mix","lv":4,"q":"等边棱镜 A=60°，n=1.60，最小偏向角约为","opts":[["A","30.0°"],["B","36.9°"],["C","46.3°"],["D","53.1°"]],"ans":"C","exp":"sin[(60°+δ_min)/2]=1.60×0.5=0.80，得 δ_min≈46.3°。"},{"id":"mix-06","ch":"mix","lv":5,"q":"自然光强 I₀ 通过：P₁（x）、半波片（快轴 22.5°）、P₂（y）。若去掉半波片，最终光强为","opts":[["A","I₀/4；去掉后 0"],["B","I₀/2；去掉后 0"],["C","I₀/4；去掉后 I₀/2"],["D","0；去掉后 0"]],"ans":"A","exp":"HWP 把 x 偏振转 45°，P₂ 透 cos²45°=1/2，得 I₀/4；去掉 HWP 后 P₁ 与 P₂ 正交，输出 0。"},{"id":"mix-07","ch":"mix","lv":4,"q":"4f 系统 D=1.00 cm，f=20.0 cm，λ=632.8 nm，相干截止频率和最小周期约为","opts":[["A","79 mm⁻¹，12.7 μm"],["B","158 mm⁻¹，6.3 μm"],["C","79 mm⁻¹，6.3 μm"],["D","158 mm⁻¹，12.7 μm"]],"ans":"A","exp":"f_c=D/(λf)=0.01/(632.8×10⁻⁹×0.200)≈7.90×10⁴ m⁻¹=79 mm⁻¹；周期 1/f_c≈12.7 μm。"},{"id":"mix-08","ch":"mix","lv":5,"q":"物光与参考光夹角 45°，λ=633 nm，全息条纹周期和所需空间频率约为","opts":[["A","827 nm，1209 线/mm"],["B","633 nm，1580 线/mm"],["C","1.22 μm，820 线/mm"],["D","413 nm，2420 线/mm"]],"ans":"A","exp":"Λ=λ/(2sin22.5°)=633/(0.7654)≈827 nm；1/0.827 μm≈1.209 线/μm=1209 线/mm。"},{"id":"mix-09","ch":"mix","lv":4,"q":"n=1.45+0.0050/λ²，λ=0.50 μm。群折射率和群速度约为","opts":[["A","1.51，1.99×10⁸ m/s"],["B","1.47，2.04×10⁸ m/s"],["C","1.55，1.94×10⁸ m/s"],["D","1.47，3.00×10⁸ m/s"]],"ans":"A","exp":"n=1.470，dn/dλ=−0.080 μm⁻¹；n_g=1.470+0.040=1.510；v_g≈1.99×10⁸ m/s。"},{"id":"mix-10","ch":"mix","lv":5,"q":"激光腔 L=0.500 m，α=0.010 m⁻¹，R₁=0.99，R₂=0.95，阈值增益约为","opts":[["A","0.0100 m⁻¹"],["B","0.0614 m⁻¹"],["C","0.0714 m⁻¹"],["D","0.163 m⁻¹"]],"ans":"C","exp":"γ_th=α+(1/(2L))ln(1/(R₁R₂))=0.010+1.0×ln(1/0.9405)≈0.0714 m⁻¹。"},{"id":"mix-11","ch":"mix","lv":4,"q":"牛顿环 R=2.00 m，λ=589 nm，改为 n=1.33 的液体膜，第 5 个暗环半径约为","opts":[["A","1.84 mm"],["B","2.10 mm"],["C","2.43 mm"],["D","2.80 mm"]],"ans":"B","exp":"r_k²=kλR/n；r₅=√(5×589×10⁻⁹×2.00/1.33)≈2.10×10⁻³ m。"},{"id":"mix-12","ch":"mix","lv":4,"q":"迈克尔孙干涉仪一臂插入厚 0.0500 mm、n=1.50 的玻璃片，λ=500 nm，移过条纹数约为","opts":[["A","50 条"],["B","100 条"],["C","150 条"],["D","200 条"]],"ans":"B","exp":"往返光程增加 2(n−1)t；N=2×0.5×5.00×10⁻⁵/(500×10⁻⁹)=100。"},{"id":"mix-13","ch":"mix","lv":5,"q":"L₁(f₁=10 cm) 与 L₂(f₂=−20 cm) 相距 15 cm，物在 L₁ 前 20 cm。最终像为","opts":[["A","L₂ 右 6.67 cm，实像，倒立，放大 1.33 倍"],["B","L₂ 右 6.67 cm，实像，倒立，放大 2 倍"],["C","L₂ 左 6.67 cm，虚像，正立，放大 1.33 倍"],["D","L₂ 右 20 cm，实像，倒立，放大 1 倍"]],"ans":"A","exp":"L₁：s₁′=20 cm；L₂ 处 s₂=−5 cm；1/s₂′=−1/20−1/(−5)=0.15，s₂′=6.67 cm；V=(−1)×(1.33)≈−1.33。"},{"id":"mix-14","ch":"mix","lv":5,"q":"光栅第 2 级要分辨 500.0 nm 与 500.2 nm 两条线，至少需要多少总缝数 N？","opts":[["A","625"],["B","1000"],["C","1250"],["D","2500"]],"ans":"C","exp":"R=λ/Δλ=500/0.2=2500=mN；m=2 ⇒ N=1250。"},{"id":"mix-15","ch":"mix","lv":4,"q":"光从玻璃 n₁=1.50 射向水 n₂=1.33。布儒斯特角和临界角分别约为","opts":[["A","41.6°，62.5°"],["B","48.4°，41.8°"],["C","56.3°，41.8°"],["D","41.6°，41.8°"]],"ans":"A","exp":"tanθ_B=n₂/n₁=1.33/1.50⇒41.6°；sinθ_c=1.33/1.50⇒62.5°。"},{"id":"mix-16","ch":"mix","lv":5,"q":"功率 2.00 mW、波长 600 nm 的激光，每秒光子数约为","opts":[["A","3.02×10¹⁵"],["B","6.04×10¹⁵"],["C","1.21×10¹⁶"],["D","6.04×10¹⁶"]],"ans":"B","exp":"E=hc/λ≈3.31×10⁻¹⁹ J；N=2.00×10⁻³/3.31×10⁻¹⁹≈6.04×10¹⁵ s⁻¹。"},{"id":"mix-17","ch":"mix","lv":5,"q":"同一金属 W=2.00 eV，分别用 400 nm 和 300 nm 光照射，截止电压增加约为","opts":[["A","0.52 V"],["B","1.03 V"],["C","1.55 V"],["D","3.10 V"]],"ans":"B","exp":"K₁=1240/400−2.00=1.10 eV；K₂=1240/300−2.00≈2.13 eV；ΔV=1.03 V。"},{"id":"mix-18","ch":"mix","lv":4,"q":"黑体温度由 T 升到 2T，峰值波长和总辐射功率分别","opts":[["A","变为 2 倍，16 倍"],["B","变为 1/2，16 倍"],["C","变为 1/2，8 倍"],["D","变为 1/4，4 倍"]],"ans":"B","exp":"λ_m∝1/T 减半；M∝T⁴ 变 16 倍。"},{"id":"mix-19","ch":"mix","lv":5,"q":"自然光强 I₀ 经 P₁（x），通过旋光样品旋转 30°，再经 P₂（y）。透射光强为","opts":[["A","I₀/8"],["B","I₀/4"],["C","I₀/2"],["D","3I₀/8"]],"ans":"A","exp":"P₁ 后 I₀/2；偏振转 30°；与 P₂ 夹角 60°，透射 cos²60°=1/4，得 I₀/8。"},{"id":"mix-20","ch":"mix","lv":5,"q":"激光腔 L=0.200 m，n=1.50，α=0.010 m⁻¹，R₁=0.99，R₂=0.95。阈值增益和纵模间隔约为","opts":[["A","0.163 m⁻¹，500 MHz"],["B","0.081 m⁻¹，500 MHz"],["C","0.163 m⁻¹，1.00 GHz"],["D","0.071 m⁻¹，1.00 GHz"]],"ans":"A","exp":"γ_th=0.010+(1/0.400)ln(1/(0.9405))≈0.163 m⁻¹；Δν=c/(2nL)=3.00×10⁸/(2×1.5×0.200)=5.00×10⁸ Hz。"}]};
+
+</script>
+<script>
+/* 光学 · 选择题 200 — 单文件/手机优先，无外部依赖 */
+const DATA = window.QUIZ_DATA;
+const Q = DATA.items;
+const CHAPTERS = DATA.chapters;
+const CMAP = Object.fromEntries(CHAPTERS.map(c => [c.key, c]));
+const LV = {1:'概念',2:'基础',3:'综合',4:'难',5:'压轴'};
+const KEY = 'optics_mcq_v1';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function fmt(ms){ const s=Math.max(0,Math.floor(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+
+/* ---------- 本机进度 ---------- */
+let P = (()=>{ try{ const raw=JSON.parse(localStorage.getItem(KEY)||'null'); if(raw && raw.v===1 && raw.items) return raw; }catch(e){} return {v:1, items:{}, sessions:[]}; })();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+const seen = (it) => !!P.items[it.id];
+const wrong = (it) => ((P.items[it.id]||{}).w||0) > 0;
+const mastered = (it) => ((P.items[it.id]||{}).streak||0) >= 2;
+function rec(it, ok){
+  const r = P.items[it.id] || (P.items[it.id] = {r:0,w:0,streak:0,last:null,lastAt:0,firstAt:Date.now()});
+  if(ok){ r.r=(r.r||0)+1; r.streak=(r.streak||0)+1; } else { r.w=(r.w||0)+1; r.streak=0; }
+  r.last = ok ? 'right' : 'wrong'; r.lastAt = Date.now(); save();
+}
+
+/* ---------- 状态 ---------- */
+const state = {
+  selCh: new Set(CHAPTERS.map(c=>c.key)),
+  selLv: new Set([1,2,3,4,5]),
+  status: 'all', count: 10, shuffle: true,
+  queue: [], idx: 0, answered: false, correct: 0, answeredCount: 0, wrongIds: [],
+  startedAt: 0, timer: null
+};
+
+function buildPool(onlyIds=null, ignoreCount=false){
+  let pool = Q.filter(it => state.selCh.has(it.ch) && state.selLv.has(it.lv));
+  if(onlyIds){ pool = Q.filter(it => onlyIds.includes(it.id)); }
+  else if(state.status === 'new'){ pool = pool.filter(it => !seen(it)); }
+  else if(state.status === 'wrong'){ pool = pool.filter(wrong); }
+  else if(state.status === 'unmastered'){ pool = pool.filter(it => seen(it) && !mastered(it)); }
+  if(state.shuffle) pool = shuffle(pool.slice());
+  if(!onlyIds && !ignoreCount && state.count > 0) pool = pool.slice(0, state.count);
+  return pool;
+}
+
+function showOnly(id){
+  for(const s of ['setup','quiz','result']) $('#'+s).hidden = (s !== id);
+  $('#homeBtn').hidden = (id === 'setup');
+  $('#homeBtn').textContent = (id === 'quiz') ? '退出' : '首页';
+  $('#actionbar').hidden = (id !== 'quiz');
+  if(id !== 'quiz') stopTimer();
+}
+function start(pool){
+  if(!pool.length){ toast('没有符合条件的题，放宽筛选'); return; }
+  state.queue = pool; state.idx = 0; state.answered = false; state.correct = 0; state.answeredCount = 0; state.wrongIds = []; state.startedAt = Date.now();
+  showOnly('quiz'); startTimer(); renderQuestion(); window.scrollTo({top:0,behavior:'auto'});
+}
+function startTimer(){ stopTimer(); $('#timer').textContent='00:00'; state.timer = setInterval(()=>{ $('#timer').textContent = fmt(Date.now()-state.startedAt); }, 500); }
+function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer=null; } }
+
+function renderQuestion(){
+  const it = state.queue[state.idx]; if(!it) return;
+  $('#qno').textContent = `第 ${state.idx+1} / ${state.queue.length} 题`;
+  $('#barFill').style.width = (state.idx / state.queue.length * 100) + '%';
+  $('#qmeta').innerHTML = `<span class="tag">${esc(CMAP[it.ch].short)}</span><span class="tag lv${it.lv}">L${it.lv} ${LV[it.lv]}</span><span class="tag">单选</span>`;
+  $('#qtext').innerHTML = rich(it.q);
+  $('#opts').innerHTML = it.opts.map(([k,t]) => `<button class="opt" data-k="${k}"><span class="k">${k}</span><span class="t">${rich(t)}</span></button>`).join('');
+  const fb = $('#fb'); fb.className='fb'; fb.innerHTML='';
+  $('#skipBtn').hidden = false; $('#nextBtn').hidden = true;
+}
+
+function answer(k, skipped=false){
+  if(state.answered) return;
+  const it = state.queue[state.idx];
+  const ok = !skipped && k === it.ans;
+  state.answered = true; state.answeredCount++;
+  if(ok) state.correct++; else state.wrongIds.push(it.id);
+  rec(it, ok);
+  [...$('#opts').children].forEach(btn => {
+    btn.disabled = true;
+    if(btn.dataset.k === it.ans) btn.classList.add('right');
+    if(!skipped && btn.dataset.k === k && !ok) btn.classList.add('wrong');
+  });
+  const fb = $('#fb');
+  fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = `<div class="tagline">${skipped ? '没答，先看解析' : (ok ? '回答正确' : '回答错误')}</div>` +
+    `<div class="ansline">正确答案：<b>${it.ans}</b>${skipped ? '' : ` · 你的选择：${k}`}</div>` +
+    `<div class="exp">${rich(it.exp)}</div>`;
+  $('#skipBtn').hidden = true; $('#nextBtn').hidden = false;
+  $('#nextBtn').textContent = (state.idx + 1 >= state.queue.length) ? '看结果' : '下一题';
+  $('#barFill').style.width = ((state.idx + 1) / state.queue.length * 100) + '%';
+  if(navigator.vibrate) navigator.vibrate(ok ? 10 : [15,30,15]);
+}
+
+function next(){
+  if(!state.answered) return;
+  if(state.idx + 1 >= state.queue.length){ finish(); return; }
+  state.idx++; state.answered = false; renderQuestion(); window.scrollTo({top:0,behavior:'auto'});
+}
+
+function finish(){
+  stopTimer();
+  const acc = state.answeredCount ? Math.round(state.correct / state.answeredCount * 100) : 0;
+  const elapsed = Date.now() - state.startedAt;
+  showOnly('result');
+  const score = $('#scoreBig'); score.textContent = acc + '%'; score.className = 'score ' + (acc >= 80 ? 'ok' : acc >= 60 ? 'mid' : 'bad');
+  $('#scoreSub').textContent = `答对 ${state.correct} / 已答 ${state.answeredCount} · 本轮 ${state.queue.length} 题 · 用时 ${fmt(elapsed)}`;
+  P.sessions.push({at:Date.now(), total:state.queue.length, answered:state.answeredCount, correct:state.correct, wrongIds:state.wrongIds.slice()});
+  if(P.sessions.length > 40) P.sessions.shift(); save();
+  const wl = $('#wrongList');
+  if(state.wrongIds.length){
+    wl.innerHTML = state.wrongIds.map(id => { const it = Q.find(x=>x.id===id); return `<li><div>${rich(it.q)}</div><div class="wa">答案：${it.ans} · 解析：${rich(it.exp)}</div></li>`; }).join('');
+    $('#wrongCard').hidden = false; $('#retryWrongBtn').disabled = false;
+  } else { wl.innerHTML=''; $('#wrongCard').hidden = true; $('#retryWrongBtn').disabled = true; }
+}
+
+/* ---------- 设置页 ---------- */
+function initChips(){
+  const chBox = $('#chapterChips');
+  chBox.innerHTML = CHAPTERS.map((c,i)=>`<button class="chip" data-ch="${c.key}" aria-pressed="true">${c.key==='mix'?'综合压轴':`Ch${i+1} ${esc(c.short)}`}</button>`).join('');
+  const lvBox = $('#levelChips');
+  lvBox.innerHTML = [1,2,3,4,5].map(l=>`<button class="chip lv" data-lv="${l}" aria-pressed="true">L${l} ${LV[l]}</button>`).join('');
+  chBox.addEventListener('click', e => { const b=e.target.closest('[data-ch]'); if(!b) return; const k=b.dataset.ch; if(state.selCh.has(k)) state.selCh.delete(k); else state.selCh.add(k); b.setAttribute('aria-pressed', state.selCh.has(k)); });
+  lvBox.addEventListener('click', e => { const b=e.target.closest('[data-lv]'); if(!b) return; const l=+b.dataset.lv; if(state.selLv.has(l)) state.selLv.delete(l); else state.selLv.add(l); b.setAttribute('aria-pressed', state.selLv.has(l)); });
+  $('#statusChips').addEventListener('click', e => { const b=e.target.closest('[data-status]'); if(!b) return; state.status=b.dataset.status; one('#statusChips', b); });
+  $('#countChips').addEventListener('click', e => { const b=e.target.closest('[data-count]'); if(!b) return; state.count=+b.dataset.count; one('#countChips', b); });
+}
+function one(box, btn){ document.querySelectorAll(box+' .chip').forEach(b=>b.setAttribute('aria-pressed','false')); btn.setAttribute('aria-pressed','true'); }
+function syncChips(){
+  document.querySelectorAll('#chapterChips [data-ch]').forEach(b=>b.setAttribute('aria-pressed', state.selCh.has(b.dataset.ch)));
+  document.querySelectorAll('#levelChips [data-lv]').forEach(b=>b.setAttribute('aria-pressed', state.selLv.has(+b.dataset.lv)));
+  document.querySelectorAll('#statusChips [data-status]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.status===state.status));
+  document.querySelectorAll('#countChips [data-count]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.count===state.count));
+}
+function renderStats(){
+  const items = Object.keys(P.items);
+  const rAll = items.reduce((s,id)=>s+(P.items[id].r||0),0);
+  const wAll = items.reduce((s,id)=>s+(P.items[id].w||0),0);
+  const acc = (rAll+wAll) ? Math.round(rAll/(rAll+wAll)*100) : 0;
+  const mast = Q.filter(mastered).length;
+  const wrongN = Q.filter(wrong).length;
+  $('#stats').innerHTML = `做过 <b>${items.length}</b> / ${Q.length} 题 · 正确率 <b>${acc}%</b> · 已掌握 <b>${mast}</b>`;
+  $('#chapProg').innerHTML = CHAPTERS.map(c => {
+    const list = Q.filter(x=>x.ch===c.key); const done=list.filter(seen).length; const m=list.filter(mastered).length;
+    return `<div class="prog"><span class="pn">${esc(c.key==='mix'?'综合':c.short)}</span><span class="pb"><i style="width:${list.length?Math.round(done/list.length*100):0}%"></i></span><span class="pv">${done}/${list.length}${m?` · 掌握 ${m}`:''}</span></div>`;
+  }).join('');
+  const qw = $('#quickWrong'); qw.textContent = wrongN ? `错题重刷 (${wrongN})` : '错题重刷'; qw.disabled = !wrongN;
+}
+function showSetup(){ showOnly('setup'); $('#homeBtn').hidden=true; $('#actionbar').hidden=true; renderStats(); }
+
+/* ---------- 记录/导出 ---------- */
+function openRecords(){
+  const items = Q.filter(seen).sort((a,b)=>(P.items[b.id].lastAt||0)-(P.items[a.id].lastAt||0));
+  const body = $('#modalBody');
+  if(!items.length){ body.innerHTML = '<div class="statsline">还没有记录。先刷一组题，错题会自动进这里。</div>'; }
+  else {
+    body.innerHTML = `<div class="statsline">共 ${items.length} 题有记录；点任意一题可单独重做。</div>` + items.map(it => {
+      const r = P.items[it.id]; const cls = mastered(it) ? 'ok' : (r.last==='right' ? '' : 'bad');
+      const tag = mastered(it) ? '已掌握' : (r.last==='right' ? '最近答对' : '最近答错');
+      return `<button class="rec" data-id="${it.id}"><span class="rt">${esc(CMAP[it.ch].short)}·L${it.lv}</span><span class="rq">${esc(it.q.replace(/\s+/g,' '))}</span><span class="rb ${cls}">${tag}</span></button>`;
+    }).join('');
+  }
+  $('#modalTitle').textContent = '我的记录';
+  $('#modal').hidden = false;
+}
+function exportWrong(){
+  const list = Q.filter(wrong);
+  if(!list.length){ toast('还没有错题'); return; }
+  let out = ['# 光学选择题错题本','',`导出于 ${new Date().toLocaleString()}`,''];
+  list.forEach((it,i)=>{
+    out.push(`## ${i+1}. [${CMAP[it.ch].name} · L${it.lv}]`);
+    out.push(it.q); out.push('');
+    it.opts.forEach(([k,t])=>out.push(`${k}. ${t}`)); out.push('');
+    out.push(`**答案：${it.ans}**`); out.push(`解析：${it.exp}`); out.push('');
+  });
+  const blob = new Blob([out.join('\n')], {type:'text/markdown;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '光学选择题-错题本.md'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  toast('已导出错题本');
+}
+
+/* ---------- 绑定 ---------- */
+function bind(){
+  $('#opts').addEventListener('click', e => { const b=e.target.closest('.opt'); if(b && !state.answered) answer(b.dataset.k); });
+  $('#skipBtn').onclick = () => answer(null, true);
+  $('#nextBtn').onclick = next;
+  $('#startBtn').onclick = () => start(buildPool());
+  $('#quick10').onclick = () => { state.count=10; syncChips(); start(buildPool()); };
+  $('#quick1').onclick = () => { const p=buildPool(null,true); if(!p.length) return toast('没有符合条件的题'); start([p[Math.floor(Math.random()*p.length)]]); };
+  $('#quickWrong').onclick = () => { if(!Q.some(wrong)) return toast('还没有错题'); state.selCh=new Set(CHAPTERS.map(c=>c.key)); state.selLv=new Set([1,2,3,4,5]); state.status='wrong'; state.count=0; syncChips(); start(buildPool()); };
+  $('#quickMix').onclick = () => { state.selCh=new Set(['mix']); state.selLv=new Set([1,2,3,4,5]); state.status='all'; state.count=0; syncChips(); start(buildPool()); };
+  $('#homeBtn').onclick = () => { if(!$('#quiz').hidden){ if(confirm('退出本轮？已答记录会保留。')) showSetup(); } else { showSetup(); } };
+  $('#backBtn').onclick = showSetup;
+  $('#againBtn').onclick = () => start(buildPool());
+  $('#retryWrongBtn').onclick = () => { if(!state.wrongIds.length) return; start(Q.filter(it=>state.wrongIds.includes(it.id))); };
+  $('#recordsBtn').onclick = openRecords;
+  $('#exportWrongBtn').onclick = exportWrong;
+  $('#clearBtn').onclick = () => { if(confirm('清空本机所有刷题记录？')){ P={v:1,items:{},sessions:[]}; save(); renderStats(); toast('已清空'); } };
+  $('#modalClose').onclick = () => $('#modal').hidden = true;
+  $('#modal').addEventListener('click', e => { if(e.target === $('#modal')) $('#modal').hidden = true; });
+  $('#modalBody').addEventListener('click', e => { const b=e.target.closest('.rec'); if(!b) return; const it=Q.find(x=>x.id===b.dataset.id); $('#modal').hidden=true; if(it) start([it]); });
+  document.addEventListener('keydown', e => {
+    if($('#quiz').hidden) return;
+    if(!state.answered && /^[1-4]$/.test(e.key)) answer(['A','B','C','D'][+e.key-1]);
+    if(!state.answered && /^[a-dA-D]$/.test(e.key)) answer(e.key.toUpperCase());
+    if(state.answered && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); next(); }
+    if(e.key==='Escape' && $('#modal').hidden) $('#homeBtn').click();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => { initChips(); bind(); showSetup(); });
+</script>
+</body>
+</html>
