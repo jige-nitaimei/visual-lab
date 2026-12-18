@@ -89,6 +89,8 @@ main{padding:14px 12px 24px}
 .opt:active{transform:scale(.995);background:#101926}
 .opt .k{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1a2330;color:#aebdd1;font-size:12px;font-weight:700;margin-top:1px}
 .opt .t{flex:1;min-width:0;text-wrap:pretty}
+.opt.picked{border-color:var(--key);background:rgba(91,157,255,.13)}
+.opt.picked .k{background:rgba(91,157,255,.22);color:#dbe9ff}
 .opt.right{border-color:var(--ok);background:rgba(46,230,166,.12)}
 .opt.right .k{background:rgba(46,230,166,.2);color:#aaffdf}
 .opt.wrong{border-color:var(--bad);background:rgba(255,95,117,.12)}
@@ -169,6 +171,7 @@ main{padding:14px 12px 24px}
         <button class="btn ghost" id="quickWrong">错题重刷</button>
         <button class="btn ghost" id="quickMix">综合 20 题</button>
       </div>
+      <button class="btn soft" id="examBtn" style="margin-top:9px">模拟考 40 题 · 45 分钟（交卷后看解析）</button>
     </div>
     <div class="card">
       <div class="lbl"><b>章节</b><span class="hint">点一下取消/恢复</span></div>
@@ -290,7 +293,7 @@ const state = {
   selLv: new Set([1,2,3,4,5]),
   status: 'all', count: 10, shuffle: true,
   queue: [], idx: 0, answered: false, correct: 0, answeredCount: 0, wrongIds: [],
-  startedAt: 0, timer: null
+  startedAt: 0, timer: null, exam: false, examEnd: 0
 };
 
 function buildPool(onlyIds=null, ignoreCount=false){
@@ -304,6 +307,18 @@ function buildPool(onlyIds=null, ignoreCount=false){
   return pool;
 }
 
+function buildExamPool(){
+  const pool = [];
+  for(const c of CHAPTERS.slice(0,9)){
+    for(const lv of [1,2,3,4]){
+      const list = Q.filter(it => it.ch===c.key && it.lv===lv);
+      if(list.length) pool.push(list[Math.floor(Math.random()*list.length)]);
+    }
+  }
+  const mix = Q.filter(it => it.ch==='mix').slice().sort(()=>Math.random()-.5).slice(0,4);
+  return shuffle(pool.concat(mix));
+}
+
 function showOnly(id){
   for(const s of ['setup','quiz','result']) $('#'+s).hidden = (s !== id);
   $('#homeBtn').hidden = (id === 'setup');
@@ -311,17 +326,26 @@ function showOnly(id){
   $('#actionbar').hidden = (id !== 'quiz');
   if(id !== 'quiz') stopTimer();
 }
-function start(pool){
+function start(pool, exam=false){
   if(!pool.length){ toast('没有符合条件的题，放宽筛选'); return; }
   state.queue = pool; state.idx = 0; state.answered = false; state.correct = 0; state.answeredCount = 0; state.wrongIds = []; state.startedAt = Date.now();
+  state.exam = !!exam; state.examEnd = state.startedAt + 45*60*1000;
   showOnly('quiz'); startTimer(); renderQuestion(); window.scrollTo({top:0,behavior:'auto'});
 }
-function startTimer(){ stopTimer(); $('#timer').textContent='00:00'; state.timer = setInterval(()=>{ $('#timer').textContent = fmt(Date.now()-state.startedAt); }, 500); }
+function startTimer(){
+  stopTimer();
+  const paint = () => {
+    const rem = state.exam ? Math.max(0, state.examEnd - Date.now()) : (Date.now() - state.startedAt);
+    $('#timer').textContent = fmt(rem);
+    if(state.exam && rem <= 0 && !$('#quiz').hidden){ stopTimer(); finish(); }
+  };
+  paint(); state.timer = setInterval(paint, 500);
+}
 function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer=null; } }
 
 function renderQuestion(){
   const it = state.queue[state.idx]; if(!it) return;
-  $('#qno').textContent = `第 ${state.idx+1} / ${state.queue.length} 题`;
+  $('#qno').textContent = `第 ${state.idx+1} / ${state.queue.length} 题${state.exam ? ' · 模拟考' : ''}`;
   $('#barFill').style.width = (state.idx / state.queue.length * 100) + '%';
   $('#qmeta').innerHTML = `<span class="tag">${esc(CMAP[it.ch].short)}</span><span class="tag lv${it.lv}">L${it.lv} ${LV[it.lv]}</span><span class="tag">单选</span>`;
   $('#qtext').innerHTML = rich(it.q);
@@ -337,18 +361,26 @@ function answer(k, skipped=false){
   state.answered = true; state.answeredCount++;
   if(ok) state.correct++; else state.wrongIds.push(it.id);
   rec(it, ok);
-  [...$('#opts').children].forEach(btn => {
-    btn.disabled = true;
-    if(btn.dataset.k === it.ans) btn.classList.add('right');
-    if(!skipped && btn.dataset.k === k && !ok) btn.classList.add('wrong');
-  });
-  const fb = $('#fb');
-  fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
-  fb.innerHTML = `<div class="tagline">${skipped ? '没答，先看解析' : (ok ? '回答正确' : '回答错误')}</div>` +
-    `<div class="ansline">正确答案：<b>${it.ans}</b>${skipped ? '' : ` · 你的选择：${k}`}</div>` +
-    `<div class="exp">${rich(it.exp)}</div>`;
+  if(state.exam){
+    [...$('#opts').children].forEach(btn => {
+      btn.disabled = true;
+      if(!skipped && btn.dataset.k === k) btn.classList.add('picked');
+    });
+    const fb = $('#fb'); fb.className = 'fb'; fb.innerHTML = '';
+  } else {
+    [...$('#opts').children].forEach(btn => {
+      btn.disabled = true;
+      if(btn.dataset.k === it.ans) btn.classList.add('right');
+      if(!skipped && btn.dataset.k === k && !ok) btn.classList.add('wrong');
+    });
+    const fb = $('#fb');
+    fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `<div class="tagline">${skipped ? '没答，先看解析' : (ok ? '回答正确' : '回答错误')}</div>` +
+      `<div class="ansline">正确答案：<b>${it.ans}</b>${skipped ? '' : ` · 你的选择：${k}`}</div>` +
+      `<div class="exp">${rich(it.exp)}</div>`;
+  }
   $('#skipBtn').hidden = true; $('#nextBtn').hidden = false;
-  $('#nextBtn').textContent = (state.idx + 1 >= state.queue.length) ? '看结果' : '下一题';
+  $('#nextBtn').textContent = (state.idx + 1 >= state.queue.length) ? (state.exam ? '交卷' : '看结果') : '下一题';
   $('#barFill').style.width = ((state.idx + 1) / state.queue.length * 100) + '%';
   if(navigator.vibrate) navigator.vibrate(ok ? 10 : [15,30,15]);
 }
@@ -365,7 +397,7 @@ function finish(){
   const elapsed = Date.now() - state.startedAt;
   showOnly('result');
   const score = $('#scoreBig'); score.textContent = acc + '%'; score.className = 'score ' + (acc >= 80 ? 'ok' : acc >= 60 ? 'mid' : 'bad');
-  $('#scoreSub').textContent = `答对 ${state.correct} / 已答 ${state.answeredCount} · 本轮 ${state.queue.length} 题 · 用时 ${fmt(elapsed)}`;
+  $('#scoreSub').textContent = `${state.exam ? '模拟考 · ' : ''}答对 ${state.correct} / 已答 ${state.answeredCount} · 本轮 ${state.queue.length} 题 · 用时 ${fmt(elapsed)}`;
   P.sessions.push({at:Date.now(), total:state.queue.length, answered:state.answeredCount, correct:state.correct, wrongIds:state.wrongIds.slice()});
   if(P.sessions.length > 40) P.sessions.shift(); save();
   const wl = $('#wrongList');
@@ -449,6 +481,7 @@ function bind(){
   $('#quick1').onclick = () => { const p=buildPool(null,true); if(!p.length) return toast('没有符合条件的题'); start([p[Math.floor(Math.random()*p.length)]]); };
   $('#quickWrong').onclick = () => { if(!Q.some(wrong)) return toast('还没有错题'); state.selCh=new Set(CHAPTERS.map(c=>c.key)); state.selLv=new Set([1,2,3,4,5]); state.status='wrong'; state.count=0; syncChips(); start(buildPool()); };
   $('#quickMix').onclick = () => { state.selCh=new Set(['mix']); state.selLv=new Set([1,2,3,4,5]); state.status='all'; state.count=0; syncChips(); start(buildPool()); };
+  $('#examBtn').onclick = () => { if(Q.length < 40) return; start(buildExamPool(), true); };
   $('#homeBtn').onclick = () => { if(!$('#quiz').hidden){ if(confirm('退出本轮？已答记录会保留。')) showSetup(); } else { showSetup(); } };
   $('#backBtn').onclick = showSetup;
   $('#againBtn').onclick = () => start(buildPool());
