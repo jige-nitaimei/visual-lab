@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
-  <title>光学 · 选择题 300（手机版）</title>
+  <title>光学 · 选择题 300 + 可视化（手机版）</title>
   <style>
 :root{
   --bg:#070a0f; --panel:#111722; --panel2:#0d121b; --line:#202b3a; --txt:#edf3fb;
@@ -140,6 +140,30 @@ main{padding:14px 12px 24px}
 .wb .wb-body{padding-top:8px;font-size:12px;line-height:1.75;color:#b8c7d9;border-top:1px dashed #243040;margin-top:8px}
 .wb .wb-ans{color:var(--ok);font-weight:700;margin-top:6px}
 
+/* ---------- 可视化实验室 ---------- */
+.vishero{padding:18px 16px;background:linear-gradient(155deg,rgba(22,30,48,.98),rgba(10,15,24,.96));border-color:#2b3b55}
+.vishero h1{font-family:'Songti SC','STSong','SimSun',Georgia,serif;font-size:29px;line-height:1.15;margin:8px 0 8px}
+.vishero p{margin:0 0 12px;color:var(--dim);font-size:13.5px}
+.visgrid{display:grid;gap:10px}
+@media(min-width:560px){.visgrid{grid-template-columns:1fr 1fr}}
+.vcard{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:linear-gradient(180deg,rgba(17,23,34,.96),rgba(13,18,27,.96));border:1px solid var(--line);border-radius:16px;padding:13px;cursor:pointer;color:var(--txt);box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.vcard:active{transform:translateY(1px);border-color:#345072}
+.vcard b{font-size:14px;line-height:1.35}
+.vtag{display:inline-flex;align-self:flex-start;font-size:10.5px;color:#b9d7ff;background:rgba(91,157,255,.14);border:1px solid rgba(91,157,255,.28);border-radius:999px;padding:2px 8px}
+.vdesc{font-size:11.5px;line-height:1.55;color:var(--dim)}
+.vgo{font-size:11.5px;color:#9fc7ff;margin-top:2px}
+.vtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vtitle h2{margin:6px 0 4px;font-size:19px;line-height:1.3}
+.vtitle p{margin:0;color:var(--dim);font-size:12.5px;line-height:1.55}
+#visCanvas{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#070a0f}
+.vread{margin-top:10px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;font-size:12.5px;line-height:1.65;color:#c7d5e8}
+.vread b{color:#fff}
+.vctl{display:grid;gap:9px;margin-top:12px}
+.vctl label{display:grid;grid-template-columns:minmax(96px,1fr) 1.25fr 58px;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.vctl input[type=range]{width:100%;accent-color:var(--key);height:26px}
+.vctl b{font-size:11.5px;color:#dce9fb;text-align:right;font-weight:600;white-space:nowrap}
+.vnote{margin-top:12px;padding-top:11px;border-top:1px dashed #263447;font-size:12px;line-height:1.7;color:#93a6bd}
+
 </style>
 </head>
 <body>
@@ -149,7 +173,7 @@ main{padding:14px 12px 24px}
       <div class="logo">λ</div>
       <div>
         <div class="t">光学 · 选择题 300</div>
-        <div class="s">九章 + 综合 · L1–L5 · 手机刷题</div>
+        <div class="s">九章 + 综合 · L1–L5 · 手机刷题 + 可视化</div>
       </div>
     </div>
     <button class="iconbtn" id="homeBtn" hidden>首页</button>
@@ -158,9 +182,9 @@ main{padding:14px 12px 24px}
 <main class="wrap">
   <section id="setup">
     <div class="card hero">
-      <div class="kicker">OPTICS · MCQ SPRINT</div>
+      <div class="kicker">OPTICS · MCQ + VISUAL LAB</div>
       <h1>碎片时间，<br>刷完就记住。</h1>
-      <p>300 道原创单选：从 L1 概念到 L5 压轴，覆盖九章 + 综合。答完立刻判分、给解析；错的自动进错题本。</p>
+      <p>300 道原创单选：从 L1 概念到 L5 压轴，覆盖九章 + 综合。答完立刻判分、给解析；另有 17 个必考交互可视化。</p>
       <div class="nums">
         <div class="num"><b>300</b><span>题</span></div>
         <div class="num"><b>45</b><span>L1 概念</span></div>
@@ -172,6 +196,11 @@ main{padding:14px 12px 24px}
       <div class="lbl"><b>今日 10 题</b><span class="hint" id="dailyStatus">今日待完成</span></div>
       <div class="statsline" id="dailyInfo">按日期从九章各抽 1 题 + 综合 1 题；每天 10 题，10 分钟。</div>
       <button class="btn soft" id="dailyBtn" style="margin-top:9px">开始今日 10 题</button>
+    </div>
+    <div class="card" id="visCard">
+      <div class="lbl"><b>可视化实验室</b><span class="hint">17 个必考图</span></div>
+      <div class="statsline">从透镜成像到黑体辐射：拖参数，看光路、条纹、曲线一起变。</div>
+      <button class="btn soft" id="visBtn" style="margin-top:9px">进入可视化实验室</button>
     </div>
     <div class="card">
       <div class="lbl"><b>碎片模式</b><span class="hint">点一下就开始</span></div>
@@ -249,6 +278,32 @@ main{padding:14px 12px 24px}
       <button class="btn ghost" id="retryWrongBtn">只重做错题</button>
     </div>
     <button class="btn ghost" id="backBtn" style="margin-top:9px">回到首页</button>
+  </section>
+
+  <section id="vis" hidden>
+    <div class="card vishero" id="visHero">
+      <div class="kicker">VISUAL LAB</div>
+      <h1>把公式看成图。</h1>
+      <p>17 个必考交互可视化：改一个参数，光路、条纹、曲线立刻变。</p>
+      <div class="chips"><button class="chip" id="visBack">返回刷题</button></div>
+    </div>
+    <div id="visGrid" class="visgrid"></div>
+    <div id="visDetail" hidden>
+      <div class="card">
+        <div class="vtop">
+          <div class="vtitle">
+            <div class="vtag" id="visTag"></div>
+            <h2 id="visTitle"></h2>
+            <p id="visDesc"></p>
+          </div>
+          <button class="chip" id="visListBtn">全部</button>
+        </div>
+        <canvas id="visCanvas" width="480" height="320"></canvas>
+        <div class="vread" id="visRead"></div>
+        <div class="vctl" id="visCtl"></div>
+        <div class="vnote" id="visNote"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -337,9 +392,9 @@ function buildExamPool(){
 }
 
 function showOnly(id){
-  for(const s of ['setup','quiz','result']) $('#'+s).hidden = (s !== id);
+  for(const s of ['setup','quiz','result','vis']) $('#'+s).hidden = (s !== id);
   $('#homeBtn').hidden = (id === 'setup');
-  $('#homeBtn').textContent = (id === 'quiz') ? '退出' : '首页';
+  $('#homeBtn').textContent = (id === 'quiz') ? '退出' : (id === 'vis' ? '返回' : '首页');
   $('#actionbar').hidden = (id !== 'quiz');
   if(id !== 'quiz') stopTimer();
 }
@@ -550,6 +605,780 @@ function bind(){
 }
 
 document.addEventListener('DOMContentLoaded', () => { initChips(); bind(); showSetup(); });
+</script>
+<script>
+
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var CW = 480, CH = 320;
+  var C = { bg:"#070a0f", panel:"#0d1520", line:"#1d2a3a", axis:"#40526a", txt:"#d7e4f5", dim:"#8094ab", cyan:"#57c8ff", amber:"#ffb84d", green:"#55d68a", red:"#ff6b6b", violet:"#b18cff", blue:"#4b8cff" };
+  var demos = [];
+  function add(d){ demos.push(d); }
+  function begin(ctx){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,CW,CH); ctx.fillStyle=C.bg; ctx.fillRect(0,0,CW,CH); }
+  function txt(ctx,s,x,y,size,color,align,bold){
+    ctx.font = (bold ? "700 " : "") + (size || 14) + "px system-ui, -apple-system, Segoe UI, sans-serif";
+    ctx.fillStyle = color || C.txt; ctx.textAlign = align || "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(s,x,y);
+  }
+  function line(ctx,x1,y1,x2,y2,color,w,dash){
+    ctx.save(); ctx.strokeStyle=color||C.line; ctx.lineWidth=w||1; ctx.setLineDash(dash||[]);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
+  }
+  function arrow(ctx,x1,y1,x2,y2,color,w,head){
+    color=color||C.cyan; w=w||2; head=head||8;
+    line(ctx,x1,y1,x2,y2,color,w);
+    var a=Math.atan2(y2-y1,x2-x1);
+    ctx.fillStyle=color; ctx.beginPath();
+    ctx.moveTo(x2,y2); ctx.lineTo(x2-head*Math.cos(a-0.42),y2-head*Math.sin(a-0.42)); ctx.lineTo(x2-head*Math.cos(a+0.42),y2-head*Math.sin(a+0.42)); ctx.closePath(); ctx.fill();
+  }
+  function mapX(x,R,xmin,xmax){ return R.x+(x-xmin)/(xmax-xmin)*R.w; }
+  function mapY(y,R,ymin,ymax){ return R.y+R.h-(y-ymin)/(ymax-ymin)*R.h; }
+  function plot(ctx,fn,R,xmin,xmax,ymin,ymax,color,w){
+    ctx.save(); ctx.beginPath(); ctx.rect(R.x,R.y,R.w,R.h); ctx.clip();
+    ctx.beginPath(); var started=false;
+    for(var i=0;i<=500;i++){
+      var x=xmin+(xmax-xmin)*i/500; var y=fn(x);
+      if(!isFinite(y)){ started=false; continue; }
+      var X=mapX(x,R,xmin,xmax); var Y=mapY(y,R,ymin,ymax);
+      if(!started){ ctx.moveTo(X,Y); started=true; } else { ctx.lineTo(X,Y); }
+    }
+    ctx.strokeStyle=color||C.cyan; ctx.lineWidth=w||2; ctx.stroke(); ctx.restore();
+  }
+  function frame(ctx,R,xmin,xmax,ymin,ymax,xlab,ylab,xfmt,yfmt){
+    xfmt=xfmt||function(v){return String(Math.round(v*100)/100);};
+    yfmt=yfmt||function(v){return String(Math.round(v*100)/100);};
+    ctx.save();
+    ctx.strokeStyle=C.axis; ctx.lineWidth=1; ctx.strokeRect(R.x,R.y,R.w,R.h);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1;
+    for(var i=1;i<4;i++){
+      var X=R.x+R.w*i/4; line(ctx,X,R.y,X,R.y+R.h,C.line,1);
+      var Y=R.y+R.h*i/4; line(ctx,R.x,Y,R.x+R.w,Y,C.line,1);
+    }
+    txt(ctx,xlab,R.x+R.w/2,R.y+R.h+34,12,C.dim,"center");
+    ctx.save(); ctx.translate(R.x-36,R.y+R.h/2); ctx.rotate(-Math.PI/2);
+    txt(ctx,ylab,0,0,12,C.dim,"center");
+    ctx.restore();
+    txt(ctx,xfmt(xmin),R.x,R.y+R.h+17,11,C.dim,"left");
+    txt(ctx,xfmt(xmax),R.x+R.w,R.y+R.h+17,11,C.dim,"right");
+    txt(ctx,yfmt(ymax),R.x-6,R.y+12,11,C.dim,"right");
+    txt(ctx,yfmt(ymin),R.x-6,R.y+R.h,11,C.dim,"right");
+    ctx.restore();
+  }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function wlRGB(nm){
+    var stops=[[400,[0.28,0,0.55]],[430,[0.12,0,1]],[450,[0,0.2,1]],[470,[0,0.72,1]],[490,[0,1,0.72]],[510,[0.25,1,0.2]],[540,[1,1,0]],[580,[1,0.62,0]],[610,[1,0.2,0]],[660,[0.85,0,0]],[700,[0.5,0,0]]];
+    if(nm<=stops[0][0]) return stops[0][1];
+    if(nm>=stops[stops.length-1][0]) return stops[stops.length-1][1];
+    for(var i=1;i<stops.length;i++){
+      if(nm<=stops[i][0]){
+        var a=stops[i-1], b=stops[i], t=(nm-a[0])/(b[0]-a[0]);
+        return [a[1][0]+(b[1][0]-a[1][0])*t, a[1][1]+(b[1][1]-a[1][1])*t, a[1][2]+(b[1][2]-a[1][2])*t];
+      }
+    }
+    return [1,1,1];
+  }
+  function wlColor(nm){
+    var c=wlRGB(nm);
+    return "rgb(" + Math.round(c[0]*255) + "," + Math.round(c[1]*255) + "," + Math.round(c[2]*255) + ")";
+  }
+  function j1(x){
+    var ax=Math.abs(x), ans, y, z, xx;
+    if(ax<8){
+      y=x*x;
+      var ans1=x*(72362614232.0+y*(-7895059235.0+y*(242396853.1+y*(-2972611.439+y*(15704.48260+y*(-30.16036606))))));
+      var ans2=144725228442.0+y*(2300535178.0+y*(18583304.74+y*(99447.43394+y*(376.9991397+y*1.0))));
+      ans=ans1/ans2;
+    } else {
+      z=8/ax; y=z*z; xx=ax-2.356194491;
+      var a1=1.0+y*(0.183105e-2+y*(-0.3516396496e-4+y*(0.2457520174e-5+y*(-0.240337019e-6))));
+      var a2=0.04687499995+y*(-0.2002690873e-3+y*(0.8449199096e-5+y*(-0.88228987e-6+y*0.105787412e-6)));
+      ans=Math.sqrt(0.636619772/ax)*(Math.cos(xx)*a1-z*Math.sin(xx)*a2);
+      if(x<0) ans=-ans;
+    }
+    return ans;
+  }
+  function sinc(x){ if(Math.abs(x)<1e-9) return 1; return Math.sin(x)/x; }
+  function mixColor(v){
+    var t=clamp(v,0,1);
+    var r=Math.round(20+235*t), g=Math.round(35+215*t), b=Math.round(55+190*t);
+    return "rgb("+r+","+g+","+b+")";
+  }
+
+  add({
+    id:"lens", tag:"几何光学", title:"薄透镜成像", desc:"拖物距和焦距，看实像/虚像、倒正、放大率。",
+    controls:[
+      {key:"f",label:"焦距 f",min:10,max:50,step:1,val:20,unit:" cm"},
+      {key:"s",label:"物距 s",min:5,max:100,step:1,val:40,unit:" cm"}
+    ],
+    note:"1/s′ + 1/s = 1/f，横向放大率 V = −s′/s。s>2f 缩小倒立实像；f<s<2f 放大倒立实像；s<f 正立放大虚像；s=2f 等大倒立实像。",
+    readout:function(st){
+      var sp=1/(1/st.f-1/st.s); var V=-sp/st.s;
+      if(!isFinite(sp)) return "<b>s = f</b>，像在无穷远，不成像。";
+      var kind = sp>0 ? "实像" : "虚像"; var dir = V<0 ? "倒立" : "正立";
+      return "s′ = <b>" + sp.toFixed(1) + " cm</b> · V = <b>" + V.toFixed(2) + "</b> · " + dir + " " + kind;
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var ox=240, oy=155, sc=1.15, h=38;
+      var fx=ox + st.f*sc, fx1=ox - st.f*sc;
+      line(ctx,20,oy,460,oy,C.axis,1);
+      ctx.strokeStyle=C.cyan; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(ox,oy,9,62,0,0,Math.PI*2); ctx.stroke();
+      txt(ctx,"O",ox,oy-68,12,C.cyan,"center",true);
+      line(ctx,fx1,oy-7,fx1,oy+7,C.dim,1); txt(ctx,"F",fx1,oy+22,12,C.dim,"center");
+      line(ctx,fx,oy-7,fx,oy+7,C.dim,1); txt(ctx,"F′",fx,oy+22,12,C.dim,"center");
+      var x0=ox-st.s*sc;
+      arrow(ctx,x0,oy,x0,oy-h,C.amber,3,8);
+      txt(ctx,"物",x0-8,oy-h-8,12,C.amber,"right");
+      var sp=1/(1/st.f-1/st.s);
+      if(!isFinite(sp)){ txt(ctx,"平行光，不成像",ox+20,40,14,C.txt); return; }
+      var xi=ox+sp*sc; var yi=oy+38*sp/st.s;
+      var ij=xi>20&&xi<465;
+      if(ij && Math.abs(yi-oy)<155){
+        arrow(ctx,xi,oy,xi,yi,C.green,3,8);
+        txt(ctx,"像",xi+8, yi<oy?yi-10:yi+20, 12, C.green);
+      }
+      // ray 1: parallel to axis, then through F'
+      line(ctx,x0,oy-h,ox,oy-h,C.cyan,1.5);
+      var slope1 = h/(fx-ox);
+      line(ctx,ox,oy-h,452,oy-h+slope1*(452-ox),C.cyan,1.5);
+      // ray 2: through lens center
+      line(ctx,x0,oy-h,ox,oy,C.cyan,1.5);
+      var slope2 = h/(ox-x0);
+      line(ctx,ox,oy,452,oy+slope2*(452-ox),C.cyan,1.5);
+      if(sp<0){
+        // virtual image: back extensions
+        line(ctx,ox,oy-h,xi,yi,C.dim,1.2,[5,5]);
+        line(ctx,ox,oy,xi,yi,C.dim,1.2,[5,5]);
+      }
+      txt(ctx,"f = "+st.f+" cm",ox+12,28,12,C.dim);
+      txt(ctx,"s = "+st.s+" cm",20,28,12,C.dim);
+    }
+  });
+
+  add({
+    id:"prism", tag:"几何光学", title:"三棱镜最小偏向角", desc:"改顶角 A 和折射率 n，看偏向角曲线的最低点。",
+    controls:[
+      {key:"A",label:"顶角 A",min:30,max:70,step:1,val:60,unit:"°"},
+      {key:"n",label:"折射率 n",min:1.3,max:1.8,step:0.01,val:1.50,unit:""}
+    ],
+    note:"最小偏向角条件：r = A/2，i = arcsin(n sin(A/2))，δ_min = 2i − A；等价于 sin((A+δ_min)/2) = n sin(A/2)。",
+    readout:function(st){
+      var A=st.A*Math.PI/180;
+      if(st.n*Math.sin(A/2)>1) return "<b>n sin(A/2) &gt; 1</b>：按最小偏向角条件无法出射，第二面全反射。";
+      var iMin=Math.asin(st.n*Math.sin(A/2));
+      var dMin=2*iMin-A;
+      return "i_min = <b>" + (iMin*180/Math.PI).toFixed(1) + "°</b> · δ_min = <b>" + (dMin*180/Math.PI).toFixed(1) + "°</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var A=st.A*Math.PI/180;
+      var apexX=90, apexY=58, baseY=225;
+      var half=(baseY-apexY)*Math.tan(A/2);
+      ctx.strokeStyle=C.cyan; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(apexX,apexY); ctx.lineTo(apexX-half,baseY); ctx.lineTo(apexX+half,baseY); ctx.closePath(); ctx.stroke();
+      txt(ctx,"A",apexX,apexY+24,14,C.amber,"center",true);
+      txt(ctx,"n = "+st.n.toFixed(2),apexX,baseY+22,12,C.dim,"center");
+      line(ctx,apexX-70,baseY+32,apexX+70,baseY+32,C.line,1);
+      txt(ctx,"三棱镜",apexX,baseY+52,12,C.dim,"center");
+      var R={x:245,y:38,w:205,h:205};
+      frame(ctx,R,20,85,0,90,"入射角 i (°)","偏向角 δ (°)",function(v){return v.toFixed(0);},function(v){return v.toFixed(0);});
+      var valid=st.n*Math.sin(A/2)<=1;
+      function delta(iDeg){
+        var i=iDeg*Math.PI/180;
+        var r=Math.asin(Math.sin(i)/st.n);
+        var r2=A-r; if(r2<0) return NaN;
+        var s2=st.n*Math.sin(r2); if(s2>1) return NaN;
+        var i2=Math.asin(s2);
+        return (i+i2-A)*180/Math.PI;
+      }
+      if(valid){
+        plot(ctx,delta,R,20,85,0,90,C.amber,2);
+        var iMin=Math.asin(st.n*Math.sin(A/2));
+        var dMin=2*iMin-A;
+        var px=mapX(iMin*180/Math.PI,R,20,85), py=mapY(dMin*180/Math.PI,R,0,90);
+        ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+        line(ctx,px,py,px,R.y+R.h,C.dim,1,[3,4]);
+      } else {
+        txt(ctx,"无透射光线",R.x+R.w/2,R.y+R.h/2,14,C.red,"center");
+      }
+    }
+  });
+
+  add({
+    id:"double", tag:"干涉", title:"双缝干涉", desc:"改波长、缝距、屏距，看条纹间距和可见度。",
+    controls:[
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"},
+      {key:"d",label:"缝距 d",min:0.10,max:1.00,step:0.01,val:0.20,unit:" mm"},
+      {key:"D",label:"屏距 D",min:0.5,max:3.0,step:0.1,val:1.5,unit:" m"}
+    ],
+    note:"Δy = λD/d；光强 I = I₀ cos²(π d y / (λD))。干涉条纹是等间距的；λ 越大、D 越大、d 越小，条纹越宽。",
+    readout:function(st){
+      var dy=st.lam*1e-9*st.D/(st.d*1e-3)*1000;
+      return "条纹间距 Δy = <b>" + dy.toFixed(3) + " mm</b> · 4 条间距 = <b>" + (4*dy).toFixed(2) + " mm</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var dy=st.lam*1e-9*st.D/(st.d*1e-3)*1000;
+      var ymax=4*dy;
+      var R={x:52,y:30,w:380,h:165};
+      frame(ctx,R,-ymax,ymax,0,1,"屏上位置 y (mm)","相对光强",function(v){return v.toFixed(2);},function(v){return v.toFixed(1);});
+      var color=wlColor(st.lam);
+      plot(ctx,function(y){ return Math.pow(Math.cos(Math.PI*y/dy),2); },R,-ymax,ymax,0,1,color,2.2);
+      for(var px=0;px<R.w;px++){
+        var y=(px/(R.w-1)*2-1)*ymax;
+        var I=Math.pow(Math.cos(Math.PI*y/dy),2);
+        ctx.globalAlpha=0.15+0.85*I; ctx.fillStyle=color; ctx.fillRect(R.x+px,238,1,28);
+      }
+      ctx.globalAlpha=1;
+      txt(ctx,"屏上条纹",R.x+R.w/2,282,12,C.dim,"center");
+      txt(ctx,"λ="+st.lam+" nm",R.x,R.y-14,12,C.dim);
+      txt(ctx,"d="+st.d.toFixed(2)+" mm",R.x+130,R.y-14,12,C.dim);
+      txt(ctx,"D="+st.D.toFixed(1)+" m",R.x+280,R.y-14,12,C.dim);
+    }
+  });
+
+  add({
+    id:"film", tag:"干涉", title:"薄膜干涉", desc:"拖膜厚和折射率，看 2nd 与半波损失如何决定明暗。",
+    controls:[
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"},
+      {key:"n",label:"膜折射率 n",min:1.2,max:1.8,step:0.01,val:1.50,unit:""},
+      {key:"d",label:"膜厚 d",min:0,max:1000,step:5,val:300,unit:" nm"}
+    ],
+    note:"空气—膜—空气：上表面反射有 π 半波损失，下表面没有；反射相消 2nd = mλ，相长 2nd = (m+1/2)λ。光程差 Δ = 2nd。",
+    readout:function(st){
+      var opd=2*st.n*st.d; var ratio=opd/st.lam; var frac=ratio-Math.floor(ratio);
+      var cond="";
+      if(st.d===0) cond="d=0 时反射相消";
+      else if(frac<0.04) cond="接近相消";
+      else if(Math.abs(frac-0.5)<0.04) cond="接近相长";
+      else cond="一般状态";
+      return "Δ = 2nd = <b>" + opd.toFixed(0) + " nm</b> · Δ/λ = <b>" + ratio.toFixed(2) + "</b> · " + cond;
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var x0=18, x1=195, yT=92, yB=213;
+      ctx.fillStyle="#0b1624"; ctx.fillRect(x0,yT,x1-x0,yB-yT);
+      line(ctx,x0,yT,x1,yT,C.cyan,2); line(ctx,x0,yB,x1,yB,C.cyan,2);
+      txt(ctx,"空气",x0+6,yT-12,12,C.dim);
+      txt(ctx,"膜 n="+st.n.toFixed(2),x0+6,(yT+yB)/2,12,C.txt);
+      txt(ctx,"空气",x0+6,yB+20,12,C.dim);
+      line(ctx,x1+8,yT,x1+8,yB,C.amber,1.5); line(ctx,x1,yT,x1+16,yT,C.amber,1); line(ctx,x1,yB,x1+16,yB,C.amber,1);
+      txt(ctx,"d="+st.d+" nm",x1+22,(yT+yB)/2+4,11,C.amber);
+      // two reflected rays
+      arrow(ctx,35,35,85,yT,C.amber,1.5,6);
+      arrow(ctx,85,yT,35,yT+40,C.cyan,1.5,6);
+      line(ctx,85,yT,125,yB,C.cyan,1.2);
+      arrow(ctx,125,yB,165,yT,C.red,1.5,6);
+      txt(ctx,"反射 1",24,yT-26,11,C.amber);
+      txt(ctx,"反射 2",145,yT-26,11,C.red);
+      var R={x:250,y:38,w:195,h:205};
+      frame(ctx,R,0,1000,0,1,"膜厚 d (nm)","反射强度",function(v){return v.toFixed(0);},function(v){return v.toFixed(1);});
+      plot(ctx,function(d){ return Math.pow(Math.sin(2*Math.PI*st.n*d/st.lam),2); },R,0,1000,0,1,C.cyan,2);
+      var I=Math.pow(Math.sin(2*Math.PI*st.n*st.d/st.lam),2);
+      var px=mapX(st.d,R,0,1000), py=mapY(I,R,0,1);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+      line(ctx,px,py,px,R.y+R.h,C.dim,1,[3,4]);
+    }
+  });
+
+  add({
+    id:"newton", tag:"干涉", title:"牛顿环", desc:"改曲率半径和波长，看环纹怎样变密/变疏。",
+    controls:[
+      {key:"R",label:"曲率半径 R",min:0.50,max:2.00,step:0.05,val:1.00,unit:" m"},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"}
+    ],
+    note:"空气膜 d = r²/(2R)，反射光有半波损失：暗环 r_k = √(kλR)，亮环 r_k = √((k−1/2)λR)。中心是暗斑；R 越大、λ 越大，环越疏。",
+    readout:function(st){
+      var r5=Math.sqrt(5*st.lam*1e-9*st.R)*1000;
+      var r5b=Math.sqrt(4.5*st.lam*1e-9*st.R)*1000;
+      return "第 5 个暗环半径 <b>" + r5.toFixed(2) + " mm</b> · 第 5 个亮环 <b>" + r5b.toFixed(2) + " mm</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var N=200, x0=55, y0=55, cx=155, cy=155, rad=105;
+      var img=ctx.createImageData(N,N); var rmax=2.5e-3;
+      for(var yy=0;yy<N;yy++){
+        for(var xx=0;xx<N;xx++){
+          var dx=(xx-N/2)/(N/2)*rmax; var dy=(yy-N/2)/(N/2)*rmax;
+          var r=Math.sqrt(dx*dx+dy*dy);
+          var I=(r<=rmax) ? Math.pow(Math.sin(Math.PI*r*r/(st.lam*1e-9*st.R)),2) : 0;
+          var v=Math.round(255*Math.pow(I,0.7));
+          var idx=(yy*N+xx)*4; img.data[idx]=Math.round(v*0.55); img.data[idx+1]=Math.round(v*0.75); img.data[idx+2]=Math.round(v*0.95); img.data[idx+3]=255;
+        }
+      }
+      ctx.putImageData(img,x0,y0);
+      ctx.strokeStyle=C.axis; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.stroke();
+      line(ctx,x0+N/2,y0-18,x0+N/2,y0+N+18,C.dim,1);
+      txt(ctx,"牛顿环",cx,cy+rad+34,12,C.dim,"center");
+      var R={x:290,y:38,w:165,h:205};
+      frame(ctx,R,0,rmax*1000,0,1,"半径 r (mm)","反射强度",function(v){return v.toFixed(1);},function(v){return v.toFixed(1);});
+      plot(ctx,function(r){ return Math.pow(Math.sin(Math.PI*(r*1e-3)*(r*1e-3)/(st.lam*1e-9*st.R)),2); },R,0,rmax*1000,0,1,C.cyan,2);
+
+    }
+  });
+
+  add({
+    id:"single", tag:"衍射", title:"单缝衍射", desc:"改缝宽和波长，看中央明纹变宽/变窄。",
+    controls:[
+      {key:"a",label:"缝宽 a",min:0.05,max:0.50,step:0.01,val:0.20,unit:" mm"},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"}
+    ],
+    note:"I = I₀ sinc²(π a sinθ / λ)；暗纹 a sinθ = mλ，中央明纹角半宽 ≈ λ/a。a 越小、λ 越大，衍射越明显。",
+    readout:function(st){
+      var w=2*st.lam*1e-9/(st.a*1e-3);
+      return "中央明纹角宽度 2λ/a = <b>" + (w*1000).toFixed(2) + " mrad</b> ≈ <b>" + (w*180/Math.PI).toFixed(3) + "°</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var xmax=4*st.lam*1e-9/(st.a*1e-3)*1000;
+      var R={x:58,y:38,w:370,h:205};
+      frame(ctx,R,-xmax,xmax,0,1,"衍射角 θ (mrad)","相对光强",function(v){return v.toFixed(1);},function(v){return v.toFixed(1);});
+      var color=wlColor(st.lam);
+      plot(ctx,function(x){ var th=x*1e-3; var u=Math.PI*(st.a*1e-3)*th/(st.lam*1e-9); var q=sinc(u); return q*q; },R,-xmax,xmax,0,1,color,2.2);
+      line(ctx,R.x,R.y+R.h,R.x+R.w,R.y+R.h,C.axis,1);
+      for(var m=1;m<=3;m++){
+        var th=m*st.lam*1e-9/(st.a*1e-3);
+        var x=th*1000; if(x<=xmax){ line(ctx,mapX(x,R,-xmax,xmax),R.y,mapX(x,R,-xmax,xmax),R.y+R.h,C.line,1,[3,4]); line(ctx,mapX(-x,R,-xmax,xmax),R.y,mapX(-x,R,-xmax,xmax),R.y+R.h,C.line,1,[3,4]); }
+      }
+      txt(ctx,"中央明纹",240,292,12,C.dim,"center");
+    }
+  });
+
+  add({
+    id:"airy", tag:"衍射", title:"圆孔衍射 / 艾里斑", desc:"改口径和波长，看艾里斑和角分辨率。",
+    controls:[
+      {key:"D",label:"口径 D",min:0.2,max:5.0,step:0.1,val:2.0,unit:" mm"},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"}
+    ],
+    note:"第一暗环角半径 θ₁ = 1.22 λ/D；艾里斑直径占中央亮斑的大部分。D 越大、λ 越小，衍射斑越小，分辨率越高。",
+    readout:function(st){
+      var th=1.22*st.lam*1e-9/(st.D*1e-3);
+      return "θ₁ = <b>" + (th*1000).toFixed(3) + " mrad</b> ≈ <b>" + (th*206265).toFixed(2) + "″</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var th1=1.22*st.lam*1e-9/(st.D*1e-3); var maxTh=4*th1;
+      var N=200, x0=60, y0=55;
+      var img=ctx.createImageData(N,N);
+      for(var yy=0;yy<N;yy++){
+        for(var xx=0;xx<N;xx++){
+          var dx=(xx-N/2)/(N/2); var dy=(yy-N/2)/(N/2); var rr=Math.sqrt(dx*dx+dy*dy);
+          var th=rr*maxTh; var v=Math.PI*st.D*1e-3*th/(st.lam*1e-9);
+          var I; if(v<1e-7) I=1; else { var b=2*j1(v)/v; I=b*b; }
+          if(rr>1) I=0;
+          var c=Math.round(255*Math.pow(clamp(I,0,1),0.65));
+          var idx=(yy*N+xx)*4; img.data[idx]=Math.round(c*0.55); img.data[idx+1]=Math.round(c*0.78); img.data[idx+2]=Math.round(c*0.95); img.data[idx+3]=255;
+        }
+      }
+      ctx.putImageData(img,x0,y0);
+      ctx.strokeStyle=C.axis; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(160,155,105,0,Math.PI*2); ctx.stroke();
+      txt(ctx,"艾里斑",160,190,12,C.dim,"center");
+      var R={x:300,y:38,w:155,h:205};
+      frame(ctx,R,0,maxTh*1000,0,1,"角度 θ (mrad)","相对强度",function(v){return v.toFixed(2);},function(v){return v.toFixed(1);});
+      plot(ctx,function(x){ var th=x*1e-3; var v=Math.PI*st.D*1e-3*th/(st.lam*1e-9); var I; if(v<1e-7) I=1; else { var b=2*j1(v)/v; I=b*b; } return I; },R,0,maxTh*1000,0,1,C.cyan,2);
+    }
+  });
+
+  add({
+    id:"grating", tag:"衍射", title:"光栅衍射", desc:"改缝距、缝宽、总缝数，看主极大、缺级和分辨本领。",
+    controls:[
+      {key:"d",label:"光栅常数 d",min:1.2,max:4.0,step:0.1,val:2.4,unit:" μm"},
+      {key:"a",label:"缝宽 a",min:0.2,max:2.0,step:0.1,val:0.8,unit:" μm"},
+      {key:"N",label:"总缝数 N",min:5,max:100,step:1,val:20,unit:""},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:600,unit:" nm"}
+    ],
+    note:"主极大 d sinθ = mλ；缺级由 d/a = m/m′ 决定（d/a 为整数时该级消失）；分辨本领 R = mN。",
+    readout:function(st){
+      var mMax=Math.floor(st.d*1e-6/(st.lam*1e-9));
+      var ratio=st.d/st.a;
+      var miss="";
+      if(Math.abs(ratio-Math.round(ratio))<0.02 && Math.round(ratio)<=mMax) miss="m=±"+Math.round(ratio)+" 缺级";
+      else miss="无整数缺级";
+      return "m_max = <b>" + mMax + "</b> · d/a = <b>" + ratio.toFixed(2) + "</b> · " + miss + " · R=mN";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var R={x:58,y:38,w:370,h:205};
+      frame(ctx,R,-70,70,0,1,"衍射角 θ (°)","相对强度",function(v){return v.toFixed(0);},function(v){return v.toFixed(1);});
+      function intensity(deg){
+        var u=Math.sin(deg*Math.PI/180);
+        var alpha=Math.PI*(st.a*1e-6)*u/(st.lam*1e-9);
+        var beta=Math.PI*(st.d*1e-6)*u/(st.lam*1e-9);
+        var single=Math.pow(sinc(alpha),2);
+        var multi;
+        var sb=Math.sin(beta);
+        if(Math.abs(sb)<1e-8) multi=1; else multi=Math.pow(Math.sin(st.N*beta)/(st.N*sb),2);
+        return single*multi;
+      }
+      plot(ctx,intensity,R,-70,70,0,1,wlColor(st.lam),1.6);
+      var mmax=Math.floor(st.d*1e-6/(st.lam*1e-9));
+      for(var m=-mmax;m<=mmax;m++){
+        var s=m*st.lam*1e-9/(st.d*1e-6); if(Math.abs(s)>1) continue;
+        var deg=Math.asin(s)*180/Math.PI; line(ctx,mapX(deg,R,-70,70),R.y,mapX(deg,R,-70,70),R.y+R.h,C.line,1,[3,4]);
+      }
+      txt(ctx,"N="+st.N,R.x,R.y-14,12,C.dim);
+      txt(ctx,"λ="+st.lam+" nm",R.x+110,R.y-14,12,C.dim);
+      txt(ctx,"d/a="+(st.d/st.a).toFixed(2),R.x+270,R.y-14,12,C.dim);
+    }
+  });
+
+  add({
+    id:"fourier", tag:"傅里叶", title:"4f 空间滤波", desc:"改通过的最高级次、开关零级，看方波如何被“磨圆”或变成边缘。",
+    controls:[
+      {key:"M",label:"最高通过级次 M",min:0,max:10,step:1,val:3,unit:""},
+      {key:"dc",label:"保留零级（1=保留）",min:0,max:1,step:1,val:1,unit:""}
+    ],
+    note:"方波 = 0 级 + 奇次谐波。低通只留 0、±1 级 → 近正弦；挡住 0 级（高通）→ 亮暗反转、边缘突出。",
+    readout:function(st){
+      var text = st.dc ? "通带：0 级" : "通带：不含 0 级";
+      if(st.M>0) text += " + ±1…±" + st.M + " 级";
+      return text + " · 高次谐波被滤掉，边缘变圆滑。";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      function obj(x){ return 0.5+0.5*Math.sign(Math.sin(2*Math.PI*x)); }
+      function out(x){
+        var v=st.dc?0.5:0;
+        for(var m=1;m<=st.M;m+=2) v += (2/(Math.PI*m))*Math.sin(2*Math.PI*m*x);
+        return clamp(v,0,1);
+      }
+      var R1={x:58,y:28,w:380,h:85}, R2={x:58,y:158,w:380,h:95};
+      frame(ctx,R1,0,4,0,1,"","",function(v){return v.toFixed(0);},function(v){return v.toFixed(0);});
+      frame(ctx,R2,0,4,0,1,"空间坐标 x / 周期","",function(v){return v.toFixed(0);},function(v){return v.toFixed(0);});
+      plot(ctx,obj,R1,0,4,0,1,C.amber,2);
+      plot(ctx,out,R2,0,4,0,1,C.cyan,2);
+      txt(ctx,"物体",R1.x,R1.y-12,12,C.amber);
+      txt(ctx,"滤波后的像",R2.x,R2.y-12,12,C.cyan);
+      txt(ctx,"4f 系统",240,306,12,C.dim,"center");
+    }
+  });
+
+  add({
+    id:"holo", tag:"全息", title:"全息记录条纹", desc:"改参考光夹角和波长，看条纹变密、分辨率要求飙升。",
+    controls:[
+      {key:"theta",label:"物光-参考光夹角 θ",min:5,max:60,step:1,val:30,unit:"°"},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:633,unit:" nm"},
+      {key:"r",label:"物光/参考光强比",min:0.1,max:1.0,step:0.05,val:0.6,unit:""}
+    ],
+    note:"Λ = λ/(2 sin(θ/2))；底片空间频率 = 1/Λ。θ 越大条纹越密，分辨率要求越高；物光/参考光强比越接近 1，条纹可见度越好。",
+    readout:function(st){
+      var L=st.lam/(2*Math.sin(st.theta*Math.PI/360));
+      var V=2*Math.sqrt(st.r)/(1+st.r);
+      return "条纹间距 Λ = <b>" + L.toFixed(1) + " nm</b> · 空间频率 <b>" + (1e6/L).toFixed(0) + " 线/mm</b> · 可见度 V = <b>" + V.toFixed(2) + "</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var plateX=250, top=50, bot=190;
+      line(ctx,plateX,top,plateX,bot,C.cyan,2); txt(ctx,"全息底片",plateX,top-12,12,C.cyan,"center");
+      arrow(ctx,60,55,plateX-4,95,C.amber,2,7); txt(ctx,"参考光",62,46,12,C.amber);
+      arrow(ctx,60,165,plateX-4,120,C.green,2,7); txt(ctx,"物光",62,184,12,C.green);
+      line(ctx,60,55,plateX-4,95,C.amber,1);
+      line(ctx,60,165,plateX-4,120,C.green,1);
+      var L=st.lam/(2*Math.sin(st.theta*Math.PI/360));
+      var Lum=L/1000; var span=12*Lum;
+      var V=2*Math.sqrt(st.r)/(1+st.r);
+      var x0=60, x1=440, y0=225, hgt=50;
+      for(var px=0;px<x1-x0;px++){
+        var x=px/(x1-x0-1)*span;
+        var I=0.5*(1+V*Math.cos(2*Math.PI*x/Lum));
+        ctx.globalAlpha=0.15+0.85*I; ctx.fillStyle=C.cyan; ctx.fillRect(x0+px,y0,1,hgt);
+      }
+      ctx.globalAlpha=1;
+      ctx.strokeStyle=C.axis; ctx.lineWidth=1; ctx.strokeRect(x0,y0,x1-x0,hgt);
+      txt(ctx,"干涉条纹（示意）",x0,y0-10,12,C.dim);
+      txt(ctx,"Λ="+L.toFixed(1)+" nm",x1,y0-10,12,C.amber,"right");
+    }
+  });
+
+  add({
+    id:"malus", tag:"偏振", title:"马吕斯定律", desc:"转第二片偏振片，看透射光强按 cos²θ 衰减。",
+    controls:[
+      {key:"theta",label:"两偏振片夹角 θ",min:0,max:90,step:1,val:30,unit:"°"}
+    ],
+    note:"自然光过第一片后 I₁ = I₀/2；再过第二片 I = I₁ cos²θ = (I₀/2)cos²θ。θ=0 最亮，θ=90° 完全消光。",
+    readout:function(st){
+      var I=0.5*Math.pow(Math.cos(st.theta*Math.PI/180),2);
+      return "I / I₀ = <b>" + (I*100).toFixed(1) + "%</b> · 若 I₀=100，则 I = <b>" + (I*100).toFixed(1) + "</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var y=90, x=70;
+      arrow(ctx,30,y,x,y,C.dim,2,7); txt(ctx,"自然光",30,y-12,12,C.dim);
+      line(ctx,110,y-40,110,y+48,C.cyan,3); txt(ctx,"P₁",110,y-52,12,C.cyan,"center");
+      var th=st.theta*Math.PI/180;
+      line(ctx,210-Math.sin(th)*38,y-Math.cos(th)*38,210+Math.sin(th)*38,y+Math.cos(th)*38,C.amber,3);
+      txt(ctx,"P₂",210,y-52,12,C.amber,"center");
+      line(ctx,320,y-45,320,y+45,C.axis,2); txt(ctx,"屏",320,y-56,12,C.dim,"center");
+      var I=0.5*Math.pow(Math.cos(th),2);
+      ctx.globalAlpha=Math.max(0.08,I); ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(320,y,20,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+      var R={x:60,y:155,w:370,h:110};
+      frame(ctx,R,0,90,0,0.5,"夹角 θ (°)","I / I₀",function(v){return v.toFixed(0);},function(v){return v.toFixed(2);});
+      plot(ctx,function(d){ return 0.5*Math.pow(Math.cos(d*Math.PI/180),2); },R,0,90,0,0.5,C.cyan,2);
+      var px=mapX(st.theta,R,0,90), py=mapY(I,R,0,0.5);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+    }
+  });
+
+  add({
+    id:"fresnel", tag:"偏振", title:"菲涅尔反射 / 布儒斯特角", desc:"看 s、p 分量反射率随入射角变化，p 光在布儒斯特角变为零。",
+    controls:[
+      {key:"n",label:"折射率 n",min:1.10,max:2.00,step:0.01,val:1.50,unit:""},
+      {key:"theta",label:"入射角 θ",min:0,max:90,step:1,val:56,unit:"°"}
+    ],
+    note:"布儒斯特角 tanθ_B = n₂/n₁。θ_B 处 p 光反射为零，反射光为完全 s 线偏振；s 光一直有反射。",
+    readout:function(st){
+      var th=st.theta*Math.PI/180; var stt=Math.sin(th)/st.n; var ct=Math.sqrt(Math.max(0,1-stt*stt)); var ct0=Math.cos(th);
+      var rs=(ct0-st.n*ct)/(ct0+st.n*ct); var rp=(st.n*ct0-ct)/(st.n*ct0+ct);
+      var Rs=rs*rs, Rp=rp*rp;
+      return "θ_B = <b>" + (Math.atan(st.n)*180/Math.PI).toFixed(1) + "°</b> · R_s = <b>" + (Rs*100).toFixed(1) + "%</b> · R_p = <b>" + (Rp*100).toFixed(1) + "%</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var R={x:60,y:38,w:370,h:205};
+      frame(ctx,R,0,90,0,1,"入射角 θ (°)","反射率 R",function(v){return v.toFixed(0);},function(v){return v.toFixed(2);});
+      function rsof(d,which){
+        var th=d*Math.PI/180; var s=Math.sin(th)/st.n; var ct=Math.sqrt(Math.max(0,1-s*s)); var ct0=Math.cos(th);
+        var rs=(ct0-st.n*ct)/(ct0+st.n*ct); var rp=(st.n*ct0-ct)/(st.n*ct0+ct);
+        if(which==="s") return rs*rs; if(which==="p") return rp*rp; return (rs*rs+rp*rp)/2;
+      }
+      plot(ctx,function(d){return rsof(d,"s");},R,0,90,0,1,C.amber,2);
+      plot(ctx,function(d){return rsof(d,"p");},R,0,90,0,1,C.cyan,2);
+      plot(ctx,function(d){return rsof(d,"u");},R,0,90,0,1,C.dim,1.2);
+      var th=st.theta*Math.PI/180; var stt=Math.sin(th)/st.n; var ct=Math.sqrt(Math.max(0,1-stt*stt)); var ct0=Math.cos(th);
+      var rs=(ct0-st.n*ct)/(ct0+st.n*ct); var rp=(st.n*ct0-ct)/(st.n*ct0+ct);
+      var px=mapX(st.theta,R,0,90);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,mapY(rs*rs,R,0,1),4,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=C.cyan; ctx.beginPath(); ctx.arc(px,mapY(rp*rp,R,0,1),4,0,Math.PI*2); ctx.fill();
+      var thb=Math.atan(st.n)*180/Math.PI;
+      line(ctx,mapX(thb,R,0,90),R.y,mapX(thb,R,0,90),R.y+R.h,C.green,1,[4,4]);
+      txt(ctx,"θ_B",mapX(thb,R,0,90),R.y+R.h-6,12,C.green,"center");
+      txt(ctx,"R_s",R.x+275,R.y-12,12,C.amber);
+      txt(ctx,"R_p",R.x+315,R.y-12,12,C.cyan);
+      txt(ctx,"自然光",R.x+340,R.y-12,12,C.dim);
+    }
+  });
+
+  add({
+    id:"cauchy", tag:"色散", title:"柯西色散", desc:"改 A、B，看折射率随波长增大而减小。",
+    controls:[
+      {key:"A",label:"常数 A",min:1.35,max:1.65,step:0.01,val:1.45,unit:""},
+      {key:"B",label:"常数 B",min:0.002,max:0.020,step:0.001,val:0.005,unit:" μm²"}
+    ],
+    note:"正常色散：n(λ) = A + B/λ²，dn/dλ &lt; 0。λ 越短折射率越大，所以紫光偏折更强（色散）。",
+    readout:function(st){
+      var n400=st.A+st.B/(0.4*0.4), n700=st.A+st.B/(0.7*0.7);
+      return "n(400 nm) = <b>" + n400.toFixed(4) + "</b> · n(700 nm) = <b>" + n700.toFixed(4) + "</b> · Δn = <b>" + (n400-n700).toFixed(4) + "</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var R={x:60,y:34,w:370,h:160};
+      var nlo=st.A+st.B/(0.8*0.8), nhi=st.A+st.B/(0.4*0.4);
+      frame(ctx,R,0.4,0.8,nlo-0.004,nhi+0.004,"波长 λ (μm)","折射率 n",function(v){return v.toFixed(2);},function(v){return v.toFixed(3);});
+      plot(ctx,function(l){ return st.A+st.B/(l*l); },R,0.4,0.8,nlo-0.004,nhi+0.004,C.violet,2.2);
+      for(var px=0;px<R.w;px+=3){
+        var l=0.4+(px/(R.w-1))*0.4;
+        ctx.globalAlpha=0.55; ctx.fillStyle=wlColor(l*1000); ctx.fillRect(R.x+px,R.y+R.h+46,3,12);
+      }
+      ctx.globalAlpha=1;
+      txt(ctx,"可见光谱",R.x+R.w/2,R.y+R.h+72,12,C.dim,"center");
+      txt(ctx,"n = A + B/λ²",R.x+10,R.y+18,12,C.txt);
+    }
+  });
+
+  add({
+    id:"rayleigh", tag:"散射", title:"瑞利散射", desc:"看小颗粒散射的角分布和 λ⁻⁴ 波长依赖。",
+    controls:[
+      {key:"theta",label:"观察角 θ",min:0,max:180,step:1,val:90,unit:"°"},
+      {key:"lam",label:"波长 λ",min:400,max:700,step:5,val:550,unit:" nm"}
+    ],
+    note:"小颗粒（r ≪ λ）瑞利散射：I ∝ (1+cos²θ)/λ⁴。前向、后向强，侧向弱；蓝光比红光散射强得多，所以天空呈蓝色。",
+    readout:function(st){
+      var ang=1+Math.pow(Math.cos(st.theta*Math.PI/180),2);
+      var rel=Math.pow(550/st.lam,4);
+      return "角因子 1+cos²θ = <b>" + ang.toFixed(2) + "</b> · 相对 550 nm 的散射强度 = <b>" + rel.toFixed(2) + " 倍</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var cx=150, cy=165, R0=100;
+      ctx.strokeStyle=C.line; ctx.lineWidth=1;
+      [0.5,1].forEach(function(f){ ctx.beginPath(); ctx.arc(cx,cy,R0*f,0,Math.PI*2); ctx.stroke(); });
+      line(ctx,cx-R0-20,cy,cx+R0+20,cy,C.axis,1);
+      line(ctx,cx,cy-R0-20,cx,cy+R0+20,C.axis,1);
+      ctx.beginPath();
+      for(var i=0;i<=360;i++){
+        var a=i*Math.PI/180; var I=1+Math.cos(a)*Math.cos(a); var rr=I/2*R0;
+        var x=cx+rr*Math.cos(a), y=cy-rr*Math.sin(a);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath(); ctx.strokeStyle=C.cyan; ctx.lineWidth=2; ctx.stroke();
+      var th=st.theta*Math.PI/180;
+      var xx=cx+R0*0.55*Math.cos(th), yy=cy-R0*0.55*Math.sin(th);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(xx,yy,4,0,Math.PI*2); ctx.fill();
+      arrow(ctx,20,cy,cx-8,cy,C.dim,1.5,6); txt(ctx,"入射光",20,cy-12,12,C.dim);
+      txt(ctx,"前向",cx+R0+8,cy-4,12,C.dim);
+      txt(ctx,"后向",cx-R0-8,cy-4,12,C.dim,"right");
+      txt(ctx,"侧向",cx,cy-R0-8,12,C.dim,"center");
+      var R={x:300,y:38,w:155,h:205};
+      frame(ctx,R,400,700,0,4,"波长 λ (nm)","相对散射",function(v){return v.toFixed(0);},function(v){return v.toFixed(1);});
+      plot(ctx,function(l){ var x=550/l; return x*x*x*x; },R,400,700,0,4,C.blue,2);
+      var px=mapX(st.lam,R,400,700), py=mapY(Math.pow(550/st.lam,4),R,0,4);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+    }
+  });
+
+  add({
+    id:"photo", tag:"量子", title:"光电效应", desc:"改逸出功和波长，看能否发生光电效应、截止电压多大。",
+    controls:[
+      {key:"W",label:"逸出功 W",min:1.5,max:3.5,step:0.05,val:2.2,unit:" eV"},
+      {key:"lam",label:"入射波长 λ",min:150,max:700,step:5,val:400,unit:" nm"}
+    ],
+    note:"E = hν = 1240/λ(eV·nm)；K_max = E − W；截止电压 U_s = K_max/e。λ 小于红限波长 λ₀ = 1240/W 才有光电子。",
+    readout:function(st){
+      var E=1240/st.lam;
+      if(E<=st.W) return "E = <b>" + E.toFixed(2) + " eV</b> ＜ W，<b>不能</b>发生光电效应；红限 λ₀ = " + (1240/st.W).toFixed(0) + " nm。";
+      return "E = <b>" + E.toFixed(2) + " eV</b> · K_max = <b>" + (E-st.W).toFixed(2) + " eV</b> · U_s = <b>" + (E-st.W).toFixed(2) + " V</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var R={x:60,y:38,w:370,h:205};
+      frame(ctx,R,3,20,0,7,"频率 ν (10¹⁴ Hz)","K_max (eV)",function(v){return v.toFixed(0);},function(v){return v.toFixed(1);});
+      plot(ctx,function(nu){ var k=0.41357*nu-st.W; return k>0?k:0; },R,3,20,0,7,C.cyan,2);
+      var nu=2997.9/st.lam;
+      var E=1240/st.lam, K=E-st.W;
+      if(K>0){
+        var px=mapX(nu,R,3,20), py=mapY(K,R,0,7);
+        ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+        line(ctx,px,py,px,R.y+R.h,C.dim,1,[3,4]);
+        line(ctx,px,py,R.x,py,C.dim,1,[3,4]);
+      }
+      var nu0=st.W/0.41357;
+      if(nu0<20) line(ctx,mapX(nu0,R,3,20),R.y,mapX(nu0,R,3,20),R.y+R.h,C.red,1,[4,4]);
+      txt(ctx,"W="+st.W.toFixed(2)+" eV",R.x,R.y-14,12,C.dim);
+      txt(ctx,"λ="+st.lam+" nm",R.x+120,R.y-14,12,C.dim);
+      txt(ctx,"红限",mapX(nu0,R,3,20),R.y+14,11,C.red,"center");
+    }
+  });
+
+  add({
+    id:"planck", tag:"量子", title:"黑体辐射", desc:"改温度，看峰值波长移动和总辐射剧烈变化。",
+    controls:[
+      {key:"T",label:"温度 T",min:1000,max:6000,step:100,val:3000,unit:" K"}
+    ],
+    note:"普朗克谱 B_λ ∝ 1/[λ⁵(e^{hc/(λkT)}−1)]；维恩位移 λ_m T = 2.898×10⁻³ m·K。T 越高，峰值越短、总功率按 T⁴ 增长。",
+    readout:function(st){
+      var lm=2898/st.T;
+      return "峰值波长 λ_m = <b>" + lm.toFixed(2) + " μm</b> · 总功率比 (T/3000K)⁴ = <b>" + Math.pow(st.T/3000,4).toFixed(2) + " 倍</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var R={x:60,y:38,w:370,h:205};
+      frame(ctx,R,0.1,3.0,0,1,"波长 λ (μm)","归一化光谱",function(v){return v.toFixed(1);},function(v){return v.toFixed(1);});
+      function B(l){ if(l<=0) return 0; var z=14388/(l*st.T); if(z>700) return 0; return 1/(Math.pow(l,5)*(Math.exp(z)-1)); }
+      var vals=[]; var mx=0;
+      for(var i=0;i<=600;i++){ var l=0.1+2.9*i/600; var v=B(l); vals.push(v); if(v>mx) mx=v; }
+      plot(ctx,function(l){ return mx? B(l)/mx : 0; },R,0.1,3.0,0,1,C.amber,2);
+      var lm=2898/st.T;
+      if(lm>0.1&&lm<3.0){
+        var px=mapX(lm,R,0.1,3.0);
+        line(ctx,px,R.y,px,R.y+R.h,C.green,1,[4,4]);
+        txt(ctx,"λ_m",px,R.y-8,12,C.green,"center");
+      }
+      txt(ctx,"T="+st.T+" K",R.x,R.y-14,12,C.dim);
+    }
+  });
+
+  add({
+    id:"compton", tag:"量子", title:"康普顿散射", desc:"改入射波长和散射角，看波长变长、电子获得动能。",
+    controls:[
+      {key:"lam0",label:"入射波长 λ",min:0.01,max:0.20,step:0.005,val:0.100,unit:" nm"},
+      {key:"theta",label:"散射角 θ",min:0,max:180,step:1,val:90,unit:"°"}
+    ],
+    note:"λ′ − λ = λ_C(1−cosθ)，λ_C = 2.43 pm。θ=180° 时波长增量最大；光子能量减少，电子获得动能。",
+    readout:function(st){
+      var lc=0.0024263; var dl=lc*(1-Math.cos(st.theta*Math.PI/180)); var l1=st.lam0+dl;
+      var E=1.23984/st.lam0, E1=1.23984/l1;
+      return "λ′ = <b>" + l1.toFixed(4) + " nm</b> · Δλ = <b>" + (dl*1000).toFixed(2) + " pm</b> · 电子动能 K = <b>" + (E-E1).toFixed(3) + " keV</b>";
+    },
+    draw:function(ctx,st){
+      begin(ctx);
+      var lc=0.0024263; var lmax=st.lam0+2*lc;
+      var R={x:60,y:38,w:370,h:205};
+      frame(ctx,R,0,180,st.lam0,lmax,"散射角 θ (°)","散射波长 λ′ (nm)",function(v){return v.toFixed(0);},function(v){return v.toFixed(3);});
+      plot(ctx,function(d){ return st.lam0+lc*(1-Math.cos(d*Math.PI/180)); },R,0,180,st.lam0,lmax,C.cyan,2);
+      var dl=lc*(1-Math.cos(st.theta*Math.PI/180));
+      var px=mapX(st.theta,R,0,180), py=mapY(st.lam0+dl,R,st.lam0,lmax);
+      ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+      txt(ctx,"λ_C = 2.43 pm",R.x,R.y-14,12,C.dim);
+    }
+  });
+
+  var current = -1;
+  var state = {};
+
+  function renderGrid(){
+    var grid=$('#visGrid'); if(!grid) return;
+    grid.innerHTML = demos.map(function(d,i){
+      return '<button class="vcard" data-i="'+i+'"><span class="vtag">'+d.tag+'</span><b>'+d.title+'</b><span class="vdesc">'+d.desc+'</span><span class="vgo">打开 →</span></button>';
+    }).join('');
+  }
+  function formatVal(c,v){
+    var dec = (String(c.step).split(".")[1]||"").length;
+    return Number(v).toFixed(dec);
+  }
+  function drawCurrent(){
+    if(current<0) return;
+    var d=demos[current]; var c=$('#visCanvas'); if(!c) return;
+    var ctx=c.getContext("2d");
+    d.draw(ctx,state);
+    $('#visRead').innerHTML=d.readout(state);
+  }
+  function buildControls(){
+    var d=demos[current];
+    $('#visCtl').innerHTML = d.controls.map(function(c){
+      return '<label class="vctl"><span>'+c.label+'</span><input id="vc_'+c.key+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+state[c.key]+'"><b id="vv_'+c.key+'">'+formatVal(c,state[c.key])+(c.unit||"")+'</b></label>';
+    }).join('');
+    d.controls.forEach(function(c){
+      var el=$('#vc_'+c.key); if(!el) return;
+      el.addEventListener("input",function(){
+        state[c.key]=+el.value;
+        var v=$('#vv_'+c.key); if(v) v.textContent=formatVal(c,state[c.key])+(c.unit||"");
+        drawCurrent();
+      });
+    });
+  }
+  function openDemo(i){
+    current=i;
+    var d=demos[i]; state={};
+    d.controls.forEach(function(c){ state[c.key]=c.val; });
+    $('#visHero').hidden=true; $('#visGrid').hidden=true; $('#visDetail').hidden=false;
+    $('#visTag').textContent=d.tag; $('#visTitle').textContent=d.title; $('#visDesc').textContent=d.desc;
+    $('#visNote').innerHTML=d.note;
+    buildControls(); drawCurrent();
+    window.scrollTo({top:0,behavior:"auto"});
+  }
+  function showGrid(){
+    $('#visHero').hidden=false; $('#visGrid').hidden=false; $('#visDetail').hidden=true; current=-1;
+    window.scrollTo({top:0,behavior:"auto"});
+  }
+  function openVisual(){
+    showOnly("vis");
+    renderGrid(); showGrid();
+  }
+  function init(){
+    renderGrid();
+    var grid=$('#visGrid');
+    if(grid) grid.addEventListener("click",function(e){
+      var b=e.target.closest("[data-i]"); if(b) openDemo(+b.dataset.i);
+    });
+    var btn=$('#visBtn'); if(btn) btn.addEventListener("click",openVisual);
+    var back=$('#visBack'); if(back) back.addEventListener("click",function(){ showSetup(); });
+    var list=$('#visListBtn'); if(list) list.addEventListener("click",showGrid);
+    window.VIS_LAB={demos:demos,open:openDemo,draw:drawCurrent};
+    window.addEventListener("load", function(){ if(location.hash === "#vis") openVisual(); });
+  }
+  init();
+})();
+
 </script>
 </body>
 </html>
