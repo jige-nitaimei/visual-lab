@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050908">
-  <meta name="description" content="概率论与数理统计 · 像素风刷题终端：9 章 900 题，选择/判断/辨析，知识图谱，错题两天后自动重练。">
-  <title>P//STAT_OS · 概率统计刷题终端</title>
+  <meta name="description" content="概率论与数理统计 · 像素风刷题终端：9 章 900 题，选择/判断/辨析，知识图谱，8 个交互可视化实验室，错题两天后自动重练。">
+  <title>P//STAT_OS · 概率统计刷题终端 v2.0</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23050908%27/%3E%3Ctext x=%274%27 y=%2724%27 font-family=%27monospace%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%233dff8b%27%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/katex/katex.min.css">
   <link rel="stylesheet" href="./css/style.css">
@@ -13,6 +13,8 @@
   <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="./data/questions.js"></script>
   <script defer src="./data/source_manifest.js"></script>
+  <script defer src="./js/viz.js"></script>
+  <script defer src="./js/labs.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
 <body>
@@ -22,12 +24,13 @@
 <aside class="sidebar" aria-label="侧边导航">
   <div class="side-brand">
     <div class="brand-mark">P<span>//</span>STAT</div>
-    <div class="brand-sub">_OS v1.0 // 概率统计</div>
+    <div class="brand-sub">_OS v2.0 // 概率统计</div>
   </div>
   <nav class="side-nav" id="sideNav">
     <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span><span class="nav-en">HOME</span></button>
     <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span><span class="nav-en">DRILL</span></button>
     <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span><span class="nav-en">MAP</span></button>
+    <button class="nav-btn" data-nav="lab"><span class="nav-ico">◉</span><span class="nav-txt">实验</span><span class="nav-en">LAB</span></button>
     <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span><span class="nav-en">BUGS</span></button>
     <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span><span class="nav-en">STATS</span></button>
     <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span><span class="nav-en">RAW</span></button>
@@ -35,7 +38,7 @@
   <div class="side-card" id="sideCard"></div>
   <div class="side-foot">
     <button class="linkbtn" id="btnHelp">[?] 操作说明</button>
-    <div class="version">BUILD 2026.12 // 900Q</div>
+    <div class="version">BUILD 2026.12 // 900Q + LAB</div>
   </div>
 </aside>
 
@@ -52,12 +55,13 @@
     <div class="hero-copy">
       <div class="kicker">// FINAL_BOSS :: 概率论与数理统计</div>
       <h1 class="glitch" data-text="刷题终端">刷题终端<span class="h1-accent">_</span></h1>
-      <p class="hero-sub">把九章考点拆成 <b>900</b> 道小关卡：选择 · 判断 · 辨析。<br class="br-wide">错题不会沉底——<b>48 小时</b>后自动混进新题，直到你亲手做对。</p>
-      <div class="hero-tags"><span class="tag green">9 CHAPTERS</span><span class="tag cyan">900 QUESTIONS</span><span class="tag magenta">404 RAW COVERED</span><span class="tag amber">2-DAY REPLAY</span></div>
+      <p class="hero-sub">把九章考点拆成 <b>900</b> 道小关卡：选择 · 判断 · 辨析；<b>8 个交互实验室</b> + 每题概念图示，把分布、置信区间、p 值、回归真正“看见”。<br class="br-wide">错题不会沉底——<b>48 小时</b>后自动混进新题，直到你亲手做对。</p>
+      <div class="hero-tags"><span class="tag green">9 CHAPTERS</span><span class="tag cyan">900 QUESTIONS</span><span class="tag magenta">404 RAW COVERED</span><span class="tag amber">2-DAY REPLAY</span><span class="tag magenta">8 LABS</span></div>
       <div class="hero-actions">
         <button class="btn primary big" id="btnDaily"><span class="btn-bracket">[</span> 今日混合练习 <span class="btn-bracket">]</span><span class="btn-sub" id="btnDailySub"></span></button>
         <button class="btn" id="btnRandom">[ 随机 20 题 ]</button>
         <button class="btn" id="btnWrongDue">[ 到期错题重练 ]</button>
+        <button class="btn lab-btn" id="btnLab"><span class="btn-bracket">[</span> ✦ 可视化实验室 <span class="btn-bracket">]</span></button>
       </div>
     </div>
     <div class="hero-side">
@@ -169,11 +173,22 @@
     <div class="panel"><div class="panel-head"><span>&gt; CHAPTER//MASTERY</span><span class="dim">九章进度</span></div><div id="statsChapters"></div></div>
     <div class="panel"><div class="panel-head"><span>&gt; TYPE//ACCURACY</span><span class="dim">题型正确率</span></div><div id="statsTypes"></div></div>
   </div>
+  <div class="panel"><div class="panel-head"><span>&gt; MASTERY//RADAR</span><span class="dim">九章掌握度</span></div><div id="statsRadar" class="radar-wrap"></div></div>
   <div class="panel"><div class="panel-head"><span>&gt; ACTIVITY//HEATMAP</span><span class="dim">最近 21 天</span></div><div id="statsHeat" class="heat big"></div></div>
   <div class="panel"><div class="panel-head"><span>&gt; WEAK//TOPICS</span><span class="dim">薄弱考点 TOP</span></div><div id="statsTopics"></div></div>
   <div class="panel"><div class="panel-head"><span>&gt; DATA//TOOLS</span><span class="dim">进度可备份</span></div><div class="data-tools"><button class="btn" id="btnExport">[ 导出进度 JSON ]</button><button class="btn" id="btnImport">[ 导入进度 JSON ]</button><button class="btn danger" id="btnReset">[ 重置全部进度 ]</button></div><div class="small dim">数据只保存在当前浏览器；换手机 / 清缓存前请先导出备份。</div></div>
 </section>
 
+<!-- ============ LAB ============ -->
+<section id="view-lab" class="view" data-view="lab">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; LAB//VISUAL</span><span class="dim">把公式玩起来 · 8 个交互实验</span></div>
+    <div class="lab-intro">概率统计不只是算：拖动参数，看分布、频率、置信区间、p 值、回归直线和列联表怎样实时变化。每题卡片里的「图示」也能跳到对应的概念图和实验室。</div>
+    <div class="lab-menu" id="labMenu"></div>
+    <div class="lab-return-row"><button class="mini" id="labReturn" hidden>[ ← 返回当前练习 ]</button><span class="small dim">所有计算都在本机浏览器完成；图形是教学演示。</span><span class="small dim lab-swipe">← 左右滑动切换实验 →</span></div>
+  </div>
+  <div id="labStage"></div>
+</section>
 <!-- ============ SOURCES ============ -->
 <section id="view-sources" class="view" data-view="sources">
   <div class="panel">
@@ -191,6 +206,7 @@
   <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span></button>
   <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span></button>
   <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span></button>
+  <button class="nav-btn" data-nav="lab"><span class="nav-ico">◉</span><span class="nav-txt">实验</span></button>
   <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span></button>
   <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span></button>
   <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span></button>

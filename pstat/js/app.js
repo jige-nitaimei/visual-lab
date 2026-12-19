@@ -17,7 +17,8 @@ const TYPE = {
   discrimination: { label: "辨析", short: "DISCUSS", cls: "discrimination" }
 };
 const DIFF = { 1: "★", 2: "★★", 3: "★★★" };
-const VALID_VIEWS = ["home", "practice", "graph", "wrong", "stats", "sources"];
+const VALID_VIEWS = ["home", "practice", "graph", "lab", "wrong", "stats", "sources"];
+const VIZ = window.PSTAT_VIZ || null;
 const OPT_KEYS = ["A", "B", "C", "D"];
 const JUDGE_KEYS = ["✓", "✗"];
 
@@ -176,6 +177,8 @@ function closeModal() {
 
 // ---------- chrome / routing ----------
 let currentView = "home";
+let currentLab = "lln";
+try { const savedLab = localStorage.getItem("pstat_lab"); if (savedLab && VIZ && VIZ.LABS.some(function (l) { return l.id === savedLab; })) currentLab = savedLab; } catch (e) {}
 function setView(view, opts) {
   opts = opts || {};
   if (VALID_VIEWS.indexOf(view) < 0) view = "home";
@@ -186,6 +189,7 @@ function setView(view, opts) {
   if (view === "home") renderHome();
   else if (view === "practice") { if (session) showPracticeState(); else { resultData = null; showPracticeState(); renderSetup(); } }
   else if (view === "graph") renderGraph(selectedGraphCh);
+  else if (view === "lab") renderLabView();
   else if (view === "wrong") renderWrong();
   else if (view === "stats") renderStats();
   else if (view === "sources") renderSources(sourceFilter);
@@ -400,7 +404,8 @@ function renderQuestion() {
     `</div><div class="q-tools"><span class="q-no">Q.${esc(q.id)}</span><button class="bookmark ${state.bookmarks[q.id] ? "on" : ""}" data-bookmark="${esc(q.id)}" title="收藏">${state.bookmarks[q.id] ? "★ 已收藏" : "☆ 收藏"}</button></div></div>`;
   html += `<div class="q-text">${esc(q.q)}</div>`;
   html += `<div class="q-origin">考点：<span class="cy">${esc(q.topic || "未分类")}</span>${q.src && q.src.length ? "<span>·</span><span>出处</span>" + srcButtons(q) : "<span>· 增补题</span>"}</div>`;
-  html += `<div class="hint-wrap"><button class="hint-btn" data-hint="1">[?] 看线索</button><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
+  const vizKind = (VIZ && VIZ.vizForQuestion) ? VIZ.vizForQuestion(q) : null;
+  html += `<div class="hint-wrap"><div class="hint-row"><button class="hint-btn" data-hint="1">[?] 看线索</button>${vizKind ? '<button class="hint-btn" data-viz="1">[◉] 图示</button>' : ""}</div><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
   html += `<div class="opts" role="group" aria-label="选项">`;
   opts.forEach(function (o, i) {
     html += `<button class="opt" data-opt="${i}" type="button"><span class="opt-key">${keys[i]}</span><span class="opt-body">${esc(o)}</span></button>`;
@@ -592,11 +597,34 @@ function renderGraph(sel) {
     `<div class="gd-desc">${esc(c.desc || "")}</div>` +
     `<div class="gd-topics">${(c.topics || []).map(function (t) { return `<span class="gd-topic">${esc(t)}</span>`; }).join("")}</div>` +
     `<div class="gd-stats"><span><b>${cs.total}</b>题</span><span><b>${cs.seen}</b>已刷</span><span><b>${cs.mastered}</b>已掌握</span><span><b>${cs.accuracy}%</b>正确率</span><span><b>${cs.due}</b>到期</span><span><b>${srcCntSafe(sel)}</b>源题覆盖</span></div>` +
-    `<div class="gd-actions"><button class="btn primary" data-graph-start="${sel}">[ 开始本章练习 ]</button><button class="btn" data-graph-src="${sel}">[ 看源题清单 ]</button></div>` +
+    `<div class="gd-actions"><button class="btn primary" data-graph-start="${sel}">[ 开始本章练习 ]</button><button class="btn lab-btn" data-graph-lab="${sel}">[ ✦ 看本章可视化 ]</button><button class="btn" data-graph-src="${sel}">[ 看源题清单 ]</button></div>` +
     `<div class="gd-tip">先修：${pre.length ? esc(pre.join(" / ")) : "无"}<br>后续：${nxt.length ? esc(nxt.join(" / ")) : "无"}<br>提示：点击其他节点跳转；图谱里的连线表示学习上的依赖关系，不是唯一顺序。</div>`;
 }
 function srcCntSafe(chId) { const srcs = chapterSources(chId); let n = 0; srcs.forEach(function (s) { if (COVER.has(s.id)) n++; }); return n; }
+function labForChapter(ch) { const map = { 1: "bayes", 2: "dist", 3: "dist", 4: "clt", 5: "dist", 6: "ci", 7: "test", 8: "chi2", 9: "regression" }; return map[Number(ch)] || "dist"; }
 
+// ---------- lab ----------
+function renderLabView() {
+  if (!VIZ || !VIZ.LABS || !VIZ.LABS.length) { $("labMenu").innerHTML = `<div class="empty">实验室脚本未加载</div>`; return; }
+  if (!VIZ.LABS.some(function (l) { return l.id === currentLab; })) currentLab = VIZ.LABS[0].id;
+  $("labMenu").innerHTML = VIZ.LABS.map(function (l) { return `<button class="lab-chip ${l.id === currentLab ? "on" : ""}" data-lab="${l.id}"><span class="lab-chip-ico">${l.icon}</span><span>${esc(l.title)}</span></button>`; }).join("");
+  VIZ.mountLab(currentLab, $("labStage"));
+  const onChip = $("labMenu").querySelector(".lab-chip.on");
+  if (onChip) $("labMenu").scrollLeft = Math.max(0, onChip.offsetLeft - 16);
+  if ($("labReturn")) $("labReturn").hidden = !session;
+}
+function selectLab(id, navigate) {
+  if (!VIZ || !VIZ.LABS || !VIZ.LABS.some(function (l) { return l.id === id; })) return;
+  currentLab = id; try { localStorage.setItem("pstat_lab", id); } catch (e) {}
+  if (navigate && currentView !== "lab") { setView("lab"); return; }
+  if (currentView === "lab") renderLabView();
+}
+function openQuestionViz(q) {
+  if (!VIZ || !VIZ.conceptHtml) return;
+  const kind = VIZ.vizForQuestion(q);
+  if (!kind) { toast("本题暂无图示", "warn"); return; }
+  openModal("可视化线索 · " + (q.topic || "概念图"), VIZ.conceptHtml(kind, q));
+}
 // ---------- stats ----------
 function typeStats() {
   const out = { choice: { seen: 0, right: 0 }, judge: { seen: 0, right: 0 }, discrimination: { seen: 0, right: 0 } };
@@ -627,6 +655,10 @@ function renderStats() {
     typeHtml += `<div class="type-row"><div>${t.label}</div><div class="bar-track"><div class="bar-fill ${x.acc < 50 ? "red" : (x.acc < 75 ? "amber" : "")}" style="width:${x.acc}%"></div></div><div class="bar-val">${x.acc}%<small> ${x.seen} 次</small></div></div>`;
   });
   $("statsTypes").innerHTML = typeHtml + `<div class="small dim" style="margin-top:6px">正确率按累计作答计算；已掌握按「最近一次答对」计算。</div>`;
+  if ($("statsRadar")) {
+    const radarLabels = ["事件", "随机", "多维", "数字", "统计", "估计", "检验", "非参", "回归"];
+    $("statsRadar").innerHTML = (VIZ && VIZ.radarSvg) ? VIZ.radarSvg(CH.map(function (c) { return chapterStats(c.id).pct; }), radarLabels) + `<div class="small dim radar-note">九章已掌握比例（按最近一次答对计）；越靠外越稳。</div>` : `<div class="empty">图表脚本未加载</div>`;
+  }
   renderHeat($("statsHeat"), 21);
   const topics = topicStats().filter(function (t) { return t.n >= 1; }).slice(0, 10);
   if (!topics.length) $("statsTopics").innerHTML = `<div class="empty"><b>暂无薄弱项</b>做完一组题再来查看。</div>`;
@@ -676,7 +708,7 @@ function renderSources(filter) {
   $("sourceList").innerHTML = html;
 }
 function openHelp() {
-  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项，<span class="help-kbd">Enter</span> 提交 / 下一题。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
+  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项，<span class="help-kbd">Enter</span> 提交 / 下一题。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>可视化 / 图示</h3><ul><li>「实验」页有 8 个交互实验室：频率稳定、分布实验台、中心极限定理、置信区间覆盖率、假设检验 p 值、贝叶斯基率、最小二乘回归、列联表 χ²。</li><li>刷题卡片上的「[◉] 图示」会按本题考点弹出概念图，并可一键跳到对应实验室；实验室里「返回当前练习」可回到刚才的题。</li><li>图示中的参数是教学演示值，不是本题数据的精确作图。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
 }
 function openSourceInfo(sid) {
   const s = SRC.get(sid);
@@ -723,6 +755,9 @@ function resetAll() {
 // ---------- bindings / init ----------
 function bindStatic() {
   $("btnDaily").onclick = startDaily;
+  if ($("btnLab")) $("btnLab").onclick = function () { setView("lab"); };
+  if ($("labMenu")) $("labMenu").onclick = function (e) { const b = e.target.closest("[data-lab]"); if (b) selectLab(b.getAttribute("data-lab"), false); };
+  if ($("labReturn")) $("labReturn").onclick = function () { if (session) setView("practice"); };
   $("btnRandom").onclick = startRandom;
   $("btnWrongDue").onclick = startDueSession;
   $("homeChapters").onclick = function (e) { const b = e.target.closest("[data-ch-start]"); if (b) startChapter(Number(b.getAttribute("data-ch-start"))); };
@@ -736,6 +771,8 @@ function bindStatic() {
     if (bm) { const id = bm.getAttribute("data-bookmark"); if (state.bookmarks[id]) delete state.bookmarks[id]; else state.bookmarks[id] = true; saveState(); bm.classList.toggle("on", !!state.bookmarks[id]); bm.textContent = state.bookmarks[id] ? "★ 已收藏" : "☆ 收藏"; return; }
     const hb = e.target.closest("[data-hint]");
     if (hb) { const box = $("questionCard").querySelector(".hint-box"); if (box) { box.hidden = !box.hidden; hb.textContent = box.hidden ? "[?] 看线索" : "[?] 收起线索"; } return; }
+    const vb = e.target.closest("[data-viz]");
+    if (vb) { const q = currentQ(); if (q) openQuestionViz(q); return; }
   };
   $("btnSubmit").onclick = submitAnswer;
   $("btnNext").onclick = nextQuestion;
@@ -750,6 +787,7 @@ function bindStatic() {
   $("graphWrap").onkeydown = function (e) { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("[data-gch]"); if (g) { e.preventDefault(); renderGraph(Number(g.getAttribute("data-gch"))); } };
   $("graphDetail").onclick = function (e) {
     const a = e.target.closest("[data-graph-start]"); if (a) { startChapter(Number(a.getAttribute("data-graph-start"))); return; }
+    const gl = e.target.closest("[data-graph-lab]"); if (gl) { selectLab(labForChapter(gl.getAttribute("data-graph-lab")), true); return; }
     const b = e.target.closest("[data-graph-src]");
     if (b) { const ch = Number(b.getAttribute("data-graph-src")); sourceFilter = ""; if ($("sourceSearch")) $("sourceSearch").value = ""; setView("sources"); setTimeout(function () { const d = $("sourceList").querySelector("details[data-src-ch=\"" + ch + "\"]"); if (d) { d.open = true; try { d.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) {} } }, 60); }
   };
@@ -765,6 +803,7 @@ function bindStatic() {
   $("btnCollapseAll").onclick = function () { $("sourceList").querySelectorAll("details").forEach(function (d) { d.open = false; }); };
   document.addEventListener("click", function (e) {
     const nav = e.target.closest("[data-nav]"); if (nav) { setView(nav.getAttribute("data-nav")); return; }
+    const labOpen = e.target.closest("[data-lab-open]"); if (labOpen) { if (!$("modal").hidden) closeModal(); selectLab(labOpen.getAttribute("data-lab-open"), true); return; }
     const open = e.target.closest("[data-open-q]"); if (open) { if (!$("modal").hidden) closeModal(); startSingle(open.getAttribute("data-open-q")); return; }
     const sl = e.target.closest("[data-src-link]"); if (sl) { openSourceInfo(sl.getAttribute("data-src-link")); return; }
     const si = e.target.closest("[data-src-img]"); if (si) { const img = si.getAttribute("data-src-img"); openModal("源题原图", `<div class="small dim">${esc(img)}</div><img src="./source/${encodeURIComponent(img)}" alt="源题原图" loading="lazy">`); return; }
