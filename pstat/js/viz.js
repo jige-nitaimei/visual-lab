@@ -237,7 +237,7 @@ function conceptChi2() {
     `<tr><th>对照组</th><td style="background:rgba(255,84,112,${Math.min(0.55, 0.06 + contrib[2] / 25 * 0.5).toFixed(2)})"><b>${O[1][0]}</b><span>期望 ${E[1][0]}</span></td><td style="background:rgba(255,84,112,${Math.min(0.55, 0.06 + contrib[3] / 25 * 0.5).toFixed(2)})"><b>${O[1][1]}</b><span>期望 ${E[1][1]}</span></td><td>200</td></tr>` +
     `<tr><th>合计</th><td>80</td><td>320</td><td>400</td></tr></tbody></table>`;
   var bars = contrib.map(function (c, i) { return { i: i, c: c }; }).map(function (b) { return `<div class="vz-contrib-row"><span>${["暴露+","暴露−","对照+","对照−"][b.i]}</span><i><b style="width:${Math.min(100, b.c / 25 * 100)}%"></b></i><b>${U.fmt(b.c, 2)}</b></div>`; }).join("");
-  return `<div class="vz-wrap"><div class="vz-kicker">CONTINGENCY / CHI-SQUARE</div><div class="vz-grid2"><div>${table}<div class="vz-note" style="margin:8px 0 0">2×2 列联表：χ²=Σ(O−E)²/E = ${U.fmt(chi, 2)}，df=1，p≈${p < 0.001 ? "<0.001" : U.fmt(p, 4)}。</div></div><div><div class="vz-contrib">${bars}</div><div class="vz-note" style="margin-top:10px">贡献最大的是“暴露组阳性”：观察 60 人，若独立只期望 40 人。χ² 越大、p 越小，越有证据拒绝“独立”。</div></div></div></div>`;
+  return `<div class="vz-wrap"><div class="vz-kicker">CONTINGENCY / CHI-SQUARE</div><div class="vz-grid2"><div>${table}<div class="vz-note" style="margin:8px 0 0">2×2 列联表：χ²=Σ(O−E)²/E = ${U.fmt(chi, 2)}，df=1，${p < 0.001 ? "p<0.001" : "p≈" + U.fmt(p, 4)}。</div></div><div><div class="vz-contrib">${bars}</div><div class="vz-note" style="margin-top:10px">贡献最大的是“暴露组阳性”：观察 60 人，若独立只期望 40 人。χ² 越大、p 越小，越有证据拒绝“独立”。</div></div></div></div>`;
 }
 function conceptJoint() {
   var s = `<rect x="0" y="0" width="720" height="320" fill="${C.bg}"></rect><text x="24" y="24" fill="${C.text}" font-size="12">二维均匀分布：区域面积 = 概率</text>`;
