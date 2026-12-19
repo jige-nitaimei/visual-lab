@@ -14,11 +14,16 @@ const MAX_DUE = 30;
 const TYPE = {
   choice: { label: "选择", short: "CHOICE", cls: "choice" },
   judge: { label: "判断", short: "TRUE/FALSE", cls: "judge" },
+  multi: { label: "多选", short: "MULTI", cls: "multi" },
+  fill: { label: "填空", short: "FILL", cls: "fill" },
+  calc: { label: "计算", short: "CALC", cls: "calc" },
   discrimination: { label: "辨析", short: "DISCUSS", cls: "discrimination" }
 };
 const DIFF = { 1: "★", 2: "★★", 3: "★★★" };
-const VALID_VIEWS = ["home", "practice", "graph", "lab", "wrong", "stats", "sources"];
+const VALID_VIEWS = ["home", "basics", "practice", "graph", "lab", "wrong", "stats", "sources"];
 const VIZ = window.PSTAT_VIZ || null;
+const CONCEPTS = window.PSTAT_CONCEPTS || { chapters: [] };
+const CONCEPT_BY_CH = new Map((CONCEPTS.chapters || []).map(function (c) { return [Number(c.ch), c]; }));
 const OPT_KEYS = ["A", "B", "C", "D"];
 const JUDGE_KEYS = ["✓", "✗"];
 
@@ -50,7 +55,7 @@ function daysToExam() { return Math.max(0, Math.ceil((new Date(EXAM_ISO).getTime
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
 
 // ---------- state ----------
-function defaultState() { return { v: 1, records: {}, stats: { answered: 0, correct: 0, days: {} }, bookmarks: {}, settings: { dailyGoal: 20 } }; }
+function defaultState() { return { v: 1, records: {}, stats: { answered: 0, correct: 0, days: {} }, bookmarks: {}, concepts: {}, settings: { dailyGoal: 20 } }; }
 function normalizeState(x) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return null;
   const s = defaultState();
@@ -77,6 +82,7 @@ function normalizeState(x) {
     }
   }
   if (x.bookmarks && typeof x.bookmarks === "object") Object.keys(x.bookmarks).forEach(function (id) { if (BY_ID.has(id) && x.bookmarks[id]) s.bookmarks[id] = true; });
+  if (x.concepts && typeof x.concepts === "object") Object.keys(x.concepts).forEach(function (k) { if (/^[1-9]$/.test(k) && x.concepts[k]) s.concepts[k] = Number(x.concepts[k]) || 1; });
   if (x.settings && typeof x.settings === "object") {
     const g = Number(x.settings.dailyGoal);
     if ([10, 20, 30, 50].indexOf(g) >= 0) s.settings.dailyGoal = g;
@@ -178,6 +184,7 @@ function closeModal() {
 // ---------- chrome / routing ----------
 let currentView = "home";
 let currentLab = "lln";
+let basicsCh = 1;
 try { const savedLab = localStorage.getItem("pstat_lab"); if (savedLab && VIZ && VIZ.LABS.some(function (l) { return l.id === savedLab; })) currentLab = savedLab; } catch (e) {}
 function setView(view, opts) {
   opts = opts || {};
@@ -187,6 +194,7 @@ function setView(view, opts) {
   document.querySelectorAll("[data-nav]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-nav") === view); });
   if (opts.push !== false && ("#" + view) !== location.hash) { try { history.pushState({ view: view }, "", "#" + view); } catch (e) {} }
   if (view === "home") renderHome();
+  else if (view === "basics") renderBasics();
   else if (view === "practice") { if (session) showPracticeState(); else { resultData = null; showPracticeState(); renderSetup(); } }
   else if (view === "graph") renderGraph(selectedGraphCh);
   else if (view === "lab") renderLabView();
@@ -202,8 +210,9 @@ function renderChrome() {
   const goal = state.settings.dailyGoal;
   const pct = Math.min(100, Math.round(today.n / goal * 100));
   const st = streakDays();
+  const rd = readiness();
   $("topMeta").innerHTML = `<span class="top-pill hide-xs">D-${daysToExam()}</span><span class="top-pill">STREAK ${st}D</span><span class="top-pill hide-xs">ACC ${s.accuracy}%</span>` + (s.due ? `<span class="top-pill hot">DUE ${s.due}</span>` : `<span class="top-pill">DUE 0</span>`);
-  $("sideCard").innerHTML = `<div class="sc-row"><span>今日刷题</span><b>${today.n} / ${goal}</b></div><div class="sc-goal"><i style="width:${pct}%"></i></div><div class="sc-row"><span>已刷 / 已掌握</span><b>${s.seen} / ${s.mastered}</b></div><div class="sc-row"><span>正确率</span><b>${s.accuracy}%</b></div><div class="sc-row"><span>到期错题</span><b class="${s.due ? "bad" : "ok"}">${s.due}</b></div><div class="sc-row"><span>连续打卡</span><b>${st} 天</b></div><div class="sc-row"><span>期末倒计时</span><b>${daysToExam()} 天</b></div>`;
+  $("sideCard").innerHTML = `<div class="sc-row"><span>今日刷题</span><b>${today.n} / ${goal}</b></div><div class="sc-goal"><i style="width:${pct}%"></i></div><div class="sc-row"><span>已刷 / 已掌握</span><b>${s.seen} / ${s.mastered}</b></div><div class="sc-row"><span>正确率</span><b>${s.accuracy}%</b></div><div class="sc-row"><span>到期错题</span><b class="${s.due ? "bad" : "ok"}">${s.due}</b></div><div class="sc-row"><span>连续打卡</span><b>${st} 天</b></div><div class="sc-row"><span>备考就绪度</span><b>${rd.score}%</b></div><div class="sc-row"><span>期末倒计时</span><b>${daysToExam()} 天</b></div>`;
   document.querySelectorAll(".nav-btn[data-nav=wrong]").forEach(function (b) {
     const old = b.querySelector(".badge"); if (old) old.remove();
     if (s.due > 0) { const sp = document.createElement("span"); sp.className = "badge"; sp.textContent = s.due > 99 ? "99+" : String(s.due); b.appendChild(sp); }
@@ -237,6 +246,10 @@ function weakHtml(limit) {
 }
 function renderHome() {
   const s = stateStats();
+  const rd = readiness();
+  if ($("heroBankCount")) $("heroBankCount").textContent = BANK.length;
+  if ($("heroBankTag")) $("heroBankTag").textContent = BANK.length + " QUESTIONS";
+  if ($("buildVersion")) $("buildVersion").textContent = "BUILD 2026.12 // " + BANK.length + "Q + LAB";
   const today = todayInfo();
   const goal = state.settings.dailyGoal;
   const st = streakDays();
@@ -262,6 +275,13 @@ function renderHome() {
     duePanel.innerHTML = `<div class="due-inner"><div><div class="due-title"><span class="n clear">0</span> 道到期错题 · 队列清空</div><div class="due-sub">${s.wrong ? "还有 " + s.wrong + " 道错题在 48 小时冷却中；到期后会自动回到新题里。" : "答错的题会锁定 48 小时，然后自动混进新题，直到做对为止。"}</div></div><div class="due-actions"><button class="btn" id="btnDaily2">[ 来一组新题 ]</button></div></div>`;
     $("btnDaily2").onclick = startDaily;
   }
+  const homeFoundation = $("homeFoundation");
+  if (homeFoundation) {
+    homeFoundation.innerHTML = `<div class="panel-head"><span>&gt; FOUNDATION//READINESS</span><span class="dim">估算 · 非预测分数</span></div><div class="home-ready"><div class="ready-ring small" style="--p:${rd.score}%"><span>${rd.score}%</span></div><div class="home-ready-copy"><div class="ready-k">备考就绪度</div><div class="small dim">概念卡 ${rd.chaptersRead}/${rd.totalCh} · 基础题覆盖 ${rd.base.coverage}% · 新题型覆盖 ${rd.newTypes.coverage}%</div><div class="home-ready-next">${esc(readinessNext(rd))}</div><div class="lab-btn-row"><button class="btn primary mini" id="btnBasicsHome">[ 进入基础板块 ]</button><button class="btn mini" id="btnBasicsAllHome">[ 基础自测 20 题 ]</button><button class="btn mini" id="btnFormulaHome">[ 公式速查 ]</button></div></div></div>`;
+    $("btnBasicsHome").onclick = function () { setView("basics"); };
+    $("btnBasicsAllHome").onclick = startBasicsAll;
+    $("btnFormulaHome").onclick = openFormulaSheet;
+  }
   const totalSeen = CH.reduce(function (a, c) { return a + chapterStats(c.id).seen; }, 0);
   $("chapterSummary").textContent = "已刷 " + totalSeen + " / " + s.total + " · 到期 " + s.due;
   let chHtml = "";
@@ -283,9 +303,39 @@ let setup = { chapter: "all", type: "all", diff: "all", mode: "smart", count: 20
 let session = null;
 let resultData = null;
 let timerHandle = null;
-function optsOf(q) { return q.type === "judge" ? ["正确", "错误"] : (q.opts || []); }
+function optsOf(q) { return q.type === "judge" ? ["正确", "错误"] : ((q.type === "choice" || q.type === "discrimination" || q.type === "multi") ? (q.opts || []) : []); }
 function optKeysOf(q) { return q.type === "judge" ? JUDGE_KEYS : OPT_KEYS; }
 function labelFor(q, idx) { const opts = optsOf(q); return (q.type === "judge" ? (idx === 0 ? "正确" : "错误") : OPT_KEYS[idx] + ". " + (opts[idx] == null ? "?" : opts[idx])); }
+function correctLabel(q) {
+  if (q.type === "multi") return (q.ans || []).map(function (i) { return OPT_KEYS[i] + ". " + ((q.opts && q.opts[i] != null) ? q.opts[i] : "?"); }).join("；");
+  if (q.type === "fill") return (q.blanks || []).map(function (b) { return (b.label || "空") + "：" + ((b.accept && b.accept[0]) || ""); }).join("；");
+  if (q.type === "calc") return q.answer || "";
+  return labelFor(q, q.ans);
+}
+function chosenSummary(q, chosen) {
+  if (q.type === "multi") return (chosen && chosen.length) ? chosen.map(function (i) { return OPT_KEYS[i] + ". " + ((q.opts && q.opts[i] != null) ? q.opts[i] : "?"); }).join("；") : "未选";
+  if (q.type === "fill") return (chosen || []).map(function (v, i) { return "空" + (i + 1) + "：" + (String(v || "").trim() || "（空）"); }).join("；");
+  if (q.type === "calc") return "";
+  return chosen == null ? "" : labelFor(q, chosen);
+}
+function parseNum(x) {
+  var s = String(x == null ? "" : x).trim().replace(/[，,]/g, ".").replace(/[。]/g, ".").replace(/[％]/g, "%").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^[-+]?\d+(\.\d+)?%$/.test(s)) return Number(s.slice(0, -1)) / 100;
+  if (/^[-+]?\d+(\.\d+)?$/.test(s)) return Number(s);
+  var m = s.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return Number(m[1]) / Number(m[2]);
+  if (/^√\d+(\.\d+)?$/.test(s)) return Math.sqrt(Number(s.slice(1)));
+  if (s === "π" || s === "pi") return Math.PI;
+  return NaN;
+}
+function normalizeFill(x) { return String(x == null ? "" : x).trim().toLowerCase().replace(/\s+/g, "").replace(/[，]/g, ",").replace(/[（]/g, "(").replace(/[）]/g, ")").replace(/[−–—]/g, "-").replace(/[％]/g, "%"); }
+function blankOk(blank, input) {
+  if (!blank) return false;
+  if (blank.numeric) { var u = parseNum(input); if (!isFinite(u)) return false; var tol = (blank.tol == null ? 1e-6 : Number(blank.tol)); return (blank.accept || []).some(function (a) { var v = parseNum(a); return isFinite(v) && Math.abs(u - v) <= tol; }); }
+  var n = normalizeFill(input); return (blank.accept || []).some(function (a) { return normalizeFill(a) === n; });
+}
+function fillReady(q) { var v = (session && session.selected) || []; return !!q.blanks && q.blanks.length > 0 && q.blanks.every(function (b, i) { return String(v[i] == null ? "" : v[i]).trim() !== ""; }); }
+function sameSet(a, b) { var x = (a || []).slice().sort(), y = (b || []).slice().sort(); if (x.length !== y.length) return false; for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; }
 function matchesSetup(q, cfg) { return (cfg.chapter === "all" || q.ch === Number(cfg.chapter)) && (cfg.type === "all" || q.type === cfg.type) && (cfg.diff === "all" || q.diff === Number(cfg.diff)); }
 function interleave(due, base) {
   const d = due.slice(), b = base.slice();
@@ -386,12 +436,27 @@ function renderQuestion() {
   if (!session) return;
   const q = session.queue[session.idx];
   if (!q) { finishSession(); return; }
-  session.answered = false; session.selected = null;
+  session.answered = false;
+  session.calcRevealed = false;
+  session.calcPanel = null;
+  if (q.type === "multi") session.selected = [];
+  else if (q.type === "fill") session.selected = (q.blanks || []).map(function () { return ""; });
+  else session.selected = null;
   const due = session.dueSet.has(q.id);
   const t = TYPE[q.type] || { label: q.type, cls: "choice" };
   const c = CH_BY_ID.get(q.ch) || { name: "" };
   const opts = optsOf(q), keys = optKeysOf(q);
-  const hintText = q.hint || ("考点「" + (q.topic || "未分类") + "」· 难度 " + (DIFF[q.diff] || "★") + "。" + (q.type === "choice" ? "先排除明显错的选项，再用定义或公式验证剩下的选项。" : q.type === "judge" ? "找一个反例，或回到定义逐字检查「一定 / 必然 / 都」这类词。" : "先判断结论对错，再检查理由是否成立，别被正确结论带偏。"));
+  const hintText = q.hint || (q.type === "multi"
+    ? "逐项判断每个选项，选出所有正确项；少选或错选都算错。"
+    : q.type === "fill"
+    ? "填最简结果；数值可写分数或小数，注意题意中的单位。"
+    : q.type === "calc"
+    ? "先在草稿写下关键步骤，再看参考答案，并对照评分点给自己打分。"
+    : q.type === "choice"
+    ? "先排除明显错的选项，再用定义或公式验证剩下的选项。"
+    : q.type === "judge"
+    ? "找一个反例，或回到定义逐字检查「一定 / 必然 / 都」这类词。"
+    : "先判断结论对错，再检查理由是否成立，别被正确结论带偏。");
   $("sessionTitle").textContent = session.title;
   $("sessionMeta").innerHTML = `第 <b>${session.idx + 1}</b> / ${session.queue.length} 题 · 已对 ${session.correctCount} · 到期 ${session.dueSet.size}`;
   $("sessionBar").style.width = Math.round(session.idx / session.queue.length * 100) + "%";
@@ -405,59 +470,143 @@ function renderQuestion() {
   html += `<div class="q-text">${esc(q.q)}</div>`;
   html += `<div class="q-origin">考点：<span class="cy">${esc(q.topic || "未分类")}</span>${q.src && q.src.length ? "<span>·</span><span>出处</span>" + srcButtons(q) : "<span>· 增补题</span>"}</div>`;
   const vizKind = (VIZ && VIZ.vizForQuestion) ? VIZ.vizForQuestion(q) : null;
-  html += `<div class="hint-wrap"><div class="hint-row"><button class="hint-btn" data-hint="1">[?] 看线索</button>${vizKind ? '<button class="hint-btn" data-viz="1">[◉] 图示</button>' : ""}</div><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
-  html += `<div class="opts" role="group" aria-label="选项">`;
-  opts.forEach(function (o, i) {
-    html += `<button class="opt" data-opt="${i}" type="button"><span class="opt-key">${keys[i]}</span><span class="opt-body">${esc(o)}</span></button>`;
-  });
-  html += `</div>`;
+  html += `<div class="hint-wrap"><div class="hint-row"><button class="hint-btn" data-hint="1">[?] 看线索</button>${vizKind ? `<button class="hint-btn" data-viz="1">[◉] 图示</button>` : ""}</div><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
+  if (q.type === "fill") {
+    html += `<div class="fill-box" role="group" aria-label="填空题">`;
+    (q.blanks || []).forEach(function (b, i) {
+      const lab = b.label || ("空" + (i + 1));
+      html += `<label class="fill-item"><span class="fill-label">${esc(lab)}</span><input class="fill-input" data-fill="${i}" type="text" inputmode="${b.numeric ? "decimal" : "text"}" autocomplete="off" spellcheck="false" placeholder="填写 ${esc(lab)}" aria-label="${esc(lab)}"></label>`;
+    });
+    html += `</div>`;
+  } else if (q.type === "calc") {
+    html += `<div class="calc-box"><div class="calc-tip">先自己在本子或下方草稿写出步骤，再点「查看参考答案 & 自评」。对照评分点给自己打分；部分正确也会进入 48 小时错题本。</div><textarea class="calc-input" data-calc-input rows="4" placeholder="草稿（可选，只在本机页面内，不会提交）"></textarea></div>`;
+  } else {
+    html += `<div class="opts" role="group" aria-label="${q.type === "multi" ? "多选题" : "选项"}">`;
+    opts.forEach(function (o, i) {
+      html += `<button class="opt ${q.type === "multi" ? "multi-opt" : ""}" data-opt="${i}" type="button">${q.type === "multi" ? `<span class="opt-check">□</span>` : ""}<span class="opt-key">${keys[i]}</span><span class="opt-body">${esc(o)}</span></button>`;
+    });
+    html += `</div>`;
+  }
   $("questionCard").innerHTML = html;
   renderMath($("questionCard"));
-  $("btnSubmit").hidden = false; $("btnSubmit").disabled = true; $("btnNext").hidden = true;
+  $("btnSubmit").hidden = false;
+  $("btnSubmit").textContent = q.type === "calc" ? "[ 查看参考答案 & 自评 ]" : "[ 提交答案 ]";
+  $("btnSubmit").disabled = q.type !== "calc";
+  $("btnNext").hidden = true;
 }
 function selectOption(i) {
   if (!session || session.answered) return;
   const q = currentQ(); if (!q) return;
+  if (q.type === "multi") { toggleMulti(i); return; }
+  if (q.type !== "choice" && q.type !== "judge" && q.type !== "discrimination") return;
   const opts = optsOf(q);
   if (i < 0 || i >= opts.length) return;
   session.selected = i;
   $("questionCard").querySelectorAll(".opt").forEach(function (el) { el.classList.toggle("selected", Number(el.getAttribute("data-opt")) === i); });
   $("btnSubmit").disabled = false;
 }
+function toggleMulti(i) {
+  if (!session || session.answered) return;
+  const q = currentQ(); if (!q || q.type !== "multi") return;
+  const opts = optsOf(q); if (i < 0 || i >= opts.length) return;
+  if (!Array.isArray(session.selected)) session.selected = [];
+  const pos = session.selected.indexOf(i);
+  if (pos >= 0) session.selected.splice(pos, 1); else session.selected.push(i);
+  $("questionCard").querySelectorAll(".opt").forEach(function (el) {
+    const idx = Number(el.getAttribute("data-opt"));
+    const on = session.selected.indexOf(idx) >= 0;
+    el.classList.toggle("selected", on);
+    const chk = el.querySelector(".opt-check"); if (chk) chk.textContent = on ? "☑" : "□";
+  });
+  $("btnSubmit").disabled = session.selected.length === 0;
+}
 function submitAnswer() {
-  if (!session || session.answered || session.selected == null) return;
+  if (!session) return;
   const q = currentQ(); if (!q) return;
+  if (q.type === "calc") { if (!session.calcRevealed) revealCalc(q); return; }
+  if (session.answered) return;
+  if (q.type === "multi") {
+    if (!session.selected || !session.selected.length) return;
+    completeAnswer(q, sameSet(session.selected, q.ans || []), session.selected, false);
+    return;
+  }
+  if (q.type === "fill") {
+    if (!fillReady(q)) return;
+    const vals = session.selected.slice();
+    let all = true, any = false;
+    (q.blanks || []).forEach(function (b, i) { const ok = blankOk(b, vals[i]); if (ok) any = true; else all = false; });
+    completeAnswer(q, all, vals, any && !all);
+    return;
+  }
+  if (session.selected == null) return;
   const chosen = session.selected;
-  const correct = chosen === q.ans;
+  completeAnswer(q, chosen === q.ans, chosen, false);
+}
+function recordAnswer(q, correct, chosen, partial, isCalc) {
   const wasWrong = isWrong(q.id);
   const wasDue = session.dueSet.has(q.id);
   const now = Date.now();
   const r = state.records[q.id] || (state.records[q.id] = { firstAt: now, seen: 0, right: 0, wrong: 0, streak: 0, last: null, lastAt: 0, dueAt: null, lastChoice: null, masteredAt: null });
-  r.seen = (r.seen || 0) + 1; r.lastAt = now; r.lastChoice = chosen;
+  const isPick = q.type === "choice" || q.type === "judge" || q.type === "discrimination";
+  r.seen = (r.seen || 0) + 1; r.lastAt = now; r.lastChoice = isPick ? chosen : null;
   if (correct) { r.right = (r.right || 0) + 1; r.streak = (r.streak || 0) + 1; r.last = "right"; r.dueAt = null; r.masteredAt = now; }
   else { r.wrong = (r.wrong || 0) + 1; r.streak = 0; r.last = "wrong"; r.dueAt = now + DUE_DAYS * DAY; r.masteredAt = null; }
   state.stats.answered = (state.stats.answered || 0) + 1; if (correct) state.stats.correct = (state.stats.correct || 0) + 1;
-  const k = dayKey(now);
-  const d = state.stats.days[k] || (state.stats.days[k] = { n: 0, ok: 0 });
-  d.n++; if (correct) d.ok++;
+  const k = dayKey(now); const d = state.stats.days[k] || (state.stats.days[k] = { n: 0, ok: 0 }); d.n++; if (correct) d.ok++;
   saveState();
-  session.answered = true; session.answers.push({ id: q.id, chosen: chosen, correct: correct, due: wasDue });
+  session.answers.push({ id: q.id, chosen: isPick ? chosen : null, correct: correct, partial: !!partial, due: wasDue, grade: isCalc ? (correct ? 1 : (partial ? 0.5 : 0)) : null });
   if (correct) session.correctCount++; else session.wrongCount++;
-  $("questionCard").querySelectorAll(".opt").forEach(function (el, i) {
-    el.disabled = true; el.classList.remove("selected");
-    if (i === q.ans) el.classList.add("correct"); else if (i === chosen) el.classList.add("wrong"); else el.classList.add("dim");
-  });
-  const hb = $("questionCard").querySelector("[data-hint]"); if (hb) hb.disabled = true;
-  const ansLabel = labelFor(q, q.ans);
-  const chosenLabel = labelFor(q, chosen);
+  return { r: r, wasWrong: wasWrong, wasDue: wasDue };
+}
+function markQuestionUI(q, chosen) {
+  const card = $("questionCard");
+  if (q.type === "multi") {
+    card.querySelectorAll(".opt").forEach(function (el) {
+      const i = Number(el.getAttribute("data-opt")); el.disabled = true;
+      const selected = Array.isArray(chosen) && chosen.indexOf(i) >= 0;
+      const isAns = (q.ans || []).indexOf(i) >= 0;
+      el.classList.remove("selected");
+      if (isAns) el.classList.add("correct");
+      if (!isAns && selected) el.classList.add("wrong");
+      if (isAns && !selected) el.classList.add("missed");
+      if (!isAns && !selected) el.classList.add("dim");
+    });
+  } else if (q.type === "choice" || q.type === "judge" || q.type === "discrimination") {
+    card.querySelectorAll(".opt").forEach(function (el, i) {
+      el.disabled = true; el.classList.remove("selected");
+      if (i === q.ans) el.classList.add("correct"); else if (i === chosen) el.classList.add("wrong"); else el.classList.add("dim");
+    });
+  } else if (q.type === "fill") {
+    card.querySelectorAll("[data-fill]").forEach(function (el, i) {
+      el.disabled = true; const b = (q.blanks || [])[i];
+      if (b) el.classList.add(blankOk(b, (chosen || [])[i]) ? "good" : "bad");
+    });
+  } else if (q.type === "calc") {
+    const ta = card.querySelector("[data-calc-input]"); if (ta) ta.disabled = true;
+    card.querySelectorAll("[data-calc-grade]").forEach(function (b) { b.disabled = true; });
+  }
+  const hb = card.querySelector("[data-hint]"); if (hb) hb.disabled = true;
+  const vb = card.querySelector("[data-viz]"); if (vb) vb.disabled = true;
+}
+function completeAnswer(q, correct, chosen, partial, isCalc) {
+  const info = recordAnswer(q, correct, chosen, partial, isCalc);
+  session.answered = true;
+  markQuestionUI(q, chosen);
   const dueNote = correct
-    ? (wasWrong ? `<div class="fb-due ok">✓ 已从错题本移出：这道题做对了，不再等待重练。</div>` : `<div class="fb-due ok">✓ 状态更新：已掌握。</div>`)
-    : `<div class="fb-due">✕ 已记入错题本：锁定 48 小时，将于 ${fmtDT(r.dueAt)} 自动混进新题；做对才出本。</div>`;
+    ? (info.wasWrong ? `<div class="fb-due ok">✓ 已从错题本移出：这道题做对了，不再等待重练。</div>` : `<div class="fb-due ok">✓ 状态更新：已掌握。</div>`)
+    : `<div class="fb-due">${partial ? "◐ 部分正确，" : "✕ "}已记入错题本：锁定 48 小时，将于 ${fmtDT(info.r.dueAt)} 自动混进新题；做对才出本。</div>`;
+  const resultWord = correct ? "回答正确" : (partial ? "部分正确" : "回答错误");
   const fb = document.createElement("div");
   fb.className = "feedback " + (correct ? "correct" : "wrong");
-  fb.innerHTML = `<div class="fb-head"><span class="fb-tag">${correct ? "ACCESS GRANTED" : "ACCESS DENIED"}</span><span>${correct ? "回答正确" : "回答错误"}</span>${wasDue ? `<span class="fb-tag">到期重练</span>` : ""}</div>` +
-    `<div class="fb-ans">正确答案：<b>${esc(ansLabel)}</b>${correct ? "" : " · 你的选择：" + esc(chosenLabel)}</div>` +
-    `<div class="fb-exp">${esc(q.exp)}</div>` + srcLine(q) + dueNote;
+  let inner = `<div class="fb-head"><span class="fb-tag">${correct ? "ACCESS GRANTED" : "ACCESS DENIED"}</span><span>${isCalc ? "自评：" : ""}${resultWord}</span>${info.wasDue ? `<span class="fb-tag">到期重练</span>` : ""}</div>`;
+  if (isCalc) {
+    inner += `<div class="fb-calc-result">${correct ? "完全正确：已掌握。" : (partial ? "部分正确：思路或步骤大体对，但还没到满分；建议对照评分点补上缺失步骤。" : "还没做对：建议看一遍参考步骤，48 小时后重练。")}</div>` + dueNote;
+  } else {
+    const ansLabel = correctLabel(q);
+    inner += `<div class="fb-ans">正确答案：<b>${esc(ansLabel)}</b>${correct ? "" : " · 你的答案：" + esc(chosenSummary(q, chosen))}</div>` +
+      `<div class="fb-exp">${esc(q.exp)}</div>` + srcLine(q) + dueNote;
+  }
+  fb.innerHTML = inner;
   $("questionCard").appendChild(fb);
   renderMath(fb);
   $("btnSubmit").hidden = true;
@@ -466,9 +615,35 @@ function submitAnswer() {
   renderChrome();
   if (window.innerWidth < 900) { try { fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
 }
+function revealCalc(q) {
+  if (!session || session.calcRevealed) return;
+  session.calcRevealed = true;
+  const points = q.points || 10;
+  const ref = document.createElement("div");
+  ref.className = "calc-ref feedback";
+  ref.innerHTML = `<div class="fb-head"><span class="fb-tag">REFERENCE</span><span>参考答案 & 评分点（满分 ${esc(String(points))} 分）</span></div>` +
+    `<div class="calc-answer"><b>结论：</b>${esc(q.answer || "")}</div>` +
+    `<div class="fb-exp">${esc(q.exp || "")}</div>` +
+    `<div class="calc-rubric"><b>评分点</b><ul>${(q.rubric || []).map(function (x) { return `<li>${esc(x)}</li>`; }).join("")}</ul></div>` +
+    `<div class="calc-self"><span>对照你的过程自评：</span><button class="mini calc-grade" data-calc-grade="1">[ 完全正确 ]</button><button class="mini calc-grade" data-calc-grade="0.5">[ 部分正确 ]</button><button class="mini calc-grade" data-calc-grade="0">[ 待加强 ]</button></div>`;
+  $("questionCard").appendChild(ref);
+  renderMath(ref);
+  $("btnSubmit").hidden = true;
+  if (window.innerWidth < 900) { try { ref.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
+}
+function gradeCalc(grade) {
+  if (!session || session.answered) return;
+  const q = currentQ(); if (!q || q.type !== "calc" || !session.calcRevealed) return;
+  const g = Number(grade); if (g !== 0 && g !== 0.5 && g !== 1) return;
+  completeAnswer(q, g === 1, null, g === 0.5, true);
+}
 function nextQuestion() {
   if (!session) return;
-  if (!session.answered) { submitAnswer(); return; }
+  if (!session.answered) {
+    const q0 = currentQ();
+    if (q0 && q0.type === "calc" && session.calcRevealed) return;
+    submitAnswer(); return;
+  }
   if (session.idx + 1 >= session.queue.length) { finishSession(); return; }
   session.idx++;
   renderQuestion();
@@ -495,7 +670,7 @@ function renderResult() {
   let wrongHtml = "";
   wrongAnswers.forEach(function (a) {
     const q = BY_ID.get(a.id); if (!q) return;
-    wrongHtml += `<div class="result-item"><div class="ri-head"><span class="badge badge-ch">CH.${pad2(q.ch)}</span><span class="badge badge-type-${(TYPE[q.type] || {}).cls || "choice"}">${(TYPE[q.type] || {}).label || q.type}</span><span class="badge badge-due">已加错题本</span><span class="q-no">Q.${esc(q.id)}</span></div><div class="ri-q">${esc(q.q)}</div><div class="ri-q" style="margin-top:4px">正确答案：<b class="ok">${esc(labelFor(q, q.ans))}</b> · 错题已锁定 48 小时</div></div>`;
+    wrongHtml += `<div class="result-item"><div class="ri-head"><span class="badge badge-ch">CH.${pad2(q.ch)}</span><span class="badge badge-type-${(TYPE[q.type] || {}).cls || "choice"}">${(TYPE[q.type] || {}).label || q.type}</span><span class="badge badge-due">已加错题本</span><span class="q-no">Q.${esc(q.id)}</span></div><div class="ri-q">${esc(q.q)}</div><div class="ri-q" style="margin-top:4px">正确答案：<b class="ok">${esc(correctLabel(q))}</b> · 错题已锁定 48 小时</div></div>`;
   });
   $("resultBox").innerHTML = `<div class="result-head"><div class="rh-kicker">SESSION_COMPLETE // ${esc(r.title)}</div><h2>${verdict}</h2><p>本组 ${r.total} 题 · 正确率 ${r.acc}% · 用时 ${fmtClock(r.dur)}</p></div>` +
     `<div class="result-stats"><div class="stat-card"><div class="stat-k">答对</div><div class="stat-v">${r.correct}</div></div><div class="stat-card red"><div class="stat-k">答错</div><div class="stat-v">${r.wrong}</div></div><div class="stat-card amber"><div class="stat-k">正确率</div><div class="stat-v">${r.acc}%</div></div><div class="stat-card cyan"><div class="stat-k">用时</div><div class="stat-v">${fmtClock(r.dur)}</div></div></div>` +
@@ -539,7 +714,7 @@ function renderWrong() {
       `<div class="wi-head"><span class="badge badge-ch">CH.${pad2(q.ch)} ${esc(c.name || "")}</span><span class="badge badge-type-${t.cls || "choice"}">${t.label || q.type}</span><span class="badge">错 ${r.wrong} 次</span><span class="q-no">Q.${esc(q.id)}</span><span class="wi-due ${d ? "now" : ""}">${d ? "已到期 · 可以重练" : "还有 " + humanDue(r.dueAt)}</span></div>` +
       `<div class="wi-q">${esc(q.q)}</div>` +
       `<div class="wi-actions"><button class="mini" data-wrong-single="${esc(q.id)}">[ 现在重练这道 ]</button><button class="mini" data-wrong-exp="${esc(q.id)}">[ 看答案 / 解析 ]</button></div>` +
-      `<div class="wi-exp" data-exp-for="${esc(q.id)}" hidden><div><b>正确答案：</b>${esc(labelFor(q, q.ans))}</div><div style="margin-top:4px">${esc(q.exp)}</div><div class="small dim" style="margin-top:4px">${q.src && q.src.length ? "原题出处：" + srcButtons(q) : "增补题"} · 考点：${esc(q.topic || "")}</div></div>` +
+      `<div class="wi-exp" data-exp-for="${esc(q.id)}" hidden><div><b>正确答案：</b>${esc(correctLabel(q))}</div><div style="margin-top:4px">${esc(q.exp)}</div><div class="small dim" style="margin-top:4px">${q.src && q.src.length ? "原题出处：" + srcButtons(q) : "增补题"} · 考点：${esc(q.topic || "")}</div></div>` +
       `</div>`;
   });
   $("wrongList").innerHTML = html;
@@ -625,9 +800,115 @@ function openQuestionViz(q) {
   if (!kind) { toast("本题暂无图示", "warn"); return; }
   openModal("可视化线索 · " + (q.topic || "概念图"), VIZ.conceptHtml(kind, q));
 }
+// ---------- basics / readiness ----------
+function poolStat(list) {
+  const r = { total: list.length, seen: 0, mastered: 0, attempts: 0, right: 0, accuracy: 0, coverage: 0 };
+  list.forEach(function (q) { const x = state.records[q.id]; if (!x) return; r.seen++; if (x.last === "right") r.mastered++; r.attempts += x.seen || 0; r.right += x.right || 0; });
+  r.accuracy = r.attempts ? Math.round(r.right / r.attempts * 100) : 0;
+  r.coverage = r.total ? Math.round(r.seen / r.total * 100) : 0;
+  return r;
+}
+function chapterBaseCoverage(ch) { return poolStat(BANK.filter(function (q) { return q.ch === Number(ch) && q.diff === 1; })).coverage; }
+function readiness() {
+  const base = poolStat(BANK.filter(function (q) { return q.diff === 1; }));
+  const allQs = poolStat(BANK);
+  const newList = BANK.filter(function (q) { return q.type === "multi" || q.type === "fill" || q.type === "calc"; });
+  const newTypes = poolStat(newList);
+  const multi = poolStat(BANK.filter(function (q) { return q.type === "multi"; }));
+  const fill = poolStat(BANK.filter(function (q) { return q.type === "fill"; }));
+  const calc = poolStat(BANK.filter(function (q) { return q.type === "calc"; }));
+  const due = stateStats().due;
+  const totalCh = (CONCEPTS.chapters || []).length || 9;
+  const readCount = Object.keys(state.concepts || {}).filter(function (k) { return CONCEPT_BY_CH.has(Number(k)); }).length;
+  const conceptCov = totalCh ? readCount / totalCh : 0;
+  const score = Math.round(100 * (0.15 * conceptCov + 0.15 * base.coverage / 100 + 0.15 * base.accuracy / 100 + 0.15 * newTypes.coverage / 100 + 0.15 * newTypes.accuracy / 100 + 0.10 * allQs.coverage / 100 + 0.15 * allQs.accuracy / 100));
+  return { base: base, allQs: allQs, newTypes: newTypes, multi: multi, fill: fill, calc: calc, due: due, totalCh: totalCh, chaptersRead: readCount, conceptCov: conceptCov, score: Math.max(0, Math.min(100, score)) };
+}
+function readinessChecks(r) {
+  return {
+    concept: { label: "读完九章基础卡", detail: r.chaptersRead + " / " + r.totalCh + " 章", done: r.chaptersRead >= r.totalCh },
+    base: { label: "基础题（★）覆盖 / 正确率", detail: r.base.coverage + "% / " + r.base.accuracy + "%", done: r.base.coverage >= 60 && r.base.accuracy >= 75 },
+    newTypes: { label: "多选 / 填空 / 计算", detail: r.newTypes.coverage + "% / " + r.newTypes.accuracy + "%", done: r.newTypes.coverage >= 40 && r.newTypes.accuracy >= 70 },
+    all: { label: "全题库覆盖 / 正确率", detail: r.allQs.coverage + "% / " + r.allQs.accuracy + "%", done: r.allQs.coverage >= 50 && r.allQs.accuracy >= 75 },
+    due: { label: "到期错题清零", detail: r.due + " 道到期", done: r.due === 0 }
+  };
+}
+function weakestBaseChapter() {
+  let out = basicsCh, low = 101;
+  (CONCEPTS.chapters || []).forEach(function (c) { const v = chapterBaseCoverage(c.ch); if (v < low) { low = v; out = Number(c.ch); } });
+  return out;
+}
+function readinessNext(r) {
+  const unread = (CONCEPTS.chapters || []).filter(function (c) { return !(state.concepts || {})[c.ch]; }).sort(function (a, b) { return Number(a.ch) - Number(b.ch); });
+  if (unread.length) return "先读第 " + pad2(unread[0].ch) + " 章基础卡，再点「标记已读」；读完一章就做 10 道基础自测。";
+  const base = readinessChecks(r).base;
+  if (!base.done) return "基础题还没达标：先做第 " + pad2(weakestBaseChapter()) + " 章基础自测，重点看错题解析和易错点。";
+  const nt = readinessChecks(r).newTypes;
+  if (!nt.done) return "多选、填空、计算还没铺开：先做一组「计算专项」或「填空专项」，并认真按评分点自评。";
+  if (r.due > 0) return "有 " + r.due + " 道到期错题，先清掉再往前推进。";
+  const all = readinessChecks(r).all;
+  if (!all.done) return "覆盖面和正确率还差一点：用「随机 30 题」整卷练，标记薄弱章节后回基础卡复习。";
+  return "基础和题型都已铺开：用整卷随机 30 题/错题清零保持状态，重点盯住反复错的考点。";
+}
+function basicsOverviewHtml(r) {
+  const checks = readinessChecks(r);
+  const stages = [
+    { n: "01", t: "概念", d: "九章基础卡", done: checks.concept.done },
+    { n: "02", t: "基础", d: "★题覆盖 60% / 正确率 75%", done: checks.base.done },
+    { n: "03", t: "新题型", d: "多选/填空/计算 40% / 70%", done: checks.newTypes.done },
+    { n: "04", t: "整卷", d: "全库 50% / 75% + 错题清零", done: checks.all.done && checks.due.done }
+  ];
+  return `<div class="ready-grid">` +
+    `<div class="ready-card"><div class="ready-ring" style="--p:${r.score}%"><span>${r.score}%</span></div><div><div class="ready-k">备考就绪度 · 估算</div><div class="small dim">概念卡 ${r.chaptersRead}/${r.totalCh} · 基础题覆盖 ${r.base.coverage}% · 新题型覆盖 ${r.newTypes.coverage}%</div><div class="small dim">不是预测分数；它只反映本机练习的完成度和正确率。</div></div></div>` +
+    `<div class="ready-card"><div class="ready-k">下一步</div><div class="ready-next">${esc(readinessNext(r))}</div><div class="lab-btn-row"><button class="mini" data-basics-all="1">[ 基础自测 20 题 ]</button><button class="mini" data-basics-type="calc">[ 计算专项 ]</button><button class="mini" data-basics-type="fill">[ 填空专项 ]</button><button class="mini" data-basics-type="multi">[ 多选专项 ]</button><button class="mini" data-basics-mock="1">[ 整卷 30 题 ]</button><button class="mini" data-basics-formula="1">[ 公式速查 ]</button></div></div>` +
+  `</div>` +
+  `<div class="ready-checks">` + Object.keys(checks).map(function (k) { const c = checks[k]; return `<div class="ready-check ${c.done ? "done" : ""}"><span class="rc-mark">${c.done ? "✓" : "·"}</span><span class="rc-label">${esc(c.label)}</span><span class="rc-detail">${esc(c.detail)}</span></div>`; }).join("") + `</div>` +
+  `<div class="stage-row">` + stages.map(function (s) { return `<div class="stage ${s.done ? "done" : ""}"><span class="stage-n">${s.n}</span><div><b>${s.t}</b><small>${esc(s.d)}</small></div></div>`; }).join("") + `</div>`;
+}
+function conceptPageHtml(c) {
+  const meta = CH_BY_ID.get(Number(c.ch)) || { name: "第 " + c.ch + " 章" };
+  const read = !!(state.concepts || {})[c.ch];
+  const cs = chapterStats(Number(c.ch));
+  return `<div class="concept-page">` +
+    `<div class="concept-head"><div><div class="lab-kicker">CHAPTER ${pad2(c.ch)} // FOUNDATION</div><h2>${pad2(c.ch)} ${esc(meta.name)}</h2><p>${esc(c.goal || "")}</p></div><div class="concept-actions"><button class="btn ${read ? "" : "primary"} mini" data-basics-read="${c.ch}">${read ? "✓ 已读 · 点击取消" : "[ 标记已读 ]"}</button><button class="btn primary" data-basics-start="${c.ch}">[ 本章基础自测 10 题 ]</button></div></div>` +
+    `<div class="concept-section"><h3>核心概念</h3><div class="key-grid">` + (c.key || []).map(function (k) { return `<div class="key-card"><div class="key-t">${esc(k.t)}</div><div class="key-d">${esc(k.d)}</div></div>`; }).join("") + `</div></div>` +
+    `<div class="two-col"><div class="concept-section"><h3>必背公式</h3><div class="formula-list">` + (c.formulas || []).map(function (f) { return `<div class="formula">${esc(f)}</div>`; }).join("") + `</div></div><div class="concept-section"><h3>易错点</h3><ul class="concept-list">` + (c.pitfalls || []).map(function (x) { return `<li>${esc(x)}</li>`; }).join("") + `</ul><h3 class="concept-h3b">解题模板</h3><ol class="concept-list">` + (c.methods || []).map(function (x) { return `<li>${esc(x)}</li>`; }).join("") + `</ol></div></div>` +
+    `<div class="concept-tools"><span class="small dim">本章已刷 ${cs.seen}/${cs.total} · 掌握 ${cs.pct}%</span><button class="mini" data-basics-viz="${c.ch}">[ 看本章可视化 ]</button></div>` +
+  `</div>`;
+}
+function renderBasics() {
+  if (!CONCEPT_BY_CH.size) { $("basicsOverview").innerHTML = `<div class="empty"><b>基础卡未加载</b>请先运行 <code>python pstat/build.py</code> 生成 data/concepts.js。</div>`; $("basicsContent").innerHTML = ""; return; }
+  if (!CONCEPT_BY_CH.has(Number(basicsCh))) basicsCh = Number(CONCEPTS.chapters[0].ch);
+  const r = readiness();
+  $("basicsOverview").innerHTML = basicsOverviewHtml(r);
+  $("basicsChapters").innerHTML = CONCEPTS.chapters.map(function (c) { const m = CH_BY_ID.get(Number(c.ch)) || { name: "" }; const read = !!(state.concepts || {})[c.ch]; return `<button class="chip ${Number(c.ch) === Number(basicsCh) ? "on" : ""}" data-basics-ch="${c.ch}">${pad2(c.ch)} ${esc(m.name)}${read ? " ✓" : ""}</button>`; }).join("");
+  const c = CONCEPT_BY_CH.get(Number(basicsCh));
+  $("basicsContent").innerHTML = conceptPageHtml(c);
+  $("basicsChMeta").textContent = "已读 " + r.chaptersRead + " / " + r.totalCh + " · 点击章节切换";
+  renderMath($("basicsOverview")); renderMath($("basicsContent"));
+}
+function markConcept(ch) {
+  ch = String(ch); if (!state.concepts) state.concepts = {};
+  if (state.concepts[ch]) delete state.concepts[ch]; else state.concepts[ch] = Date.now();
+  saveState(); renderBasics(); renderChrome(); toast(state.concepts[ch] ? "已标记：第 " + ch + " 章基础卡已读" : "已取消已读标记");
+}
+function startBasicsChapter(ch) {
+  const c = CH_BY_ID.get(Number(ch));
+  startSession({ mode: "smart", chapter: Number(ch), type: "all", diff: 1, count: 10, title: "第" + ch + "章 · 基础自测" });
+}
+function startBasicsAll() { startSession({ mode: "smart", chapter: "all", type: "all", diff: 1, count: 20, title: "基础自测 20 题" }); }
+function startTypeSession(type, count) {
+  const label = (TYPE[type] || {}).label || type;
+  startSession({ mode: "smart", chapter: "all", type: type, diff: "all", count: count || 10, title: label + "专项" });
+}
+function startWholePaper() { startSession({ mode: "random", chapter: "all", type: "all", diff: "all", count: 30, title: "整卷随机 30 题" }); }
+function openFormulaSheet() {
+  const html = CONCEPTS.chapters.map(function (c) { const m = CH_BY_ID.get(Number(c.ch)) || { name: "" }; return `<h3>${pad2(c.ch)} ${esc(m.name)}</h3><div class="formula-list">` + (c.formulas || []).map(function (f) { return `<div class="formula">${esc(f)}</div>`; }).join("") + `</div>`; }).join("");
+  openModal("公式速查 · 九章", html || "<div class=empty>暂无公式卡</div>");
+}
 // ---------- stats ----------
 function typeStats() {
-  const out = { choice: { seen: 0, right: 0 }, judge: { seen: 0, right: 0 }, discrimination: { seen: 0, right: 0 } };
+  const out = { choice: { seen: 0, right: 0 }, judge: { seen: 0, right: 0 }, multi: { seen: 0, right: 0 }, fill: { seen: 0, right: 0 }, calc: { seen: 0, right: 0 }, discrimination: { seen: 0, right: 0 } };
   BANK.forEach(function (q) { const r = state.records[q.id]; if (!r || !out[q.type]) return; out[q.type].seen += r.seen || 0; out[q.type].right += r.right || 0; });
   Object.keys(out).forEach(function (k) { out[k].acc = out[k].seen ? Math.round(out[k].right / out[k].seen * 100) : 0; });
   return out;
@@ -650,7 +931,7 @@ function renderStats() {
   });
   $("statsChapters").innerHTML = chHtml;
   let typeHtml = "";
-  ["choice", "judge", "discrimination"].forEach(function (k) {
+  ["choice", "judge", "multi", "fill", "calc", "discrimination"].forEach(function (k) {
     const t = TYPE[k], x = ts[k];
     typeHtml += `<div class="type-row"><div>${t.label}</div><div class="bar-track"><div class="bar-fill ${x.acc < 50 ? "red" : (x.acc < 75 ? "amber" : "")}" style="width:${x.acc}%"></div></div><div class="bar-val">${x.acc}%<small> ${x.seen} 次</small></div></div>`;
   });
@@ -708,7 +989,7 @@ function renderSources(filter) {
   $("sourceList").innerHTML = html;
 }
 function openHelp() {
-  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项，<span class="help-kbd">Enter</span> 提交 / 下一题。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>可视化 / 图示</h3><ul><li>「实验」页有 8 个交互实验室：频率稳定、分布实验台、中心极限定理、置信区间覆盖率、假设检验 p 值、贝叶斯基率、最小二乘回归、列联表 χ²。</li><li>刷题卡片上的「[◉] 图示」会按本题考点弹出概念图，并可一键跳到对应实验室；实验室里「返回当前练习」可回到刚才的题。</li><li>图示中的参数是教学演示值，不是本题数据的精确作图。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
+  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项（多选可多按几次），<span class="help-kbd">Enter</span> 提交 / 下一题；填空与计算请用鼠标/触摸。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>六种题型</h3><ul><li><b>选择 / 判断 / 辨析</b>：提交后立即判分。</li><li><b>多选</b>：选出所有正确项；少选、错选都算错。</li><li><b>填空</b>：按空填写；数值支持分数、小数、百分数，按容差判等；部分空对也算错。</li><li><b>计算 / 解答</b>：先写过程，点「查看参考答案 & 自评」；对照评分点选择「完全正确 / 部分正确 / 待加强」。部分正确也进 48h 错题本，但会说明是部分正确。</li></ul><h3>基础 / 备考</h3><ul><li>「基础」页：九章基础卡（核心概念、必背公式、易错点、解题模板）+ 公式速查 + 九章掌握雷达。</li><li>「备考就绪度」是估算：概念卡、基础题、新题型、全库覆盖与正确率综合，不是分数预测；「下一步」会告诉你该读哪章、该做哪类题。</li><li>快捷练习：基础自测 20 题、章节基础自测 10 题、多选/填空/计算专项、整卷随机 30 题。</li></ul><h3>可视化 / 图示</h3><ul><li>「实验」页有 8 个交互实验室：频率稳定、分布实验台、中心极限定理、置信区间覆盖率、假设检验 p 值、贝叶斯基率、最小二乘回归、列联表 χ²。</li><li>刷题卡片上的「[◉] 图示」会按本题考点弹出概念图，并可一键跳到对应实验室；实验室里「返回当前练习」可回到刚才的题。</li><li>图示中的参数是教学演示值，不是本题数据的精确作图。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
 }
 function openSourceInfo(sid) {
   const s = SRC.get(sid);
@@ -756,6 +1037,19 @@ function resetAll() {
 function bindStatic() {
   $("btnDaily").onclick = startDaily;
   if ($("btnLab")) $("btnLab").onclick = function () { setView("lab"); };
+  if ($("btnBasics")) $("btnBasics").onclick = function () { setView("basics"); };
+  if ($("basicsChapters")) $("basicsChapters").onclick = function (e) { const b = e.target.closest("[data-basics-ch]"); if (b) { basicsCh = Number(b.getAttribute("data-basics-ch")); renderBasics(); } };
+  if ($("basicsContent")) $("basicsContent").onclick = function (e) {
+    const r = e.target.closest("[data-basics-read]"); if (r) { markConcept(r.getAttribute("data-basics-read")); return; }
+    const st = e.target.closest("[data-basics-start]"); if (st) { startBasicsChapter(st.getAttribute("data-basics-start")); return; }
+    const vz = e.target.closest("[data-basics-viz]"); if (vz) { selectLab(labForChapter(vz.getAttribute("data-basics-viz")), true); return; }
+  };
+  if ($("basicsOverview")) $("basicsOverview").onclick = function (e) {
+    const a = e.target.closest("[data-basics-all]"); if (a) { startBasicsAll(); return; }
+    const t = e.target.closest("[data-basics-type]"); if (t) { startTypeSession(t.getAttribute("data-basics-type"), 10); return; }
+    const m = e.target.closest("[data-basics-mock]"); if (m) { startWholePaper(); return; }
+    const f = e.target.closest("[data-basics-formula]"); if (f) { openFormulaSheet(); return; }
+  };
   if ($("labMenu")) $("labMenu").onclick = function (e) { const b = e.target.closest("[data-lab]"); if (b) selectLab(b.getAttribute("data-lab"), false); };
   if ($("labReturn")) $("labReturn").onclick = function () { if (session) setView("practice"); };
   $("btnRandom").onclick = startRandom;
@@ -766,6 +1060,7 @@ function bindStatic() {
   bindChips("setupType", "type"); bindChips("setupDiff", "diff"); bindChips("setupMode", "mode"); bindChips("setupCount", "count", Number);
   $("startSession").onclick = startSetupSession;
   $("questionCard").onclick = function (e) {
+    const cg = e.target.closest("[data-calc-grade]"); if (cg) { gradeCalc(cg.getAttribute("data-calc-grade")); return; }
     const opt = e.target.closest("[data-opt]"); if (opt) { selectOption(Number(opt.getAttribute("data-opt"))); return; }
     const bm = e.target.closest("[data-bookmark]");
     if (bm) { const id = bm.getAttribute("data-bookmark"); if (state.bookmarks[id]) delete state.bookmarks[id]; else state.bookmarks[id] = true; saveState(); bm.classList.toggle("on", !!state.bookmarks[id]); bm.textContent = state.bookmarks[id] ? "★ 已收藏" : "☆ 收藏"; return; }
@@ -773,6 +1068,14 @@ function bindStatic() {
     if (hb) { const box = $("questionCard").querySelector(".hint-box"); if (box) { box.hidden = !box.hidden; hb.textContent = box.hidden ? "[?] 看线索" : "[?] 收起线索"; } return; }
     const vb = e.target.closest("[data-viz]");
     if (vb) { const q = currentQ(); if (q) openQuestionViz(q); return; }
+  };
+  $("questionCard").oninput = function (e) {
+    const fi = e.target.closest("[data-fill]"); if (!fi || !session || session.answered) return;
+    const q = currentQ(); if (!q || q.type !== "fill") return;
+    const idx = Number(fi.getAttribute("data-fill"));
+    if (!Array.isArray(session.selected)) session.selected = [];
+    session.selected[idx] = fi.value;
+    $("btnSubmit").disabled = !fillReady(q);
   };
   $("btnSubmit").onclick = submitAnswer;
   $("btnNext").onclick = nextQuestion;
@@ -815,10 +1118,15 @@ function bindStatic() {
       const q = currentQ(); if (!q) return;
       if (!session.answered) {
         let idx = -1;
-        if (/^[1-4]$/.test(e.key)) idx = Number(e.key) - 1;
-        else if (/^[a-dA-D]$/.test(e.key)) idx = OPT_KEYS.indexOf(e.key.toUpperCase());
-        if (idx >= 0 && idx < optsOf(q).length) { e.preventDefault(); selectOption(idx); return; }
-        if (e.key === "Enter" && session.selected != null) { e.preventDefault(); submitAnswer(); return; }
+        if (q.type === "choice" || q.type === "judge" || q.type === "discrimination" || q.type === "multi") {
+          if (/^[1-4]$/.test(e.key)) idx = Number(e.key) - 1;
+          else if (/^[a-dA-D]$/.test(e.key)) idx = OPT_KEYS.indexOf(e.key.toUpperCase());
+          if (idx >= 0 && idx < optsOf(q).length) { e.preventDefault(); selectOption(idx); return; }
+        }
+        if (e.key === "Enter") {
+          const ready = q.type === "calc" ? !session.calcRevealed : (q.type === "multi" ? ((session.selected || []).length > 0) : (q.type === "fill" ? fillReady(q) : session.selected != null));
+          if (ready) { e.preventDefault(); submitAnswer(); return; }
+        }
       } else if (e.key === "Enter") { e.preventDefault(); nextQuestion(); return; }
     }
   });
