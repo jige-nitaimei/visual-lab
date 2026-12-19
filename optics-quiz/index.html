@@ -338,6 +338,7 @@ main{padding:14px 12px 24px}
     </div>
     <div id="basicsQuiz" hidden>
       <div class="card">
+        <div class="chips" style="margin-bottom:10px"><button class="chip" id="basicsQuizExit">退出</button></div>
         <div class="qhead">
           <div class="qno" id="bqno">—</div>
           <div class="qno" id="btype">—</div>
@@ -757,14 +758,14 @@ document.addEventListener('DOMContentLoaded', () => { initChips(); bind(); showS
     if(P0 && P0.sessions){
       P0.sessions.forEach(function(s){ if(s.exam && s.total>=40){ var sc=Math.round((s.correct||0)/s.total*100); if(sc>best) best=sc; } });
     }
-    var wrongN=0;
-    if(P0 && P0.items){ Q0.forEach(function(x){ var t=P0.items[x.id]; if(t && (t.w||0)>(t.r||0)) wrongN++; }); }
+    var wrongN=0, mcqAttempts=0;
+    if(P0 && P0.items){ Q0.forEach(function(x){ var t=P0.items[x.id]; if(t){ mcqAttempts+=(t.r||0)+(t.w||0); if((t.w||0)>(t.r||0)) wrongN++; } }); }
     var steps=[
       {label:"基础概念 ≥70%（20题）", ok:(b.attempts>=20 && b.acc>=70), val:(b.attempts? b.acc+"%（已练 "+b.done+"）":"未开始")},
       {label:"L1/L2 ≥75%（20次）", ok:(found.attempts>=20 && found.acc>=75), val:(found.attempts? found.acc+"%（"+found.attempts+" 次）":"未开始")},
       {label:"L3/L4 ≥60%（20次）", ok:(adv.attempts>=20 && adv.acc>=60), val:(adv.attempts? adv.acc+"%（"+adv.attempts+" 次）":"未开始")},
       {label:"模拟考 ≥70%", ok:(best>=70), val:(best? best+"%":"未完成")},
-      {label:"错题 ≤15", ok:(wrongN<=15), val:wrongN+" 道"}
+      {label:"错题 ≤15（50题）", ok:(mcqAttempts>=50 && wrongN<=15), val:wrongN+" 道"}
     ];
     var passed=steps.filter(function(s){return s.ok;}).length;
     var next=steps.filter(function(s){return !s.ok;})[0];
@@ -994,6 +995,7 @@ document.addEventListener('DOMContentLoaded', () => { initChips(); bind(); showS
     var skip=$("#basicSkip"); if(skip) skip.addEventListener("click",function(){ submitBasic(null); });
     var next=$("#basicNext"); if(next) next.addEventListener("click",nextBasic);
     var homeBtn=$("#basicHomeBtn"); if(homeBtn) homeBtn.addEventListener("click",showBasicsHome);
+    var exitBtn=$("#basicsQuizExit"); if(exitBtn) exitBtn.addEventListener("click",showBasicsHome);
     var retry=$("#basicRetryWrong"); if(retry) retry.addEventListener("click",function(){
       var list=BS.wrongIds.map(function(id){ return ITEMS.filter(function(x){return x.id===id;})[0]; }).filter(Boolean);
       if(list.length) startBasic(list);
