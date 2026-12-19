@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050908">
+  <meta name="description" content="概率论与数理统计 · 像素风刷题终端：9 章 900 题，选择/判断/辨析，知识图谱，错题两天后自动重练。">
+  <title>P//STAT_OS · 概率统计刷题终端</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23050908%27/%3E%3Ctext x=%274%27 y=%2724%27 font-family=%27monospace%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%233dff8b%27%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/katex/katex.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./assets/katex/katex.min.js"></script>
+  <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="./data/questions.js"></script>
+  <script defer src="./data/source_manifest.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div><div class="scanlines"></div><div class="vignette"></div></div>
+<a class="skip" href="#main">跳到内容</a>
+
+<aside class="sidebar" aria-label="侧边导航">
+  <div class="side-brand">
+    <div class="brand-mark">P<span>//</span>STAT</div>
+    <div class="brand-sub">_OS v1.0 // 概率统计</div>
+  </div>
+  <nav class="side-nav" id="sideNav">
+    <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span><span class="nav-en">HOME</span></button>
+    <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span><span class="nav-en">DRILL</span></button>
+    <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span><span class="nav-en">MAP</span></button>
+    <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span><span class="nav-en">BUGS</span></button>
+    <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span><span class="nav-en">STATS</span></button>
+    <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span><span class="nav-en">RAW</span></button>
+  </nav>
+  <div class="side-card" id="sideCard"></div>
+  <div class="side-foot">
+    <button class="linkbtn" id="btnHelp">[?] 操作说明</button>
+    <div class="version">BUILD 2026.12 // 900Q</div>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="top-brand">P<span>//</span>STAT <small>_OS</small></div>
+  <div class="top-meta" id="topMeta"></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<section id="view-home" class="view" data-view="home">
+  <div class="hero panel">
+    <div class="hero-copy">
+      <div class="kicker">// FINAL_BOSS :: 概率论与数理统计</div>
+      <h1 class="glitch" data-text="刷题终端">刷题终端<span class="h1-accent">_</span></h1>
+      <p class="hero-sub">把九章考点拆成 <b>900</b> 道小关卡：选择 · 判断 · 辨析。<br class="br-wide">错题不会沉底——<b>48 小时</b>后自动混进新题，直到你亲手做对。</p>
+      <div class="hero-tags"><span class="tag green">9 CHAPTERS</span><span class="tag cyan">900 QUESTIONS</span><span class="tag magenta">404 RAW COVERED</span><span class="tag amber">2-DAY REPLAY</span></div>
+      <div class="hero-actions">
+        <button class="btn primary big" id="btnDaily"><span class="btn-bracket">[</span> 今日混合练习 <span class="btn-bracket">]</span><span class="btn-sub" id="btnDailySub"></span></button>
+        <button class="btn" id="btnRandom">[ 随机 20 题 ]</button>
+        <button class="btn" id="btnWrongDue">[ 到期错题重练 ]</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="dday-box">
+        <div class="dday-label">FINAL // 期末</div>
+        <div class="dday-num" id="ddayNum">--</div>
+        <div class="dday-unit">DAYS LEFT</div>
+        <div class="dday-date" id="ddayDate">2027-01-11</div>
+      </div>
+      <div class="mini-terminal" id="miniTerminal" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="stat-row" id="homeStats"></div>
+  <div class="panel due-panel" id="duePanel"></div>
+
+  <div class="panel">
+    <div class="panel-head"><span>&gt; CHAPTERS//SELECT</span><span class="dim" id="chapterSummary"></span></div>
+    <div class="chapter-grid" id="homeChapters"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head"><span>&gt; ACTIVITY//14D</span><span class="dim">每日作答量</span></div>
+      <div id="homeHeat" class="heat"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span>&gt; WEAK//POINTS</span><span class="dim">按正确率排序</span></div>
+      <div id="homeWeak" class="weak-list"></div>
+    </div>
+  </div>
+
+  <div class="panel small dim home-foot">
+    <span>◈ 数据只存在本机浏览器（localStorage），无需登录、无需后端。</span>
+    <span class="home-foot-btns"><button class="linkbtn" id="btnExportHome">[导出进度]</button><button class="linkbtn" id="btnImportHome">[导入进度]</button><button class="linkbtn" id="btnResetHome">[重置]</button></span>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="view-practice" class="view" data-view="practice">
+  <div id="practiceSetup">
+    <div class="panel">
+      <div class="panel-head"><span>&gt; DRILL//CONFIG</span><span class="dim">选择范围，然后启动</span></div>
+      <div class="form-row"><div class="form-label">章节</div><div class="chips" id="setupChapter"></div></div>
+      <div class="form-row"><div class="form-label">题型</div><div class="chips" id="setupType">
+        <button class="chip on" data-v="all">全部</button><button class="chip" data-v="choice">选择</button><button class="chip" data-v="judge">判断</button><button class="chip" data-v="discrimination">辨析</button>
+      </div></div>
+      <div class="form-row"><div class="form-label">难度</div><div class="chips" id="setupDiff">
+        <button class="chip on" data-v="all">全部</button><button class="chip" data-v="1">★</button><button class="chip" data-v="2">★★</button><button class="chip" data-v="3">★★★</button>
+      </div></div>
+      <div class="form-row"><div class="form-label">模式</div><div class="chips" id="setupMode">
+        <button class="chip on" data-v="smart">智能混合（含到期错题）</button><button class="chip" data-v="random">随机</button>
+      </div></div>
+      <div class="form-row"><div class="form-label">新题量</div><div class="chips" id="setupCount">
+        <button class="chip" data-v="10">10</button><button class="chip on" data-v="20">20</button><button class="chip" data-v="30">30</button><button class="chip" data-v="50">50</button>
+      </div></div>
+      <div class="setup-info" id="setupInfo"></div>
+      <div class="setup-actions"><button class="btn primary big" id="startSession"><span class="btn-bracket">[</span> 启动刷题 <span class="btn-bracket">]</span></button></div>
+      <div class="setup-note small dim">智能混合：先把到期的错题打散混进新题（不会连续堆在最前面）；其余位置优先放没做过的新题。答错的题 48 小时后才会回来。</div>
+    </div>
+  </div>
+
+  <div id="practiceSession" hidden>
+    <div class="session-top panel">
+      <div class="session-meta"><span id="sessionTitle">DRILL</span><span class="dim" id="sessionMeta"></span></div>
+      <div class="session-tools"><span class="timer" id="sessionTimer"></span><button class="mini" id="btnQuitTop">[退出]</button></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="sessionBar"></div></div>
+    <div class="qcard panel" id="questionCard"></div>
+    <div class="session-actions" id="sessionActions">
+      <button class="btn primary" id="btnSubmit">[ 提交答案 ]</button>
+      <button class="btn primary" id="btnNext" hidden>[ 下一题 → ]</button>
+      <button class="btn ghost" id="btnQuit">[ 退出 ]</button>
+    </div>
+  </div>
+
+  <div id="practiceResult" hidden>
+    <div class="panel result-box" id="resultBox"></div>
+  </div>
+</section>
+
+<!-- ============ GRAPH ============ -->
+<section id="view-graph" class="view" data-view="graph">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; KNOWLEDGE//GRAPH</span><span class="dim">点节点查看章节 · 连线是学习依赖</span></div>
+    <div class="graph-toolbar"><span class="small dim">节点亮度 / 百分比 = 本章已掌握比例；<span class="due-dot">!</span> = 到期错题</span><button class="mini" id="btnGraphReset">[重置视图]</button></div>
+    <div class="graph-wrap" id="graphWrap">
+      <svg id="graphSvg" viewBox="0 0 1000 640" role="img" aria-label="概率统计九章知识图谱"></svg>
+    </div>
+    <div class="graph-detail" id="graphDetail"></div>
+  </div>
+</section>
+
+<!-- ============ WRONG ============ -->
+<section id="view-wrong" class="view" data-view="wrong">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; BUG//BOOK</span><span class="dim">做错 → 锁 48 小时 → 混进新题 → 做对才出本</span></div>
+    <div id="wrongSummary" class="wrong-summary"></div>
+    <div class="wrong-actions"><button class="btn primary" id="btnWrongDueAll">[ 重练全部到期错题 ]</button><button class="btn" id="btnWrongAll">[ 重练全部错题 ]</button></div>
+    <div class="small dim wrong-rule">规则：每次答错，该题重新计时 48 小时；期间不会在智能模式里出现。到期后自动混进新题；一旦答对，移出错题本并记为已掌握。</div>
+  </div>
+  <div id="wrongList"></div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section id="view-stats" class="view" data-view="stats">
+  <div class="panel"><div class="panel-head"><span>&gt; STATS//OVERVIEW</span><span class="dim">本机数据</span></div><div id="statsTop"></div></div>
+  <div class="two-col">
+    <div class="panel"><div class="panel-head"><span>&gt; CHAPTER//MASTERY</span><span class="dim">九章进度</span></div><div id="statsChapters"></div></div>
+    <div class="panel"><div class="panel-head"><span>&gt; TYPE//ACCURACY</span><span class="dim">题型正确率</span></div><div id="statsTypes"></div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><span>&gt; ACTIVITY//HEATMAP</span><span class="dim">最近 21 天</span></div><div id="statsHeat" class="heat big"></div></div>
+  <div class="panel"><div class="panel-head"><span>&gt; WEAK//TOPICS</span><span class="dim">薄弱考点 TOP</span></div><div id="statsTopics"></div></div>
+  <div class="panel"><div class="panel-head"><span>&gt; DATA//TOOLS</span><span class="dim">进度可备份</span></div><div class="data-tools"><button class="btn" id="btnExport">[ 导出进度 JSON ]</button><button class="btn" id="btnImport">[ 导入进度 JSON ]</button><button class="btn danger" id="btnReset">[ 重置全部进度 ]</button></div><div class="small dim">数据只保存在当前浏览器；换手机 / 清缓存前请先导出备份。</div></div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="view-sources" class="view" data-view="sources">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; RAW//SOURCES</span><span class="dim">OCR 原题覆盖总账</span></div>
+    <div id="sourceSummary" class="source-summary"></div>
+    <div class="small dim source-note">原题库来自桌面扫描图 47 张（概率统计 067–113）+ 混在热学里的 1 张（热学-066，含第2章 1–11 题），共 404 道编号习题。每个编号至少被一道题目的 <code>src</code> 引用；点题号可查看原图，点题目 id 可单题练习。</div>
+    <div class="source-tools"><input class="input" id="sourceSearch" placeholder="搜索源题号 / 题目 id / 关键词，例如 4-39 或 贝叶斯" autocomplete="off"><button class="mini" id="btnExpandAll">[展开全部]</button><button class="mini" id="btnCollapseAll">[收起全部]</button></div>
+  </div>
+  <div id="sourceList"></div>
+</section>
+
+</main>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="底部导航">
+  <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span></button>
+  <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span></button>
+  <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span></button>
+  <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span></button>
+  <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span></button>
+  <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span></button>
+</nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><span id="modalTitle">&gt; MODAL</span><button class="mini" id="modalClose">[X]</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+  // 页面早于 app.js 加载时使用的兜底（app.js 会覆盖）
+  window.__PSTAT_BOOT__ = Date.now();
+</script>
+</body>
+</html>
