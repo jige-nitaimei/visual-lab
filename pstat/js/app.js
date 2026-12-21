@@ -20,7 +20,8 @@ const TYPE = {
   discrimination: { label: "辨析", short: "DISCUSS", cls: "discrimination" }
 };
 const DIFF = { 1: "★", 2: "★★", 3: "★★★" };
-const VALID_VIEWS = ["home", "basics", "practice", "graph", "lab", "wrong", "stats", "sources"];
+const VALID_VIEWS = ["home", "basics", "practice", "worked", "papers", "types", "graph", "lab", "gallery", "wrong", "stats", "sources"];
+const PAPERS = window.PSTAT_PAPERS || [];
 const VIZ = window.PSTAT_VIZ || null;
 const CONCEPTS = window.PSTAT_CONCEPTS || { chapters: [] };
 const CONCEPT_BY_CH = new Map((CONCEPTS.chapters || []).map(function (c) { return [Number(c.ch), c]; }));
@@ -196,8 +197,12 @@ function setView(view, opts) {
   if (view === "home") renderHome();
   else if (view === "basics") renderBasics();
   else if (view === "practice") { if (session) showPracticeState(); else { resultData = null; showPracticeState(); renderSetup(); } }
+  else if (view === "worked") renderWorked();
+  else if (view === "papers") renderPapers();
+  else if (view === "types") renderTypes();
   else if (view === "graph") renderGraph(selectedGraphCh);
   else if (view === "lab") renderLabView();
+  else if (view === "gallery") renderGallery();
   else if (view === "wrong") renderWrong();
   else if (view === "stats") renderStats();
   else if (view === "sources") renderSources(sourceFilter);
@@ -350,6 +355,10 @@ function interleave(due, base) {
   return out;
 }
 function buildQueue(cfg) {
+  if (cfg.mode === "paper" && cfg.qids) {
+    const qs = cfg.qids.map(function (id) { return BY_ID.get(id); }).filter(Boolean);
+    return { queue: qs, dueIds: [] };
+  }
   if (cfg.mode === "single" && cfg.qid) {
     const q = BY_ID.get(cfg.qid); return q ? { queue: [q], dueIds: [] } : { queue: [], dueIds: [] };
   }
@@ -906,6 +915,94 @@ function openFormulaSheet() {
   const html = CONCEPTS.chapters.map(function (c) { const m = CH_BY_ID.get(Number(c.ch)) || { name: "" }; return `<h3>${pad2(c.ch)} ${esc(m.name)}</h3><div class="formula-list">` + (c.formulas || []).map(function (f) { return `<div class="formula">${esc(f)}</div>`; }).join("") + `</div>`; }).join("");
   openModal("公式速查 · 九章", html || "<div class=empty>暂无公式卡</div>");
 }
+
+// ---------- final modules: worked / papers / types / gallery ----------
+let workedCh = "all";
+function renderWorked() {
+  if (!$("workedFilter") || !$("workedList")) return;
+  const calc = BANK.filter(function (q) { return q.type === "calc"; });
+  let chips = `<button class="chip ` + (workedCh === "all" ? "on" : "") + `" data-worked-filter="all">全部 ` + calc.length + `</button>`;
+  CH.forEach(function (c) {
+    const n = calc.filter(function (q) { return q.ch === Number(c.id); }).length;
+    chips += `<button class="chip ` + (String(workedCh) === String(c.id) ? "on" : "") + `" data-worked-filter="` + c.id + `">` + pad2(c.id) + ` ` + esc(c.name) + ` <span class="chip-n">` + n + `</span></button>`;
+  });
+  $("workedFilter").innerHTML = chips;
+  const list = calc.filter(function (q) { return workedCh === "all" || q.ch === Number(workedCh); });
+  if (!list.length) { $("workedList").innerHTML = `<div class="empty"><b>暂无题目</b></div>`; return; }
+  let html = `<div class="worked-count small dim">显示 <b>` + list.length + `</b> 道计算题 · 先自己写，再展开参考解答</div>`;
+  list.forEach(function (q) {
+    const c = CH_BY_ID.get(q.ch) || { name: "" };
+    html += `<details class="worked-card" data-worked-id="` + esc(q.id) + `">
+      <summary><span class="worked-no">Q.` + esc(q.id) + `</span><span class="worked-title">` + esc((q.topic || "计算题")) + `</span><span class="worked-ch">CH.` + pad2(q.ch) + ` ` + esc(c.name) + `</span><span class="worked-diff">` + (DIFF[q.diff] || "★") + `</span></summary>
+      <div class="worked-body"><div class="q-text">` + esc(q.q) + `</div>
+      <div class="worked-answer"><b>参考答案</b><div>` + esc(q.answer || "") + `</div></div>
+      <div class="worked-exp"><b>详细解答</b><div>` + esc(q.exp || "") + `</div></div>
+      ` + ((q.rubric && q.rubric.length) ? `<div class="worked-rubric"><b>评分点</b><ul>` + q.rubric.map(function (r) { return `<li>` + esc(r) + `</li>`; }).join("") + `</ul></div>` : "") +
+      (q.hint ? `<div class="worked-hint"><b>线索</b> ` + esc(q.hint) + `</div>` : "") +
+      `<div class="worked-actions"><button class="btn primary" data-worked-start="` + esc(q.id) + `">[ 做这道 ]</button><span class="small dim">计算题自动判分关闭：做完看参考解答，对照评分点自评。</span></div></div></details>`;
+  });
+  $("workedList").innerHTML = html;
+  renderMath($("workedList"));
+}
+function renderPapers() {
+  if (!$("paperList")) return;
+  if (!PAPERS.length) { $("paperList").innerHTML = `<div class="empty"><b>模拟卷尚未加载</b>请确认 data/papers.js。</div>`; return; }
+  const TYPELABEL = { choice: "选择", judge: "判断", discrimination: "辨析", multi: "多选", fill: "填空", calc: "计算" };
+  let html = "";
+  PAPERS.forEach(function (p) {
+    const bits = Object.keys(TYPELABEL).filter(function (k) { return p.counts && p.counts[k]; }).map(function (k) { return TYPELABEL[k] + " " + p.counts[k]; }).join(" · ");
+    html += `<div class="paper-card"><div class="paper-head"><span class="paper-badge">` + esc(p.badge || "MOCK") + `</span><span class="paper-time">` + (p.minutes || 90) + ` 分钟</span></div>
+      <h3>` + esc(p.name) + `</h3><p>` + esc(p.desc || "") + `</p>
+      <div class="paper-meta"><span>` + p.qids.length + ` 题</span><span>` + esc(bits) + `</span></div>
+      <div class="paper-actions"><button class="btn primary" data-paper-start="` + esc(p.id) + `">[ 开始模拟卷 ]</button><span class="small dim">自动判分 + 计算题自评</span></div>
+      <div class="paper-note">` + esc(p.note || "") + `</div></div>`;
+  });
+  $("paperList").innerHTML = html;
+}
+const TYPE_PLAYBOOK = [
+  { id: "choice", tip: "先排除明显错误项，再用定义/公式验证。单位、定义域、分母不为 0 是常见坑。", trap: "只看“像”的选项，不检查条件。" },
+  { id: "judge", tip: "找反例；逐字检查“一定/必然/都/独立”这类词。概念题常考逆否与充分必要。", trap: "把“不相关”当“独立”，把“互斥”当“独立”。" },
+  { id: "multi", tip: "逐项判断，选出全部正确项；少选、错选都算错。每个选项都要有理由。", trap: "凭感觉少选一个，或把“可能”当“必然”。" },
+  { id: "fill", tip: "写最简结果；数值可写分数或小数；注意题意中的单位与四舍五入要求。", trap: "漏单位、漏系数、答案没化简。" },
+  { id: "calc", tip: "先写关键步骤，再看参考解答；按评分点自评“完全/部分/待加强”。", trap: "只写答案没过程；置信区间忘了检查前提。" },
+  { id: "discrimination", tip: "先判结论对错，再检查理由是否成立；防止“结论对、理由错”。", trap: "只写“对/错”不写依据；被正确结论带偏。" }
+];
+function renderTypes() {
+  if (!$("typeList")) return;
+  let html = "";
+  TYPE_PLAYBOOK.forEach(function (t) {
+    const n = BANK.filter(function (q) { return q.type === t.id; }).length;
+    const meta = TYPE[t.id] || { label: t.id, short: "" };
+    html += `<div class="type-card"><div class="type-card-head"><div><span class="type-code">` + esc(meta.short) + `</span><h3>` + esc(meta.label) + `</h3></div><span class="type-count">` + n + ` 题</span></div>
+      <p><b>策略</b>` + esc(t.tip) + `</p><p class="type-trap"><b>易错</b>` + esc(t.trap) + `</p><button class="btn" data-type-practice="` + esc(t.id) + `">[ 专项练 10 题 ]</button></div>`;
+  });
+  $("typeList").innerHTML = html;
+}
+const GALLERY_KINDS = [
+  ["venn", "文氏图 / 事件关系", 1], ["bayes", "贝叶斯 / 全概率", 1],
+  ["normal", "正态分布", 2], ["binomial", "二项分布", 2], ["poisson", "泊松分布", 2], ["distribution", "常见分布总览", 2],
+  ["joint", "联合分布 / 边缘", 3], ["expectation", "期望 / 方差", 4], ["lln", "大数定律", 4], ["clt", "中心极限定理", 4],
+  ["sampling", "抽样分布", 5], ["estimator", "点估计 / 无偏性", 6], ["ci", "置信区间", 6],
+  ["test", "假设检验 / p 值", 7], ["chi2", "列联表 / χ²", 8], ["regression", "相关与回归", 9]
+];
+function renderGallery() {
+  if (!$("galleryGrid")) return;
+  if (!VIZ || !VIZ.conceptHtml) { $("galleryGrid").innerHTML = `<div class="empty"><b>图示模块未加载</b></div>`; return; }
+  let html = "";
+  GALLERY_KINDS.forEach(function (item) {
+    const kind = item[0], label = item[1];
+    let sample = BANK.find(function (q) { return VIZ.vizForQuestion(q) === kind; });
+    if (!sample) sample = { topic: label };
+    html += `<div class="gallery-card"><div class="gallery-head"><span class="gallery-ch">` + pad2(item[2]) + `</span><b>` + esc(label) + `</b></div>` + VIZ.conceptHtml(kind, sample) + `</div>`;
+  });
+  $("galleryGrid").innerHTML = html;
+}
+function startPaper(pid) {
+  const p = PAPERS.find(function (x) { return x.id === pid; });
+  if (!p) { toast("模拟卷未找到", "bad"); return; }
+  startSession({ mode: "paper", qids: p.qids, title: p.name + " · 30 题" });
+}
+
 // ---------- stats ----------
 function typeStats() {
   const out = { choice: { seen: 0, right: 0 }, judge: { seen: 0, right: 0 }, multi: { seen: 0, right: 0 }, fill: { seen: 0, right: 0 }, calc: { seen: 0, right: 0 }, discrimination: { seen: 0, right: 0 } };
@@ -1101,6 +1198,10 @@ function bindStatic() {
   $("btnImport").onclick = function () { $("importFile").click(); }; $("btnImportHome").onclick = function () { $("importFile").click(); };
   $("btnReset").onclick = resetAll; $("btnResetHome").onclick = resetAll;
   $("importFile").onchange = importFile;
+  if ($("workedFilter")) $("workedFilter").onclick = function (e) { const b = e.target.closest("[data-worked-filter]"); if (b) { workedCh = b.getAttribute("data-worked-filter"); renderWorked(); } };
+  if ($("workedList")) $("workedList").onclick = function (e) { const b = e.target.closest("[data-worked-start]"); if (b) { startSingle(b.getAttribute("data-worked-start")); return; } };
+  if ($("paperList")) $("paperList").onclick = function (e) { const b = e.target.closest("[data-paper-start]"); if (b) { startPaper(b.getAttribute("data-paper-start")); return; } };
+  if ($("typeList")) $("typeList").onclick = function (e) { const b = e.target.closest("[data-type-practice]"); if (b) { startTypeSession(b.getAttribute("data-type-practice"), 10); return; } };
   $("sourceSearch").oninput = function () { renderSources(this.value); };
   $("btnExpandAll").onclick = function () { $("sourceList").querySelectorAll("details").forEach(function (d) { d.open = true; }); };
   $("btnCollapseAll").onclick = function () { $("sourceList").querySelectorAll("details").forEach(function (d) { d.open = false; }); };

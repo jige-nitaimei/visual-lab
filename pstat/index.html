@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050908">
   <meta name="description" content="概率论与数理统计 · 像素风刷题终端：9 章 1035 题，选择/判断/多选/填空/计算/辨析，九章基础卡与备考就绪度，8 个交互可视化实验室，错题两天后自动重练。">
-  <title>P//STAT_OS · 概率统计刷题终端 v3.0</title>
+  <title>P//STAT_OS · 概率统计刷题终端 v4.0 FINAL</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23050908%27/%3E%3Ctext x=%274%27 y=%2724%27 font-family=%27monospace%27 font-size=%2722%27 font-weight=%27bold%27 fill=%27%233dff8b%27%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/katex/katex.min.css">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/final.css">
   <script defer src="./assets/katex/katex.min.js"></script>
   <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="./data/questions.js"></script>
+  <script defer src="./data/papers.js"></script>
   <script defer src="./data/source_manifest.js"></script>
   <script defer src="./data/concepts.js"></script>
   <script defer src="./js/viz.js"></script>
   <script defer src="./js/labs.js"></script>
   <script defer src="./js/app.js"></script>
+  <script defer src="./js/final.js"></script>
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div><div class="scanlines"></div><div class="vignette"></div></div>
@@ -25,14 +28,18 @@
 <aside class="sidebar" aria-label="侧边导航">
   <div class="side-brand">
     <div class="brand-mark">P<span>//</span>STAT</div>
-    <div class="brand-sub">_OS v3.0 // 概率统计</div>
+    <div class="brand-sub">_OS v4.0 // FINAL</div>
   </div>
   <nav class="side-nav" id="sideNav">
     <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span><span class="nav-en">HOME</span></button>
     <button class="nav-btn" data-nav="basics"><span class="nav-ico">◍</span><span class="nav-txt">基础</span><span class="nav-en">BASE</span></button>
     <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span><span class="nav-en">DRILL</span></button>
+    <button class="nav-btn" data-nav="worked"><span class="nav-ico">✍</span><span class="nav-txt">大题</span><span class="nav-en">WORK</span></button>
+    <button class="nav-btn" data-nav="papers"><span class="nav-ico">▤</span><span class="nav-txt">试卷</span><span class="nav-en">MOCK</span></button>
+    <button class="nav-btn" data-nav="types"><span class="nav-ico">◫</span><span class="nav-txt">题型</span><span class="nav-en">TYPES</span></button>
     <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span><span class="nav-en">MAP</span></button>
     <button class="nav-btn" data-nav="lab"><span class="nav-ico">◉</span><span class="nav-txt">实验</span><span class="nav-en">LAB</span></button>
+    <button class="nav-btn" data-nav="gallery"><span class="nav-ico">▧</span><span class="nav-txt">图像</span><span class="nav-en">FIG</span></button>
     <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span><span class="nav-en">BUGS</span></button>
     <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span><span class="nav-en">STATS</span></button>
     <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span><span class="nav-en">RAW</span></button>
@@ -40,13 +47,14 @@
   <div class="side-card" id="sideCard"></div>
   <div class="side-foot">
     <button class="linkbtn" id="btnHelp">[?] 操作说明</button>
-    <div class="version" id="buildVersion">BUILD 2026.12 // 1035Q + LAB</div>
+    <button class="linkbtn mode-link" id="modeBtnSide" type="button" title="切换白日 / 深夜">[白日]</button>
+    <div class="version" id="buildVersion">BUILD 2026.12 // 1035Q + FINAL</div>
   </div>
 </aside>
 
 <header class="topbar">
   <div class="top-brand">P<span>//</span>STAT <small>_OS</small></div>
-  <div class="top-meta" id="topMeta"></div>
+  <div class="top-right"><div class="top-meta" id="topMeta"></div><button class="top-pill mode-btn" id="modeBtn" type="button" title="切换白日 / 深夜">[白日]</button></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -65,6 +73,12 @@
         <button class="btn" id="btnWrongDue">[ 到期错题重练 ]</button>
         <button class="btn lab-btn" id="btnLab"><span class="btn-bracket">[</span> ✦ 可视化实验室 <span class="btn-bracket">]</span></button>
         <button class="btn" id="btnBasics"><span class="btn-bracket">[</span> ◍ 基础概念 <span class="btn-bracket">]</span></button>
+      </div>
+      <div class="final-quick" aria-label="最终版新增模块">
+        <button class="quick-card" data-nav="worked"><b>45</b><span>大题详解</span><em>计算题 + 评分点</em></button>
+        <button class="quick-card" data-nav="papers"><b>3</b><span>模拟卷</span><em>30 题 · 90 分钟</em></button>
+        <button class="quick-card" data-nav="types"><b>6</b><span>题型</span><em>策略 + 专项</em></button>
+        <button class="quick-card" data-nav="gallery"><b>16</b><span>概念图</span><em>图像库</em></button>
       </div>
     </div>
     <div class="hero-side">
@@ -172,6 +186,45 @@
   </div>
 </section>
 
+
+<!-- ============ WORKED / 大题 ============ -->
+<section id="view-worked" class="view" data-view="worked">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; WORKED//CALC</span><span class="dim">45 道计算题 · 详细解答 + 评分点</span></div>
+    <div class="final-intro">九章计算题统一放在这里：先自己写，再展开看参考解答、评分点和易错提醒。计算题不自动打分，按评分点自评。</div>
+    <div class="chips" id="workedFilter"></div>
+  </div>
+  <div id="workedList"></div>
+</section>
+
+<!-- ============ PAPERS ============ -->
+<section id="view-papers" class="view" data-view="papers">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; MOCK//PAPERS</span><span class="dim">3 套期末模拟卷 · 自动判分</span></div>
+    <div class="final-intro">没有找到老师发的历年概率期末原卷，所以这里不冒充实卷：用 9 章题库均衡抽成 <b>3 套模拟卷</b>，每套 30 题、建议 90 分钟；选择题/判断题/辨析题/多选题/填空题自动判，计算题看参考解答自评。</div>
+    <div class="paper-grid" id="paperList"></div>
+    <div class="paper-note">说明：模拟卷用于覆盖训练，不代表老师命题风格；如果有原卷可以再替换。</div>
+  </div>
+</section>
+
+<!-- ============ TYPES ============ -->
+<section id="view-types" class="view" data-view="types">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; TYPES//PLAYBOOK</span><span class="dim">六种题型 · 策略与专项入口</span></div>
+    <div class="final-intro">先认清题型，再决定怎么拿分：选择/判断靠定义与反例，多选靠逐项核对，填空靠最简结果，计算靠步骤与评分点，辨析靠“结论 + 理由”两层检查。</div>
+    <div id="typeList" class="type-list"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="view-gallery" class="view" data-view="gallery">
+  <div class="panel">
+    <div class="panel-head"><span>&gt; FIGURE//GALLERY</span><span class="dim">16 张概念图 · 点开大图</span></div>
+    <div class="final-intro">把九章最容易混的概念压缩成图：文氏图、贝叶斯、常见分布、大数定律/中心极限、置信区间、假设检验、抽样分布、卡方、回归、联合分布。图示参数是演示值，不是某一道题的精确数据。</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
 <!-- ============ WRONG ============ -->
 <section id="view-wrong" class="view" data-view="wrong">
   <div class="panel">
@@ -223,8 +276,12 @@
   <button class="nav-btn" data-nav="home"><span class="nav-ico">▣</span><span class="nav-txt">首页</span></button>
   <button class="nav-btn" data-nav="basics"><span class="nav-ico">◍</span><span class="nav-txt">基础</span></button>
   <button class="nav-btn" data-nav="practice"><span class="nav-ico">▶</span><span class="nav-txt">刷题</span></button>
+  <button class="nav-btn" data-nav="worked"><span class="nav-ico">✍</span><span class="nav-txt">大题</span></button>
+  <button class="nav-btn" data-nav="papers"><span class="nav-ico">▤</span><span class="nav-txt">试卷</span></button>
+  <button class="nav-btn" data-nav="types"><span class="nav-ico">◫</span><span class="nav-txt">题型</span></button>
   <button class="nav-btn" data-nav="graph"><span class="nav-ico">◈</span><span class="nav-txt">图谱</span></button>
   <button class="nav-btn" data-nav="lab"><span class="nav-ico">◉</span><span class="nav-txt">实验</span></button>
+  <button class="nav-btn" data-nav="gallery"><span class="nav-ico">▧</span><span class="nav-txt">图像</span></button>
   <button class="nav-btn" data-nav="wrong"><span class="nav-ico">✖</span><span class="nav-txt">错题</span></button>
   <button class="nav-btn" data-nav="stats"><span class="nav-ico">▦</span><span class="nav-txt">数据</span></button>
   <button class="nav-btn" data-nav="sources"><span class="nav-ico">▤</span><span class="nav-txt">源题</span></button>
