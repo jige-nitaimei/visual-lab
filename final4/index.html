@@ -236,7 +236,7 @@ main{padding-top:var(--top)}
     <div class="math-note">
       <div class="mini-label">BONUS TRACK // NOT IN THE FOUR</div>
       <h3>数学分析 B1 · 积分小世界</h3>
-      <p>在本地找到一个之前做的原型：<b>积分小世界</b>，含约 100 道积分题卡、目录/结构图和分步题卡样板（部分答案用 sympy 验算）。它还没有部署成网站，也不在你这次说的四门里；按你的意思先不混进来，等这四门稳定后可以单独立项或作为第五个入口。</p>
+      <p>在本地找到一个之前做的原型：<b>积分小世界</b>，含约 100 道积分题卡、3D 目录/结构图和分步题卡样板（部分答案用 sympy 验算）。它还没有部署成网站，也不在你这次说的四门里；按你的意思先不混进来，等这四门稳定后可以单独立项或作为第五个入口。</p>
     </div>
   </section>
 
@@ -299,6 +299,7 @@ main{padding-top:var(--top)}
       iframe.setAttribute('data-src',src);
       if(loading){loading.classList.remove('hide');}
       iframe.src=src;
+      setTimeout(function(){ var ld=iframe.parentNode.querySelector('.frame-loading'); if(ld) ld.classList.add('hide'); }, 8000);
     }
     updateOpen(name);
   }
