@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>COMPLEX//ATLAS · 复变函数图鉴 · 词典 · 实验室</title>
+<meta name="description" content="复变函数图鉴：125 条索引词条、30 个函数图、18 张概念图、4 台互动实验，覆盖九章考纲。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1f2a'/%3E%3Ctext x='3' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%233dd6c4'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.css">
+<script defer src="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.js"></script>
+<script defer src="https://jige-nitaimei.github.io/optics-book/assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="https://jige-nitaimei.github.io/exam-quiz/data/formulas.js"></script>
+<script defer src="https://jige-nitaimei.github.io/exam-quiz/data/basics.js"></script>
+<script defer src="new-entries.js"></script>
+<script defer src="functions.js"></script>
+<script defer src="diagrams.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#dict">COMPLEX<span>//ATLAS</span></a>
+  <nav id="nav" aria-label="复变图鉴导航">
+    <a href="#dict" data-view="dict">词典</a>
+    <a href="#atlas" data-view="atlas">图鉴</a>
+    <a href="#labs" data-view="labs">实验室</a>
+    <a href="#coverage" data-view="coverage">九章覆盖</a>
+  </nav>
+  <div class="toplinks"><a href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=practice" target="_blank" rel="noopener">EXAM//OS ↗</a><a href="https://jige-nitaimei.github.io/visual-lab/final4/#complex" target="_blank" rel="noopener">FINAL//4 ↗</a></div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="kicker">// COMPLEX ANALYSIS · ATLAS + LEXICON + LABS</div>
+    <h1>复变函数，<em>把图看穿</em>。</h1>
+    <p>九章考纲的词典与图鉴：125 条索引词条、30 个函数图、18 张概念图、4 台互动实验。域着色、共形映射、Taylor/Laurent、围道与分支切割，一页串起来；公式按教材排版。</p>
+    <div class="stats">
+      <div class="stat"><b id="sEntries">125</b>词条</div>
+      <div class="stat"><b id="sFunctions">30</b>函数图</div>
+      <div class="stat"><b id="sDiagrams">18</b>概念图</div>
+      <div class="stat"><b>4</b>互动实验</div>
+      <div class="stat"><b>9</b>章覆盖</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#dict">[ 查词典 ]</a>
+      <a class="btn" href="#atlas">[ 看图鉴 ]</a>
+      <a class="btn" href="#labs">[ 进实验室 ]</a>
+      <a class="btn" href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=worked">[ 20 类大题 ]</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="view-dict" class="view on">
+    <div class="section-head">
+      <div><div class="eyebrow">01 // INDEX</div><h2>词典 / 索引</h2></div>
+      <p>把公式卡与基础卡合成一个可检索的索引：53 条公式 + 33 条基础 + 39 条新补概念；按章筛选，点开看条件、易错和同章练习入口。</p>
+    </div>
+    <div class="dict-tools">
+      <div class="searchbox"><span>⌕</span><input id="dictSearch" type="search" placeholder="搜索：留数、C-R、分支、Taylor、Rouché…" aria-label="搜索词条"><button id="clearSearch" type="button">×</button></div>
+      <button id="hotToggle" type="button" class="hottoggle">只看高频</button>
+      <span id="dictCount" class="count"></span>
+    </div>
+    <div class="filter-row"><span class="filter-label">章</span><div class="chips" id="chapterChips"></div></div>
+    <div class="filter-row"><span class="filter-label">类型</span><div class="chips" id="kindChips"></div></div>
+    <div class="entry-grid" id="entryGrid"></div>
+    <div class="empty" id="emptyDict" hidden>没有匹配的词条。换个关键词，或把“只看高频”关掉。</div>
+  </section>
+
+  <section id="view-atlas" class="view">
+    <div class="section-head">
+      <div><div class="eyebrow">02 // ATLAS</div><h2>函数图鉴 / 概念图</h2></div>
+      <p>30 张函数域着色图 + 18 张概念图。函数卡片点开可拖参数；概念图点开看「看什么 / 为什么」。原有 50 张图像库和 20 类大题仍在 EXAM//OS。</p>
+    </div>
+    <div class="atlas-sub"><h3>函数图鉴 <small>点卡片放大 · 30 个</small></h3><div class="fn-grid" id="fnGrid"></div></div>
+    <div class="atlas-sub"><h3>概念图 <small>看结构，不背结论 · 18 张</small></h3><div class="diagram-grid" id="diagramGrid"></div></div>
+    <div class="legacy-links"><a href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=gallery" target="_blank" rel="noopener">→ 原有 50 张直觉图库</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=worked" target="_blank" rel="noopener">→ 20 类高频大题</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=papers" target="_blank" rel="noopener">→ 7 套 A 卷</a></div>
+  </section>
+
+  <section id="view-labs" class="view">
+    <div class="section-head">
+      <div><div class="eyebrow">03 // LABS</div><h2>互动实验室</h2></div>
+      <p>四台新实验：映射机、级数截断、围道积分、分支切割。每台都只保留两三个关键参数，先看现象，再回到对应词条和大题。</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab" id="lab-mapping">
+        <div class="lab-head"><h3>映射机</h3><span class="lab-ch">共形 / 网格</span></div>
+        <div class="lab-sub">拖动 z 点；看 z 平面网格怎样变成 w 平面网格。</div>
+        <canvas id="cMap" width="760" height="360"></canvas>
+        <div class="lab-controls"><label>函数 <select id="mapFn"></select></label><label>视野 R <input id="mapZoom" type="range" min="1" max="3.5" step="0.1" value="2"><output id="mapZoomO">2.0</output></label></div>
+        <div class="lab-out" id="mapOut"></div>
+      </div>
+      <div class="lab" id="lab-series">
+        <div class="lab-head"><h3>Taylor / Laurent 截断</h3><span class="lab-ch">收敛域</span></div>
+        <div class="lab-sub">左：原函数；右：前 N 项。颜色是 arg，亮度是 |f|。</div>
+        <div class="series-select"><label><select id="seriesFn"><option value="geo">1/(1−z)</option><option value="exp">e^z</option><option value="log">Log(1+z)</option><option value="annulus">1/(z(z−1)) 环域</option></select></label><label>N <input id="seriesN" type="range" min="1" max="30" step="1" value="8"><output id="seriesNO">8</output></label></div>
+        <canvas id="cSeries" width="760" height="360"></canvas>
+        <div class="lab-out" id="seriesOut"></div>
+      </div>
+      <div class="lab" id="lab-contour">
+        <div class="lab-head"><h3>围道积分</h3><span class="lab-ch">留数</span></div>
+        <div class="lab-sub">拖动半径 R，让奇点进/出围道；比较数值积分与 2πiΣRes。</div>
+        <canvas id="cContour" width="760" height="360"></canvas>
+        <div class="lab-controls"><label>函数 <select id="contourFn"><option value="invz2p1">1/(z²+1)</option><option value="ezoverz">e^z/z</option><option value="invzm1">1/(z(z−1))</option><option value="sinzoverz2">sin z/z²</option></select></label><label>半径 R <input id="contourR" type="range" min="0.3" max="3" step="0.05" value="1.5"><output id="contourRO">1.50</output></label></div>
+        <div class="lab-out" id="contourOut"></div>
+      </div>
+      <div class="lab" id="lab-branch">
+        <div class="lab-head"><h3>分支切割</h3><span class="lab-ch">多值</span></div>
+        <div class="lab-sub">旋转割线，看 Log 与 √ 的颜色跳跃；鼠标悬停读数。</div>
+        <canvas id="cBranch" width="760" height="360"></canvas>
+        <div class="lab-controls"><label>函数 <select id="branchFn"><option value="log">Log z</option><option value="sqrt">√z</option><option value="cbrt">z^(1/3)</option></select></label><label>割线角度 <input id="branchA" type="range" min="0" max="6.28" step="0.05" value="3.14"><output id="branchAO">3.14</output></label></div>
+        <div class="lab-out" id="branchOut"></div>
+      </div>
+    </div>
+    <div class="lab-note">分步大题与 USTC A 卷精讲仍在 <a href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=worked" target="_blank" rel="noopener">EXAM//OS</a>；这里负责「看懂图」。所有图形都在浏览器本地计算。</div>
+  </section>
+
+  <section id="view-coverage" class="view">
+    <div class="section-head">
+      <div><div class="eyebrow">04 // COVERAGE</div><h2>九章覆盖</h2></div>
+      <p>用九个章节检查“词典 + 图鉴 + 练习”是否闭环。点章节直接进入题库；点“图像”可回主站原有图库。</p>
+    </div>
+    <div class="coverage-grid" id="coverageGrid"></div>
+    <div class="coverage-foot">主站现有：322 道小题、20 类大题、26 类题型、50 张图像、33 张基础卡、7 套 USTC A 卷；本页新增 125 词条、30 函数图、18 概念图、4 实验。两边互相指向，不复制题目。</div>
+  </section>
+
+  <footer class="footer">COMPLEX//ATLAS · 复变函数图鉴 · 词典 · 实验室 · 数学心法：先看奇点/分支，再选工具；公式使用 KaTeX。若发现错误，以教材与老师答疑为准。</footer>
+</main>
+
+<div class="modal" id="entryModal" hidden>
+  <div class="modal-bg" data-close="entryModal"></div>
+  <article class="modal-box" role="dialog" aria-modal="true" aria-label="词条详情">
+    <button class="modal-x" data-close="entryModal">×</button>
+    <div class="modal-kicker" id="entryKicker"></div>
+    <h2 id="entryTitle"></h2>
+    <div class="entry-body" id="entryBody"></div>
+    <div class="entry-note" id="entryNote"></div>
+    <div class="entry-pitfall" id="entryPitfall" hidden></div>
+    <div class="entry-examples" id="entryExamples" hidden></div>
+    <div class="entry-links" id="entryLinks"></div>
+  </article>
+</div>
+
+<div class="modal" id="funcModal" hidden>
+  <div class="modal-bg" data-close="funcModal"></div>
+  <article class="modal-box func-box" role="dialog" aria-modal="true" aria-label="函数图鉴">
+    <button class="modal-x" data-close="funcModal">×</button>
+    <div class="modal-kicker" id="funcKicker"></div>
+    <h2 id="funcTitle"></h2>
+    <div class="func-canvas-wrap"><canvas id="funcCanvas" width="760" height="480"></canvas></div>
+    <div class="func-info" id="funcInfo"></div>
+    <div class="lab-controls"><label>视野 R <input id="funcZoom" type="range" min="1" max="4" step="0.1" value="2"><output id="funcZoomO">2.0</output></label><label id="funcBranchWrap">分支角 <input id="funcBranch" type="range" min="0" max="6.28" step="0.05" value="3.14"><output id="funcBranchO">3.14</output></label></div>
+    <div class="func-note" id="funcNote"></div>
+  </article>
+</div>
+
+<div class="modal" id="diagramModal" hidden>
+  <div class="modal-bg" data-close="diagramModal"></div>
+  <article class="modal-box" role="dialog" aria-modal="true" aria-label="概念图">
+    <button class="modal-x" data-close="diagramModal">×</button>
+    <div class="modal-kicker" id="diagramKicker"></div>
+    <h2 id="diagramTitle"></h2>
+    <div class="diagram-big" id="diagramSvg"></div>
+    <p class="diagram-desc" id="diagramDesc"></p>
+  </article>
+</div>
+
+<script>window.__ATLAS_BOOT__ = true;</script>
+</body>
+</html>
