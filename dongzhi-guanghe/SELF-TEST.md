@@ -1,7 +1,7 @@
 # 冬至光合 · 自测清单
 
 > 用法：从上到下逐项勾选。桌面与手机都至少完整走一遍“暗夜 → 七盏灯 → 卡片 → 收尾 → 导出”。下面每一项都对应一个可观察的结果；任何一项失败，先修再发。
-> 线上地址：<https://jige-nitaimei.github.io/dongzhi-guanghe/>
+> 线上地址：<https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/>
 > 返回说明：[README.md](README.md)
 
 ## 0. 先准备
@@ -58,11 +58,11 @@
 
 ## 3. 子路径 / 线上部署
 
-- [ ] 直接访问 `https://<你的用户名>.github.io/dongzhi-guanghe/`（**带仓库名**，不是根域名）即可打开，没有 404。
+- [ ] 直接访问线上体验版 <https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/>（**带仓库名与子目录**，不是根域名）即可打开，没有 404；若按 README 方式 A 独立部署，则访问 `https://<你的用户名>.github.io/dongzhi-guanghe/`。
 - [ ] 在该地址上直接刷新（`F5` / 下拉刷新）：仍然正常，不会跳到别的页面或丢资源；这是单页，不需要服务端路由。
-- [ ] DevTools → Network，勾选 Disable cache 后刷新：只看到对 `/dongzhi-guanghe/` 文档本身的请求，没有额外的 JS / CSS / 字体 / 图片 / 统计请求。
-- [ ] 打开仓库首页：`README.md` 里的线上链接、四个 WebP 预览、二维码都能正常显示；`assets/` 文件夹结构与 README 描述一致。
-- [ ] 仓库根目录**直接**能看到 `index.html`（不在子文件夹里）；Pages 的 Source 是 “Deploy from a branch”，Branch 是 `main`（或 `master`），目录是 `/ (root)`。
+- [ ] DevTools → Network，勾选 Disable cache 后刷新：只看到对当前页面文档（本次为 `/visual-lab/dongzhi-guanghe/`）的请求，没有额外的 JS / CSS / 字体 / 图片 / 统计请求。
+- [ ] 打开项目在 GitHub 上的目录（本次线上版是 `visual-lab` 仓库的 `dongzhi-guanghe/` 子目录）：`README.md` 里的线上链接、四个 WebP 预览、二维码都能正常显示；`assets/` 文件夹结构与 README 描述一致。
+- [ ] 如果按方式 B（本次线上版）发布在已有仓库子目录：仓库根目录原有的 `index.html` 未被覆盖，访问 `https://<用户名>.github.io/<仓库名>/dongzhi-guanghe/` 与刷新都正常；如果按方式 A 独立部署：仓库根目录**直接**能看到 `index.html`，Pages 的 Source 是 “Deploy from a branch”，Branch 是 `main`（或 `master`），目录是 `/ (root)`。
 - [ ] 把仓库设为 Private（如果是你自己的副本）后 Pages 不可用这件事已知；公开仓库才可发布。
 
 ## 4. 静音、声音与无音频降级
@@ -163,7 +163,8 @@
 | 核心交互（`test-core`） | 46 / 46 | 子路径加载、键盘/焦点、Esc、焦点循环、导出、导出失败降级、声音默认与切换、重播不重复、减少动态效果、雪动画 |
 | 日期 / 文案 / 离线（`test-data`） | 26 / 26 | 10 个日期小字、池子权重、85 句无重复与长度、断行、模拟 12/25 与 7/10、`file://` 离线含导出 |
 | 响应式（`test-viewports`） | 99 / 99 | 11 个视口 × 9 项布局/流程检查 |
-| **合计** | **171 / 171** | 环境：Edge 无头模式（Playwright），2026-12-22 |
+| 线上 GitHub Pages 实测 | 14 / 14 | 桌面 1440×900 与手机 390×844 在线加载、七盏灯、卡片、导出 1080×1440、收尾；无外部请求、无 Console 错误 |
+| **合计** | **185 / 185** | 环境：Edge 无头模式（Playwright），2026-12-22 |
 
 > 自动化脚本是本次交付前的本机验证工具，不随页面发布；上面的手动清单覆盖同样的关键路径，并在真实设备 / 微信 / 读屏上补足人工确认。
 
