@@ -37,5 +37,5 @@ window.NEW_ENTRIES = [
  {id:'n36',ch:5,kind:'概念',title:'Laurent 级数的环域',body:`$$f(z)=\\sum_{n=-\\infty}^{\\infty}c_n(z-z_0)^n,\\qquad r<|z-z_0|<R.$$`,note:'环域内解析；$c_n$ 由围道积分确定。负幂项部分称为主部，决定奇点类型。',pitfall:'Laurent 展开的环域不唯一；同一函数在不同环域有不同展开。',hot:false},
  {id:'n37',ch:5,kind:'方法',title:'孤立奇点的类型',body:`$$f(z)=\\sum_{n=-m}^{\\infty}c_n(z-z_0)^n.$$`,note:'主部有限项 → 极点（$m$ 阶）；主部无限项 → 本性奇点；无负幂项 → 可去奇点。',pitfall:'可去奇点的极限存在但函数值可能未定义；本性奇点附近取值无界且稠密（Picard）。',hot:true},
  {id:'n38',ch:5,kind:'概念',title:'零点的阶',body:`$$f(z)=(z-z_0)^m g(z),\\quad g(z_0)\\neq0.$$`,note:'$m$ 阶零点的 $f^{(m)}(z_0)\\neq0$，前面系数全为零；求零点阶可看最低非零 Taylor 项。',pitfall:'$m$ 阶零点不是“$m$ 个零点”；计数时按重数计。',hot:false},
- {id:'n39',ch:5,kind:'定理',title:'零点孤立性与唯一性',body:`$$\\text{解析函数零点集若无聚点，则要么无零点，要么恒为零}.$$`,note:'若解析函数在一个有聚点的无限集上为零，则它恒为零。',pitfall:'“有聚点”必须在区域内；边界聚点不能直接用唯一性定理。',hot:false}
+ {id:'n39',ch:5,kind:'定理',title:'零点孤立性与唯一性',body:`$$\\text{若解析函数 f 的零点集在区域内有一个聚点，则 f 恒为零}.$$`,note:'等价地：区域内解析的函数，若零点集有聚点，则恒为零；否则零点只能孤立分布。',pitfall:'聚点必须在定义域内；边界上的聚点不能直接用唯一性定理。',hot:false}
 ];
