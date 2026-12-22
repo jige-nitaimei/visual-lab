@@ -193,8 +193,8 @@ main{padding-top:var(--top)}
         <div class="card-top"><span class="card-no">03</span><span class="card-tag">EXAM//OS</span></div>
         <h3>复变函数</h3>
         <div class="course-en">COMPLEX ANALYSIS</div>
-        <p>322 道题 + 20 类高频大题分幕图解 + USTC A 卷逐题精讲；域着色可视化、12 个预设函数、12 张高频图像与 76 张公式卡。</p>
-        <div class="chips"><span class="chip hot">322 题</span><span class="chip">20 类大题</span><span class="chip">域着色</span><span class="chip">USTC A 卷</span></div>
+        <p>322 道题 + 20 类高频大题分幕图解 + USTC A 卷逐题精讲；新增 125 词条、30 函数图、18 概念图、4 台实验，和原有 50 图 / 33 基础卡 / 76 公式卡互补。</p>
+        <div class="chips"><span class="chip hot">322 题</span><span class="chip">125 词条</span><span class="chip">48 新图</span><span class="chip">4 实验</span></div>
         <div class="card-actions"><a class="btn primary" href="#complex">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=practice" target="_blank" rel="noopener">单独打开 ↗</a></div>
         <div class="card-actions" style="margin-top:8px"><span class="path">/exam-quiz/ · 与理论力学共享一个终端</span></div>
       </article>
@@ -256,7 +256,7 @@ main{padding-top:var(--top)}
 </section>
 
 <section id="complex" class="view subject" data-subject="complex">
-  <div class="subject-bar"><div class="subject-title"><span class="subject-no">03</span><h2>复变函数</h2><small>322 题 · 20 类大题 · 域着色 · USTC A 卷</small></div><div class="subject-tools"><a class="btn" data-open="complex" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">03</span><h2>复变函数</h2><small>322 题 · 20 类大题 · 域着色 · USTC A 卷</small></div><div class="subject-tools"><div class="seg" id="complexSeg"><button data-complex="atlas" class="on">图鉴·词典</button><button data-complex="exam">题库·大题</button></div><a class="btn" data-open="complex" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
   <div class="frame-wrap"><div class="frame-loading">载入复变函数…</div><iframe data-frame="complex" title="复变函数 EXAM//OS"></iframe></div>
 </section>
 
@@ -274,11 +274,13 @@ main{padding-top:var(--top)}
     opticsBook:BASE+'optics-book/',
     opticsQuiz:BASE+'visual-lab/optics-quiz/',
     complex:BASE+'exam-quiz/?course=complex&view=practice',
+    complexAtlas:BASE+'visual-lab/complex-atlas/',
     mech:BASE+'exam-quiz/?course=mech&view=practice',
     mechFinal:BASE+'visual-lab/mech-final/'
   };
   var opticsMode='book';
   var mechMode='bank';
+  var complexMode='atlas';
   var lastLoaded={};
   var files={prob:SRC.prob,optics:SRC.opticsBook,complex:SRC.complex,mech:SRC.mech};
   var loaded={};
@@ -286,6 +288,7 @@ main{padding-top:var(--top)}
   function all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
   function sourceFor(name){
     if(name==='optics') return opticsMode==='quiz'?SRC.opticsQuiz:SRC.opticsBook;
+    if(name==='complex') return complexMode==='atlas'?SRC.complexAtlas:SRC.complex;
     if(name==='mech') return mechMode==='final'?SRC.mechFinal:SRC.mech;
     return SRC[name]||'';
   }
@@ -329,6 +332,13 @@ main{padding-top:var(--top)}
     all('#opticsSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
     loadSubject('optics');
   });}
+  var cseg=$('#complexSeg');
+  if(cseg){cseg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-complex]'); if(!b)return;
+    complexMode=b.getAttribute('data-complex');
+    all('#complexSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+    loadSubject('complex');
+  });}
   var mseg=$('#mechSeg');
   if(mseg){mseg.addEventListener('click',function(e){
     var b=e.target.closest('[data-mech]'); if(!b)return;
@@ -355,13 +365,13 @@ main{padding-top:var(--top)}
     {t:'图解 / 图像', cells:[
       {t:'16 张概念图',h:BASE+'visual-lab/pstat/#gallery'},
       {t:'155 词条 + 21 内嵌',h:BASE+'optics-book/'},
-      {t:'12 张高频图',h:BASE+'exam-quiz/?course=complex&view=gallery'},
+      {t:'图鉴 48 图 + 50 原图',h:BASE+'visual-lab/complex-atlas/'},
       {t:'6 道配图',h:BASE+'visual-lab/mech-final/'}
     ]},
     {t:'可视化实验', cells:[
       {t:'14 个交互实验',h:BASE+'visual-lab/pstat/#lab'},
       {t:'9 类互动实验室',h:BASE+'optics-book/'},
-      {t:'域着色 / 12 函数',h:BASE+'exam-quiz/?course=complex&view=visual'},
+      {t:'4 实验 + 域着色',h:BASE+'visual-lab/complex-atlas/'},
       {t:'4 台实验',h:BASE+'visual-lab/mech-final/'}
     ]},
     {t:'大题 / 步骤', cells:[
@@ -379,7 +389,7 @@ main{padding-top:var(--top)}
     {t:'字典 / 检索', cells:[
       {t:'概念 + 公式速查',h:BASE+'visual-lab/pstat/#basics'},
       {t:'155 词条',h:BASE+'optics-book/'},
-      {t:'76 张公式卡',h:BASE+'exam-quiz/?course=complex&view=formula'},
+      {t:'125 词条 / 公式',h:BASE+'visual-lab/complex-atlas/'},
       {t:'公式卡检索',h:BASE+'exam-quiz/?course=mech&view=formula'}
     ]},
     {t:'题间联系 / 图谱', cells:[
