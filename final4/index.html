@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050908">
+<title>FINAL//4 · 期末四门总站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050908'/%3E%3Ctext x='3' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%233dff9a'%3EF4%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#050908;--bg2:#07110d;--panel:#081610;--panel2:#0b1d15;--line:#163b2c;--line2:#2b6048;--text:#d9ffe9;--dim:#84a99a;--muted:#4d7464;--green:#3dff9a;--cyan:#4de8ff;--amber:#ffd166;--pink:#ff6ad5;--red:#ff647a;--top:58px;--sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--mono:"Cascadia Mono","JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+body.subject-mode{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:100;display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(5,9,8,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand{font:700 18px/1 var(--mono);letter-spacing:-.04em;color:var(--green);white-space:nowrap}
+.brand span{color:var(--cyan)}
+.tabs{display:flex;align-items:stretch;gap:2px;height:100%;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{display:flex;align-items:center;padding:0 14px;font-size:13px;white-space:nowrap;color:var(--dim);border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:var(--green);border-bottom-color:var(--green);background:linear-gradient(to top,rgba(61,255,154,.07),transparent)}
+.top-tools{display:flex;align-items:center;gap:12px;white-space:nowrap;font:11px/1 var(--mono)}
+.top-note{color:var(--muted)}
+.top-link{color:var(--cyan);font-size:11px}
+.top-link:hover{color:var(--green)}
+main{padding-top:var(--top)}
+.view{display:none}
+.overview.on{display:block}
+.hero{position:relative;overflow:hidden;padding:66px 24px 42px;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 78% -20%,rgba(61,255,154,.13),transparent 62%),radial-gradient(700px 360px at 0% 100%,rgba(77,232,255,.07),transparent 58%),linear-gradient(180deg,#07110d,#050908)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(61,255,154,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(61,255,154,.04) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,#000,transparent 88%);pointer-events:none}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{font:11px/1.6 var(--mono);letter-spacing:.16em;color:var(--cyan);margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:clamp(46px,8vw,92px);line-height:1.02;letter-spacing:-.06em;margin:0 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero-sub{max-width:860px;font-size:15px;line-height:1.95;color:var(--dim);margin:0 0 25px}
+.hero-sub b{color:var(--text);font-weight:700}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.hero-stat{display:flex;align-items:baseline;gap:7px;border:1px solid var(--line);background:rgba(8,22,16,.75);padding:8px 12px}
+.hero-stat b{font:400 25px/1 var(--mono);color:var(--green)}
+.hero-stat span{font-size:11px;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line2);background:rgba(8,22,16,.8);color:var(--green);padding:10px 14px;font-size:12px;min-height:40px}
+.btn:hover{border-color:var(--green);background:rgba(61,255,154,.08)}
+.btn.primary{border-color:var(--green);background:rgba(61,255,154,.11);font-weight:700}
+.btn.ghost{color:var(--dim)}
+.section{max-width:1180px;margin:0 auto;padding:42px 24px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.section-head h2{font-family:var(--serif);font-size:26px;margin:0;letter-spacing:-.03em}
+.section-head p{font-size:12px;color:var(--muted);margin:0;max-width:600px;line-height:1.7}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.course-card{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(8,22,16,.96),rgba(5,12,9,.98));padding:18px 18px 15px;transition:border-color .15s,transform .15s}
+.course-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.course-card::after{content:"";position:absolute;right:-70px;top:-70px;width:180px;height:180px;background:radial-gradient(circle,var(--c),transparent 68%);opacity:.10;pointer-events:none}
+.course-card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card-no{font:11px/1 var(--mono);color:var(--c);border:1px solid var(--c);opacity:.9;padding:4px 6px}
+.card-tag{font:10px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+.course-card h3{font-family:var(--serif);font-size:29px;margin:0 0 2px;letter-spacing:-.04em}
+.course-en{font:10px/1.5 var(--mono);color:var(--muted);letter-spacing:.08em;margin-bottom:9px}
+.course-card p{font-size:12px;line-height:1.8;color:var(--dim);margin:0 0 12px;min-height:43px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.chip{font-size:10px;color:var(--dim);border:1px solid var(--line);padding:3px 6px;background:rgba(0,0,0,.14)}
+.chip.hot{color:var(--c);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.card-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card-actions .path{font:10px/1.4 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);background:rgba(6,15,11,.72)}
+.matrix{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+.matrix th{font-weight:700;color:var(--dim);background:rgba(8,22,16,.75);white-space:nowrap}
+.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:#07120d;z-index:1;color:var(--text);min-width:116px;font-weight:700}
+.matrix tr:last-child td,.matrix tr:last-child th{border-bottom:0}
+.matrix a{color:var(--green);border-bottom:1px dotted rgba(61,255,154,.35)}
+.matrix a:hover{color:var(--cyan)}
+.matrix small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.matrix .missing{color:var(--muted);font-size:11px}
+.matrix .now{color:var(--cyan)}
+.matrix-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide{border:1px solid var(--line);padding:14px;background:rgba(8,20,14,.7)}
+.guide b{display:block;font:11px/1.4 var(--mono);color:var(--cyan);margin-bottom:6px}
+.guide h3{font-size:15px;margin:0 0 5px}
+.guide p{font-size:12px;line-height:1.8;color:var(--dim);margin:0}
+.math-note{margin-top:28px;border:1px dashed var(--line2);padding:15px 17px;background:rgba(8,20,14,.45)}
+.mini-label{font:10px/1.5 var(--mono);color:var(--amber);letter-spacing:.08em}
+.math-note h3{font-family:var(--serif);font-size:20px;margin:4px 0 7px}
+.math-note p{font-size:12px;line-height:1.85;color:var(--dim);margin:0}
+.footer{max-width:1180px;margin:40px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);font-size:11px;line-height:1.8;color:var(--muted)}
+.subject{display:none;position:fixed;top:var(--top);left:0;right:0;bottom:0;z-index:20;flex-direction:column;background:#050908}
+.subject.on{display:flex}
+.subject-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(5,9,8,.98)}
+.subject-title{display:flex;align-items:baseline;gap:9px;min-width:0}
+.subject-no{font:10px/1 var(--mono);color:var(--cyan);border:1px solid var(--line2);padding:3px 5px}
+.subject-title h2{font-family:var(--serif);font-size:17px;margin:0;white-space:nowrap}
+.subject-title small{font:10px/1.4 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.subject-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--dim);font-size:11px;padding:7px 9px;min-height:32px}
+.seg button.on{background:rgba(61,255,154,.12);color:var(--green)}
+.frame-wrap{position:relative;flex:1;min-height:0;background:#fff}
+.frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.frame-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#050908;color:var(--dim);font:12px/1.6 var(--mono);z-index:2;pointer-events:none}
+.frame-loading.hide{display:none}
+.frame-fallback{display:none;padding:16px;font-size:13px;line-height:1.9;color:var(--dim)}
+@media (max-width:900px){
+  .topbar{gap:8px;padding:0 12px}
+  .top-note{display:none}
+  .tabs a{padding:0 10px;font-size:12px}
+  .top-link{display:none}
+  .section{padding:30px 14px 0}
+  .hero{padding:44px 16px 30px}
+  .course-grid{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:7px}
+  .subject-title small{max-width:150px}
+}
+@media (max-width:520px){
+  .brand{font-size:14px}
+  .tabs a{padding:0 8px;font-size:11px}
+  .hero h1{font-size:46px}
+  .course-card h3{font-size:25px}
+  .subject-bar{padding:6px 9px}
+  .subject-title h2{font-size:15px}
+  .seg button{padding:6px 7px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#overview">FINAL<span>//4</span></a>
+  <nav class="tabs" id="tabs" aria-label="四门导航">
+    <a href="#overview" data-route="overview" class="on">总览</a>
+    <a href="#prob" data-route="prob">概率统计</a>
+    <a href="#optics" data-route="optics">光学</a>
+    <a href="#complex" data-route="complex">复变函数</a>
+    <a href="#mech" data-route="mech">理论力学</a>
+  </nav>
+  <div class="top-tools"><span class="top-note">2026 WINTER // FINAL</span><a class="top-link" href="https://jige-nitaimei.github.io/visual-lab/" target="_blank" rel="noopener">VISUAL//LAB ↗</a></div>
+</header>
+
+<main id="overview" class="view overview on">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="kicker">// FINAL_EXAM_PREP · 4 SUBJECTS · ONE LAUNCHPAD</div>
+      <h1>四门，<em>一站</em>。</h1>
+      <p class="hero-sub">复变函数、光学、概率统计、理论力学。每一门都保留自己的最终形态；这里把它们放进同一个入口：<b>题库、图解、可视化、大题、公式/词典、错题与指标</b>，按学科直达。四门进度仍在各自站内保存，互不覆盖。</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>4</b><span>门主站</span></div>
+        <div class="hero-stat"><b>1,997</b><span>道题</span></div>
+        <div class="hero-stat"><b>90</b><span>道大题详解</span></div>
+        <div class="hero-stat"><b>155</b><span>条光学词条</span></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="randomSubject">[ 随机抽一门 ]</button>
+        <a class="btn" href="#prob">[ 概率统计 ]</a>
+        <a class="btn" href="#optics">[ 光学 ]</a>
+        <a class="btn" href="#complex">[ 复变函数 ]</a>
+        <a class="btn" href="#mech">[ 理论力学 ]</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="section-head">
+      <h2>四门主站</h2>
+      <p>点「进入总站」直接在本页内打开；点「单独打开」可新开标签。各站保留自己的导航、错题和指标。</p>
+    </div>
+    <div class="course-grid">
+      <article class="course-card" style="--c:#3dff9a">
+        <div class="card-top"><span class="card-no">01</span><span class="card-tag">P//STAT v5.0</span></div>
+        <h3>概率统计</h3>
+        <div class="course-en">PROBABILITY &amp; STATISTICS</div>
+        <p>题库最大的一门：九章 1035 题、14 个交互实验室、45 道计算大题、3 套模拟卷；错题 48 小时回炉，分步讲解与错因复盘。</p>
+        <div class="chips"><span class="chip hot">1035 题</span><span class="chip">14 实验</span><span class="chip">45 大题</span><span class="chip">3 模拟卷</span></div>
+        <div class="card-actions"><a class="btn primary" href="#prob">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/visual-lab/pstat/" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <div class="card-actions" style="margin-top:8px"><span class="path">/visual-lab/pstat/ · 404 道源题覆盖 / 48 张扫描图</span></div>
+      </article>
+
+      <article class="course-card" style="--c:#ffd166">
+        <div class="card-top"><span class="card-no">02</span><span class="card-tag">OPTICS//BOOK + QUIZ</span></div>
+        <h3>光学</h3>
+        <div class="course-en">OPTICS</div>
+        <p>155 词条的字典与 5 套 A 卷、25 道计算题图解、9 类互动实验室；另有 480 道选择题与可视化独立题库，字典/真题/练习互补。</p>
+        <div class="chips"><span class="chip hot">155 词条</span><span class="chip">480 题</span><span class="chip">25 大题</span><span class="chip">5 套真题</span></div>
+        <div class="card-actions"><a class="btn primary" href="#optics">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/optics-book/" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <div class="card-actions" style="margin-top:8px"><span class="path">/optics-book/ + /visual-lab/optics-quiz/</span></div>
+      </article>
+
+      <article class="course-card" style="--c:#4de8ff">
+        <div class="card-top"><span class="card-no">03</span><span class="card-tag">EXAM//OS</span></div>
+        <h3>复变函数</h3>
+        <div class="course-en">COMPLEX ANALYSIS</div>
+        <p>322 道题 + 20 类高频大题分幕图解 + USTC A 卷逐题精讲；域着色可视化、12 个预设函数、12 张高频图像与 76 张公式卡。</p>
+        <div class="chips"><span class="chip hot">322 题</span><span class="chip">20 类大题</span><span class="chip">域着色</span><span class="chip">USTC A 卷</span></div>
+        <div class="card-actions"><a class="btn primary" href="#complex">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/exam-quiz/?course=complex&amp;view=practice" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <div class="card-actions" style="margin-top:8px"><span class="path">/exam-quiz/ · 与理论力学共享一个终端</span></div>
+      </article>
+
+      <article class="course-card" style="--c:#ff6ad5">
+        <div class="card-top"><span class="card-no">04</span><span class="card-tag">EXAM//OS · MECH</span></div>
+        <h3>理论力学</h3>
+        <div class="course-en">ANALYTICAL MECHANICS</div>
+        <p>160 道题覆盖拉格朗日方程、拉氏方程应用、哈密顿力学、刚体四章；公式卡、知识图谱、错题与数据已接入。当前以题库/公式/图谱为主，图解与大题还在补强。</p>
+        <div class="chips"><span class="chip hot">160 题</span><span class="chip">4 章</span><span class="chip">公式卡</span><span class="chip">图谱</span></div>
+        <div class="card-actions"><a class="btn primary" href="#mech">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <div class="card-actions" style="margin-top:8px"><span class="path">/exam-quiz/ · 理论力学入口</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="map">
+    <div class="section-head">
+      <h2>能力地图</h2>
+      <p>把「选择题 / 图解 / 可视化 / 大题 / 考点 / 字典 / 错题 / 指标 / 真题」摊在一张表上。点有下划线的模块直达；灰色「待补」表示当前版本还没有，不是链接坏了。</p>
+    </div>
+    <div class="matrix-wrap" id="matrixWrap"></div>
+    <div class="matrix-note">理论力学的公式卡/图谱已可查；图解与大题是当前最明确的两块缺口。四门的选择题、错题、指标和检索入口都已打通。</div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <h2>建议怎么用</h2>
+      <p>不要一上来四门乱刷；总站负责「找得到」，分数靠「按路线走」。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide"><b>STEP 01 // 定位</b><h3>先做一轮诊断</h3><p>每门先做 10–20 题或快速自测，看正确率、错题和薄弱考点；再决定这一门是补基础、刷题，还是直接看大题。</p></div>
+      <div class="guide"><b>STEP 02 // 理解</b><h3>图解 / 可视化 / 字典</h3><p>错题不要只看答案：回到概念图、交互实验室或词条；公式与字母以各站 KaTeX 排版为准，像教材一样读。</p></div>
+      <div class="guide"><b>STEP 03 // 输出</b><h3>大题拆解 + 模拟</h3><p>用「大题 / 步骤 / 真题」把过程写出来；模考后只盯错题和指标。错题按各站的 48 小时 / 2 天回炉规则走。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="math-note">
+      <div class="mini-label">BONUS TRACK // NOT IN THE FOUR</div>
+      <h3>数学分析 B1 · 积分小世界</h3>
+      <p>在本地找到一个之前做的原型：<b>积分小世界</b>，含约 100 道积分题卡、目录/结构图和分步题卡样板（部分答案用 sympy 验算）。它还没有部署成网站，也不在你这次说的四门里；按你的意思先不混进来，等这四门稳定后可以单独立项或作为第五个入口。</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    FINAL//4 · 四门总站 · 入口页自包含，四门仍在各自站点维护；错题与进度保存在各自浏览器 localStorage。数学分析暂未纳入。
+  </footer>
+</main>
+
+<section id="prob" class="view subject" data-subject="prob">
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">01</span><h2>概率统计</h2><small>P//STAT v5.0 · 1035 题 · 14 实验 · 45 大题</small></div><div class="subject-tools"><a class="btn" data-open="prob" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="frame-wrap"><div class="frame-loading">载入概率统计终端…</div><iframe data-frame="prob" title="概率统计 P//STAT"></iframe></div>
+</section>
+
+<section id="optics" class="view subject" data-subject="optics">
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">02</span><h2>光学</h2><small>字典 / 真题 / 大题 / 实验室 · 另含 480 题题库</small></div><div class="subject-tools"><div class="seg" id="opticsSeg"><button data-optics="book" class="on">总复习字典</button><button data-optics="quiz">480 题 + 可视化</button></div><a class="btn" data-open="optics" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="frame-wrap"><div class="frame-loading">载入光学站…</div><iframe data-frame="optics" title="光学"></iframe></div>
+</section>
+
+<section id="complex" class="view subject" data-subject="complex">
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">03</span><h2>复变函数</h2><small>322 题 · 20 类大题 · 域着色 · USTC A 卷</small></div><div class="subject-tools"><a class="btn" data-open="complex" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="frame-wrap"><div class="frame-loading">载入复变函数…</div><iframe data-frame="complex" title="复变函数 EXAM//OS"></iframe></div>
+</section>
+
+<section id="mech" class="view subject" data-subject="mech">
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">04</span><h2>理论力学</h2><small>160 题 · 4 章 · 公式卡 · 图谱</small></div><div class="subject-tools"><a class="btn" data-open="mech" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="frame-wrap"><div class="frame-loading">载入理论力学…</div><iframe data-frame="mech" title="理论力学 EXAM//OS"></iframe></div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  var BASE='https://jige-nitaimei.github.io/';
+  var SRC={
+    prob:BASE+'visual-lab/pstat/',
+    opticsBook:BASE+'optics-book/',
+    opticsQuiz:BASE+'visual-lab/optics-quiz/',
+    complex:BASE+'exam-quiz/?course=complex&view=practice',
+    mech:BASE+'exam-quiz/?course=mech&view=practice'
+  };
+  var opticsMode='book';
+  var lastLoaded={};
+  var files={prob:SRC.prob,optics:SRC.opticsBook,complex:SRC.complex,mech:SRC.mech};
+  var loaded={};
+  function $(s){return document.querySelector(s);}
+  function all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+  function sourceFor(name){
+    if(name==='optics') return opticsMode==='quiz'?SRC.opticsQuiz:SRC.opticsBook;
+    return SRC[name]||'';
+  }
+  function updateOpen(name){
+    var a=document.querySelector('[data-open="'+name+'"]');
+    if(a) a.href=sourceFor(name);
+  }
+  function loadSubject(name){
+    var iframe=document.querySelector('[data-frame="'+name+'"]');
+    if(!iframe) return;
+    var src=sourceFor(name);
+    var loading=iframe.parentNode.querySelector('.frame-loading');
+    if(iframe.getAttribute('data-src')!==src){
+      iframe.setAttribute('data-src',src);
+      if(loading){loading.classList.remove('hide');}
+      iframe.src=src;
+    }
+    updateOpen(name);
+  }
+  function route(){
+    var hash=(location.hash||'#overview').slice(1);
+    var names={overview:'overview',prob:'prob',optics:'optics',complex:'complex',mech:'mech'};
+    var name=names[hash]||'overview';
+    all('.view').forEach(function(v){v.classList.toggle('on',v.id===name);});
+    all('#tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-route')===name);});
+    document.body.classList.toggle('subject-mode',name!=='overview');
+    if(name!=='overview') loadSubject(name);
+    if(name==='overview') window.scrollTo(0,0);
+  }
+  all('[data-frame]').forEach(function(iframe){
+    iframe.addEventListener('load',function(){
+      var loading=iframe.parentNode.querySelector('.frame-loading');
+      if(loading) loading.classList.add('hide');
+    });
+  });
+  var seg=$('#opticsSeg');
+  if(seg){seg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-optics]'); if(!b)return;
+    opticsMode=b.getAttribute('data-optics');
+    all('#opticsSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+    loadSubject('optics');
+  });}
+  var rs=$('#randomSubject');
+  if(rs){rs.addEventListener('click',function(){
+    var arr=['prob','optics','complex','mech'];
+    var pick=arr[Math.floor(Math.random()*arr.length)];
+    location.hash='#'+pick;
+  });}
+  window.addEventListener('hashchange',route);
+  route();
+  // matrix
+  var rows=[
+    {t:'选择题', cells:[
+      {t:'1035 题',h:BASE+'visual-lab/pstat/#practice'},
+      {t:'480 题',h:BASE+'visual-lab/optics-quiz/'},
+      {t:'322 题',h:BASE+'exam-quiz/?course=complex&view=practice'},
+      {t:'160 题',h:BASE+'exam-quiz/?course=mech&view=practice'}
+    ]},
+    {t:'图解 / 图像', cells:[
+      {t:'16 张概念图',h:BASE+'visual-lab/pstat/#gallery'},
+      {t:'155 词条 + 21 内嵌',h:BASE+'optics-book/'},
+      {t:'12 张高频图',h:BASE+'exam-quiz/?course=complex&view=gallery'},
+      {t:'待补',m:true}
+    ]},
+    {t:'可视化实验', cells:[
+      {t:'14 个交互实验',h:BASE+'visual-lab/pstat/#lab'},
+      {t:'9 类互动实验室',h:BASE+'optics-book/'},
+      {t:'域着色 / 12 函数',h:BASE+'exam-quiz/?course=complex&view=visual'},
+      {t:'待补',m:true}
+    ]},
+    {t:'大题 / 步骤', cells:[
+      {t:'45 道计算题',h:BASE+'visual-lab/pstat/#worked'},
+      {t:'25 道计算题图解',h:BASE+'optics-book/'},
+      {t:'20 类高频大题',h:BASE+'exam-quiz/?course=complex&view=worked'},
+      {t:'待补',m:true}
+    ]},
+    {t:'考点 / 公式', cells:[
+      {t:'9 章基础卡',h:BASE+'visual-lab/pstat/#basics'},
+      {t:'12 类线索',h:BASE+'optics-book/'},
+      {t:'9 章公式卡',h:BASE+'exam-quiz/?course=complex&view=formula'},
+      {t:'4 章公式/图谱',h:BASE+'exam-quiz/?course=mech&view=formula'}
+    ]},
+    {t:'字典 / 检索', cells:[
+      {t:'概念 + 公式速查',h:BASE+'visual-lab/pstat/#basics'},
+      {t:'155 词条',h:BASE+'optics-book/'},
+      {t:'76 张公式卡',h:BASE+'exam-quiz/?course=complex&view=formula'},
+      {t:'公式卡检索',h:BASE+'exam-quiz/?course=mech&view=formula'}
+    ]},
+    {t:'题间联系 / 图谱', cells:[
+      {t:'知识图谱',h:BASE+'visual-lab/pstat/#graph'},
+      {t:'词条关联',h:BASE+'optics-book/'},
+      {t:'知识图谱',h:BASE+'exam-quiz/?course=complex&view=graph'},
+      {t:'知识图谱',h:BASE+'exam-quiz/?course=mech&view=graph'}
+    ]},
+    {t:'路线 / 指引', cells:[
+      {t:'备考就绪度',h:BASE+'visual-lab/pstat/#home'},
+      {t:'两周主线',h:BASE+'optics-book/'},
+      {t:'首页路线',h:BASE+'exam-quiz/?course=complex&view=home'},
+      {t:'首页路线',h:BASE+'exam-quiz/?course=mech&view=home'}
+    ]},
+    {t:'错题 / 指标', cells:[
+      {t:'错题 + 数据',h:BASE+'visual-lab/pstat/#wrong'},
+      {t:'诊断错题 + 进度',h:BASE+'optics-book/'},
+      {t:'错题 + 数据',h:BASE+'exam-quiz/?course=complex&view=stats'},
+      {t:'错题 + 数据',h:BASE+'exam-quiz/?course=mech&view=stats'}
+    ]},
+    {t:'真题 / 模拟', cells:[
+      {t:'3 套模拟卷',h:BASE+'visual-lab/pstat/#papers'},
+      {t:'5 套 A 卷',h:BASE+'optics-book/'},
+      {t:'USTC A 卷',h:BASE+'exam-quiz/?course=complex&view=papers'},
+      {t:'待补',m:true}
+    ]}
+  ];
+  var ml=['概率统计','光学','复变函数','理论力学'];
+  var html='<table class="matrix"><thead><tr><th>模块</th>'+ml.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+    html+='<tr><td>'+r.t+'</td>'+r.cells.map(function(c){
+      if(c.m) return '<td><span class="missing">'+c.t+'</span></td>';
+      return '<td><a href="'+c.h+'" target="_blank" rel="noopener">'+c.t+'</a></td>';
+    }).join('')+'</tr>';
+  });
+  html+='</tbody></table>';
+  var mw=$('#matrixWrap'); if(mw) mw.innerHTML=html;
+})();
+</script>
+</body>
+</html>
