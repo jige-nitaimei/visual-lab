@@ -354,6 +354,7 @@ function mountChi2(root) {
   update();
 }
 
+P.labTools = { frame: frame, shade: shade, line: line, readStats: readStats, clamp: clamp, shell: shell, stat: stat, gauss: gauss };
 var MOUNTS = { lln: mountLLN, dist: mountDist, clt: mountCLT, ci: mountCI, test: mountTest, bayes: mountBayes, regression: mountRegression, chi2: mountChi2 };
 P.mountLab = function (id, root) { if (!root) return; root.innerHTML = ""; var fn = MOUNTS[id] || MOUNTS.lln; fn(root); };
 })();

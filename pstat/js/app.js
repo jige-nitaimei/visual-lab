@@ -56,7 +56,7 @@ function daysToExam() { return Math.max(0, Math.ceil((new Date(EXAM_ISO).getTime
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
 
 // ---------- state ----------
-function defaultState() { return { v: 1, records: {}, stats: { answered: 0, correct: 0, days: {} }, bookmarks: {}, concepts: {}, settings: { dailyGoal: 20 } }; }
+function defaultState() { return { v: 1, records: {}, stats: { answered: 0, correct: 0, days: {} }, bookmarks: {}, concepts: {}, notes: {}, settings: { dailyGoal: 20 } }; }
 function normalizeState(x) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return null;
   const s = defaultState();
@@ -68,7 +68,8 @@ function normalizeState(x) {
         firstAt: Number(r.firstAt) || 0, seen: Number(r.seen) || 0, right: Number(r.right) || 0,
         wrong: Number(r.wrong) || 0, streak: Number(r.streak) || 0, last: r.last === "right" ? "right" : (r.last === "wrong" ? "wrong" : null),
         lastAt: Number(r.lastAt) || 0, dueAt: Number(r.dueAt) || null, lastChoice: (typeof r.lastChoice === "number" ? r.lastChoice : null),
-        masteredAt: Number(r.masteredAt) || null
+        masteredAt: Number(r.masteredAt) || null,
+        errorTag: (typeof r.errorTag === "string" ? r.errorTag.slice(0, 20) : null)
       };
     });
   }
@@ -84,6 +85,7 @@ function normalizeState(x) {
   }
   if (x.bookmarks && typeof x.bookmarks === "object") Object.keys(x.bookmarks).forEach(function (id) { if (BY_ID.has(id) && x.bookmarks[id]) s.bookmarks[id] = true; });
   if (x.concepts && typeof x.concepts === "object") Object.keys(x.concepts).forEach(function (k) { if (/^[1-9]$/.test(k) && x.concepts[k]) s.concepts[k] = Number(x.concepts[k]) || 1; });
+  if (x.notes && typeof x.notes === "object") Object.keys(x.notes).forEach(function (id) { if (BY_ID.has(id) && typeof x.notes[id] === "string") s.notes[id] = x.notes[id].slice(0, 5000); });
   if (x.settings && typeof x.settings === "object") {
     const g = Number(x.settings.dailyGoal);
     if ([10, 20, 30, 50].indexOf(g) >= 0) s.settings.dailyGoal = g;
@@ -479,7 +481,7 @@ function renderQuestion() {
   html += `<div class="q-text">${esc(q.q)}</div>`;
   html += `<div class="q-origin">考点：<span class="cy">${esc(q.topic || "未分类")}</span>${q.src && q.src.length ? "<span>·</span><span>出处</span>" + srcButtons(q) : "<span>· 增补题</span>"}</div>`;
   const vizKind = (VIZ && VIZ.vizForQuestion) ? VIZ.vizForQuestion(q) : null;
-  html += `<div class="hint-wrap"><div class="hint-row"><button class="hint-btn" data-hint="1">[?] 看线索</button>${vizKind ? `<button class="hint-btn" data-viz="1">[◉] 图示</button>` : ""}</div><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
+  html += `<div class="hint-wrap"><div class="hint-row"><button class="hint-btn" data-hint="1">[?] 看线索</button><button class="hint-btn" data-step-explain="1">[▤] 分步讲解</button>${vizKind ? `<button class="hint-btn" data-viz="1">[◉] 图示</button>` : ""}</div><div class="hint-box" hidden>${esc(q.hint || hintText)}</div></div>`;
   if (q.type === "fill") {
     html += `<div class="fill-box" role="group" aria-label="填空题">`;
     (q.blanks || []).forEach(function (b, i) {
@@ -555,7 +557,7 @@ function recordAnswer(q, correct, chosen, partial, isCalc) {
   const wasWrong = isWrong(q.id);
   const wasDue = session.dueSet.has(q.id);
   const now = Date.now();
-  const r = state.records[q.id] || (state.records[q.id] = { firstAt: now, seen: 0, right: 0, wrong: 0, streak: 0, last: null, lastAt: 0, dueAt: null, lastChoice: null, masteredAt: null });
+  const r = state.records[q.id] || (state.records[q.id] = { firstAt: now, seen: 0, right: 0, wrong: 0, streak: 0, last: null, lastAt: 0, dueAt: null, lastChoice: null, masteredAt: null, errorTag: null });
   const isPick = q.type === "choice" || q.type === "judge" || q.type === "discrimination";
   r.seen = (r.seen || 0) + 1; r.lastAt = now; r.lastChoice = isPick ? chosen : null;
   if (correct) { r.right = (r.right || 0) + 1; r.streak = (r.streak || 0) + 1; r.last = "right"; r.dueAt = null; r.masteredAt = now; }
@@ -615,6 +617,10 @@ function completeAnswer(q, correct, chosen, partial, isCalc) {
     inner += `<div class="fb-ans">正确答案：<b>${esc(ansLabel)}</b>${correct ? "" : " · 你的答案：" + esc(chosenSummary(q, chosen))}</div>` +
       `<div class="fb-exp">${esc(q.exp)}</div>` + srcLine(q) + dueNote;
   }
+  if (!correct) {
+    inner += '<div class="err-tags"><span>错因（可选，帮自己复盘）：</span>' + ERR_TAGS.map(function (x) { return '<button class="err-tag ' + (info.r.errorTag === x ? "on" : "") + '" data-error-tag="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>';
+  }
+  inner += '<div class="fb-actions"><button class="mini" data-similar="' + esc(q.id) + '">[ 同考点再练 ]</button><button class="mini" data-step-explain="1">[ 分步讲解 ]</button></div>';
   fb.innerHTML = inner;
   $("questionCard").appendChild(fb);
   renderMath(fb);
@@ -720,7 +726,7 @@ function renderWrong() {
     const r = rec(q.id), d = isDue(q.id), t = TYPE[q.type] || {};
     const c = CH_BY_ID.get(q.ch) || {};
     html += `<div class="wrong-item ${d ? "due" : ""}">` +
-      `<div class="wi-head"><span class="badge badge-ch">CH.${pad2(q.ch)} ${esc(c.name || "")}</span><span class="badge badge-type-${t.cls || "choice"}">${t.label || q.type}</span><span class="badge">错 ${r.wrong} 次</span><span class="q-no">Q.${esc(q.id)}</span><span class="wi-due ${d ? "now" : ""}">${d ? "已到期 · 可以重练" : "还有 " + humanDue(r.dueAt)}</span></div>` +
+      `<div class="wi-head"><span class="badge badge-ch">CH.${pad2(q.ch)} ${esc(c.name || "")}</span><span class="badge badge-type-${t.cls || "choice"}">${t.label || q.type}</span><span class="badge badge-err">${r.errorTag ? esc(r.errorTag) : ""}</span><span class="badge">错 ${r.wrong} 次</span><span class="q-no">Q.${esc(q.id)}</span><span class="wi-due ${d ? "now" : ""}">${d ? "已到期 · 可以重练" : "还有 " + humanDue(r.dueAt)}</span></div>` +
       `<div class="wi-q">${esc(q.q)}</div>` +
       `<div class="wi-actions"><button class="mini" data-wrong-single="${esc(q.id)}">[ 现在重练这道 ]</button><button class="mini" data-wrong-exp="${esc(q.id)}">[ 看答案 / 解析 ]</button></div>` +
       `<div class="wi-exp" data-exp-for="${esc(q.id)}" hidden><div><b>正确答案：</b>${esc(correctLabel(q))}</div><div style="margin-top:4px">${esc(q.exp)}</div><div class="small dim" style="margin-top:4px">${q.src && q.src.length ? "原题出处：" + srcButtons(q) : "增补题"} · 考点：${esc(q.topic || "")}</div></div>` +
@@ -939,7 +945,7 @@ function renderWorked() {
       <div class="worked-exp"><b>详细解答</b><div>` + esc(q.exp || "") + `</div></div>
       ` + ((q.rubric && q.rubric.length) ? `<div class="worked-rubric"><b>评分点</b><ul>` + q.rubric.map(function (r) { return `<li>` + esc(r) + `</li>`; }).join("") + `</ul></div>` : "") +
       (q.hint ? `<div class="worked-hint"><b>线索</b> ` + esc(q.hint) + `</div>` : "") +
-      `<div class="worked-actions"><button class="btn primary" data-worked-start="` + esc(q.id) + `">[ 做这道 ]</button><span class="small dim">计算题自动判分关闭：做完看参考解答，对照评分点自评。</span></div></div></details>`;
+      `<div class="worked-actions"><button class="btn primary" data-worked-start="` + esc(q.id) + `">[ 做这道 ]</button><button class="btn" data-step-explain="${esc(q.id)}">[ 分步讲解 ]</button><span class="small dim">计算题自动判分关闭：做完看参考解答，对照评分点自评。</span></div></div></details>`;
   });
   $("workedList").innerHTML = html;
   renderMath($("workedList"));
@@ -1003,6 +1009,70 @@ function startPaper(pid) {
   startSession({ mode: "paper", qids: p.qids, title: p.name + " · 30 题" });
 }
 
+// ---------- interactive explanation / notes / error tags / similar ----------
+var ERR_TAGS = ["概念不清", "公式记错", "计算失误", "审题偏差", "方法不熟"];
+var stepState = null;
+function splitExplanation(exp) {
+  var s = String(exp || "").trim(); if (!s) return [];
+  var arr = s.split(/。\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  if (arr.length < 2) arr = s.split(/；\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  if (arr.length < 2) arr = s.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  return arr.length ? arr : [s];
+}
+function buildSteps(q) {
+  var steps = [];
+  var hint = q.hint || "";
+  steps.push({ title: "审题 · 定位考点", body: "考点：" + (q.topic || "未分类") + (hint ? "\n线索：" + hint : "") });
+  var parts = splitExplanation(q.exp);
+  parts.forEach(function (p, i) { steps.push({ title: "推导与解释 " + (i + 1), body: p }); });
+  var final = "";
+  if (q.type === "calc") {
+    final = "参考结论：" + (q.answer || "") + "\n";
+    if (q.rubric && q.rubric.length) final += "评分点：\n" + q.rubric.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
+  } else {
+    final = "正确答案：" + correctLabel(q);
+  }
+  steps.push({ title: "结论 · 自评", body: final });
+  return steps;
+}
+function openStepExplain(q) {
+  if (!q) return;
+  stepState = { q: q, steps: buildSteps(q), idx: 0 };
+  openModal("分步讲解 · Q." + q.id, '<div id="stepRoot"></div>');
+  renderStepModal();
+}
+function renderStepModal() {
+  if (!stepState) return;
+  var st = stepState, q = st.q, steps = st.steps;
+  var html = '<div class="step-modal"><div class="step-q">' + esc(q.q) + '</div>' +
+    '<div class="step-sub">先自己说/写一遍，再点「下一步」；讲解会逐步展开。我的理解只保存在本机。</div>' +
+    '<div class="step-progress">步骤 ' + (st.idx + 1) + " / " + steps.length + '</div><div class="step-list">';
+  for (var i = 0; i <= st.idx; i++) {
+    html += '<div class="step-card ' + (i === st.idx ? "current" : "") + '"><div class="step-title">' + (i + 1) + " / " + steps.length + " · " + esc(steps[i].title) + '</div><div class="step-body">' + esc(steps[i].body) + '</div></div>';
+  }
+  html += '</div><div class="step-actions">';
+  if (st.idx > 0) html += '<button class="mini" data-step-prev="1">[ ← 上一步 ]</button>';
+  if (st.idx < steps.length - 1) html += '<button class="btn primary" data-step-next="1">[ 下一步 → ]</button>';
+  else html += '<span class="small ok">已到最后一步。</span>';
+  if (st.idx < steps.length - 1) html += '<button class="mini" data-step-all="1">[ 全部展开 ]</button>';
+  html += '<button class="mini" data-similar="' + esc(q.id) + '">[ 同考点再练 ]</button></div>';
+  html += '<div class="step-note-box"><label>我的理解（用自己的话写，只存本机）</label><textarea data-step-note="1" rows="3" placeholder="例如：这题先识别……再套……">' + esc((state.notes || {})[q.id] || "") + '</textarea></div></div>';
+  $("modalBody").innerHTML = html;
+  renderMath($("modalBody"));
+}
+function startSimilar(qid) {
+  var q = BY_ID.get(qid); if (!q) return;
+  var pool = BANK.filter(function (x) { return x.id !== q.id && x.topic === q.topic && x.type === q.type; });
+  if (!pool.length) pool = BANK.filter(function (x) { return x.id !== q.id && x.ch === q.ch && x.type === q.type; });
+  if (!pool.length) pool = BANK.filter(function (x) { return x.id !== q.id && x.ch === q.ch; });
+  if (!pool.length) { toast("本章暂时没有同考点题", "warn"); return; }
+  var unseen = pool.filter(function (x) { return !isSeen(x.id); });
+  var pick = (unseen.length ? unseen : pool)[Math.floor(Math.random() * (unseen.length || pool.length))];
+  if (stepState) stepState = null;
+  try { if (!$("modal").hidden) closeModal(); } catch (e) {}
+  startSession({ mode: "single", qid: pick.id, title: "同考点再练" });
+}
+
 // ---------- stats ----------
 function typeStats() {
   const out = { choice: { seen: 0, right: 0 }, judge: { seen: 0, right: 0 }, multi: { seen: 0, right: 0 }, fill: { seen: 0, right: 0 }, calc: { seen: 0, right: 0 }, discrimination: { seen: 0, right: 0 } };
@@ -1046,6 +1116,16 @@ function renderStats() {
       return `<div class="topic-row"><div><span class="topic-name">${esc(t.topic)}</span><span class="topic-meta">${t.n} 次作答 · 错题 ${t.wrong} 道</span></div><div class="topic-acc ${cls}">${t.acc}%</div></div>`;
     }).join("");
   }
+
+  // error tag distribution
+  if ($("statsErrors")) {
+    const tags = {};
+    Object.keys(state.records).forEach(function (id) { const t = state.records[id] && state.records[id].errorTag; if (t) tags[t] = (tags[t] || 0) + 1; });
+    const keys = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; });
+    const totalTags = keys.reduce(function (n, k) { return n + tags[k]; }, 0);
+    if (!keys.length) $("statsErrors").innerHTML = '<div class="empty"><b>还没有错因标记</b>答错后，在反馈里点「概念不清 / 公式记错 / 计算失误…」，这里会统计。</div>';
+    else $("statsErrors").innerHTML = keys.map(function (k) { const pct = Math.round(tags[k] / totalTags * 100); return '<div class="bar-row"><div class="bar-label">' + esc(k) + '</div><div class="bar-track"><div class="bar-fill amber" style="width:' + pct + '%"></div></div><div class="bar-val">' + tags[k] + '<small> ' + pct + '%</small></div></div>'; }).join("") + '<div class="small dim" style="margin-top:6px">只统计最近一次标记的错因；答对后标签仍保留，便于回看当时的卡点。</div>';
+  }
 }
 
 // ---------- sources ----------
@@ -1086,7 +1166,7 @@ function renderSources(filter) {
   $("sourceList").innerHTML = html;
 }
 function openHelp() {
-  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项（多选可多按几次），<span class="help-kbd">Enter</span> 提交 / 下一题；填空与计算请用鼠标/触摸。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>六种题型</h3><ul><li><b>选择 / 判断 / 辨析</b>：提交后立即判分。</li><li><b>多选</b>：选出所有正确项；少选、错选都算错。</li><li><b>填空</b>：按空填写；数值支持分数、小数、百分数，按容差判等；部分空对也算错。</li><li><b>计算 / 解答</b>：先写过程，点「查看参考答案 & 自评」；对照评分点选择「完全正确 / 部分正确 / 待加强」。部分正确也进 48h 错题本，但会说明是部分正确。</li></ul><h3>基础 / 备考</h3><ul><li>「基础」页：九章基础卡（核心概念、必背公式、易错点、解题模板）+ 公式速查 + 九章掌握雷达。</li><li>「备考就绪度」是估算：概念卡、基础题、新题型、全库覆盖与正确率综合，不是分数预测；「下一步」会告诉你该读哪章、该做哪类题。</li><li>快捷练习：基础自测 20 题、章节基础自测 10 题、多选/填空/计算专项、整卷随机 30 题。</li></ul><h3>可视化 / 图示</h3><ul><li>「实验」页有 8 个交互实验室：频率稳定、分布实验台、中心极限定理、置信区间覆盖率、假设检验 p 值、贝叶斯基率、最小二乘回归、列联表 χ²。</li><li>刷题卡片上的「[◉] 图示」会按本题考点弹出概念图，并可一键跳到对应实验室；实验室里「返回当前练习」可回到刚才的题。</li><li>图示中的参数是教学演示值，不是本题数据的精确作图。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
+  openModal("操作说明", `<h3>刷题</h3><ul><li>首页「今日混合」= 新题 + 到期错题，系统会把到期错题打散混进新题。</li><li>刷题页可以按章节 / 题型 / 难度 / 模式 / 新题量组合。</li><li>键盘：<span class="help-kbd">1-4</span> 或 <span class="help-kbd">A-D</span> 选项（多选可多按几次），<span class="help-kbd">Enter</span> 提交 / 下一题；填空与计算请用鼠标/触摸。</li></ul><h3>错题 48 小时规则</h3><ul><li>答错：立即进入错题本，锁定 <b>48 小时</b>；期间智能模式不会抽到它。</li><li>到期：自动混进新题；做对即移出错题本，做错重新锁定 48 小时。</li><li>错题本里可手动「现在重练」，也可一次重练全部到期 / 全部错题。</li></ul><h3>六种题型</h3><ul><li><b>选择 / 判断 / 辨析</b>：提交后立即判分。</li><li><b>多选</b>：选出所有正确项；少选、错选都算错。</li><li><b>填空</b>：按空填写；数值支持分数、小数、百分数，按容差判等；部分空对也算错。</li><li><b>计算 / 解答</b>：先写过程，点「查看参考答案 & 自评」；对照评分点选择「完全正确 / 部分正确 / 待加强」。部分正确也进 48h 错题本，但会说明是部分正确。</li></ul><h3>基础 / 备考</h3><ul><li>「基础」页：九章基础卡（核心概念、必背公式、易错点、解题模板）+ 公式速查 + 九章掌握雷达。<br><b>v5 互动：</b>题卡上的「分步讲解」会按「审题 → 推导 → 结论」逐步展开；可在弹窗里写「我的理解」（只存本机）；答错后可标记错因；反馈里可点「同考点再练」。</li><li>「备考就绪度」是估算：概念卡、基础题、新题型、全库覆盖与正确率综合，不是分数预测；「下一步」会告诉你该读哪章、该做哪类题。</li><li>快捷练习：基础自测 20 题、章节基础自测 10 题、多选/填空/计算专项、整卷随机 30 题。</li></ul><h3>可视化 / 图示</h3><ul><li>「实验」页有 14 个交互实验室：频率稳定、分布实验台、中心极限定理、置信区间覆盖率、假设检验 p 值、贝叶斯基率、最小二乘回归、列联表 χ²；v5 新增蒲丰投针、二项→泊松→正态、t/χ²/F 抽样分布、功效与两类错误、估计量评选、条件概率 2×2。</li><li>刷题卡片上的「[◉] 图示」会按本题考点弹出概念图，并可一键跳到对应实验室；实验室里「返回当前练习」可回到刚才的题。</li><li>图示中的参数是教学演示值，不是本题数据的精确作图。</li></ul><h3>数据</h3><ul><li>进度只保存在本机 localStorage；换设备 / 清缓存前先在「数据」页导出 JSON。</li><li>源题覆盖可在「源题」页逐条核对；点原图可看扫描件。</li></ul><h3>说明</h3><ul><li>题目来自 OCR 原题改编 + 同考点增补；如发现争议题，以你的教材为准。</li><li>显示 9 章：原第 6 章（点估计）与原第 7 章（区间估计）合并为「参数估计」，其余原章一一对应。</li></ul>`);
 }
 function openSourceInfo(sid) {
   const s = SRC.get(sid);
@@ -1163,6 +1243,12 @@ function bindStatic() {
     if (bm) { const id = bm.getAttribute("data-bookmark"); if (state.bookmarks[id]) delete state.bookmarks[id]; else state.bookmarks[id] = true; saveState(); bm.classList.toggle("on", !!state.bookmarks[id]); bm.textContent = state.bookmarks[id] ? "★ 已收藏" : "☆ 收藏"; return; }
     const hb = e.target.closest("[data-hint]");
     if (hb) { const box = $("questionCard").querySelector(".hint-box"); if (box) { box.hidden = !box.hidden; hb.textContent = box.hidden ? "[?] 看线索" : "[?] 收起线索"; } return; }
+    const se = e.target.closest("[data-step-explain]");
+    if (se) { const q = currentQ(); if (q) openStepExplain(q); return; }
+    const et = e.target.closest("[data-error-tag]");
+    if (et) { const q = currentQ(); if (q && state.records[q.id]) { state.records[q.id].errorTag = et.getAttribute("data-error-tag"); saveState(); $("questionCard").querySelectorAll("[data-error-tag]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-error-tag") === state.records[q.id].errorTag); }); toast("已记录错因：" + state.records[q.id].errorTag); } return; }
+    const sim = e.target.closest("[data-similar]");
+    if (sim) { startSimilar(sim.getAttribute("data-similar")); return; }
     const vb = e.target.closest("[data-viz]");
     if (vb) { const q = currentQ(); if (q) openQuestionViz(q); return; }
   };
@@ -1182,6 +1268,15 @@ function bindStatic() {
     const s = e.target.closest("[data-wrong-single]"); if (s) { startSingle(s.getAttribute("data-wrong-single")); return; }
     const x = e.target.closest("[data-wrong-exp]"); if (x) { const id = x.getAttribute("data-wrong-exp"); const box = $("wrongList").querySelector("[data-exp-for=\"" + id + "\"]"); if (box) { box.hidden = !box.hidden; if (!box.hidden) renderMath(box); } return; }
   };
+  $("modal").addEventListener("click", function (e) {
+    const nx = e.target.closest("[data-step-next]"); if (nx) { if (stepState && stepState.idx < stepState.steps.length - 1) { stepState.idx++; renderStepModal(); } return; }
+    const pv = e.target.closest("[data-step-prev]"); if (pv) { if (stepState && stepState.idx > 0) { stepState.idx--; renderStepModal(); } return; }
+    const al = e.target.closest("[data-step-all]"); if (al) { if (stepState) { stepState.idx = stepState.steps.length - 1; renderStepModal(); } return; }
+    const sm = e.target.closest("[data-similar]"); if (sm) { startSimilar(sm.getAttribute("data-similar")); return; }
+  });
+  $("modalBody").addEventListener("input", function (e) {
+    const ta = e.target.closest("[data-step-note]"); if (ta && stepState) { state.notes = state.notes || {}; state.notes[stepState.q.id] = String(ta.value || "").slice(0, 5000); saveState(); }
+  });
   $("btnGraphReset").onclick = function () { renderGraph(1); };
   $("graphWrap").onclick = function (e) { const g = e.target.closest("[data-gch]"); if (g) renderGraph(Number(g.getAttribute("data-gch"))); };
   $("graphWrap").onkeydown = function (e) { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("[data-gch]"); if (g) { e.preventDefault(); renderGraph(Number(g.getAttribute("data-gch"))); } };
@@ -1199,7 +1294,10 @@ function bindStatic() {
   $("btnReset").onclick = resetAll; $("btnResetHome").onclick = resetAll;
   $("importFile").onchange = importFile;
   if ($("workedFilter")) $("workedFilter").onclick = function (e) { const b = e.target.closest("[data-worked-filter]"); if (b) { workedCh = b.getAttribute("data-worked-filter"); renderWorked(); } };
-  if ($("workedList")) $("workedList").onclick = function (e) { const b = e.target.closest("[data-worked-start]"); if (b) { startSingle(b.getAttribute("data-worked-start")); return; } };
+  if ($("workedList")) $("workedList").onclick = function (e) {
+    const b = e.target.closest("[data-worked-start]"); if (b) { startSingle(b.getAttribute("data-worked-start")); return; }
+    const se = e.target.closest("[data-step-explain]"); if (se) { const q = BY_ID.get(se.getAttribute("data-step-explain")); if (q) openStepExplain(q); return; }
+  };
   if ($("paperList")) $("paperList").onclick = function (e) { const b = e.target.closest("[data-paper-start]"); if (b) { startPaper(b.getAttribute("data-paper-start")); return; } };
   if ($("typeList")) $("typeList").onclick = function (e) { const b = e.target.closest("[data-type-practice]"); if (b) { startTypeSession(b.getAttribute("data-type-practice"), 10); return; } };
   $("sourceSearch").oninput = function () { renderSources(this.value); };
