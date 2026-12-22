@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#040711">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>冬至光合 · 把光一点一点挂上去</title>
-  <meta name="description" content="一个关于冬至与冬夜的小小互动：轻点七次，把光一点一点挂上冬天的树，收下一张只属于今晚的光合卡片。">
+  <title>冬至光合 · 冬夜小夜行</title>
+  <meta name="description" content="一个关于冬至与冬夜的互动小夜行：点灯、引路、擦开窗霜、连起星图，把一路的光带回家，收下一张只属于今晚的光合卡片。">
   <meta property="og:title" content="冬至光合">
-  <meta property="og:description" content="最长的夜，把光一点一点挂上去。">
+  <meta property="og:description" content="最长的夜，不急着把灯挂完。沿着雪坡走一段，把一路的光带回家。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071023'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffc56b'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff3d6'/%3E%3C/svg%3E">
   <style>
@@ -492,14 +492,427 @@ h1 span { display: block; width: max-content; }
 
 
 
+
+/* ============================================================
+   v3 · 冬夜小夜行：序幕、雪径、窗内、星图
+   ============================================================ */
+.stamp-symbols { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.app:not([data-act="tree"]) #treeScene,
+.app:not([data-act="tree"]) .stage,
+.app:not([data-act="tree"]) .warmth,
+.app:not([data-act="tree"]) .vignette,
+.app:not([data-act="tree"]) .fx,
+.app:not([data-act="tree"]) .pointer-glow { display: none !important; }
+.veil { position: absolute; inset: 0; z-index: 45; opacity: 0; pointer-events: none; background: radial-gradient(90% 72% at 50% 64%, #0a1830 0%, #030711 70%, #01040a 100%); transition: opacity .4s ease; }
+.veil.is-on { opacity: 1; pointer-events: auto; }
+.act { position: absolute; inset: 0; z-index: 11; overflow: hidden; }
+.act-ui { position: absolute; inset: 0; z-index: 8; pointer-events: none; transition: opacity .4s ease, visibility 0s linear 0s; }
+.act-ui button, .act-ui a { pointer-events: auto; }
+.app[data-view="finale"] .act-ui, .app[data-view="rest"] .act-ui { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s linear .35s; }
+.act-copy { position: absolute; left: clamp(24px, 6vw, 96px); top: 50%; transform: translateY(-50%); width: min(420px, 36vw); }
+.act-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: rgba(255, 212, 154, .84); font-family: var(--sans); font-size: 11px; letter-spacing: .32em; line-height: 1.5; text-shadow: 0 2px 16px rgba(2, 5, 14, .9); }
+.act-kicker .kicker-star { color: rgba(255, 209, 146, .95); font-size: 11px; letter-spacing: 0; }
+.act-kicker i { font-style: normal; opacity: .55; padding: 0 .18em; }
+.act-title { margin: 0; color: #f4ecdd; font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3vw, 46px); line-height: 1.3; letter-spacing: .06em; text-shadow: 0 4px 30px rgba(2, 5, 14, .82); text-wrap: balance; }
+.act-title:focus { outline: none; }
+.act-lead { margin: 18px 0 0; max-width: 380px; color: var(--lead); font-family: var(--serif); font-size: 15.5px; line-height: 1.95; letter-spacing: .06em; text-shadow: 0 2px 18px rgba(2, 5, 14, .95); }
+.act-lead.is-swapping { animation: leadSwap .66s var(--ease-out) both; }
+.act-cta { margin-top: 24px; }
+.act .progress { left: 50%; }
+.act-copy > * { animation: riseIn .95s var(--ease-out) both; }
+.act-copy > *:nth-child(2) { animation-delay: .12s; }
+.act-copy > *:nth-child(3) { animation-delay: .22s; }
+.act-copy > *:nth-child(4) { animation-delay: .32s; }
+.btn-warm { background: linear-gradient(180deg, #ffe7bd 0%, #f7ca83 100%); color: #241a10; box-shadow: 0 14px 34px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.btn-warm:hover { background: linear-gradient(180deg, #fff1d6 0%, #ffd79a 100%); transform: translateY(-1px); box-shadow: 0 17px 38px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-warm:active { transform: translateY(0); }
+.btn-warm svg { flex: none; opacity: .8; }
+
+/* snow belongs to the sky: above new scenes, but never above the final card */
+.app[data-act="prologue"] .snow, .app[data-act="path"] .snow, .app[data-act="sky"] .snow { z-index: 24; }
+.app[data-view="finale"] .snow { z-index: 18; }
+.app[data-view="rest"] .snow { z-index: 17; }
+.app[data-act="room"] .snow { display: none; }
+.app[data-view="finale"] .star-node { pointer-events: none; }
+
+/* ---------- 序 · 雪坡 ---------- */
+.act-prologue { background: linear-gradient(180deg, rgba(3, 7, 18, 0) 0%, rgba(3, 7, 18, .04) 38%, rgba(3, 8, 20, .48) 70%, rgba(2, 6, 14, .9) 100%); }
+.pro-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pro-glow { position: absolute; left: 58%; bottom: 8%; width: 92vw; height: 68vh; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 68%, rgba(255, 176, 96, .14), rgba(60, 110, 180, .12) 40%, transparent 72%); mix-blend-mode: screen; }
+.pro-moon { position: absolute; top: 12vh; right: 13vw; width: clamp(54px, 5vw, 80px); aspect-ratio: 1; border-radius: 50%; opacity: .7; transform: rotate(-22deg); box-shadow: -13px 5px 0 0 rgba(226, 235, 252, .88); filter: drop-shadow(0 0 26px rgba(158, 188, 244, .25)); z-index: 2; }
+.pro-hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64vh; }
+.pro-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pro-tree { position: absolute; left: 63%; bottom: 21%; width: clamp(84px, 9vw, 136px); transform: translateX(-50%); opacity: 1; filter: drop-shadow(0 10px 24px rgba(0, 2, 8, .55)); }
+.pro-tree svg { display: block; width: 100%; height: auto; }
+.pro-cabin { position: absolute; left: 78%; bottom: 19.5%; width: clamp(64px, 6.8vw, 104px); opacity: 1; filter: drop-shadow(0 8px 18px rgba(0, 2, 8, .5)); }
+.pro-cabin svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pro-smoke circle { fill: rgba(170, 190, 225, .2); opacity: 0; transform-box: fill-box; transform-origin: center; animation: smokeRise 5.6s ease-in-out infinite; }
+.pro-smoke circle:nth-child(2) { animation-delay: 1.8s; }
+.pro-smoke circle:nth-child(3) { animation-delay: 3.6s; }
+.pro-ridge { position: absolute; left: 0; right: 0; bottom: 0; height: 14vh; background: linear-gradient(180deg, rgba(5, 12, 26, 0), rgba(4, 9, 20, .88) 55%, #030812); }
+.pro-ui { z-index: 8; }
+.pro-copy { position: absolute; left: clamp(24px, 6.5vw, 100px); top: 50%; transform: translateY(-54%); width: min(480px, 44vw); }
+.pro-title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(60px, 7.2vw, 104px); line-height: 1.04; letter-spacing: .08em; color: #edf2ff; text-shadow: 0 6px 38px rgba(50, 90, 160, .25); }
+.pro-title span { display: block; }
+.pro-title em { display: block; font-style: normal; margin-left: .55em; padding-right: .08em; background: linear-gradient(100deg, #fff3d7 0%, #f7dca8 40%, #ffbd68 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 24px rgba(255, 169, 84, .22)); }
+.pro-lead { margin: 24px 0 0; max-width: 360px; color: var(--lead); font-family: var(--serif); font-size: 17px; line-height: 1.95; letter-spacing: .06em; text-shadow: 0 2px 18px rgba(2, 5, 14, .95); }
+.pro-enter { margin-top: 28px; }
+.pro-note { margin: 18px 0 0; color: rgba(188, 205, 234, .62); font-family: var(--sans); font-size: 11px; line-height: 1.7; letter-spacing: .14em; }
+.pro-note i { font-style: normal; opacity: .5; padding: 0 .15em; }
+.pro-dot { display: inline-block; width: 3px; height: 3px; margin: 0 8px; border-radius: 50%; background: currentColor; vertical-align: middle; opacity: .55; }
+
+/* ---------- 第二幕 · 雪径 ---------- */
+.act-path { background: linear-gradient(180deg, rgba(3, 7, 18, .03) 0%, rgba(4, 10, 22, .18) 46%, rgba(2, 6, 14, .76) 100%); }
+.path-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.path-glow { position: absolute; left: 78%; bottom: 14%; width: 72vw; height: 62vh; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 60%, rgba(255, 176, 96, .15), rgba(68, 108, 170, .08) 40%, transparent 70%); mix-blend-mode: screen; }
+.path-moon { position: absolute; top: 9vh; right: 9vw; width: clamp(42px, 4vw, 62px); aspect-ratio: 1; border-radius: 50%; opacity: .6; transform: rotate(-22deg); box-shadow: -10px 4px 0 0 rgba(226, 235, 252, .84); filter: drop-shadow(0 0 22px rgba(158, 188, 244, .22)); }
+.path-hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58vh; }
+.path-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
+.path-tree { position: absolute; left: 4.5vw; bottom: 25vh; width: clamp(58px, 7vw, 96px); opacity: .95; }
+.path-tree svg { display: block; width: 100%; height: auto; }
+.path-tree-lights circle { filter: drop-shadow(0 0 7px rgba(255, 188, 96, .8)); }
+.path-cabin { position: absolute; right: 6vw; bottom: 19vh; width: clamp(150px, 16vw, 236px); filter: drop-shadow(0 18px 30px rgba(0, 2, 8, .5)); }
+.path-cabin svg { display: block; width: 100%; height: auto; overflow: visible; }
+.path-window-glow { opacity: .9; animation: windowBreathe 5.5s ease-in-out infinite; }
+.path-cabin .smoke circle, .sky-home .smoke circle { fill: rgba(170, 190, 225, .28); opacity: 0; transform-box: fill-box; transform-origin: center; animation: smokeRise 5.6s ease-in-out infinite; }
+.path-cabin .smoke circle:nth-child(2), .sky-home .smoke circle:nth-child(2) { animation-delay: 1.8s; }
+.path-cabin .smoke circle:nth-child(3), .sky-home .smoke circle:nth-child(3) { animation-delay: 3.6s; }
+.path-cabin .path-door { transition: opacity .9s ease; }
+.path-cabin .path-door-glow { opacity: 0; transition: opacity 1.1s ease; }
+.path-cabin.open .path-door { opacity: .16; }
+.path-cabin.open .path-door-glow { opacity: 1; }
+.path-fox { position: absolute; left: 0; top: 0; width: clamp(44px, 4.2vw, 64px); height: auto; opacity: 0; pointer-events: none; transition: transform 1s var(--ease-out), opacity .7s ease; will-change: transform; }
+.path-fox svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 12px rgba(0, 2, 8, .45)); }
+.path-fox.is-ready { opacity: 1; }
+.path-fox.is-in { opacity: 0; }
+.path-ridge { position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; background: linear-gradient(180deg, rgba(5, 12, 26, 0), rgba(4, 9, 20, .84) 55%, #030812); }
+.path-copy { top: 39%; }
+.path-lamps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.path-lamp { position: absolute; width: 60px; height: 112px; pointer-events: auto; cursor: pointer; border-radius: 24px; }
+.path-lamp:disabled { cursor: default; }
+.path-lamp[data-lamp="0"] { left: 25%; top: 84%; }
+.path-lamp[data-lamp="1"] { left: 36%; top: 80%; }
+.path-lamp[data-lamp="2"] { left: 49%; top: 76%; }
+.path-lamp[data-lamp="3"] { left: 61%; top: 71.5%; }
+.path-lamp[data-lamp="4"] { left: 74%; top: 71%; }
+.path-lamp .lamp-post { position: absolute; left: 50%; bottom: 0; width: 3px; height: 60px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(124, 148, 190, .85), rgba(28, 43, 72, .95)); transition: background .6s ease; }
+.path-lamp .lamp-glass { position: absolute; left: 50%; bottom: 56px; width: 28px; height: 34px; margin-left: -14px; border-radius: 12px 12px 9px 9px; border: 1px solid rgba(166, 190, 230, .3); background: rgba(12, 26, 52, .9); box-shadow: inset 0 0 10px rgba(0, 0, 0, .42); transition: background .6s ease, border-color .6s ease, box-shadow .6s ease; overflow: hidden; }
+.path-lamp .lamp-glass i { position: absolute; left: 50%; bottom: 6px; width: 10px; height: 15px; margin-left: -5px; border-radius: 50% 50% 45% 45%; background: rgba(255, 221, 170, .16); transition: background .6s ease, box-shadow .6s ease; }
+.path-lamp .lamp-halo { position: absolute; left: 50%; bottom: 42px; width: 128px; height: 128px; margin-left: -64px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(255, 203, 125, .7), rgba(255, 170, 80, .16) 42%, transparent 70%); transition: opacity .7s ease; pointer-events: none; }
+.path-lamp.next .lamp-glass { animation: lampWait 1.9s ease-in-out infinite; border-color: rgba(255, 220, 160, .55); }
+.path-lamp.next .lamp-glass i { background: rgba(255, 218, 160, .45); }
+.path-lamp.lit .lamp-glass { background: radial-gradient(circle at 50% 62%, #fff7e2, #ffc16a 55%, #d37e2d); border-color: rgba(255, 228, 180, .72); box-shadow: 0 0 26px rgba(255, 180, 80, .55); }
+.path-lamp.lit .lamp-glass i { background: #fff9e9; box-shadow: 0 0 12px rgba(255, 238, 190, .9); }
+.path-lamp.lit .lamp-post { background: linear-gradient(180deg, rgba(255, 209, 150, .85), rgba(96, 67, 45, .9)); }
+.path-lamp.lit .lamp-halo { opacity: 1; animation: haloBreathe 5.5s ease-in-out infinite; }
+.path-lamp.lit.pop .lamp-halo { animation: lampPop .9s ease; }
+@keyframes lampWait { 0%, 100% { box-shadow: inset 0 0 10px rgba(0, 0, 0, .42), 0 0 0 rgba(255, 205, 135, 0); } 50% { box-shadow: inset 0 0 10px rgba(0, 0, 0, .3), 0 0 20px rgba(255, 200, 120, .35); } }
+@keyframes lampPop { 0% { transform: scale(.55); opacity: .8; } 45% { opacity: 1; } 100% { transform: scale(1.22); opacity: 0; } }
+
+/* ---------- 第三幕 · 窗内 ---------- */
+.act-room { background: #0b0709; }
+.room-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.room-wall { position: absolute; inset: 0; background: radial-gradient(120% 95% at 62% 44%, #2a1911 0%, #170f0d 46%, #090607 100%); }
+.room-wall::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 74px), linear-gradient(180deg, transparent 64%, rgba(0, 0, 0, .38) 100%); opacity: .55; }
+.room-windowset { position: absolute; left: 61%; top: 43%; width: min(45vw, 660px); transform: translate(-50%, -50%); z-index: 2; }
+.room-window { position: relative; width: 100%; height: min(62vh, 480px); padding: 14px; border-radius: 10px; background: linear-gradient(145deg, #3a2417, #1e120d); box-shadow: 0 0 0 1px rgba(255, 220, 170, .08), 0 40px 90px rgba(0, 0, 0, .55), 0 0 80px rgba(255, 166, 86, .08); }
+.room-glass { position: absolute; inset: 14px; overflow: hidden; border-radius: 4px; background: #07142c; box-shadow: inset 0 0 24px rgba(0, 0, 0, .55); }
+.room-view { display: block; width: 100%; height: 100%; }
+.room-frost { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 2; touch-action: none; cursor: crosshair; pointer-events: auto; transition: opacity .8s ease; }
+.act-room.cleared .room-frost { opacity: 0; pointer-events: none; }
+.room-mullions { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - 3px), #23150e calc(50% - 3px), #23150e calc(50% + 3px), transparent calc(50% + 3px)), linear-gradient(0deg, transparent calc(50% - 3px), #23150e calc(50% - 3px), #23150e calc(50% + 3px), transparent calc(50% + 3px)); box-shadow: inset 0 0 0 7px #2a1a11, inset 0 0 20px rgba(0, 0, 0, .45); }
+.room-sill { position: absolute; left: -5%; right: -5%; bottom: -26px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, #3b2518 0%, #21140e 100%); box-shadow: 0 16px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 220, 170, .1); z-index: 3; }
+.room-cup { position: absolute; left: 3%; bottom: 2px; width: 76px; height: 68px; z-index: 4; pointer-events: none; }
+.room-cup::before { content: ""; position: absolute; left: 8px; bottom: 10px; width: 44px; height: 36px; border-radius: 4px 4px 15px 15px; background: linear-gradient(180deg, #7a4e34, #3d2418); box-shadow: inset 0 5px 0 rgba(255, 210, 160, .1); }
+.room-cup::after { content: ""; position: absolute; left: 48px; bottom: 18px; width: 22px; height: 22px; border: 4px solid #4e3020; border-left-color: transparent; border-radius: 50%; }
+.room-steam { position: absolute; left: 22px; bottom: 50px; width: 12px; height: 34px; border-radius: 50%; border-left: 2px solid rgba(255, 233, 205, .28); transform: rotate(8deg); filter: blur(.4px); opacity: 0; animation: cupSteam 4.2s ease-in-out infinite; }
+.room-steam.s2 { left: 36px; bottom: 48px; height: 28px; animation-delay: 1.7s; }
+@keyframes cupSteam { 0% { opacity: 0; transform: translateY(4px) rotate(8deg) scaleX(.8); } 35% { opacity: .7; } 100% { opacity: 0; transform: translateY(-22px) rotate(-8deg) scaleX(1.2); } }
+.room-cat { position: absolute; right: -1%; bottom: -10px; width: min(18%, 140px); z-index: 4; pointer-events: none; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .4)); }
+.room-cat svg { display: block; width: 100%; height: auto; }
+.room-lamp-glow { position: absolute; left: 2%; bottom: 4%; width: 52vw; height: 64vh; background: radial-gradient(ellipse at 32% 76%, rgba(255, 168, 84, .2), rgba(255, 150, 70, .05) 42%, transparent 70%); mix-blend-mode: screen; z-index: 0; pointer-events: none; }
+.room-vignette { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 44%, transparent 42%, rgba(3, 2, 3, .58) 100%); z-index: 5; }
+.room-copy { top: 47%; width: min(400px, 34vw); }
+.room-actions { position: absolute; left: 50%; bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px)); transform: translateX(-50%); z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(92vw, 560px); pointer-events: none; }
+.room-actions > * { pointer-events: auto; }
+.stamp-picker { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: riseIn .6s var(--ease-out) both; }
+.stamp-label { margin: 0; color: rgba(255, 232, 203, .84); font-family: var(--serif); font-size: 14px; line-height: 1.6; letter-spacing: .08em; text-shadow: 0 2px 14px rgba(0, 0, 0, .8); }
+.stamp-options { display: flex; gap: 10px; justify-content: center; }
+.stamp-option { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 86px; padding: 9px 8px 8px; border: 1px solid rgba(255, 225, 185, .18); border-radius: 12px; background: rgba(8, 9, 14, .42); color: rgba(245, 231, 211, .82); font-family: var(--sans); font-size: 11px; letter-spacing: .1em; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .3s ease, background .3s ease, color .3s ease, transform .25s ease; }
+.stamp-option:hover { border-color: rgba(255, 213, 155, .55); color: #fff2dc; transform: translateY(-1px); }
+.stamp-option.is-on { border-color: rgba(255, 207, 138, .95); background: rgba(255, 196, 110, .16); color: #fff5e5; box-shadow: 0 0 0 1px rgba(255, 205, 135, .4), 0 12px 26px rgba(255, 155, 70, .14); }
+.stamp-art { position: relative; display: grid; place-items: center; width: 44px; height: 52px; border-radius: 2px; background: radial-gradient(#fff5e6, #f3e5cd); color: #5d3f25; box-shadow: 0 4px 12px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(93, 63, 37, .12); transform: rotate(-2deg); }
+.stamp-art::before { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(93, 63, 37, .38); border-radius: 1px; }
+.stamp-art svg { width: 28px; height: 28px; }
+
+/* ---------- 第四幕 · 星图 ---------- */
+.act-sky { background: linear-gradient(180deg, rgba(2, 5, 14, 0) 0%, rgba(2, 6, 16, .12) 42%, rgba(3, 8, 18, .5) 72%, rgba(2, 5, 12, .9) 100%); }
+.sky-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky-dawn { position: absolute; left: 0; right: 0; bottom: 0; height: 60vh; opacity: 0; background: radial-gradient(62% 92% at 54% 98%, rgba(255, 190, 110, .55) 0%, rgba(255, 160, 80, .22) 40%, transparent 74%); mix-blend-mode: screen; transition: opacity 2.4s ease; }
+.act-sky.is-done .sky-dawn { opacity: 1; }
+.sky-shooting { position: absolute; top: 17%; left: 60%; width: 120px; height: 1.5px; opacity: 0; background: linear-gradient(90deg, rgba(255, 244, 220, 0), rgba(255, 240, 210, .9)); filter: drop-shadow(0 0 6px rgba(255, 220, 170, .8)); transform: rotate(-18deg); }
+.act-sky.is-done .sky-shooting { animation: shootingStar 1.8s ease-in .5s 1 both; }
+@keyframes shootingStar { 0% { opacity: 0; transform: translate(0, 0) rotate(-18deg); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(-180px, 90px) rotate(-18deg); } }
+.sky-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44vh; opacity: .9; transition: opacity 2s ease, filter 2s ease; }
+.act-sky.is-done .sky-land { filter: drop-shadow(0 -10px 30px rgba(255, 180, 100, .15)); }
+.sky-home { position: absolute; left: 64%; bottom: 10vh; display: flex; align-items: flex-end; gap: clamp(10px, 2vw, 30px); transform: translateX(-50%); opacity: .94; transition: opacity 2s ease; }
+.home-tree { display: block; width: clamp(58px, 6vw, 92px); height: auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35)); }
+.home-cabin { display: block; width: clamp(50px, 5.2vw, 78px); height: auto; }
+.home-lights circle { filter: drop-shadow(0 0 6px rgba(255, 190, 100, .85)); }
+.sky-field { position: absolute; left: 46%; right: 3%; top: 7%; bottom: 30%; z-index: 4; pointer-events: none; }
+.sky-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; filter: drop-shadow(0 0 5px rgba(255, 205, 130, .45)); }
+.sky-line { fill: none; stroke: rgba(255, 226, 178, .72); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: skyDraw .95s var(--ease-out) forwards; }
+@keyframes skyDraw { to { stroke-dashoffset: 0; } }
+.star-node { position: absolute; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; z-index: 2; pointer-events: auto; transform: translate(-50%, -50%); transition: transform .35s ease; }
+.star-node:hover { transform: translate(-50%, -50%) scale(1.1); }
+.star-node:disabled { cursor: default; }
+.star-node .star-core { display: block; width: 10px; height: 10px; background: rgba(225, 235, 255, .85); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 7px rgba(190, 215, 255, .8)); transition: width .4s ease, height .4s ease, background .4s ease, transform .4s ease; }
+.star-node.is-next .star-core { background: rgba(255, 231, 189, .95); filter: drop-shadow(0 0 12px rgba(255, 205, 130, .95)); animation: starWait 1.8s ease-in-out infinite; }
+.star-node.lit .star-core { width: 14px; height: 14px; background: #ffdf9f; filter: drop-shadow(0 0 10px rgba(255, 195, 110, .95)); }
+.star-node.lit.is-next { filter: none; }
+.star-node .star-idx { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); color: rgba(200, 216, 245, .42); font-family: var(--sans); font-size: 10px; line-height: 1; letter-spacing: .05em; transition: color .4s ease, opacity .4s ease; }
+.star-node.is-next .star-idx { color: rgba(255, 222, 170, .8); }
+.star-node.lit .star-idx { opacity: 0; }
+.star-node.wrong { animation: starWrong .45s ease; }
+.star-node.pulse .star-core { animation: starPulse .9s ease; }
+@keyframes starWait { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.3); opacity: 1; } }
+@keyframes starPulse { 0% { transform: scale(1); } 40% { transform: scale(1.9); } 100% { transform: scale(1); } }
+@keyframes starWrong { 0%, 100% { transform: translate(-50%, -50%) translateX(0); } 25% { transform: translate(-50%, -50%) translateX(-5px); } 75% { transform: translate(-50%, -50%) translateX(5px); } }
+.sky-copy { top: 36%; width: min(400px, 34vw); }
+
+/* ---------- stamp on the card ---------- */
+.card-head { position: relative; padding-right: 46px; }
+.card-stamp { position: absolute; right: -2px; top: -10px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 38px; flex: none; color: #5d3f25; background: radial-gradient(#fff7eb, #eedec4); border: 1px solid rgba(93, 63, 37, .2); border-radius: 2px; box-shadow: 0 3px 8px rgba(60, 40, 20, .18); transform: rotate(3deg); }
+.card-stamp::before { content: ""; position: absolute; inset: 3px; border: 1px dashed rgba(93, 63, 37, .42); border-radius: 1px; }
+.card-stamp svg { width: 22px; height: 22px; }
+.card-stamp:empty { display: none; }
+
+/* ---------- new acts · responsive ---------- */
+@media (max-width: 819px) {
+  .act-copy { left: 22px; right: 22px; top: max(76px, calc(env(safe-area-inset-top) + 58px)); width: auto; transform: none; }
+  .act-kicker { margin-bottom: 12px; font-size: 10px; letter-spacing: .28em; gap: 6px; }
+  .act-title { font-size: clamp(25px, 6.8vw, 34px); line-height: 1.35; }
+  .act-lead { margin-top: 13px; max-width: 330px; font-size: 13.5px; line-height: 1.85; letter-spacing: .04em; }
+  .act-cta { margin-top: 16px; }
+  .act-prologue { background: linear-gradient(180deg, rgba(3, 7, 18, 0) 0%, rgba(3, 7, 18, .05) 38%, rgba(3, 8, 20, .55) 68%, rgba(2, 6, 14, .95) 100%); }
+  .pro-copy { left: 22px; right: 22px; top: max(76px, calc(env(safe-area-inset-top) + 58px)); width: auto; transform: none; }
+  .pro-title { font-size: clamp(52px, 15vw, 78px); line-height: 1.02; }
+  .pro-title em { margin-left: .48em; }
+  .pro-lead { margin-top: 16px; max-width: 310px; font-size: 14px; line-height: 1.86; }
+  .pro-enter { margin-top: 20px; min-height: 46px; padding: 0 22px; font-size: 13px; }
+  .pro-note { margin-top: 14px; font-size: 10px; letter-spacing: .1em; }
+  .pro-moon { top: auto; bottom: 37vh; right: 11vw; width: 48px; opacity: .62; }
+  .pro-hills { height: 56vh; }
+  .pro-tree { left: 62%; bottom: 17%; width: clamp(66px, 17vw, 88px); }
+  .pro-cabin { left: 80%; bottom: 15.5%; width: clamp(52px, 13vw, 66px); }
+  .pro-trail { display: none; }
+  .pro-ridge { height: 16vh; }
+  .path-copy { top: max(76px, calc(env(safe-area-inset-top) + 58px)); }
+  .path-moon { display: none; }
+  .path-hills { height: 48vh; }
+  .path-tree { left: 2vw; bottom: 26vh; width: 64px; }
+  .path-cabin { right: 3vw; bottom: 21vh; width: clamp(110px, 31vw, 144px); }
+  .path-glow { left: 80%; width: 100vw; height: 52vh; }
+  .path-ridge { height: 15vh; }
+  .path-lamp { width: 58px; height: 100px; }
+  .path-lamp .lamp-post { height: 52px; }
+  .path-lamp .lamp-glass { bottom: 48px; width: 26px; height: 32px; margin-left: -13px; }
+  .path-lamp .lamp-halo { bottom: 34px; width: 108px; height: 108px; margin-left: -54px; }
+  .path-lamp[data-lamp="0"] { left: 22%; top: 76%; }
+  .path-lamp[data-lamp="1"] { left: 36%; top: 69%; }
+  .path-lamp[data-lamp="2"] { left: 50%; top: 74%; }
+  .path-lamp[data-lamp="3"] { left: 63%; top: 67.5%; }
+  .path-lamp[data-lamp="4"] { left: 75%; top: 72%; }
+  .path-fox { width: 46px; }
+  .room-copy { left: 22px; right: 22px; top: max(76px, calc(env(safe-area-inset-top) + 58px)); width: auto; transform: none; }
+  .room-windowset { left: 50%; top: 55%; width: 86vw; }
+  .room-window { height: min(30dvh, 300px); min-height: 158px; padding: 9px; }
+  .room-glass { inset: 9px; }
+  .room-mullions { box-shadow: inset 0 0 0 5px #2a1a11, inset 0 0 16px rgba(0, 0, 0, .45); }
+  .room-sill { bottom: -18px; height: 20px; left: -4%; right: -4%; }
+  .room-cup { left: 4%; bottom: 0; width: 58px; height: 54px; }
+  .room-cup::before { left: 6px; bottom: 8px; width: 32px; height: 27px; border-radius: 4px 4px 12px 12px; }
+  .room-cup::after { left: 36px; bottom: 14px; width: 17px; height: 17px; border-width: 3px; }
+  .room-steam { left: 15px; bottom: 38px; height: 26px; }
+  .room-steam.s2 { left: 27px; bottom: 37px; height: 22px; }
+  .room-cat { right: -2%; bottom: -6px; width: 21%; }
+  .room-lamp-glow { left: -10%; bottom: 0; width: 100vw; height: 58vh; }
+  .room-actions { bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); gap: 10px; width: 92vw; }
+  .room-actions .btn { min-height: 46px; padding: 0 20px; font-size: 12.5px; }
+  .stamp-option { width: 74px; padding: 7px 6px 6px; font-size: 10.5px; gap: 5px; }
+  .stamp-art { width: 38px; height: 44px; }
+  .stamp-art svg { width: 23px; height: 23px; }
+  .stamp-label { font-size: 12.5px; }
+  .sky-copy { left: 22px; right: 22px; top: max(76px, calc(env(safe-area-inset-top) + 58px)); width: auto; transform: none; }
+  .sky-field { left: 0; right: 0; top: 31%; bottom: 24%; }
+  .sky-land { height: 36vh; }
+  .sky-home { left: 66%; bottom: 11vh; gap: 10px; }
+  .home-tree { width: 54px; }
+  .home-cabin { width: 44px; }
+  .sky-shooting { top: 22%; left: 52%; width: 90px; }
+  .star-node { width: 49px; height: 49px; }
+  .star-node .star-idx { top: 38px; }
+  .sky-copy .act-cta { margin-top: 14px; }
+}
+
+@media (max-width: 370px) {
+  .act-title { font-size: 24px; }
+  .act-lead { font-size: 13px; }
+  .pro-title { font-size: 50px; }
+  .pro-lead { font-size: 13px; }
+  .pro-enter { font-size: 12px; padding: 0 18px; }
+  .stamp-option { width: 68px; }
+  .stamp-art { width: 34px; height: 40px; }
+  .stamp-label { font-size: 11.5px; }
+  .path-cabin { width: 116px; }
+  .room-windowset { width: 88vw; }
+}
+
+/* short phones: keep copy, scene and action buttons in play */
+@media (max-height: 700px) and (max-width: 819px) {
+  .act-copy, .pro-copy, .room-copy, .sky-copy { top: max(66px, calc(env(safe-area-inset-top) + 48px)); }
+  .act-kicker { margin-bottom: 9px; }
+  .act-title { font-size: clamp(22px, 6vw, 30px); }
+  .act-lead { margin-top: 9px; font-size: 12.5px; line-height: 1.72; }
+  .pro-title { font-size: clamp(44px, 12.5vw, 64px); }
+  .pro-lead { margin-top: 10px; font-size: 13px; line-height: 1.72; }
+  .pro-enter { margin-top: 14px; min-height: 42px; }
+  .pro-note { margin-top: 10px; }
+  .path-hills { height: 42vh; }
+  .path-cabin { bottom: 19vh; }
+  .path-tree { bottom: 24vh; }
+  .path-lamp[data-lamp="0"] { top: 74%; }
+  .path-lamp[data-lamp="1"] { top: 66%; }
+  .path-lamp[data-lamp="2"] { top: 72%; }
+  .path-lamp[data-lamp="3"] { top: 64%; }
+  .path-lamp[data-lamp="4"] { top: 70%; }
+  .room-windowset { top: 49%; }
+  .room-window { height: min(26dvh, 240px); min-height: 132px; }
+  .sky-field { top: 32%; bottom: 23%; }
+  .sky-copy .act-cta { margin-top: 10px; min-height: 42px; }
+}
+
+/* ---------- short landscape screens: the walk goes side-on ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .act-copy { left: 5vw; top: 50%; width: 38vw; transform: translateY(-50%); }
+  .act-kicker { margin-bottom: 7px; font-size: 9.5px; letter-spacing: .22em; }
+  .act-title { font-size: clamp(22px, 6.2vh, 32px); line-height: 1.28; }
+  .act-lead { margin-top: 7px; max-width: 300px; font-size: 11.5px; line-height: 1.65; }
+  .act-cta { margin-top: 10px; min-height: 40px; padding: 0 16px; font-size: 11.5px; }
+  .act-copy > * { animation: none; }
+  .pro-copy { left: 5vw; top: 46%; width: 42vw; transform: translateY(-50%); }
+  .pro-title { font-size: clamp(38px, 14vh, 64px); }
+  .pro-title em { margin-left: .3em; }
+  .pro-lead { margin-top: 8px; max-width: 300px; font-size: 12px; line-height: 1.6; }
+  .pro-enter { margin-top: 11px; min-height: 40px; padding: 0 16px; font-size: 11.5px; }
+  .pro-note { display: none; }
+  .pro-moon { top: 12vh; right: 9vw; bottom: auto; width: 46px; }
+  .pro-hills { height: 74vh; }
+  .pro-tree { left: 68%; bottom: 20%; width: 64px; }
+  .pro-cabin { left: 83%; bottom: 18%; width: 54px; }
+  .pro-trail { display: block; }
+  .pro-ridge { height: 18vh; }
+  .path-tree { left: 33%; bottom: 20%; width: 52px; }
+  .path-cabin { right: 3vw; bottom: 16vh; width: clamp(110px, 18vw, 150px); }
+  .path-hills { height: 66vh; }
+  .path-copy { left: 5vw; top: 48%; width: 35vw; }
+  .act-path .progress { left: 5vw; transform: none; bottom: 10px; }
+  .path-lamp { width: 52px; height: 88px; }
+  .path-lamp .lamp-post { height: 44px; }
+  .path-lamp .lamp-glass { bottom: 40px; width: 22px; height: 28px; margin-left: -11px; }
+  .path-lamp .lamp-halo { bottom: 28px; width: 92px; height: 92px; margin-left: -46px; }
+  .path-lamp[data-lamp="0"] { left: 40%; top: 74%; }
+  .path-lamp[data-lamp="1"] { left: 48%; top: 69%; }
+  .path-lamp[data-lamp="2"] { left: 56%; top: 76%; }
+  .path-lamp[data-lamp="3"] { left: 64%; top: 67%; }
+  .path-lamp[data-lamp="4"] { left: 72%; top: 73%; }
+  .path-moon { top: 10vh; right: 6vw; width: 40px; }
+  .path-fox { width: 38px; }
+  .room-copy { left: 5vw; top: 47%; width: 36vw; transform: translateY(-50%); }
+  .room-windowset { left: 67%; top: 47%; width: 43vw; }
+  .room-window { height: 48vh; padding: 8px; }
+  .room-glass { inset: 8px; }
+  .room-mullions { box-shadow: inset 0 0 0 5px #2a1a11, inset 0 0 16px rgba(0, 0, 0, .45); }
+  .room-sill { bottom: -15px; height: 17px; }
+  .room-cup { display: none; }
+  .room-cat { width: 19%; right: 0; bottom: -4px; }
+  .room-actions { left: auto; right: 2vw; bottom: 12px; transform: none; flex-direction: row; align-items: flex-end; justify-content: flex-end; width: auto; max-width: 52vw; gap: 10px; }
+  .room-actions .btn { min-height: 40px; padding: 0 16px; font-size: 11px; }
+  .stamp-picker { flex-direction: column; align-items: flex-end; gap: 5px; }
+  .stamp-label { font-size: 10px; }
+  .stamp-option { width: 54px; padding: 4px 3px; font-size: 9px; gap: 3px; border-radius: 8px; }
+  .stamp-art { width: 28px; height: 34px; }
+  .stamp-art svg { width: 18px; height: 18px; }
+  .sky-copy { left: 5vw; top: 46%; width: 34vw; transform: translateY(-50%); }
+  .sky-field { left: 39%; right: 2%; top: 6%; bottom: 21%; }
+  .sky-land { height: 48vh; }
+  .sky-home { left: 70%; bottom: 8vh; }
+  .home-tree { width: 44px; }
+  .home-cabin { width: 36px; }
+  .star-node { width: 44px; height: 44px; }
+  .star-node .star-idx { display: none; }
+}
+
+@media (min-width: 820px) {
+  .room-actions { flex-direction: row; align-items: flex-end; justify-content: center; gap: 16px; }
+}
+@media (min-width: 820px) and (max-width: 1100px) {
+  .room-copy { width: 31vw; }
+  .room-windowset { left: 65%; width: 41vw; }
+  .path-copy { width: 34vw; }
+  .sky-copy { width: 31vw; }
+  .pro-copy { width: 41vw; }
+}
+
+@media (min-width: 820px) and (max-height: 720px) {
+  .act-copy, .pro-copy { top: 47%; }
+  .pro-title { font-size: clamp(54px, 7vw, 88px); }
+  .pro-lead { margin-top: 16px; font-size: 15px; }
+  .pro-enter { margin-top: 18px; }
+  .room-windowset { top: 42%; }
+  .room-window { height: min(56vh, 410px); }
+  .path-cabin { bottom: 18vh; }
+  .path-tree { bottom: 23vh; }
+  .sky-copy { top: 38%; }
+  .sky-field { top: 6%; bottom: 28%; }
+}
+
+/* ---------- reduced motion: extra rules for the journey ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pro-smoke circle, .path-cabin .smoke circle, .sky-home .smoke circle, .room-steam, .path-window-glow, .path-cabin .smoke, .path-lamp.next .lamp-glass, .star-node.is-next .star-core { animation: none !important; }
+  .room-steam { display: none !important; }
+  .sky-shooting { display: none !important; }
+  .star-node.is-next .star-core { transform: scale(1.25); opacity: 1; background: #ffe7bd; }
+  .path-lamp.next .lamp-glass { box-shadow: 0 0 20px rgba(255, 200, 120, .4); border-color: rgba(255, 220, 160, .8); }
+  .room-frost { transition: none !important; }
+  .pro-copy > *, .act-copy > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .room-actions .stamp-picker { animation: none !important; }
+}
   </style>
 </head>
 <body>
-<div class="app" id="app" data-view="intro" data-lit="0" style="--warm:0">
+<div class="app" id="app" data-view="intro" data-act="prologue" data-lit="0" style="--warm:0">
+  <svg class="stamp-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="stamp-snow" viewBox="0 0 32 32">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5 4.7 22.5"/>
+          <path d="M16 7.5 13.4 5M16 7.5 18.6 5M16 24.5 13.4 27M16 24.5 18.6 27M8.2 12l-2.9-1M8.2 12l-.8 2.9M23.8 20l2.9 1M23.8 20l.8-2.9M23.8 12l2.9-1M23.8 12l.8 2.9M8.2 20l-2.9 1M8.2 20l-.8-2.9"/>
+        </g>
+      </symbol>
+      <symbol id="stamp-moon" viewBox="0 0 32 32">
+        <path d="M21.8 4.7a12 12 0 1 0 5.5 18.1A10.2 10.2 0 0 1 21.8 4.7Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="stamp-tree" viewBox="0 0 32 32">
+        <path d="M16 3.5 9.4 14.4h4.1l-4.9 7.9h5.6V28h3.6v-5.7h5.6l-4.9-7.9h4.1Z" fill="currentColor"/>
+        <circle cx="16" cy="11.2" r="1.1" fill="#df9b45"/><circle cx="12.8" cy="18.6" r="1.1" fill="#df9b45"/><circle cx="19.2" cy="18.6" r="1.1" fill="#df9b45"/>
+      </symbol>
+    </defs>
+  </svg>
   <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div></div>
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
-  <div class="scene" aria-hidden="true">
+  <div class="scene" id="treeScene" aria-hidden="true">
     <div class="moon"></div>
     <div class="ambient-halo"></div>
     <svg class="hills" viewBox="0 0 1440 380" preserveAspectRatio="none">
@@ -555,9 +968,250 @@ h1 span { display: block; width: max-content; }
     </button>
   </header>
 
+  <div class="veil" id="veil" aria-hidden="true"></div>
+
+  <!-- 序 · 雪坡：从很远的地方看一眼这棵树 -->
+  <section class="act act-prologue" id="actPrologue" aria-labelledby="proTitle">
+    <div class="pro-decor" aria-hidden="true">
+      <div class="pro-glow"></div>
+      <div class="pro-moon"></div>
+      <svg class="pro-hills" viewBox="0 0 1440 620" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="proHillFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17325b"/><stop offset="1" stop-color="#0b1b37"/></linearGradient>
+          <linearGradient id="proHillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2042"/><stop offset="1" stop-color="#07142b"/></linearGradient>
+          <linearGradient id="proSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a355f"/><stop offset=".55" stop-color="#0c1e3c"/><stop offset="1" stop-color="#071228"/></linearGradient>
+        </defs>
+        <path d="M0 170 C 180 120 340 150 520 190 C 700 230 800 120 980 128 C 1140 135 1300 185 1440 155 L1440 620 L0 620 Z" fill="url(#proHillFar)"/>
+        <path d="M0 300 C 170 250 310 276 470 304 C 650 336 760 238 940 256 C 1130 275 1280 322 1440 290 L1440 620 L0 620 Z" fill="url(#proHillMid)"/>
+        <path d="M0 410 C 250 362 430 418 620 430 C 820 442 960 360 1140 386 C 1280 406 1370 440 1440 424 L1440 620 L0 620 Z" fill="url(#proSnow)"/>
+        <path d="M0 300 C 170 250 310 276 470 304 C 650 336 760 238 940 256 C 1130 275 1280 322 1440 290" fill="none" stroke="#86a4dc" stroke-opacity=".2" stroke-width="1.5"/>
+      </svg>
+      <svg class="pro-trail" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M420 900 C 470 800 640 740 760 690 C 880 640 950 610 1030 590" fill="none" stroke="rgba(185, 208, 248, .32)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 16"/>
+      </svg>
+      <div class="pro-tree">
+        <svg viewBox="0 0 220 320">
+          <path d="M110 318 C108 270 112 230 109 198 M109 232 C88 216 68 196 50 170 M109 224 C132 206 150 188 168 166 M109 252 C128 246 146 238 168 226 M109 204 C92 176 82 140 74 112 M109 200 C124 166 136 134 146 104 M109 178 C102 148 100 120 96 90 M110 166 C116 132 120 104 124 76" fill="none" stroke="#16335c" stroke-width="7" stroke-linecap="round"/>
+          <path d="M83 142 C74 132 66 118 62 104 M136 130 C146 120 154 108 160 94 M96 98 C90 86 88 76 86 64 M121 86 C126 76 130 68 132 58 M60 170 C52 165 46 158 40 148 M169 166 C176 160 184 152 190 144 M77 198 C68 196 60 192 52 186 M154 216 C164 216 174 216 182 212 M129 248 C140 250 150 254 158 260 M88 252 C78 254 68 258 60 264" fill="none" stroke="#122b50" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="pro-cabin">
+        <svg viewBox="0 0 160 132">
+          <rect x="52" y="64" width="86" height="57" rx="1.5" fill="#050d1d"/>
+          <path d="M39 69 95 29l56 40Z" fill="#081326"/>
+          <path d="M43 65 95 28l52 37" fill="none" stroke="#9db6e4" stroke-opacity=".32" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="122" y="37" width="9" height="21" fill="#050b18"/>
+          <g class="pro-smoke"><circle cx="126" cy="30" r="4"/><circle cx="129" cy="20" r="5"/><circle cx="123" cy="9" r="6"/></g>
+          <rect x="86" y="79" width="20" height="24" rx="1.2" fill="#0b1c39"/>
+          <rect x="95.5" y="79" width="1" height="24" fill="#050d1d"/><rect x="86" y="90" width="20" height="1" fill="#050d1d"/>
+        </svg>
+      </div>
+      <div class="pro-ridge"></div>
+    </div>
+    <div class="act-ui pro-ui">
+      <div class="pro-copy">
+        <p class="act-kicker"><span class="kicker-star" aria-hidden="true">✦</span>冬至光合 <i>·</i> 序</p>
+        <h1 class="pro-title" id="proTitle"><span>冬夜</span><em>小夜行</em></h1>
+        <p class="pro-lead">最长的夜，不急着把灯挂完。<br>沿着雪坡走一小段，把一路的光带回家。</p>
+        <button class="btn btn-warm pro-enter" id="enterButton" type="button"><span>踩着雪，走近那棵树</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10h13m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="pro-note">灯 <i>·</i> 路 <i>·</i> 窗 <i>·</i> 星 <span class="pro-dot"></span> 约五分钟的冬夜慢行</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二幕 · 雪径：五盏路灯，把路照亮 -->
+  <section class="act act-path" id="actPath" hidden aria-labelledby="pathTitle">
+    <div class="path-decor" aria-hidden="true">
+      <div class="path-glow"></div>
+      <div class="path-moon"></div>
+      <svg class="path-hills" viewBox="0 0 1440 620" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pathHillFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102649"/><stop offset="1" stop-color="#081630"/></linearGradient>
+          <linearGradient id="pathHillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d3a"/><stop offset="1" stop-color="#061128"/></linearGradient>
+          <linearGradient id="pathSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17325a"/><stop offset=".5" stop-color="#0b1c38"/><stop offset="1" stop-color="#060f20"/></linearGradient>
+        </defs>
+        <path d="M0 180 C 170 132 330 160 520 188 C 700 216 850 136 1030 144 C 1190 151 1320 190 1440 166 L1440 620 L0 620 Z" fill="url(#pathHillFar)"/>
+        <path d="M0 300 C 200 250 380 276 540 300 C 700 325 860 246 1040 262 C 1200 276 1340 320 1440 292 L1440 620 L0 620 Z" fill="url(#pathHillMid)"/>
+        <path d="M0 410 C 240 360 470 414 660 434 C 860 455 1010 380 1180 400 C 1300 414 1390 446 1440 432 L1440 620 L0 620 Z" fill="url(#pathSnow)"/>
+      </svg>
+      <svg class="path-trail" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M210 830 C 320 760 430 780 520 724 C 610 668 720 706 830 660 C 940 614 1080 660 1260 688" fill="none" stroke="rgba(196, 216, 250, .28)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 18"/>
+        <path d="M250 842 C 350 780 455 796 545 742 C 635 688 745 722 852 678 C 962 632 1090 676 1250 706" fill="none" stroke="rgba(160, 186, 232, .12)" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <div class="path-tree">
+        <svg viewBox="0 0 220 320">
+          <path d="M110 318 C108 270 112 230 109 198 M109 232 C88 216 68 196 50 170 M109 224 C132 206 150 188 168 166 M109 252 C128 246 146 238 168 226 M109 204 C92 176 82 140 74 112 M109 200 C124 166 136 134 146 104 M109 178 C102 148 100 120 96 90 M110 166 C116 132 120 104 124 76" fill="none" stroke="#07152c" stroke-width="7" stroke-linecap="round"/>
+          <path d="M83 142 C74 132 66 118 62 104 M136 130 C146 120 154 108 160 94 M96 98 C90 86 88 76 86 64 M121 86 C126 76 130 68 132 58 M60 170 C52 165 46 158 40 148 M169 166 C176 160 184 152 190 144 M77 198 C68 196 60 192 52 186 M154 216 C164 216 174 216 182 212 M129 248 C140 250 150 254 158 260 M88 252 C78 254 68 258 60 264" fill="none" stroke="#07152c" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="path-tree-lights"><circle cx="50" cy="170" r="4"/><circle cx="168" cy="166" r="4"/><circle cx="74" cy="112" r="4.5"/><circle cx="146" cy="104" r="4.5"/><circle cx="109" cy="198" r="3.4"/><circle cx="96" cy="90" r="4"/><circle cx="124" cy="76" r="4.6"/></g>
+        </svg>
+      </div>
+      <div class="path-cabin" id="pathCabin">
+        <svg viewBox="0 0 180 150">
+          <defs><radialGradient id="pathCabinGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd287" stop-opacity=".95"/><stop offset=".48" stop-color="#ffb35a" stop-opacity=".32"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient></defs>
+          <circle class="path-window-glow" cx="57" cy="105" r="74" fill="url(#pathCabinGlow)"/>
+          <rect class="path-door-glow" x="108" y="97" width="28" height="53" rx="2" fill="#ffd18a"/>
+          <rect x="28" y="72" width="124" height="78" rx="1.5" fill="#040b17"/>
+          <path d="M14 78 90 26l76 52Z" fill="#06101f"/>
+          <path d="M18 74 90 25l72 49" fill="none" stroke="#a6bfe8" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="132" y="38" width="10" height="24" fill="#050b18"/>
+          <g class="smoke"><circle cx="137" cy="31" r="4"/><circle cx="140" cy="21" r="5"/><circle cx="134" cy="10" r="6"/></g>
+          <rect class="path-window" x="42" y="90" width="30" height="30" rx="1.2" fill="#ffd38a"/>
+          <path d="M57 90v30M42 105h30" stroke="#040b17" stroke-width="2" fill="none" opacity=".8"/>
+          <g class="path-door"><rect x="108" y="97" width="28" height="53" rx="2" fill="#020711"/><circle cx="132" cy="125" r="2" fill="#5a4a33"/></g>
+          <path d="M24 149 H164" stroke="#020711" stroke-width="3" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="path-fox" id="pathFox">
+        <svg viewBox="0 0 80 70">
+          <path d="M60 49 C70 55 77 47 79 36 C75 40 71 42 66 43 C69 32 64 23 59 21 C61 30 57 38 51 43Z" fill="#e8a468"/>
+          <path d="M21 58 C10 53 8 40 15 32 C17 26 23 22 29 25 C35 16 50 18 56 28 C68 30 73 42 66 53 C55 56 34 60 21 58Z" fill="#d6884b"/>
+          <path d="M24 31 L20 16 L32 25Z" fill="#d6884b"/><path d="M43 25 L47 11 L53 25Z" fill="#d6884b"/>
+          <path d="M30 56 C30 62 26 66 21 68 H33 C41 66 47 62 50 56Z" fill="#f3d3b1"/>
+          <circle cx="35" cy="35" r="2.2" fill="#1a120c"/><circle cx="48" cy="34" r="2.2" fill="#1a120c"/><circle cx="41" cy="42" r="1.8" fill="#1a120c"/>
+        </svg>
+      </div>
+      <div class="path-ridge"></div>
+    </div>
+    <div class="act-ui">
+      <div class="act-copy path-copy">
+        <p class="act-kicker"><span class="kicker-star" aria-hidden="true">✦</span>第二幕 <i>·</i> 雪径</p>
+        <h2 class="act-title" id="pathTitle" tabindex="-1">替小狐，点亮路灯</h2>
+        <p class="act-lead" id="pathLead" aria-live="polite">顺着雪地里的脚印，把五盏路灯一盏一盏点亮。路会短一点，屋子就近一点。</p>
+        <button class="btn btn-warm act-cta" id="pathContinue" type="button" hidden>推门进去 <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10h13m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="progress act-progress" aria-hidden="true">
+        <span class="dots" id="pathDots"></span>
+        <span class="hint-text" id="pathHint">点亮 5 盏路灯</span>
+      </div>
+    </div>
+    <div class="path-lamps">
+      <button class="path-lamp" data-lamp="0" type="button" aria-label="点亮第 1 盏路灯，共 5 盏" disabled><span class="lamp-halo" aria-hidden="true"></span><span class="lamp-glass" aria-hidden="true"><i></i></span><span class="lamp-post" aria-hidden="true"></span></button>
+      <button class="path-lamp" data-lamp="1" type="button" aria-label="点亮第 2 盏路灯，共 5 盏" disabled><span class="lamp-halo" aria-hidden="true"></span><span class="lamp-glass" aria-hidden="true"><i></i></span><span class="lamp-post" aria-hidden="true"></span></button>
+      <button class="path-lamp" data-lamp="2" type="button" aria-label="点亮第 3 盏路灯，共 5 盏" disabled><span class="lamp-halo" aria-hidden="true"></span><span class="lamp-glass" aria-hidden="true"><i></i></span><span class="lamp-post" aria-hidden="true"></span></button>
+      <button class="path-lamp" data-lamp="3" type="button" aria-label="点亮第 4 盏路灯，共 5 盏" disabled><span class="lamp-halo" aria-hidden="true"></span><span class="lamp-glass" aria-hidden="true"><i></i></span><span class="lamp-post" aria-hidden="true"></span></button>
+      <button class="path-lamp" data-lamp="4" type="button" aria-label="点亮第 5 盏路灯，共 5 盏" disabled><span class="lamp-halo" aria-hidden="true"></span><span class="lamp-glass" aria-hidden="true"><i></i></span><span class="lamp-post" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <!-- 第三幕 · 窗内：擦开窗霜，挑一枚邮票 -->
+  <section class="act act-room" id="actRoom" hidden aria-labelledby="roomTitle">
+    <div class="room-scene" aria-hidden="true">
+      <div class="room-wall"></div>
+      <div class="room-windowset">
+      <div class="room-window" id="roomWindow">
+        <div class="room-glass">
+          <svg class="room-view" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="roomSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06122c"/><stop offset=".55" stop-color="#0d2347"/><stop offset="1" stop-color="#244266"/></linearGradient>
+              <linearGradient id="roomHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b35"/><stop offset="1" stop-color="#071327"/></linearGradient>
+              <linearGradient id="roomSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b355b"/><stop offset="1" stop-color="#0a1830"/></linearGradient>
+            </defs>
+            <rect width="640" height="440" fill="url(#roomSky)"/>
+            <circle cx="120" cy="82" r="27" fill="rgba(226, 235, 252, .72)"/>
+            <circle cx="131" cy="75" r="23" fill="#0a1731"/>
+            <path d="M0 285 C 150 246 260 270 370 288 C 470 304 560 254 640 266 L640 440 L0 440 Z" fill="url(#roomHill)"/>
+            <path d="M0 350 C 160 322 290 356 420 366 C 520 374 590 340 640 346 L640 440 L0 440 Z" fill="url(#roomSnow)"/>
+            <g fill="none" stroke="#0a1a34" stroke-width="8" stroke-linecap="round">
+              <path d="M472 392 C470 344 474 300 470 270 M470 306 C450 290 432 274 416 250 M470 300 C492 284 508 266 524 242 M470 332 C490 326 504 318 522 306 M470 282 C454 254 446 230 440 206 M470 280 C484 250 494 226 504 200"/>
+            </g>
+            <g class="room-tree-lights" fill="#ffd58a">
+              <circle cx="416" cy="250" r="5"/><circle cx="524" cy="242" r="5"/><circle cx="440" cy="206" r="5"/><circle cx="504" cy="200" r="5"/><circle cx="470" cy="282" r="4"/><circle cx="522" cy="306" r="4"/><circle cx="478" cy="246" r="4"/>
+            </g>
+            <path d="M320 438 C 356 410 388 414 430 420" fill="none" stroke="rgba(204, 222, 250, .32)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13"/>
+            <g class="room-snowfall" fill="#e6efff">
+              <circle cx="90" cy="140" r="1.6"/><circle cx="180" cy="200" r="2.1"/><circle cx="250" cy="120" r="1.4"/><circle cx="330" cy="180" r="1.8"/><circle cx="400" cy="110" r="1.5"/><circle cx="560" cy="170" r="2"/><circle cx="600" cy="260" r="1.5"/><circle cx="60" cy="250" r="1.4"/>
+            </g>
+          </svg>
+          <canvas class="room-frost" id="roomFrost" aria-hidden="true"></canvas>
+          <div class="room-mullions" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="room-sill"></div>
+      <div class="room-cup"><span class="room-steam s1"></span><span class="room-steam s2"></span></div>
+      <div class="room-cat">
+        <svg viewBox="0 0 150 90">
+          <path d="M18 74 C 12 56 30 46 52 46 C 80 46 108 56 112 74Z" fill="#160e0b"/>
+          <circle cx="118" cy="48" r="19" fill="#160e0b"/>
+          <path d="M105 33 L110 13 L121 28Z" fill="#160e0b"/><path d="M124 29 L136 14 L137 36Z" fill="#160e0b"/>
+          <path d="M150 70 C 138 66 128 68 120 76" fill="none" stroke="#160e0b" stroke-width="9" stroke-linecap="round"/>
+          <path d="M111 49 C 114 51 118 51 121 49" fill="none" stroke="#7d6550" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      </div>
+      <div class="room-lamp-glow"></div>
+      <div class="room-vignette"></div>
+    </div>
+    <div class="act-ui">
+      <div class="act-copy room-copy">
+        <p class="act-kicker"><span class="kicker-star" aria-hidden="true">✦</span>第三幕 <i>·</i> 窗内</p>
+        <h2 class="act-title" id="roomTitle" tabindex="-1">把窗上的霜，擦开一小块</h2>
+        <p class="act-lead" id="roomLead" aria-live="polite">屋里很暖。手指在窗玻璃上擦一擦，看看外面是谁替你亮着灯。</p>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-warm" id="roomBreath" type="button">呵一口气，把霜化开</button>
+        <div class="stamp-picker" id="stampPicker" hidden>
+          <p class="stamp-label" id="stampLabel">给今晚的信，挑一枚邮票</p>
+          <div class="stamp-options" role="group" aria-labelledby="stampLabel">
+            <button class="stamp-option" type="button" data-stamp="snow" aria-pressed="false"><span class="stamp-art"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#stamp-snow"></use></svg></span><span class="stamp-name">初雪</span></button>
+            <button class="stamp-option" type="button" data-stamp="moon" aria-pressed="false"><span class="stamp-art"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#stamp-moon"></use></svg></span><span class="stamp-name">弯月</span></button>
+            <button class="stamp-option" type="button" data-stamp="tree" aria-pressed="false"><span class="stamp-art"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#stamp-tree"></use></svg></span><span class="stamp-name">灯树</span></button>
+          </div>
+        </div>
+        <button class="btn btn-warm act-cta" id="roomContinue" type="button" hidden>把信收好，去看星星 <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10h13m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四幕 · 星图：把七颗星连成一串，等天亮 -->
+  <section class="act act-sky" id="actSky" hidden aria-labelledby="skyTitle">
+    <div class="sky-decor" aria-hidden="true">
+      <div class="sky-dawn"></div>
+      <div class="sky-shooting"></div>
+      <svg class="sky-land" viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="skyLandFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142a4c"/><stop offset="1" stop-color="#08142a"/></linearGradient>
+          <linearGradient id="skyLandNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a32"/><stop offset="1" stop-color="#050d1d"/></linearGradient>
+        </defs>
+        <path d="M0 180 C 220 140 410 164 610 190 C 810 216 950 150 1150 160 C 1290 166 1380 190 1440 178 L1440 400 L0 400 Z" fill="url(#skyLandFar)"/>
+        <path d="M0 280 C 250 240 440 282 640 298 C 850 314 1030 250 1230 268 C 1340 278 1400 298 1440 290 L1440 400 L0 400 Z" fill="url(#skyLandNear)"/>
+      </svg>
+      <div class="sky-home">
+        <svg class="home-tree" viewBox="0 0 220 320">
+          <path d="M110 318 C108 270 112 230 109 198 M109 232 C88 216 68 196 50 170 M109 224 C132 206 150 188 168 166 M109 252 C128 246 146 238 168 226 M109 204 C92 176 82 140 74 112 M109 200 C124 166 136 134 146 104 M109 178 C102 148 100 120 96 90 M110 166 C116 132 120 104 124 76" fill="none" stroke="#081730" stroke-width="7" stroke-linecap="round"/>
+          <path d="M83 142 C74 132 66 118 62 104 M136 130 C146 120 154 108 160 94 M96 98 C90 86 88 76 86 64 M121 86 C126 76 130 68 132 58 M60 170 C52 165 46 158 40 148 M169 166 C176 160 184 152 190 144 M77 198 C68 196 60 192 52 186 M154 216 C164 216 174 216 182 212 M129 248 C140 250 150 254 158 260 M88 252 C78 254 68 258 60 264" fill="none" stroke="#081730" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="home-lights" fill="#ffd58a"><circle cx="50" cy="170" r="4"/><circle cx="168" cy="166" r="4"/><circle cx="74" cy="112" r="4.5"/><circle cx="146" cy="104" r="4.5"/><circle cx="109" cy="198" r="3.4"/><circle cx="96" cy="90" r="4"/><circle cx="124" cy="76" r="4.6"/></g>
+        </svg>
+        <svg class="home-cabin" viewBox="0 0 160 132">
+          <rect x="52" y="64" width="86" height="57" rx="1.5" fill="#050d1d"/>
+          <path d="M39 69 95 29l56 40Z" fill="#081326"/>
+          <path d="M43 65 95 28l52 37" fill="none" stroke="#9db6e4" stroke-opacity=".32" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="122" y="37" width="9" height="21" fill="#050b18"/>
+          <g class="smoke"><circle cx="126" cy="30" r="4"/><circle cx="129" cy="20" r="5"/><circle cx="123" cy="9" r="6"/></g>
+          <rect x="86" y="79" width="20" height="24" rx="1.2" fill="#ffd38a"/>
+          <path d="M96 79v24M86 91h20" stroke="#050d1d" stroke-width="1.6" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="act-ui">
+      <div class="act-copy sky-copy">
+        <p class="act-kicker"><span class="kicker-star" aria-hidden="true">✦</span>第四幕 <i>·</i> 星图</p>
+        <h2 class="act-title" id="skyTitle" tabindex="-1">把七颗星，连成一串</h2>
+        <p class="act-lead" id="skyLead" aria-live="polite">从最左边那颗开始，按顺序把光接过去。每连上一颗，天上就多一盏灯。</p>
+        <button class="btn btn-warm act-cta" id="skyFinale" type="button" hidden>天边亮了，收下这一夜</button>
+      </div>
+      <div class="progress act-progress" aria-hidden="true">
+        <span class="dots" id="skyDots"></span>
+        <span class="hint-text" id="skyHint">连起 7 颗星</span>
+      </div>
+    </div>
+    <div class="sky-field" id="skyField">
+      <svg class="sky-lines" id="skyLines" aria-hidden="true"></svg>
+    </div>
+  </section>
+
   <main class="stage">
     <section class="intro" id="intro" aria-labelledby="title">
-      <p class="kicker"><span class="kicker-star" aria-hidden="true">✦</span>冬至 <i>·</i> 长夜 <i>·</i> 微光</p>
+      <p class="kicker"><span class="kicker-star" aria-hidden="true">✦</span>第一幕 <i>·</i> 树下</p>
       <h1 id="title"><span class="t-cold">冬至</span><span class="t-warm">光合</span></h1>
       <p class="lead" id="lead" aria-live="polite">最长的夜，把光一点一点挂上去。</p>
     </section>
@@ -573,34 +1227,34 @@ h1 span { display: block; width: max-content; }
   <div class="finale" id="finale" hidden>
     <div class="finale-scrim"></div>
     <article class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardLine" aria-describedby="cardNote" tabindex="-1">
-      <div class="card-head"><span>冬至光合 <i>·</i> 第七盏灯</span><span class="card-star" aria-hidden="true">✦</span></div>
+      <div class="card-head"><span>冬至光合 <i>·</i> 第七盏灯</span><span class="card-stamp" id="cardStamp" aria-hidden="true"></span></div>
       <div class="card-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
       <p class="card-line" id="cardLine"></p>
       <p class="card-signoff">把这一格光，留给今晚。</p>
       <p class="card-note" id="cardNote"></p>
       <div class="card-actions">
         <button class="btn btn-primary" id="saveBtn" type="button"><span>收好这张卡片</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="btn-text" id="lookBtn" type="button">先看看树</button>
+        <button class="btn-text" id="lookBtn" type="button">先看看夜</button>
       </div>
       <p class="card-foot"><span>WINTER LIGHT</span><i></i><span>不收集任何信息</span></p>
     </article>
   </div>
 
   <section class="afterglow" id="afterglow" hidden aria-label="灯都亮了">
-    <p class="after-kicker">七盏灯都亮着</p>
+    <p class="after-kicker">灯都亮了，星也连好了</p>
     <p class="after-line"><span class="after-seg">灯都亮了。</span><span class="after-seg">夜还长，光先留着。</span></p>
     <div class="after-actions">
       <button class="pill pill-warm" id="reopenBtn" type="button">重看卡片</button>
-      <button class="pill" id="replayBtn" type="button">再亮一次</button>
+      <button class="pill" id="replayBtn" type="button">再走一夜</button>
     </div>
-    <p class="after-tip">轻点树上的灯，它还会应你一声。</p>
+    <p class="after-tip">轻点天上的星，它还会应你一声。</p>
   </section>
 
   <div class="export-layer" id="exportLayer" hidden>
     <div class="export-scrim"></div>
     <section class="export-dialog" id="exportDialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle" tabindex="-1">
       <h2 class="export-title" id="exportTitle">这一格光，收好了</h2>
-      <div class="export-frame"><img id="exportImg" alt="冬至光合卡片：冬夜里的树、七盏灯与一句留给你的话" decoding="async"></div>
+      <div class="export-frame"><img id="exportImg" alt="冬至光合卡片：弯月、亮起的树、远处的窗、一串星与一句留给你的话" decoding="async"></div>
       <p class="export-tip" id="exportTip">点「保存图片」；在手机上，也可以长按图片存进相册。</p>
       <div class="export-actions">
         <a class="btn btn-primary" id="downloadLink" href="#" download="dongzhi-guanghe.png">保存图片</a>
@@ -622,6 +1276,10 @@ h1 span { display: block; width: max-content; }
      - 文案在开发阶段写好并静态嵌入 COPY；不在运行时调用任何 AI / API
      ============================================================ */
   const TOTAL = 7;
+  const PATH_TOTAL = 5;
+  const STAR_TOTAL = 7;
+  const TREE_TO_PATH_MS = 1500;
+  const VEIL_MS = 380;
   const INTRO_LEAD = '最长的夜，把光一点一点挂上去。';
   const INITIAL_HINT = '轻点任意处，点亮第一盏';
   const HOLD_PROMPT = '最后一盏。按住不放，让光停一会儿。';
@@ -645,6 +1303,51 @@ h1 span { display: block; width: max-content; }
     '第六盏，路开始看得见了。',
     '第七盏，天边有了一点暖色。'
   ];
+
+  // 第二幕 · 雪径：五盏路灯，把路一点一点照亮。
+  const PATH_LINES = [
+    '第一盏路灯亮了，雪地上有了方向。',
+    '小狐抬起头，抖了抖尾巴。',
+    '松枝上的雪，扑簌簌落下一小片。',
+    '再往前一点，就是亮着灯的屋子。',
+    '五盏灯都亮了。门，替你留了一条缝。'
+  ];
+  const PATH_TEXT = {
+    title: '替小狐，点亮路灯',
+    doneTitle: '屋子，到了',
+    lead: '顺着雪地里的脚印，把五盏路灯一盏一盏点亮。路会短一点，屋子就近一点。'
+  };
+
+  // 第三幕 · 窗内：擦开霜，挑一枚邮票。
+  const ROOM_TEXT = {
+    title: '把窗上的霜，擦开一小块',
+    doneTitle: '玻璃后面，是你点亮的树',
+    lead: '屋里很暖。手指在窗玻璃上擦一擦，看看外面是谁替你亮着灯。',
+    cleared: '霜化了。雪地上的灯一路亮到树下，脚印还留在原处。',
+    stampPrompt: '给今晚的信，挑一枚邮票'
+  };
+  const STAMP_LABELS = { snow: '初雪', moon: '弯月', tree: '灯树' };
+
+  // 第四幕 · 星图：七颗星，顺着从左到右的光连成一串。
+  const SKY_LINES = [
+    '第一颗亮起，像刚挂上树的一盏灯。',
+    '第二颗接上，夜空中多了一点暖。',
+    '第三颗，风把云推到更远的地方。',
+    '第四颗，整片雪坡都静了下来。',
+    '第五颗，远处那扇窗还暖着。',
+    '第六颗，只剩最后一粒光在天上。',
+    '七颗星连成了一串。你看，天边慢慢亮了。'
+  ];
+  const SKY_STARS = [
+    { x: 8, y: 66 }, { x: 22, y: 40 }, { x: 36, y: 58 }, { x: 50, y: 30 },
+    { x: 64, y: 54 }, { x: 78, y: 36 }, { x: 92, y: 62 }
+  ];
+  const SKY_TEXT = {
+    title: '把七颗星，连成一串',
+    doneTitle: '天边，慢慢亮了',
+    lead: '从最左边那颗开始，按顺序把光接过去。每连上一颗，天上就多一盏灯。',
+    done: '七颗星连成了一串。雪坡上的灯、窗和脚印，都还在原处。'
+  };
 
   // 预生成文案库（全部原创、静态嵌入；按情绪与节令分组）。
   // 运行时只从数组里“抽一张”，不调用任何在线生成服务。
@@ -874,6 +1577,37 @@ h1 span { display: block; width: max-content; }
   const footprintsEl = $('footprints');
   const fxCanvas = $('fx');
   const pointerGlowEl = $('pointerGlow');
+  const cardStampEl = $('cardStamp');
+  const veilEl = $('veil');
+  const actPrologue = $('actPrologue');
+  const actPath = $('actPath');
+  const actRoom = $('actRoom');
+  const actSky = $('actSky');
+  const enterButton = $('enterButton');
+  const pathTitleEl = $('pathTitle');
+  const pathLeadEl = $('pathLead');
+  const pathContinueBtn = $('pathContinue');
+  const pathHintEl = $('pathHint');
+  const pathHintWrap = pathHintEl ? pathHintEl.closest('.progress') : null;
+  const pathDotsEl = $('pathDots');
+  const pathLamps = Array.from(document.querySelectorAll('.path-lamp'));
+  const pathFoxEl = $('pathFox');
+  const pathCabinEl = $('pathCabin');
+  const roomTitleEl = $('roomTitle');
+  const roomLeadEl = $('roomLead');
+  const roomBreathBtn = $('roomBreath');
+  const stampPickerEl = $('stampPicker');
+  const roomContinueBtn = $('roomContinue');
+  const roomFrostCanvas = $('roomFrost');
+  const stampButtons = Array.from(document.querySelectorAll('.stamp-option'));
+  const skyTitleEl = $('skyTitle');
+  const skyLeadEl = $('skyLead');
+  const skyFieldEl = $('skyField');
+  const skyLinesEl = $('skyLines');
+  const skyFinaleBtn = $('skyFinale');
+  const skyHintEl = $('skyHint');
+  const skyHintWrap = skyHintEl ? skyHintEl.closest('.progress') : null;
+  const skyDotsEl = $('skyDots');
   const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let reduceMotion = !!reduceMotionQuery.matches;
 
@@ -883,13 +1617,20 @@ h1 span { display: block; width: max-content; }
     timer: 0, exporting: false, exportUrl: '', toastTimer: 0,
     revealed: new Array(TOTAL).fill(false),
     holding: false, holdAuto: false, holdAttempts: 0, holdStartedAt: 0, holdRaf: 0, holdPointerId: null,
-    holdPromptTimer: 0, holdNudgeTimer: 0
+    holdPromptTimer: 0, holdNudgeTimer: 0,
+    act: 'prologue', transitioning: false, transitionTimer: 0,
+    pathLit: 0, pathDone: false, pathFoxTimer: 0, pathFoxTarget: null,
+    frostCleared: false, stamp: '',
+    starsConnected: 0, skyDone: false, skyCtaTimer: 0
   };
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const lastPointer = { x: 0, y: 0, has: false };
   let footprints = null;
   let FX = null;
+  let skyStars = [];
+  let journeyResizeTimer = 0;
+  const FROST = { ctx: null, dpr: 1, w: 0, h: 0, cols: 14, rows: 10, cells: null, cleared: 0, pointerId: null, drawn: false };
 
   /* ---------- stars (decorative, deterministic) ---------- */
   function buildStars() {
@@ -918,6 +1659,8 @@ h1 span { display: block; width: max-content; }
   const bulbs = [];
   const bulbRings = [];
   const dotEls = [];
+  const pathDotEls = [];
+  const skyDotEls = [];
   const r1 = (n) => Math.round(n * 10) / 10;
 
   function buildTree() {
@@ -1458,7 +2201,17 @@ h1 span { display: block; width: max-content; }
         tone(1567.98, .40, 2.4, .015);
       }
     }
-    return { setOn, playLight, holdStart, holdStop: stopHold };
+    function playMoment(kind) {
+      if (!on || !ctx) return;
+      try { if (ctx.state === 'suspended') ctx.resume().catch(() => {}); } catch (err) {}
+      stopHold(.08);
+      if (kind === 'door') { tone(392, 0, 1.8, .04); tone(523.25, .12, 2.4, .035); }
+      else if (kind === 'frost') { tone(1174.66, 0, .9, .024); tone(1567.98, .08, 1.1, .018); }
+      else if (kind === 'stamp') { tone(659.25, 0, .45, .035); tone(783.99, .05, .55, .022); }
+      else if (kind === 'stars') { tone(659.25, 0, 3.0, .04); tone(880, .12, 3.0, .034); tone(1174.66, .26, 3.0, .03); }
+      else if (kind === 'wrong') { tone(174.61, 0, .22, .015); }
+    }
+    return { setOn, playLight, holdStart, holdStop: stopHold, playMoment };
   })();
 
   /* ---------- text / state helpers ---------- */
@@ -1492,6 +2245,371 @@ h1 span { display: block; width: max-content; }
     state.toastTimer = setTimeout(() => { toastEl.classList.remove('is-on'); }, duration);
   }
 
+  /* ---------- 冬夜小夜行：shared helpers ---------- */
+  function buildActDots(container, count, store) {
+    if (!container) return;
+    store.length = 0; container.replaceChildren();
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot'; container.appendChild(dot); store.push(dot);
+    }
+  }
+  function syncDotList(list, litCount, nextEnabled) {
+    list.forEach((dot, i) => {
+      dot.classList.toggle('lit', i < litCount);
+      dot.classList.toggle('next', !!nextEnabled && i === litCount);
+    });
+  }
+  function setActLead(el, text, animate) {
+    if (!el) return;
+    el.classList.remove('is-swapping');
+    if (el.textContent !== text) el.textContent = text;
+    if (animate) { void el.offsetWidth; el.classList.add('is-swapping'); }
+  }
+  function setProgressHint(wrap, hintEl, text, animate) {
+    if (!hintEl) return;
+    if (wrap) wrap.classList.remove('is-swapping');
+    if (hintEl.textContent !== text) hintEl.textContent = text;
+    if (animate && wrap) { void wrap.offsetWidth; wrap.classList.add('is-swapping'); }
+  }
+
+  /* ---------- act handoff: a short dark veil between places ---------- */
+  const ACT_LAYERS = { prologue: actPrologue, path: actPath, room: actRoom, sky: actSky };
+  function focusAct(name) {
+    if (name === 'prologue') focusQuietly(enterButton);
+    else if (name === 'tree') focusQuietly(lightButton);
+    else if (name === 'path') focusQuietly(state.pathDone ? pathContinueBtn : pathTitleEl);
+    else if (name === 'room') {
+      if (!state.frostCleared) focusQuietly(roomTitleEl);
+      else if (!state.stamp) focusQuietly(stampButtons[0]);
+      else focusQuietly(roomContinueBtn);
+    } else if (name === 'sky') {
+      if (state.skyDone && skyFinaleBtn && !skyFinaleBtn.hidden) focusQuietly(skyFinaleBtn);
+      else focusQuietly(skyTitleEl);
+    }
+  }
+  function applyAct(name, opts) {
+    Object.keys(ACT_LAYERS).forEach((key) => { ACT_LAYERS[key].hidden = key !== name; });
+    state.act = name; app.dataset.act = name;
+    state.finishing = false;
+    if (name === 'tree') {
+      updateLightLabel();
+      if (footprints && footprints.rebuild) requestAnimationFrame(() => { if (state.act === 'tree') { footprints.rebuild(); footprints.sync(); } });
+    }
+    else if (name === 'path') preparePath();
+    else if (name === 'room') prepareRoom();
+    else if (name === 'sky') prepareSky();
+    if (!opts || opts.focus !== false) focusAct(name);
+  }
+  function enterAct(name, opts) {
+    if (name === state.act || state.transitioning || state.view !== 'intro') return false;
+    const options = opts || {};
+    if (reduceMotion || options.instant) { applyAct(name, options); return true; }
+    state.transitioning = true;
+    app.setAttribute('aria-busy', 'true');
+    if (veilEl) veilEl.classList.add('is-on');
+    clearTimeout(state.transitionTimer);
+    state.transitionTimer = setTimeout(() => {
+      applyAct(name, options);
+      requestAnimationFrame(() => {
+        if (veilEl) veilEl.classList.remove('is-on');
+        state.transitionTimer = setTimeout(() => {
+          state.transitioning = false; app.removeAttribute('aria-busy');
+        }, 230);
+      });
+    }, VEIL_MS);
+    return true;
+  }
+  function startJourney() {
+    if (state.act !== 'prologue' || state.view !== 'intro' || state.transitioning) return;
+    enterAct('tree');
+  }
+
+  /* ---------- 第二幕 · 雪径 ---------- */
+  function updatePathUI() {
+    const done = state.pathDone;
+    pathLamps.forEach((lamp, i) => {
+      const lit = i < state.pathLit;
+      lamp.classList.toggle('lit', lit);
+      lamp.classList.toggle('next', !done && i === state.pathLit);
+      lamp.disabled = done || i !== state.pathLit;
+      lamp.setAttribute('aria-label', lit ? '第 ' + (i + 1) + ' 盏路灯，已点亮' : '点亮第 ' + (i + 1) + ' 盏路灯，共 5 盏');
+    });
+    syncDotList(pathDotEls, state.pathLit, !done);
+    setProgressHint(pathHintWrap, pathHintEl, done ? '路亮了，推门进去' : '点亮 ' + Math.min(PATH_TOTAL, state.pathLit + 1) + ' / 5 盏路灯', false);
+  }
+  function placeFox() {
+    if (!pathFoxEl) return;
+    let target = state.pathFoxTarget;
+    const atStart = !target && !state.pathDone && state.pathLit === 0;
+    if (state.pathDone) target = pathCabinEl;
+    if (!target) target = pathLamps[0];
+    if (!target) return;
+    const host = actPath.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    const isCabin = target === pathCabinEl;
+    const fw = pathFoxEl.offsetWidth || 46; const fh = fw * .875;
+    let x = r.left + r.width * (isCabin ? .56 : .5) - host.left;
+    let y = r.top + r.height * (isCabin ? .86 : 1.02) - host.top;
+    if (atStart) { x -= Math.max(20, fw * .6); y += 4; }
+    pathFoxEl.style.transform = 'translate(' + (x - fw * .5).toFixed(1) + 'px,' + (y - fh).toFixed(1) + 'px)';
+    if (!atStart) state.pathFoxTarget = target;
+  }
+  function moveFoxTo(el) { if (!el) return; state.pathFoxTarget = el; placeFox(); }
+  function preparePath() {
+    pathCabinEl.classList.toggle('open', state.pathDone);
+    pathFoxEl.classList.remove('is-in');
+    pathContinueBtn.hidden = !state.pathDone;
+    updatePathUI();
+    requestAnimationFrame(() => { if (state.act === 'path') { placeFox(); pathFoxEl.classList.add('is-ready'); } });
+  }
+  function lightPathLamp(index) {
+    if (state.act !== 'path' || state.view !== 'intro' || state.transitioning || state.pathDone) return;
+    if (index !== state.pathLit) return;
+    const lamp = pathLamps[index]; if (!lamp) return;
+    state.pathLit += 1;
+    lamp.classList.add('lit', 'pop');
+    clearTimeout(lamp._popTimer); lamp._popTimer = setTimeout(() => lamp.classList.remove('pop'), 950);
+    Sound.playLight(index);
+    moveFoxTo(lamp);
+    if (state.pathLit >= PATH_TOTAL) { finishPath(); return; }
+    setActLead(pathLeadEl, PATH_LINES[index], true);
+    updatePathUI();
+    focusQuietly(pathLamps[state.pathLit]);
+  }
+  function finishPath() {
+    state.pathDone = true;
+    pathCabinEl.classList.add('open');
+    if (pathTitleEl) pathTitleEl.textContent = PATH_TEXT.doneTitle;
+    setActLead(pathLeadEl, PATH_LINES[PATH_TOTAL - 1], true);
+    updatePathUI();
+    pathContinueBtn.hidden = false;
+    Sound.playMoment('door');
+    moveFoxTo(pathCabinEl);
+    clearTimeout(state.pathFoxTimer);
+    state.pathFoxTimer = setTimeout(() => { pathFoxEl.classList.add('is-in'); }, reduceMotion ? 0 : 1000);
+    focusQuietly(pathContinueBtn);
+  }
+
+  /* ---------- 第三幕 · 窗内 ---------- */
+  function resetFrostGrid() {
+    FROST.cells = new Array(FROST.cols * FROST.rows).fill(false); FROST.cleared = 0;
+  }
+  function drawFrost() {
+    const ctx = FROST.ctx; if (!ctx) return;
+    const w = FROST.w, h = FROST.h;
+    ctx.setTransform(FROST.dpr, 0, 0, FROST.dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, 'rgba(204, 227, 255, .88)'); g.addColorStop(.42, 'rgba(166, 198, 240, .74)'); g.addColorStop(1, 'rgba(218, 237, 255, .82)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const rnd = seededRandom(7741);
+    for (let i = 0; i < 46; i++) {
+      const x = rnd() * w, y = rnd() * h, r = 10 + rnd() * 34;
+      const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, 'rgba(246, 252, 255, ' + (.12 + rnd() * .2).toFixed(2) + ')'); rg.addColorStop(1, 'rgba(246, 252, 255, 0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(255, 255, 255, .2)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 20; i++) {
+      const x = rnd() * w, y = rnd() * h, len = 12 + rnd() * 34;
+      for (let j = 0; j < 4; j++) { const a = rnd() * TAU; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); ctx.stroke(); }
+    }
+    const edge = ctx.createRadialGradient(w * .5, h * .5, Math.min(w, h) * .22, w * .5, h * .5, Math.max(w, h) * .68);
+    edge.addColorStop(0, 'rgba(255, 255, 255, 0)'); edge.addColorStop(1, 'rgba(243, 250, 255, .34)');
+    ctx.fillStyle = edge; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    FROST.drawn = true;
+  }
+  function punchFrost(cx, cy, radius) {
+    const ctx = FROST.ctx; if (!ctx) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)'); g.addColorStop(.72, 'rgba(0, 0, 0, .94)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, radius, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  function repaintClearedCells() {
+    if (!FROST.cells || !FROST.ctx) return;
+    const cw = FROST.w / FROST.cols, ch = FROST.h / FROST.rows;
+    FROST.cells.forEach((on, i) => {
+      if (!on) return;
+      const col = i % FROST.cols, row = Math.floor(i / FROST.cols);
+      punchFrost((col + .5) * cw, (row + .5) * ch, Math.max(cw, ch) * .9);
+    });
+  }
+  function sizeFrost() {
+    if (!roomFrostCanvas) return;
+    const r = roomFrostCanvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const changed = FROST.w !== r.width || FROST.h !== r.height || FROST.dpr !== dpr || !FROST.cells;
+    if (!changed && FROST.ctx) return;
+    FROST.w = r.width; FROST.h = r.height; FROST.dpr = dpr;
+    roomFrostCanvas.width = Math.round(r.width * dpr); roomFrostCanvas.height = Math.round(r.height * dpr);
+    FROST.ctx = roomFrostCanvas.getContext('2d');
+    if (!FROST.ctx) return;
+    if (!FROST.cells) resetFrostGrid();
+    drawFrost(); repaintClearedCells();
+  }
+  function wipeFrostAt(clientX, clientY) {
+    if (!FROST.ctx || !FROST.cells || state.frostCleared) return;
+    const r = roomFrostCanvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const x = clamp(clientX - r.left, 0, r.width), y = clamp(clientY - r.top, 0, r.height);
+    const radius = Math.max(26, Math.min(r.width, r.height) * .15);
+    punchFrost(x, y, radius);
+    const cw = r.width / FROST.cols, ch = r.height / FROST.rows;
+    let newly = 0;
+    for (let row = 0; row < FROST.rows; row++) for (let col = 0; col < FROST.cols; col++) {
+      const idx = row * FROST.cols + col; if (FROST.cells[idx]) continue;
+      const dx = (col + .5) * cw - x, dy = (row + .5) * ch - y;
+      if (dx * dx + dy * dy <= radius * radius) { FROST.cells[idx] = true; newly += 1; }
+    }
+    FROST.cleared += newly;
+    if (FROST.cleared >= FROST.cols * FROST.rows * .45) finishFrost();
+  }
+  function onFrostDown(event) {
+    if (state.act !== 'room' || state.view !== 'intro' || state.frostCleared || state.transitioning) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault();
+    FROST.pointerId = event.pointerId;
+    try { roomFrostCanvas.setPointerCapture(event.pointerId); } catch (err) {}
+    wipeFrostAt(event.clientX, event.clientY);
+  }
+  function onFrostMove(event) {
+    if (FROST.pointerId !== event.pointerId || state.frostCleared) return;
+    event.preventDefault(); wipeFrostAt(event.clientX, event.clientY);
+  }
+  function onFrostUp(event) { if (FROST.pointerId === event.pointerId) FROST.pointerId = null; }
+  function syncRoomUI() {
+    actRoom.classList.toggle('cleared', state.frostCleared);
+    roomBreathBtn.hidden = state.frostCleared;
+    stampPickerEl.hidden = !state.frostCleared;
+    roomContinueBtn.hidden = !(state.frostCleared && state.stamp);
+    stampButtons.forEach((btn) => {
+      const on = btn.dataset.stamp === state.stamp;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function prepareRoom() {
+    syncRoomUI();
+    if (!state.frostCleared) requestAnimationFrame(() => { if (state.act === 'room' && roomFrostCanvas) sizeFrost(); });
+  }
+  function finishFrost() {
+    if (state.frostCleared || state.act !== 'room' || state.transitioning || state.view !== 'intro') return;
+    state.frostCleared = true; FROST.pointerId = null;
+    if (actRoom) actRoom.classList.add('cleared');
+    if (roomTitleEl) roomTitleEl.textContent = ROOM_TEXT.doneTitle;
+    setActLead(roomLeadEl, ROOM_TEXT.cleared, true);
+    Sound.playMoment('frost');
+    syncRoomUI();
+    focusQuietly(stampButtons[0]);
+  }
+  function chooseStamp(value) {
+    if (!state.frostCleared || state.act !== 'room' || state.view !== 'intro' || state.transitioning) return;
+    if (!STAMP_LABELS[value]) return;
+    state.stamp = value;
+    syncRoomUI();
+    setActLead(roomLeadEl, '就把这枚「' + STAMP_LABELS[value] + '」贴在今夜的信上。等天亮了，再把它收好。', true);
+    Sound.playMoment('stamp');
+    focusQuietly(roomContinueBtn);
+  }
+
+  /* ---------- 第四幕 · 星图 ---------- */
+  function buildSkyStars() {
+    skyStars = [];
+    if (!skyFieldEl) return;
+    skyFieldEl.querySelectorAll('.star-node').forEach((el) => el.remove());
+    SKY_STARS.forEach((pt, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'star-node'; btn.dataset.order = String(i + 1);
+      btn.style.left = pt.x + '%'; btn.style.top = pt.y + '%';
+      btn.setAttribute('aria-label', '第 ' + (i + 1) + ' 颗星，还没连上');
+      const core = document.createElement('span'); core.className = 'star-core'; core.setAttribute('aria-hidden', 'true');
+      const idx = document.createElement('span'); idx.className = 'star-idx'; idx.setAttribute('aria-hidden', 'true'); idx.textContent = String(i + 1);
+      btn.append(core, idx);
+      btn.addEventListener('click', onSkyStarClick);
+      skyFieldEl.appendChild(btn); skyStars.push(btn);
+    });
+  }
+  function syncSkyDots() { syncDotList(skyDotEls, state.starsConnected, !state.skyDone); }
+  function syncSkyUI() {
+    skyStars.forEach((btn, i) => {
+      const lit = i < state.starsConnected;
+      btn.classList.toggle('lit', lit);
+      btn.classList.toggle('is-next', !state.skyDone && i === state.starsConnected);
+      btn.setAttribute('aria-label', lit ? '第 ' + (i + 1) + ' 颗星，已连上' : (i === state.starsConnected && !state.skyDone ? '第 ' + (i + 1) + ' 颗星，下一颗' : '第 ' + (i + 1) + ' 颗星'));
+    });
+    syncSkyDots();
+    setProgressHint(skyHintWrap, skyHintEl, state.skyDone ? '七颗星连成一串' : '连起第 ' + Math.min(STAR_TOTAL, state.starsConnected + 1) + ' / 7 颗星', false);
+  }
+  function addSkyLine(order) {
+    if (!skyLinesEl) return;
+    const a = SKY_STARS[order - 2], b = SKY_STARS[order - 1]; if (!a || !b) return;
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', a.x + '%'); line.setAttribute('y1', a.y + '%');
+    line.setAttribute('x2', b.x + '%'); line.setAttribute('y2', b.y + '%');
+    line.setAttribute('pathLength', '1'); line.setAttribute('class', 'sky-line');
+    skyLinesEl.appendChild(line);
+  }
+  function wrongSkyStar(btn) {
+    if (!btn) return;
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    clearTimeout(btn._wrongTimer); btn._wrongTimer = setTimeout(() => btn.classList.remove('wrong'), 520);
+    if (state.starsConnected >= 1) setActLead(skyLeadEl, '别急，顺着正在发光的那颗继续。', true);
+  }
+  function pulseSkyStar(index) {
+    const btn = skyStars[index]; if (!btn) return;
+    btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+    clearTimeout(btn._pulseTimer); btn._pulseTimer = setTimeout(() => btn.classList.remove('pulse'), 950);
+    Sound.playLight(index);
+  }
+  function finishSky() {
+    if (state.skyDone) return;
+    state.skyDone = true;
+    if (actSky) actSky.classList.add('is-done');
+    if (skyFinaleBtn) skyFinaleBtn.hidden = true;
+    setActLead(skyLeadEl, SKY_LINES[STAR_TOTAL - 1], true);
+    if (skyTitleEl) skyTitleEl.textContent = SKY_TEXT.doneTitle;
+    syncSkyUI();
+    Sound.playLight(STAR_TOTAL - 1);
+    clearTimeout(state.skyCtaTimer);
+    const show = () => {
+      if (state.act !== 'sky' || state.view !== 'intro') return;
+      if (skyFinaleBtn) { skyFinaleBtn.hidden = false; focusQuietly(skyFinaleBtn); }
+    };
+    if (reduceMotion) show(); else state.skyCtaTimer = setTimeout(show, 950);
+  }
+  function connectSkyStar(order) {
+    const idx = order - 1;
+    state.starsConnected = order;
+    if (skyStars[idx]) { skyStars[idx].classList.remove('is-next'); skyStars[idx].classList.add('lit'); }
+    if (order > 1) addSkyLine(order);
+    Sound.playLight(order - 1);
+    if (order >= STAR_TOTAL) { finishSky(); return; }
+    setActLead(skyLeadEl, SKY_LINES[idx], true);
+    syncSkyUI();
+    const next = skyStars[order];
+    if (next) focusQuietly(next);
+  }
+  function onSkyStarClick(event) {
+    const btn = event.currentTarget; const order = Number(btn.dataset.order);
+    if (state.view === 'rest') { pulseSkyStar(order - 1); return; }
+    if (state.transitioning || state.act !== 'sky' || state.view !== 'intro') return;
+    if (state.skyDone) { pulseSkyStar(order - 1); return; }
+    const nextOrder = state.starsConnected + 1;
+    if (order !== nextOrder) { wrongSkyStar(btn); return; }
+    connectSkyStar(order);
+  }
+  function prepareSky() {
+    syncSkyUI();
+  }
+
+  /* V3_JS_NEXT */
   /* ---------- one interaction, three beats: tap six times, hold the seventh, let go ---------- */
   function clearHoldTimers() {
     clearTimeout(state.holdPromptTimer); state.holdPromptTimer = 0;
@@ -1575,7 +2693,7 @@ h1 span { display: block; width: max-content; }
   }
 
   function lightSeventh() {
-    if (state.view !== 'intro' || state.lit !== TOTAL - 1 || state.finishing) return;
+    if (state.view !== 'intro' || state.act !== 'tree' || state.transitioning || state.lit !== TOTAL - 1 || state.finishing) return;
     clearHoldTimers();
     if (state.holdRaf) cancelAnimationFrame(state.holdRaf);
     state.holdRaf = 0; state.holding = false; state.holdAuto = false; state.holdPointerId = null;
@@ -1595,14 +2713,14 @@ h1 span { display: block; width: max-content; }
     if (footprints) footprints.sync();
     clearTimeout(state.timer);
     state.timer = setTimeout(() => {
-      state.timer = 0; state.finishing = false;
-      openFinale(false);
-    }, reduceMotion ? 220 : FINAL_CARD_DELAY);
+      state.timer = 0;
+      enterAct('path');
+    }, reduceMotion ? 350 : TREE_TO_PATH_MS);
   }
 
   function lightNext(opts) {
     const auto = !!(opts && opts.auto);
-    if (state.view !== 'intro' || state.finishing || state.holding || state.lit >= TOTAL) return;
+    if (state.view !== 'intro' || state.act !== 'tree' || state.transitioning || state.finishing || state.holding || state.lit >= TOTAL) return;
     const index = state.lit;
     if (index === TOTAL - 1) {
       if (auto || reduceMotion) lightSeventh();
@@ -1631,7 +2749,7 @@ h1 span { display: block; width: max-content; }
   }
 
   function onLightClick(event) {
-    if (state.view !== 'intro' || state.finishing) return;
+    if (state.view !== 'intro' || state.act !== 'tree' || state.transitioning || state.finishing) return;
     if (state.lit === TOTAL - 1) {
       if (reduceMotion || (event && event.detail === 0)) lightNext({ auto: true });
       return;
@@ -1649,7 +2767,7 @@ h1 span { display: block; width: max-content; }
     if (event.isPrimary === false) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     lastPointer.x = event.clientX; lastPointer.y = event.clientY; lastPointer.has = true;
-    if (state.view === 'intro' && state.lit === TOTAL - 1 && !reduceMotion && !state.finishing && !state.holding && state.holdPointerId === null) {
+    if (state.view === 'intro' && state.act === 'tree' && !state.transitioning && state.lit === TOTAL - 1 && !reduceMotion && !state.finishing && !state.holding && state.holdPointerId === null) {
       state.holdPointerId = event.pointerId;
       startHold(false);
     }
@@ -1702,6 +2820,12 @@ h1 span { display: block; width: max-content; }
     if (footprints) footprints.sync();
   }
 
+  function updateCardStamp(type) {
+    if (!cardStampEl) return;
+    const kind = STAMP_LABELS[type] ? type : 'tree';
+    cardStampEl.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#stamp-' + kind + '"></use></svg>';
+  }
+
   function openFinale(keep) {
     if (!keep || !state.line) {
       const picked = pickLine(new Date(), state.lastLine);
@@ -1711,6 +2835,7 @@ h1 span { display: block; width: max-content; }
       state.note = getSolsticeNote(new Date());
     }
     flushPendingLights();
+    updateCardStamp(state.stamp || 'tree');
     // split into characters so the sentence can settle in like ink (disabled under reduced motion)
     let charIndex = 0;
     const nodes = splitDisplayLine(state.line).map((seg) => {
@@ -1730,6 +2855,7 @@ h1 span { display: block; width: max-content; }
     afterglow.hidden = true;
     finale.hidden = false;
     lightButton.disabled = true;
+    try { actSky.inert = true; } catch (err) {}
     focusQuietly(card);
   }
 
@@ -1739,11 +2865,18 @@ h1 span { display: block; width: max-content; }
     state.view = 'rest';
     app.dataset.view = 'rest';
     afterglow.hidden = false;
+    try { actSky.inert = false; } catch (err) {}
     focusQuietly(reopenBtn);
   }
 
   function resetExperience() {
-    clearTimeout(state.timer); state.timer = 0; state.finishing = false;
+    clearTimeout(state.timer); state.timer = 0;
+    clearTimeout(state.transitionTimer); state.transitionTimer = 0;
+    clearTimeout(state.pathFoxTimer); state.pathFoxTimer = 0;
+    clearTimeout(state.skyCtaTimer); state.skyCtaTimer = 0;
+    state.transitioning = false; state.finishing = false;
+    if (veilEl) veilEl.classList.remove('is-on');
+    app.removeAttribute('aria-busy');
     clearHoldTimers();
     if (state.holdRaf) cancelAnimationFrame(state.holdRaf);
     state.holdRaf = 0; state.holding = false; state.holdAuto = false; state.holdAttempts = 0; state.holdPointerId = null;
@@ -1751,25 +2884,56 @@ h1 span { display: block; width: max-content; }
     if (FX) FX.clear(false);
     if (state.exportUrl) { try { URL.revokeObjectURL(state.exportUrl); } catch (err) {} state.exportUrl = ''; }
     state.revealed = new Array(TOTAL).fill(false);
-    finale.hidden = true;
-    afterglow.hidden = true;
-    state.view = 'intro';
-    app.dataset.view = 'intro';
+    finale.hidden = true; afterglow.hidden = true;
+    try { actSky.inert = false; } catch (err) {}
+    state.act = 'prologue'; state.view = 'intro';
+    app.dataset.act = 'prologue'; app.dataset.view = 'intro';
+    if (actPrologue) actPrologue.hidden = false;
+    if (actPath) actPath.hidden = true;
+    if (actRoom) actRoom.hidden = true;
+    if (actSky) actSky.hidden = true;
+    // 第二幕：重新变回五盏未亮的路灯
+    state.pathLit = 0; state.pathDone = false; state.pathFoxTarget = null;
+    if (pathCabinEl) pathCabinEl.classList.remove('open');
+    if (pathFoxEl) { pathFoxEl.classList.remove('is-ready', 'is-in'); pathFoxEl.style.transform = ''; }
+    if (pathContinueBtn) pathContinueBtn.hidden = true;
+    pathLamps.forEach((lamp) => { lamp.classList.remove('lit', 'next', 'pop'); clearTimeout(lamp._popTimer); });
+    if (pathTitleEl) pathTitleEl.textContent = PATH_TEXT.title;
+    if (pathLeadEl) pathLeadEl.textContent = PATH_TEXT.lead;
+    updatePathUI();
+    // 第三幕：窗上重新起霜，信上的邮票取下来
+    state.frostCleared = false; state.stamp = '';
+    if (actRoom) actRoom.classList.remove('cleared');
+    if (roomTitleEl) roomTitleEl.textContent = ROOM_TEXT.title;
+    if (roomLeadEl) roomLeadEl.textContent = ROOM_TEXT.lead;
+    if (roomBreathBtn) roomBreathBtn.hidden = false;
+    if (stampPickerEl) stampPickerEl.hidden = true;
+    if (roomContinueBtn) roomContinueBtn.hidden = true;
+    stampButtons.forEach((btn) => { btn.classList.remove('is-on'); btn.setAttribute('aria-pressed', 'false'); });
+    FROST.pointerId = null; FROST.cells = null; FROST.cleared = 0; FROST.w = 0; FROST.h = 0; FROST.dpr = 0; FROST.drawn = false;
+    if (FROST.ctx) { try { FROST.ctx.setTransform(1, 0, 0, 1, 0, 0); FROST.ctx.clearRect(0, 0, roomFrostCanvas.width, roomFrostCanvas.height); } catch (err) {} }
+    FROST.ctx = null;
+    // 第四幕：星星熄灭，天边回到夜里
+    state.starsConnected = 0; state.skyDone = false;
+    if (actSky) actSky.classList.remove('is-done');
+    if (skyFinaleBtn) skyFinaleBtn.hidden = true;
+    if (skyTitleEl) skyTitleEl.textContent = SKY_TEXT.title;
+    if (skyLeadEl) skyLeadEl.textContent = SKY_TEXT.lead;
+    if (skyLinesEl) skyLinesEl.replaceChildren();
+    skyStars.forEach((btn) => { btn.classList.remove('lit', 'is-next', 'wrong', 'pulse'); clearTimeout(btn._wrongTimer); clearTimeout(btn._pulseTimer); });
+    syncSkyUI();
+    // 第一幕：树下的灯全部熄灭
     state.lit = 0;
-    app.dataset.lit = '0';
-    app.style.setProperty('--warm', '0');
+    app.dataset.lit = '0'; app.style.setProperty('--warm', '0');
     bulbs.forEach((b) => { b.classList.remove('lit', 'next', 'holdable', 'holding', 'pulse'); b.style.removeProperty('--charge'); clearTimeout(b._pulseTimer); });
     bulbRings.forEach((r) => { r.style.strokeDashoffset = RING_LENGTH.toFixed(2); });
     TREE.sparks.forEach((s) => s.circles.forEach((c) => c.classList.remove('lit')));
     $('cabin').classList.remove('lit');
     if (footprints) footprints.sync();
-    setNextBulb(0);
-    syncDots();
-    setLead(INTRO_LEAD, false);
-    setHint(INITIAL_HINT, false);
-    lightButton.disabled = false;
-    updateLightLabel();
-    focusQuietly(lightButton);
+    setNextBulb(0); syncDots();
+    setLead(INTRO_LEAD, false); setHint(INITIAL_HINT, false);
+    lightButton.disabled = false; updateLightLabel();
+    focusQuietly(enterButton);
   }
 
   /* ---------- sound toggle ---------- */
@@ -1817,12 +2981,11 @@ h1 span { display: block; width: max-content; }
       trapFocus(card, event);
       return;
     }
-    if (state.view === 'intro' && (event.key === ' ' || event.key === 'Enter')) {
-      const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : '';
-      if (tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-        event.preventDefault(); lightNext({ auto: true });
-      }
-    }
+    if (state.view !== 'intro' || (event.key !== ' ' && event.key !== 'Enter')) return;
+    const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : '';
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (state.act === 'tree') { event.preventDefault(); lightNext({ auto: true }); }
+    else if (state.act === 'prologue') { event.preventDefault(); startJourney(); }
   }
 
   /* ---------- card export: pure Canvas, no external images, toBlob with a text fallback ---------- */
@@ -1858,6 +3021,7 @@ h1 span { display: block; width: max-content; }
   function renderCardCanvas(opts) {
     const line = (opts && opts.line) || '';
     const note = (opts && opts.note) || '';
+    const stamp = (opts && opts.stamp) || 'tree';
     const W = 1080, H = 1440;
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
@@ -1884,6 +3048,20 @@ h1 span { display: block; width: max-content; }
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
     }
     ctx.globalAlpha = 1;
+
+    // 2b. a seven-star garland, echoing the sky act
+    ctx.save();
+    const cs = [[104, 320], [150, 248], [204, 300], [254, 218], [306, 292], [354, 236], [404, 312]];
+    ctx.strokeStyle = 'rgba(255, 222, 170, .3)'; ctx.lineWidth = 1.2; ctx.beginPath();
+    cs.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+    ctx.stroke();
+    cs.forEach((p) => {
+      const sg = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 9);
+      sg.addColorStop(0, 'rgba(255, 232, 184, .9)'); sg.addColorStop(1, 'rgba(255, 210, 140, 0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#ffe6b5'; ctx.beginPath(); ctx.arc(p[0], p[1], 2.1, 0, TAU); ctx.fill();
+    });
+    ctx.restore();
 
     // 3. warm halo behind the canopy
     g = ctx.createRadialGradient(540, 540, 0, 540, 540, 520);
@@ -2042,10 +3220,43 @@ h1 span { display: block; width: max-content; }
       drawSpaced(ctx, note, 540, endY + (three ? 106 : 112), 2.6);
     }
 
-    // 11. footer
+    // 11. footer + a little trace of the walk
+    ctx.font = '500 15px ' + SANS;
+    ctx.fillStyle = 'rgba(255, 205, 140, .42)';
+    drawSpaced(ctx, '灯 · 路 · 窗 · 星', 540, 1346, 4.4);
     ctx.font = '500 17px ' + SANS;
     ctx.fillStyle = 'rgba(169,190,226,.48)';
     drawSpaced(ctx, '冬至光合 · 留给你的一格光', 540, 1384, 4.2);
+
+    // 12. the stamp chosen in the window act
+    (function drawStamp() {
+      const kind = STAMP_LABELS[stamp] ? stamp : 'tree';
+      const cw = 62, ch = 76, cx = 970, cy = 96;
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate(.055);
+      ctx.fillStyle = 'rgba(245, 233, 212, .97)'; ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.strokeStyle = 'rgba(93, 63, 37, .16)'; ctx.lineWidth = 1; ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+      ctx.strokeStyle = 'rgba(93, 63, 37, .4)'; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]);
+      ctx.strokeRect(-cw / 2 + 7, -ch / 2 + 7, cw - 14, ch - 14); ctx.setLineDash([]);
+      ctx.strokeStyle = '#5d3f25'; ctx.fillStyle = '#5d3f25'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      if (kind === 'snow') {
+        for (let i = 0; i < 6; i++) {
+          const a = Math.PI / 3 * i, dx = Math.cos(a), dy = Math.sin(a);
+          ctx.beginPath(); ctx.moveTo(0, 1); ctx.lineTo(dx * 13, dy * 13 + 1); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(dx * 7 - dy * 4, dy * 7 + dx * 4 + 1); ctx.lineTo(dx * 11, dy * 11 + 1); ctx.lineTo(dx * 7 + dy * 4, dy * 7 - dx * 4 + 1); ctx.stroke();
+        }
+      } else if (kind === 'moon') {
+        ctx.beginPath();
+        ctx.arc(-3, 3, 15, Math.PI * .34, Math.PI * 1.66, false);
+        ctx.arc(4, -1, 12.5, Math.PI * 1.62, Math.PI * .38, true);
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(-12, 2); ctx.lineTo(-5, 2); ctx.lineTo(-14, 16); ctx.lineTo(14, 16); ctx.lineTo(5, 2); ctx.lineTo(12, 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#df9b45';
+        [[0, -5], [-5, 7], [5, 7]].forEach((p) => { ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, TAU); ctx.fill(); });
+      }
+      ctx.restore();
+    })();
     return canvas;
   }
 
@@ -2108,7 +3319,7 @@ h1 span { display: block; width: max-content; }
     saveBtn.disabled = true;
     try {
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (err) {} }
-      const canvas = renderCardCanvas({ line: state.line, note: state.note });
+      const canvas = renderCardCanvas({ line: state.line, note: state.note, stamp: state.stamp || 'tree' });
       const blob = await canvasToBlob(canvas);
       if (!blob) throw new Error('empty export');
       openExport(blob);
@@ -2121,10 +3332,21 @@ h1 span { display: block; width: max-content; }
   }
 
   /* ---------- boot ---------- */
+  function onJourneyResize() {
+    clearTimeout(journeyResizeTimer);
+    journeyResizeTimer = setTimeout(() => {
+      if (state.act === 'path') placeFox();
+      else if (state.act === 'room' && !state.frostCleared) sizeFrost();
+    }, 180);
+  }
+
   function init() {
     updateSoundUI();
     buildDots();
+    buildActDots(pathDotsEl, PATH_TOTAL, pathDotEls);
+    buildActDots(skyDotsEl, STAR_TOTAL, skyDotEls);
     try { buildStars(); } catch (err) { /* decorative only */ }
+    try { buildSkyStars(); } catch (err) { skyStars = []; }
     try { buildTree(); } catch (err) { /* the words and lights still work without the silhouette */ }
     try { FX = initFX(); } catch (err) { FX = null; }
     try { initPointerGlow(); } catch (err) {}
@@ -2134,6 +3356,9 @@ h1 span { display: block; width: max-content; }
     syncDots();
     updateLightLabel();
     if (footprints) footprints.sync();
+    updatePathUI();
+    syncSkyUI();
+    syncRoomUI();
 
     window.addEventListener('pointerdown', (event) => { lastPointer.x = event.clientX; lastPointer.y = event.clientY; lastPointer.has = true; }, { capture: true, passive: true });
     lightButton.addEventListener('pointerdown', onLightPointerDown);
@@ -2141,7 +3366,20 @@ h1 span { display: block; width: max-content; }
     lightButton.addEventListener('contextmenu', (event) => event.preventDefault());
     window.addEventListener('pointerup', onPointerRelease);
     window.addEventListener('pointercancel', onPointerRelease);
-    app.addEventListener('pointerdown', onRestPointerDown);
+    if (enterButton) enterButton.addEventListener('click', startJourney);
+    pathLamps.forEach((lamp) => lamp.addEventListener('click', () => lightPathLamp(Number(lamp.dataset.lamp))));
+    if (pathContinueBtn) pathContinueBtn.addEventListener('click', () => { if (state.act === 'path' && state.pathDone && state.view === 'intro' && !state.transitioning) enterAct('room'); });
+    if (roomBreathBtn) roomBreathBtn.addEventListener('click', finishFrost);
+    stampButtons.forEach((btn) => btn.addEventListener('click', () => chooseStamp(btn.dataset.stamp)));
+    if (roomContinueBtn) roomContinueBtn.addEventListener('click', () => { if (state.act === 'room' && state.frostCleared && state.stamp && state.view === 'intro' && !state.transitioning) enterAct('sky'); });
+    if (skyFinaleBtn) skyFinaleBtn.addEventListener('click', () => { if (state.act === 'sky' && state.skyDone && state.view === 'intro') openFinale(false); });
+    if (roomFrostCanvas) {
+      roomFrostCanvas.addEventListener('pointerdown', onFrostDown);
+      roomFrostCanvas.addEventListener('pointermove', onFrostMove);
+      window.addEventListener('pointerup', onFrostUp);
+      window.addEventListener('pointercancel', onFrostUp);
+    }
+    window.addEventListener('resize', onJourneyResize);
     soundBtn.addEventListener('click', toggleSound);
     lookBtn.addEventListener('click', closeFinale);
     reopenBtn.addEventListener('click', () => { if (state.view === 'rest') openFinale(true); });
@@ -2156,9 +3394,12 @@ h1 span { display: block; width: max-content; }
 
   /* Small, dependency-free inspection surface for QA; it exposes no personal data. */
   window.DZGH = {
-    version: '2.0.0',
-    timings: { holdMs: HOLD_MS, finalCardDelay: FINAL_CARD_DELAY },
+    version: '3.0.0',
+    timings: { holdMs: HOLD_MS, treeToPathMs: TREE_TO_PATH_MS, veilMs: VEIL_MS, pathTotal: PATH_TOTAL, starTotal: STAR_TOTAL },
     progressLines: PROGRESS_LINES,
+    pathLines: PATH_LINES,
+    skyLines: SKY_LINES,
+    stampLabels: STAMP_LABELS,
     copy: COPY,
     splitDisplayLine,
     copyCount,
@@ -2166,13 +3407,16 @@ h1 span { display: block; width: max-content; }
     buildCopyPool,
     pickLine,
     getState: () => ({
-      lit: state.lit, view: state.view, line: state.line, note: state.note,
+      act: state.act, view: state.view, transitioning: state.transitioning,
+      lit: state.lit, line: state.line, note: state.note,
       category: state.category, soundOn: state.soundOn, finishing: state.finishing, reducedMotion: reduceMotion,
       holding: state.holding, holdAuto: state.holdAuto, holdAttempts: state.holdAttempts,
       holdable: !!(bulbs[TOTAL - 1] && bulbs[TOTAL - 1].classList.contains('holdable')),
       revealed: state.revealed.filter(Boolean).length,
       footprintsShown: footprintsEl ? footprintsEl.querySelectorAll('.step.show').length : 0,
-      footprintsTotal: footprintsEl ? footprintsEl.querySelectorAll('.step').length : 0
+      footprintsTotal: footprintsEl ? footprintsEl.querySelectorAll('.step').length : 0,
+      pathLit: state.pathLit, pathDone: state.pathDone, frostCleared: state.frostCleared, stamp: state.stamp,
+      starsConnected: state.starsConnected, skyDone: state.skyDone
     }),
     getTree: () => ({
       branches: TREE.branches.length, tips: TREE.tips.length,
