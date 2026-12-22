@@ -248,6 +248,8 @@ h1 span { display: block; width: max-content; }
   border: 0; background: transparent; touch-action: manipulation;
 }
 .light-button[disabled] { cursor: default; pointer-events: none; }
+/* at the hold handoff, keep the finger's press from turning into a scroll, pull-to-refresh or pointercancel */
+.app[data-lit="6"] .light-button { touch-action: none; }
 .app[data-view="finale"] .light-button, .app[data-view="rest"] .light-button { display: none; }
 .progress {
   position: absolute; left: var(--tree-x); bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
