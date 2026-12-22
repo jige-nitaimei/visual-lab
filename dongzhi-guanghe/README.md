@@ -7,7 +7,7 @@
   <p>一个关于冬至、长夜与一点点光的小小互动礼物页。<br>打开即玩，七次轻点，收下一张只属于今晚的光合卡片。</p>
 
   <p>
-    <a href="https://jige-nitaimei.github.io/dongzhi-guanghe/"><strong>▶ 在线体验</strong></a>
+    <a href="https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/"><strong>▶ 在线体验</strong></a>
     &nbsp;·&nbsp; <a href="#怎么玩">怎么玩</a>
     &nbsp;·&nbsp; <a href="#部署到-github-pages">部署步骤</a>
     &nbsp;·&nbsp; <a href="#自测清单">自测清单</a>
@@ -77,10 +77,10 @@
 
 | 直接打开 | 扫码打开 |
 | --- | --- |
-| <https://jige-nitaimei.github.io/dongzhi-guanghe/> | <img src="assets/qr.png" alt="冬至光合在线地址二维码" width="150"> |
+| <https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/> | <img src="assets/qr.png" alt="冬至光合在线地址二维码" width="150"> |
 
 - 二维码内容就是左边这个 GitHub Pages 地址，使用 Python `qrcode` 本地生成，不经过任何第三方跳转或统计服务。
-- 仓库地址：<https://github.com/jige-nitaimei/dongzhi-guanghe>。
+- 当前线上版所在目录：<https://github.com/jige-nitaimei/visual-lab/tree/main/dongzhi-guanghe>。它发布在已有 Pages 仓库 `visual-lab` 的 `dongzhi-guanghe/` 子目录下，原因与独立仓库部署方式见[部署到 GitHub Pages](#部署到-github-pages)。
 
 ---
 
@@ -126,9 +126,11 @@ dongzhi-guanghe/
 
 ## 部署到 GitHub Pages
 
-本项目的线上版本已经按下面的步骤部署在 <https://jige-nitaimei.github.io/dongzhi-guanghe/>。如果你要把它放到自己的账号下，照做即可；全程在网页上点鼠标，不需要命令行。
+本项目当前的线上体验版：<https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/>。它发布在已有 Pages 仓库 [`visual-lab`](https://github.com/jige-nitaimei/visual-lab) 的 `dongzhi-guanghe/` 子目录里；只新增了这个子目录，没有改动该仓库的其他内容。**页面本身不依赖这个位置**：全部资源内联、全部引用相对，放在独立仓库根目录、`docs/` 或任何子目录都能直接运行。
 
-### 方式 A：自己新建仓库并上传（推荐给非专业用户）
+> 为什么不是独立仓库？本次运行环境里的 GitHub 凭据可以写入已有仓库，但没有“新建仓库”的权限（尝试创建 `jige-nitaimei/dongzhi-guanghe` 返回 403）。所以线上版先放到已有的 Pages 仓库子目录中；下面同时给出把它建成独立仓库的完整步骤。
+
+### 方式 A：自己新建独立仓库并上传（推荐给非专业用户）
 
 1. **注册 / 登录 GitHub**，打开 <https://github.com/new> 新建仓库。
    - Repository name 填 `dongzhi-guanghe`（也可以换成你喜欢的英文或拼音名）。
@@ -147,20 +149,21 @@ dongzhi-guanghe/
 6. **打开你的网址**：
    - 仓库名是 `dongzhi-guanghe` 时：`https://<你的用户名>.github.io/dongzhi-guanghe/`
    - 仓库名是 `<你的用户名>.github.io` 时：`https://<你的用户名>.github.io/`
-   - 例如本项目：<https://jige-nitaimei.github.io/dongzhi-guanghe/>
-7. **在手机上打开同一链接**，确认第七盏灯后的卡片、保存图片也正常。把链接或 `assets/qr.png` 发给对方即可。
+7. **在手机上打开同一链接**，确认第七盏灯后的卡片、保存图片也正常。把链接发给对方即可；`assets/qr.png` 当前编码的是本次体验版地址，如果你换成了自己的网址，请用任何离线二维码工具重新生成（例如 Python `qrcode`），或直接删掉它改用链接。
 
-### 方式 B：Fork 本仓库（最快）
+### 方式 B：发布到已有 Pages 仓库的子目录（本次线上版采用）
 
-1. 打开 <https://github.com/jige-nitaimei/dongzhi-guanghe>，点右上角 **Fork**。
-2. 进入你自己账号下的 fork，**Settings → Pages**，Source 选 **Deploy from a branch**，Branch 选 `main`，目录 `/ (root)`，保存。
-3. 等 1～3 分钟，访问 `https://<你的用户名>.github.io/dongzhi-guanghe/`。
-4. 页面内全部是内联代码与相对路径，所以会自动适配你的子路径，不需要改任何配置。
-5. 如果需要，可顺手把 README 里的线上链接与 `assets/qr.png` 换成你自己的地址。
+1. 找到一个**已经启用 Pages、并从默认分支根目录发布**的仓库（本次用的是 `visual-lab`）。
+2. 在仓库里新建一个不重名的子目录，例如 `dongzhi-guanghe/`。
+3. 把这个项目的 `index.html`、`README.md`、`SELF-TEST.md` 与 `assets/` 上传到这个子目录下（`index.html` 位于 `dongzhi-guanghe/index.html`）。
+4. 等 30 秒～2 分钟，访问 `https://<你的用户名>.github.io/<仓库名>/<子目录>/`。
+5. 页面全为内联代码与相对路径，所以会自动适配任意层级子路径，不需要改任何配置；本次实测地址就是 <https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/>。
+
+> 说明：`visual-lab` 是一个多项目展示仓库，根目录有自己的 `index.html` 与 README；本次只新增了 `dongzhi-guanghe/` 子目录，没有修改它们。如果以后希望页面出现在根目录导航里，需要自行编辑那个 hub 的首页卡片。
 
 ### 以后怎么更新
 
-- 在仓库里打开 `index.html` → 右上角铅笔图标（Edit）→ 修改 → Commit；或者用 **Add file → Upload files** 上传新的 `index.html` 覆盖（同名文件会自动覆盖旧文件，提交后生效）。
+- 本次线上版：到 `visual-lab` 仓库里打开 `dongzhi-guanghe/index.html` → 右上角铅笔图标（Edit）→ 修改 → Commit；独立仓库则直接改根目录的 `index.html`。也可以用 **Add file → Upload files** 上传同名文件覆盖（提交后生效）。
 - GitHub Pages 通常会在 **30 秒～2 分钟**内自动重新构建。刷新页面时如果还是旧内容，试试 `Ctrl+F5` / 无痕窗口。
 - 换文案：改 `index.html` 里 `const COPY = { ... }` 这一段即可，详见下面的[文案库](#文案库)。
 
@@ -459,7 +462,12 @@ dongzhi-guanghe/
 - 用模拟本地时间分别跑 2025-12-25 和 2027-07-10：前者卡片小字为“冬至已过 · 白昼正在变长”；后者小字为空、类别只来自通用池。
 - 整页在 `file://` 且网络离线时，仍然可以点满七盏、打开卡片并导出 1080×1440 图片。
 
-<!-- LIVE_CHECK -->
+### 线上 GitHub Pages 实测（2026-12-22）
+
+- 直接访问 <https://jige-nitaimei.github.io/visual-lab/dongzhi-guanghe/> 返回 200；这是 `visual-lab` 仓库下带子路径的 Pages 地址。
+- 用 Playwright 分别以 **1440×900 桌面**与 **390×844 手机**视口完整走了一遍：在线加载 → 七次点灯 → 卡片 → 导出预览（1080×1440）→ 收尾；**14 / 14 项通过**，Console 0 错误、0 失败请求。
+- 运行时只请求了页面文档本身，以及页面内本地生成的 `blob:` 导出图；没有外部字体、脚本、图片或统计请求。
+- 线上导出图仍为 1080×1440；手机视口下预览层与“保存图片/长按”提示正常显示。
 
 ---
 
