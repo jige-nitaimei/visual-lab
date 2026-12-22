@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255, 213, 150, .
 
 .app {
   position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; isolation: isolate;
-  background: var(--night); user-select: none; -webkit-user-select: none;
+  background: var(--night); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .app[data-view="finale"] .tree, .app[data-view="rest"] .tree { pointer-events: none; }
 
@@ -65,6 +65,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255, 213, 150, .
 
 /* ---------- scene layers ---------- */
 .scene { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.moon {
+  position: absolute; top: 15.5vh; right: 10.5vw; width: clamp(56px, 6.4vw, 92px); aspect-ratio: 1; border-radius: 50%; z-index: 0;
+  opacity: .76; transform: rotate(-22deg); box-shadow: -15px 6px 0 0 rgba(226, 235, 252, .9);
+  filter: drop-shadow(0 0 30px rgba(158, 188, 244, .26));
+}
 .ambient-halo {
   position: absolute; left: var(--tree-x); bottom: 14%; width: min(96vw, 920px); aspect-ratio: 1;
   transform: translate(-50%, 22%); pointer-events: none; mix-blend-mode: screen;
@@ -79,13 +84,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255, 213, 150, .
 .cabin svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cabin .window-glow { opacity: 0; transition: opacity 1.6s ease; }
 .cabin .window-pane { fill: #0b1730; transition: fill 1.4s ease; }
-.cabin.lit .window-glow { opacity: 1; }
+.cabin .smoke { opacity: 0; transition: opacity 1.2s ease; }
+.cabin .smoke circle { fill: rgba(170, 190, 225, .3); opacity: 0; transform-box: fill-box; transform-origin: center; animation: smokeRise 5.6s ease-in-out infinite; }
+.cabin .smoke circle:nth-child(2) { animation-delay: 1.8s; }
+.cabin .smoke circle:nth-child(3) { animation-delay: 3.6s; }
+.cabin.lit .window-glow { opacity: 1; animation: windowBreathe 5.5s ease-in-out infinite; }
 .cabin.lit .window-pane { fill: #ffd38a; }
+.cabin.lit .smoke { opacity: 1; }
+@keyframes smokeRise { 0% { transform: translate(0, 5px) scale(.55); opacity: 0; } 22% { opacity: .55; } 100% { transform: translate(-7px, -20px) scale(1.5); opacity: 0; } }
+@keyframes windowBreathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
 .snowbank {
   position: absolute; left: -2%; right: -2%; bottom: -3px; height: 10vh; z-index: 6;
   background: linear-gradient(180deg, rgba(8, 18, 38, 0) 0%, rgba(7, 15, 32, .88) 40%, #050b17 100%);
   border-radius: 50% 50% 0 0 / 22px 22px 0 0;
 }
+/* footprints: revealed pair by pair; they connect the tree to the cabin by the fifth light */
+.footprints { position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.footprints .step {
+  position: absolute; display: flex; align-items: center; justify-content: space-between;
+  width: clamp(10px, 1vw, 15px); height: clamp(5px, .5vw, 8px);
+  opacity: 0; transition: opacity 1.1s ease var(--d, 0s);
+}
+.footprints .step.show { opacity: 1; }
+.footprints .step i { display: block; width: 40%; height: 76%; border-radius: 50%; background: rgba(185, 205, 240, .4); box-shadow: 0 0 5px rgba(140, 175, 235, .14); }
+.footprints .step i:first-child { align-self: flex-start; margin-top: 9%; }
+.footprints .step i:last-child { align-self: flex-end; margin-bottom: 8%; }
+.footprints.warm .step i { background: rgba(255, 217, 165, .44); box-shadow: 0 0 6px rgba(255, 190, 110, .18); }
 
 /* ---------- the light tree ---------- */
 .tree {
@@ -99,10 +123,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255, 213, 150, .
 .bulb .halo { opacity: 0; transition: opacity 1.15s ease; }
 .bulb .core { fill: #2d4168; transition: fill 1s ease; }
 .bulb .shine { opacity: 0; transition: opacity .9s ease .15s; pointer-events: none; }
+.bulb .hold-track, .bulb .hold-ring { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+.bulb .hold-track { fill: none; stroke: rgba(255, 224, 176, .2); stroke-width: 1.2; }
+.bulb .hold-ring { fill: none; stroke: rgba(255, 224, 168, .95); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255, 190, 110, .65)); }
 .bulb.next .core { fill: #8097c1; animation: budPulse 2.4s ease-in-out infinite; }
 .bulb.lit .halo { opacity: 1; animation: haloBreathe 5.5s ease-in-out var(--delay, 0s) infinite; }
 .bulb.lit .core { fill: url(#bulbCore); }
 .bulb.lit .shine { opacity: .9; }
+.bulb.holdable .hold-track { opacity: 1; }
+.bulb.holdable .core { animation: holdBreathe 1.9s ease-in-out infinite; }
+.bulb.holding .hold-ring { opacity: 1; transition: none; }
+.bulb.holding .core { animation: none; fill: #b9a98b; transition: fill .3s ease; }
+.bulb.holding .halo { opacity: calc(.12 + var(--charge, 0) * .88); transition: none; }
+.bulb.holding .shine { opacity: calc(var(--charge, 0) * .45); transition: none; }
+.bulb.pulse .halo { animation: bulbPulseHalo .9s ease; }
+.bulb.pulse .core { animation: bulbPulseCore .9s ease; }
+@keyframes holdBreathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bulbPulseHalo { 0% { opacity: 1; } 35% { opacity: .45; } 100% { opacity: 1; } }
+@keyframes bulbPulseCore { 0%, 100% { opacity: 1; } 35% { opacity: .65; } }
 .spark { fill: #ffe3b0; opacity: 0; transition: opacity 1.8s ease; }
 .spark.lit { opacity: var(--o, .7); animation: sparkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
 @keyframes budPulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
@@ -119,6 +157,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255, 213, 150, .
   position: absolute; inset: 0; z-index: 4; pointer-events: none;
   background: radial-gradient(125% 105% at 50% 42%, transparent 42%, rgba(1, 4, 11, .68) 100%);
 }
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.pointer-glow {
+  position: absolute; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; z-index: 5;
+  pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(255, 198, 125, .2) 0%, rgba(255, 173, 95, .08) 36%, transparent 68%);
+  mix-blend-mode: screen; transform: translate3d(50vw, 50vh, 0); transition: opacity .6s ease; will-change: transform;
+}
+.pointer-glow.is-on { opacity: 1; }
+.app[data-view="finale"] .pointer-glow { opacity: 0; }
 /* ---------- top bar ---------- */
 .topbar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 30;
@@ -251,6 +297,8 @@ h1 span { display: block; width: max-content; }
   user-select: text; -webkit-user-select: text;
 }
 .card-seg { display: block; }
+.card-seg .ch { display: inline-block; animation: inkIn .5s ease both; animation-delay: calc(.14s + var(--i, 0) * .026s); }
+@keyframes inkIn { from { opacity: 0; filter: blur(4px); transform: translateY(.22em); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
 .card-signoff { margin: 21px 0 0; color: #756750; font-family: var(--serif); font-size: 14.5px; line-height: 1.8; letter-spacing: .06em; }
 .card-note { margin: 17px 0 0; padding-top: 14px; border-top: 1px solid rgba(53, 45, 31, .13); color: #938269; font-family: var(--sans); font-size: 10.5px; line-height: 1.7; letter-spacing: .13em; }
 .card-note:empty { display: none; }
@@ -281,6 +329,7 @@ h1 span { display: block; width: max-content; }
 .after-line { margin: 0; color: #f4ecdd; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 2.75vw, 41px); line-height: 1.6; letter-spacing: .05em; text-shadow: 0 4px 34px rgba(2, 5, 14, .8); }
 .after-seg { display: block; white-space: nowrap; }
 .after-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.after-tip { margin: 16px 0 0; color: rgba(188, 205, 234, .62); font-family: var(--sans); font-size: 11.5px; line-height: 1.7; letter-spacing: .08em; }
 .pill {
   display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px;
   border: 1px solid rgba(190, 210, 245, .24); background: rgba(7, 13, 28, .38); color: #d9e4f7;
@@ -337,6 +386,7 @@ h1 span { display: block; width: max-content; }
   .tree { bottom: max(4.5vh, 18px); width: min(102vw, 58vh, 440px); }
   .hills { height: 38vh; }
   .cabin { left: 6vw; right: auto; bottom: 26vh; width: clamp(64px, 18vw, 86px); }
+  .moon { top: 25vh; right: 10vw; width: clamp(46px, 14vw, 64px); opacity: .64; }
   .ambient-halo { bottom: 18%; width: 140vw; transform: translate(-50%, 18%); }
   .progress { left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); gap: 10px; padding: 9px 14px 9px 12px; font-size: 11.5px; }
   .finale { align-items: flex-end; }
@@ -354,6 +404,7 @@ h1 span { display: block; width: max-content; }
   .after-kicker { margin-bottom: 10px; font-size: 10px; }
   .after-line { font-size: clamp(22px, 6.4vw, 28px); line-height: 1.65; }
   .after-actions { justify-content: center; margin-top: 18px; }
+  .after-tip { margin-top: 12px; font-size: 11px; }
   .pill { min-height: 44px; padding: 0 18px; font-size: 12px; }
   .export-dialog { padding: 14px 14px 8px; border-radius: 20px; }
   .export-frame img { max-height: 58dvh; }
@@ -420,6 +471,8 @@ h1 span { display: block; width: max-content; }
   .afterglow { left: 5vw; top: 50%; width: 40vw; transform: translateY(-50%); animation: none; }
   .after-line { font-size: clamp(22px, 7vh, 32px); }
   .after-actions { margin-top: 14px; }
+  .after-tip { display: none; }
+  .moon { top: 13vh; right: 8vw; width: clamp(40px, 9vh, 64px); }
   .export-dialog { width: min(80vw, 560px); }
   .export-frame img { max-height: 52dvh; }
 }
@@ -430,6 +483,8 @@ h1 span { display: block; width: max-content; }
   .intro > * { animation: none !important; opacity: 1 !important; transform: none !important; }
   .lead.is-swapping, .progress.is-swapping .hint-text { animation: none !important; }
   .card, .export-dialog, .afterglow, .finale-scrim { animation: none !important; }
+  .card-seg .ch { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .pointer-glow { display: none !important; }
 }
 
 
@@ -443,6 +498,7 @@ h1 span { display: block; width: max-content; }
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
   <div class="scene" aria-hidden="true">
+    <div class="moon"></div>
     <div class="ambient-halo"></div>
     <svg class="hills" viewBox="0 0 1440 380" preserveAspectRatio="none">
       <defs>
@@ -463,6 +519,7 @@ h1 span { display: block; width: max-content; }
         <path d="M39 69 L95 29 L151 69 Z" fill="#060e1e"/>
         <path d="M43 65 L95 28 L147 65" fill="none" stroke="#8fa9d8" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>
         <rect x="122" y="37" width="9" height="21" fill="#050b18"/>
+        <g class="smoke"><circle cx="126" cy="30" r="4"/><circle cx="129" cy="20" r="5"/><circle cx="123" cy="9" r="6"/></g>
         <rect class="window-pane" x="86" y="79" width="20" height="24" rx="1.2"/>
         <path d="M96 79 V103 M86 91 H106" stroke="#040a16" stroke-width="2" fill="none" opacity=".8"/>
         <path d="M50 121 H142" stroke="#040a16" stroke-width="2" opacity=".6"/>
@@ -480,10 +537,13 @@ h1 span { display: block; width: max-content; }
       <g id="treeBulbs"></g>
     </svg>
     <div class="snowbank"></div>
+    <div class="footprints" id="footprints"></div>
   </div>
 
   <div class="warmth" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="edition" aria-hidden="true"><span class="edition-mark">✳</span><span><span class="edition-long">WINTER SOLSTICE <i>·</i> </span>LIGHT GROWS</span></div>
@@ -504,7 +564,7 @@ h1 span { display: block; width: max-content; }
 
     <div class="progress" id="progress" aria-hidden="true">
       <span class="dots" id="dots"></span>
-      <span class="hint-text" id="hintText">轻点树影，点亮第一盏</span>
+      <span class="hint-text" id="hintText">轻点任意处，点亮第一盏</span>
     </div>
   </main>
 
@@ -531,6 +591,7 @@ h1 span { display: block; width: max-content; }
       <button class="pill pill-warm" id="reopenBtn" type="button">重看卡片</button>
       <button class="pill" id="replayBtn" type="button">再亮一次</button>
     </div>
+    <p class="after-tip">轻点树上的灯，它还会应你一声。</p>
   </section>
 
   <div class="export-layer" id="exportLayer" hidden>
@@ -560,7 +621,14 @@ h1 span { display: block; width: max-content; }
      ============================================================ */
   const TOTAL = 7;
   const INTRO_LEAD = '最长的夜，把光一点一点挂上去。';
-  const INITIAL_HINT = '轻点树影，点亮第一盏';
+  const INITIAL_HINT = '轻点任意处，点亮第一盏';
+  const HOLD_PROMPT = '最后一盏。按住不放，让光停一会儿。';
+  const HOLD_LEAD = '别松手，光正在留下来……';
+  const HOLD_RETRY = '再按久一点，光就留住了。';
+  const HOLD_MS = 1650;
+  const FINAL_CARD_DELAY = 1100;
+  const RING_RADIUS = 31;
+  const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
   const SERIF = '"STZhongsong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif';
   const SANS = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif';
   const TAU = Math.PI * 2;
@@ -801,16 +869,25 @@ h1 span { display: block; width: max-content; }
   const downloadLink = $('downloadLink');
   const closeExportBtn = $('closeExport');
   const toastEl = $('toast');
+  const footprintsEl = $('footprints');
+  const fxCanvas = $('fx');
+  const pointerGlowEl = $('pointerGlow');
   const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let reduceMotion = !!reduceMotionQuery.matches;
 
   const state = {
     lit: 0, view: 'intro', finishing: false, soundOn: false,
     line: '', note: '', category: '', lastLine: '',
-    timer: 0, exporting: false, exportUrl: '', toastTimer: 0
+    timer: 0, exporting: false, exportUrl: '', toastTimer: 0,
+    revealed: new Array(TOTAL).fill(false),
+    holding: false, holdAuto: false, holdAttempts: 0, holdStartedAt: 0, holdRaf: 0, holdPointerId: null,
+    holdPromptTimer: 0, holdNudgeTimer: 0
   };
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lastPointer = { x: 0, y: 0, has: false };
+  let footprints = null;
+  let FX = null;
 
   /* ---------- stars (decorative, deterministic) ---------- */
   function buildStars() {
@@ -837,6 +914,7 @@ h1 span { display: block; width: max-content; }
   const NS = 'http://www.w3.org/2000/svg';
   const TREE = { branches: [], tips: [], bulbs: [], sparks: [] };
   const bulbs = [];
+  const bulbRings = [];
   const dotEls = [];
   const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -950,16 +1028,20 @@ h1 span { display: block; width: max-content; }
     // bulbs: an unlit bead, then a soft paper-light that blooms when clicked
     bulbHost.replaceChildren();
     bulbs.length = 0;
+    bulbRings.length = 0;
     TREE.bulbs.forEach((b) => {
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'bulb'); g.style.setProperty('--delay', b.delay.toFixed(2) + 's');
       const mk = (tag, attrs) => { const el = document.createElementNS(NS, tag); Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k])); return el; };
-      const stem = mk('line', { x1: r1(b.tipX), y1: r1(b.tipY), x2: r1(b.x), y2: r1(b.y - 7), 'class': 'stem' });
-      const halo = mk('circle', { cx: r1(b.x), cy: r1(b.y), r: '48', 'class': 'halo', fill: 'url(#bulbHalo)' });
-      const core = mk('circle', { cx: r1(b.x), cy: r1(b.y), r: '9', 'class': 'core' });
+      const bx = r1(b.x), by = r1(b.y);
+      const stem = mk('line', { x1: r1(b.tipX), y1: r1(b.tipY), x2: bx, y2: r1(b.y - 7), 'class': 'stem' });
+      const halo = mk('circle', { cx: bx, cy: by, r: '48', 'class': 'halo', fill: 'url(#bulbHalo)' });
+      const holdTrack = mk('circle', { cx: bx, cy: by, r: String(RING_RADIUS), 'class': 'hold-track' });
+      const holdRing = mk('circle', { cx: bx, cy: by, r: String(RING_RADIUS), 'class': 'hold-ring', 'stroke-dasharray': RING_LENGTH.toFixed(2), 'stroke-dashoffset': RING_LENGTH.toFixed(2), transform: 'rotate(-90 ' + bx + ' ' + by + ')' });
+      const core = mk('circle', { cx: bx, cy: by, r: '9', 'class': 'core' });
       const shine = mk('circle', { cx: r1(b.x - 2.7), cy: r1(b.y - 2.9), r: '2.5', 'class': 'shine', fill: '#fffdf4' });
-      g.append(stem, halo, core, shine);
-      bulbHost.appendChild(g); bulbs.push(g);
+      g.append(stem, halo, holdTrack, holdRing, core, shine);
+      bulbHost.appendChild(g); bulbs.push(g); bulbRings.push(holdRing);
     });
   }
 
@@ -984,6 +1066,224 @@ h1 span { display: block; width: max-content; }
     bulbs.forEach((b, i) => b.classList.toggle('next', i === index));
   }
 
+  /* ---------- FX canvas: a light seed travels from your touch to the branch, then blooms ---------- */
+  function bulbScreenPos(index) {
+    const treeEl = $('tree');
+    const b = TREE.bulbs[index];
+    if (!treeEl || !b) return { x: window.innerWidth * .5, y: window.innerHeight * .5 };
+    const rect = treeEl.getBoundingClientRect();
+    return { x: rect.left + (b.x / 760) * rect.width, y: rect.top + (b.y / 980) * rect.height };
+  }
+
+  function initFX() {
+    const canvas = fxCanvas;
+    const ctx = canvas && canvas.getContext && canvas.getContext('2d');
+    if (!ctx) { if (canvas) canvas.style.display = 'none'; return null; }
+    let w = 0, h = 0, dpr = 1, raf = 0, last = 0, enabled = !reduceMotion;
+    const seeds = [], bursts = [], particles = [];
+
+    function resize() {
+      w = window.innerWidth; h = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function loop(now) {
+      raf = 0;
+      if (!enabled) return;
+      const t = now || performance.now();
+      const dt = last ? Math.min(t - last, 50) : 16.7; last = t;
+      ctx.clearRect(0, 0, w, h);
+
+      // seeds: a glowing motte that follows a soft arc and leaves a trail
+      for (let i = seeds.length - 1; i >= 0; i--) {
+        const s = seeds[i];
+        const p = (t - s.born) / s.dur;
+        if (p >= 1) {
+          seeds.splice(i, 1);
+          if (s.onArrive) { try { s.onArrive(); } catch (err) {} }
+          continue;
+        }
+        const e = p * p * (3 - 2 * p), inv = 1 - e;
+        const x = inv * inv * s.x0 + 2 * inv * e * s.cx + e * e * s.x1;
+        const y = inv * inv * s.y0 + 2 * inv * e * s.cy + e * e * s.y1;
+        s.trail.push({ x, y }); if (s.trail.length > 16) s.trail.shift();
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (let k = 0; k < s.trail.length; k++) {
+          const q = s.trail[k], a = (k + 1) / s.trail.length;
+          ctx.globalAlpha = a * a * .38; ctx.fillStyle = '#ffd28c';
+          ctx.beginPath(); ctx.arc(q.x, q.y, .8 + a * 2.3, 0, TAU); ctx.fill();
+        }
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, 30);
+        halo.addColorStop(0, 'rgba(255,248,228,.95)'); halo.addColorStop(.26, 'rgba(255,207,133,.6)'); halo.addColorStop(1, 'rgba(255,170,80,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, 30, 0, TAU); ctx.fill();
+        ctx.fillStyle = 'rgba(255,252,242,.98)'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+
+      // a quiet expanding ring when a bulb blooms
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i], p = (t - b.born) / b.dur;
+        if (p >= 1) { bursts.splice(i, 1); continue; }
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = (1 - p) * .42; ctx.strokeStyle = 'rgba(255,216,158,1)'; ctx.lineWidth = 1.8 * (1 - p) + .4;
+        ctx.beginPath(); ctx.arc(b.x, b.y, 12 + p * 54, 0, TAU); ctx.stroke(); ctx.restore();
+      }
+
+      // embers drifting up and away
+      const dtSec = dt / 1000;
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const q = particles[i], p = (t - q.born) / q.dur;
+        if (p >= 1) { particles.splice(i, 1); continue; }
+        q.x += q.vx * dtSec; q.y += q.vy * dtSec; q.vy += 22 * dtSec; q.vx *= (1 - .5 * dtSec);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = (1 - p) * (1 - p) * .9; ctx.fillStyle = 'rgb(' + q.hue + ')';
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1 - p * .55), 0, TAU); ctx.fill(); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (seeds.length || bursts.length || particles.length) raf = requestAnimationFrame(loop); else last = 0;
+    }
+
+    function start() { if (!enabled || raf) return; raf = requestAnimationFrame(loop); }
+
+    function spawnSeed(from, to, onArrive) {
+      if (!enabled) return false;
+      const dx = to.x - from.x, dy = to.y - from.y, dist = Math.hypot(dx, dy) || 1;
+      const dur = clamp(360 + dist * .42, 420, 780);
+      const lift = Math.min(210, 70 + dist * .3);
+      const cx = (from.x + to.x) / 2 - (dy / dist) * Math.min(70, dist * .18);
+      const cy = Math.min(from.y, to.y) - lift;
+      seeds.push({ x0: from.x, y0: from.y, x1: to.x, y1: to.y, cx, cy, born: performance.now(), dur, onArrive, trail: [] });
+      start();
+      return true;
+    }
+
+    function spawnBurst(x, y, count) {
+      if (!enabled) return;
+      const now = performance.now(), n = count || 16;
+      bursts.push({ x, y, born: now, dur: 950 });
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * TAU, sp = 22 + Math.random() * 68;
+        particles.push({
+          x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 22, born: now,
+          dur: 720 + Math.random() * 820, r: .9 + Math.random() * 1.9,
+          hue: Math.random() < .35 ? '255,246,228' : '255,196,110'
+        });
+      }
+      start();
+    }
+
+    function clear(resolveSeeds) {
+      if (resolveSeeds) {
+        const pending = seeds.slice();
+        seeds.length = 0;
+        pending.forEach((s) => { if (s.onArrive) { try { s.onArrive(); } catch (err) {} } });
+      }
+      seeds.length = 0; bursts.length = 0; particles.length = 0;
+      if (raf) cancelAnimationFrame(raf); raf = 0; last = 0;
+      ctx.clearRect(0, 0, w, h);
+    }
+
+    const onMotionChange = () => {
+      enabled = !reduceMotion;
+      if (!enabled) clear(true);
+    };
+    if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', onMotionChange);
+    else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(onMotionChange);
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+    resize();
+    return { spawnSeed, spawnBurst, clear, get enabled() { return enabled; } };
+  }
+
+  function spawnBurstAt(index, count) {
+    if (reduceMotion || !FX) return;
+    const pos = bulbScreenPos(index);
+    FX.spawnBurst(pos.x, pos.y, count || 16);
+  }
+
+  function launchSeed(index, origin) {
+    if (reduceMotion || !FX) { revealBulb(index, { burst: true }); return; }
+    const to = bulbScreenPos(index);
+    const from = origin || { x: window.innerWidth * .5, y: window.innerHeight * .82 };
+    const ok = FX.spawnSeed(from, to, () => revealBulb(index, { burst: true }));
+    if (!ok) revealBulb(index, { burst: true });
+  }
+
+  /* ---------- a soft lantern-light that follows a mouse pointer (optional, desktop only) ---------- */
+  function initPointerGlow() {
+    if (!pointerGlowEl || !window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let tx = window.innerWidth * .5, ty = window.innerHeight * .5, x = tx, y = ty, raf = 0, shown = false;
+    const paint = () => { pointerGlowEl.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; };
+    function follow() {
+      raf = 0;
+      if (reduceMotion) return;
+      x += (tx - x) * .11; y += (ty - y) * .11; paint();
+      if (Math.abs(tx - x) > .4 || Math.abs(ty - y) > .4) raf = requestAnimationFrame(follow);
+    }
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      tx = event.clientX; ty = event.clientY;
+      if (!shown) { shown = true; x = tx; y = ty; paint(); pointerGlowEl.classList.add('is-on'); }
+      if (!reduceMotion && !raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.addEventListener('mouseout', (event) => { if (!event.relatedTarget) { shown = false; pointerGlowEl.classList.remove('is-on'); } });
+    paint();
+  }
+
+  /* ---------- footprints in the snow: revealed from the tree toward the cabin, lighting up at the fifth ---------- */
+  function initFootprints() {
+    const host = footprintsEl;
+    if (!host) return null;
+    let steps = [];
+
+    function build() {
+      const treeEl = $('tree'), cabinEl = $('cabin');
+      if (!treeEl || !cabinEl) return;
+      const treeRect = treeEl.getBoundingClientRect(), cabinRect = cabinEl.getBoundingClientRect();
+      if (treeRect.width < 10 || cabinRect.width < 4) return;
+      const start = { x: treeRect.left + treeRect.width * .5, y: treeRect.bottom - treeRect.height * .08 };
+      const end = { x: cabinRect.left + cabinRect.width * .5, y: cabinRect.bottom - Math.max(2, cabinRect.height * .02) };
+      const dx = end.x - start.x, dy = end.y - start.y, dist = Math.hypot(dx, dy);
+      if (dist < 48) { host.replaceChildren(); steps = []; return; }
+      const n = clamp(Math.round(dist / 25), 9, 20);
+      const c1 = { x: start.x + dx * .3, y: start.y + dy * .12 + Math.abs(dx) * .12 };
+      const c2 = { x: start.x + dx * .72, y: start.y + dy * .78 + Math.abs(dx) * .05 };
+      const frag = document.createDocumentFragment();
+      steps = [];
+      for (let i = 0; i < n; i++) {
+        const t = (i + .5) / n, u = 1 - t;
+        const x = u * u * u * start.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * end.x;
+        const y = u * u * u * start.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * end.y;
+        const tx = 3 * u * u * (c1.x - start.x) + 6 * u * t * (c2.x - c1.x) + 3 * t * t * (end.x - c2.x);
+        const ty = 3 * u * u * (c1.y - start.y) + 6 * u * t * (c2.y - c1.y) + 3 * t * t * (end.y - c2.y);
+        const ang = Math.atan2(ty, tx) * 180 / Math.PI;
+        const el = document.createElement('span');
+        el.className = 'step';
+        el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px';
+        el.style.transform = 'translate(-50%,-50%) rotate(' + ang.toFixed(1) + 'deg)';
+        el.style.setProperty('--d', ((i % 3) * .12).toFixed(2) + 's');
+        el.dataset.stage = String(Math.min(5, Math.floor(i * 5 / n) + 1));
+        el.appendChild(document.createElement('i')); el.appendChild(document.createElement('i'));
+        frag.appendChild(el); steps.push(el);
+      }
+      host.replaceChildren(frag);
+      sync();
+    }
+
+    function sync() {
+      const stage = Math.min(5, state.lit);
+      steps.forEach((el) => el.classList.toggle('show', Number(el.dataset.stage) <= stage));
+      host.classList.toggle('warm', state.lit >= 5);
+    }
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 180); });
+    build();
+    return { sync, rebuild: build };
+  }
+
   /* ---------- snow: a small Canvas particle field, paused when hidden / reduced ---------- */
   function initSnow() {
     const canvas = $('snow');
@@ -991,6 +1291,7 @@ h1 span { display: block; width: max-content; }
     if (!ctx) { canvas.style.display = 'none'; return; }
     let w = 0, h = 0, dpr = 1, flakes = [];
     let raf = 0, last = 0, running = false;
+    const ptr = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0, seen: false };
 
     const particleCount = () => reduceMotion ? 22 : (w < 720 ? 38 : (w < 1100 ? 56 : 74));
     function build() {
@@ -1008,11 +1309,24 @@ h1 span { display: block; width: max-content; }
     function draw(delta, move, t) {
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = '#e4eeff';
+      const recent = ptr.seen && (t - ptr.t < 160);
+      const windX = recent ? ptr.vx * .42 : 0, windY = recent ? ptr.vy * .28 : 0;
+      const R = 150, R2 = R * R;
       for (const f of flakes) {
         if (move) {
           const step = delta * .06;
-          f.y += f.vy * step;
-          f.x += (f.vx + Math.sin(t * .00035 + f.phase) * .18) * step;
+          let cx = 0, cy = 0;
+          if (recent) {
+            const dxp = f.x - ptr.x, dyp = f.y - ptr.y, d2 = dxp * dxp + dyp * dyp;
+            if (d2 < R2) {
+              // a passing hand nudges nearby flakes aside and sets them turning, like breath over snow
+              const inf = 1 - d2 / R2, inv = 1 / Math.sqrt(d2 + 120);
+              cx = (-dyp * inv * .85 + dxp * inv * .32) * inf;
+              cy = (dxp * inv * .85 + dyp * inv * .32) * inf;
+            }
+          }
+          f.y += (f.vy + cy + windY) * step;
+          f.x += (f.vx + Math.sin(t * .00035 + f.phase) * .18 + cx + windX) * step;
           if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
           if (f.x < -10) f.x = w + 10; else if (f.x > w + 10) f.x = -10;
         }
@@ -1051,12 +1365,22 @@ h1 span { display: block; width: max-content; }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop(); else if (!reduceMotion) start();
     });
+    window.addEventListener('pointermove', (event) => {
+      if (reduceMotion) return;
+      const now = performance.now();
+      if (ptr.seen) {
+        const dtp = Math.max(8, now - ptr.t);
+        ptr.vx = clamp(((event.clientX - ptr.x) / dtp) * 16.7, -3.2, 3.2);
+        ptr.vy = clamp(((event.clientY - ptr.y) / dtp) * 16.7, -2.4, 2.4);
+      }
+      ptr.x = event.clientX; ptr.y = event.clientY; ptr.t = now; ptr.seen = true;
+    }, { passive: true });
     resize();
   }
 
   /* ---------- tiny WebAudio lullaby-bell: off by default, only after a click ---------- */
   const Sound = (() => {
-    let ctx = null, on = false;
+    let ctx = null, on = false, holdNodes = null;
     const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
     function ensure() {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1082,6 +1406,34 @@ h1 span { display: block; width: max-content; }
         osc.start(t0); osc2.start(t0); osc.stop(t0 + dur + .06); osc2.stop(t0 + dur + .06);
       } catch (err) { /* audio is a garnish; never let it break the scene */ }
     }
+    function stopHold(fade) {
+      if (!holdNodes || !ctx) { holdNodes = null; return; }
+      const h = holdNodes; holdNodes = null;
+      try {
+        const t = ctx.currentTime || 0, f = (typeof fade === 'number' && fade > 0) ? fade : .06;
+        h.gain.gain.cancelScheduledValues(t);
+        h.gain.gain.setTargetAtTime(.0001, t, f);
+        h.osc1.stop(t + f * 4 + .05); h.osc2.stop(t + f * 4 + .05);
+      } catch (err) {}
+    }
+    function holdStart(duration) {
+      if (!on || !ctx || holdNodes) return;
+      try {
+        const t = ctx.currentTime || 0, dur = Math.max(.2, duration / 1000);
+        const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
+        const gain = ctx.createGain(), lp = ctx.createBiquadFilter(), g2 = ctx.createGain();
+        osc1.type = 'sine'; osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(392, t); osc1.frequency.linearRampToValueAtTime(523.25, t + dur);
+        osc2.frequency.setValueAtTime(587.33, t); osc2.frequency.linearRampToValueAtTime(783.99, t + dur);
+        g2.gain.setValueAtTime(.22, t);
+        osc1.connect(gain); osc2.connect(g2); g2.connect(gain);
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(1500, t); lp.Q.setValueAtTime(.4, t);
+        gain.connect(lp); lp.connect(ctx.destination);
+        gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(.03, t + dur);
+        osc1.start(t); osc2.start(t);
+        holdNodes = { osc1, osc2, gain, g2 };
+      } catch (err) { holdNodes = null; }
+    }
     function preview() { if (on && ctx) tone(659.25, 0, 1.5, .035); }
     function setOn(value) {
       if (value) {
@@ -1089,12 +1441,13 @@ h1 span { display: block; width: max-content; }
         if (!ac) return false;
         try { if (ac.state === 'suspended') ac.resume().catch(() => {}); } catch (err) {}
         on = true; preview();
-      } else { on = false; }
+      } else { on = false; stopHold(.05); }
       return true;
     }
     function playLight(i) {
       if (!on || !ctx) return;
       try { if (ctx.state === 'suspended') ctx.resume().catch(() => {}); } catch (err) {}
+      stopHold(.08);
       if (i < 6) tone(notes[i], .01, 1.9, .05);
       else {
         tone(659.25, 0, 2.8, .04);
@@ -1103,7 +1456,7 @@ h1 span { display: block; width: max-content; }
         tone(1567.98, .40, 2.4, .015);
       }
     }
-    return { setOn, playLight };
+    return { setOn, playLight, holdStart, holdStop: stopHold };
   })();
 
   /* ---------- text / state helpers ---------- */
@@ -1119,7 +1472,9 @@ h1 span { display: block; width: max-content; }
   }
   function updateLightLabel() {
     let label = '点亮第一盏灯，共七盏';
-    if (state.lit > 0 && state.lit < TOTAL) label = '点亮第 ' + (state.lit + 1) + ' 盏灯，共七盏。已亮 ' + state.lit + ' 盏';
+    if (state.holding) label = '正在留住最后一盏光，请勿松手';
+    else if (state.lit === TOTAL - 1) label = reduceMotion ? '点亮第七盏灯，共七盏。已亮六盏' : '点亮最后一盏灯：按住画面不放，让光停一会儿';
+    else if (state.lit > 0 && state.lit < TOTAL) label = '点亮第 ' + (state.lit + 1) + ' 盏灯，共七盏。已亮 ' + state.lit + ' 盏';
     else if (state.lit >= TOTAL) label = '七盏灯都亮了';
     lightButton.setAttribute('aria-label', label);
   }
@@ -1135,37 +1490,214 @@ h1 span { display: block; width: max-content; }
     state.toastTimer = setTimeout(() => { toastEl.classList.remove('is-on'); }, duration);
   }
 
-  /* ---------- the one interaction: light the next bulb ---------- */
-  function lightNext() {
-    if (state.view !== 'intro' || state.finishing || state.lit >= TOTAL) return;
+  /* ---------- one interaction, three beats: tap six times, hold the seventh, let go ---------- */
+  function clearHoldTimers() {
+    clearTimeout(state.holdPromptTimer); state.holdPromptTimer = 0;
+    clearTimeout(state.holdNudgeTimer); state.holdNudgeTimer = 0;
+  }
+
+  function resetHoldVisual() {
+    const target = bulbs[TOTAL - 1];
+    if (target) { target.classList.remove('holding'); target.style.removeProperty('--charge'); }
+    if (bulbRings[TOTAL - 1]) bulbRings[TOTAL - 1].style.strokeDashoffset = RING_LENGTH.toFixed(2);
+    app.dataset.holding = '0';
+  }
+
+  function enterHoldPhase() {
+    const target = bulbs[TOTAL - 1];
+    state.holdAttempts = 0;
+    clearHoldTimers();
+    if (target) { target.classList.remove('next'); target.classList.add('holdable'); }
+    setHint('最后一盏 · 按住不放', true);
+    updateLightLabel();
+    state.holdPromptTimer = setTimeout(() => {
+      state.holdPromptTimer = 0;
+      if (state.view === 'intro' && state.lit === TOTAL - 1 && !state.holding && !state.finishing) setLead(HOLD_PROMPT, true);
+    }, 1500);
+    // a quiet safety net: if the gesture is never discovered, the last light still comes after a while
+    state.holdNudgeTimer = setTimeout(() => {
+      state.holdNudgeTimer = 0;
+      if (state.view === 'intro' && state.lit === TOTAL - 1 && !state.holding && !state.finishing) startHold(true);
+    }, 10000);
+  }
+
+  function startHold(auto) {
+    if (reduceMotion) { lightSeventh(); return; }
+    if (state.view !== 'intro' || state.lit !== TOTAL - 1 || state.holding || state.finishing) return;
+    clearHoldTimers();
+    state.holding = true; state.holdAuto = !!auto;
+    if (!auto) state.holdAttempts = Math.min(2, state.holdAttempts + 1);
+    state.holdStartedAt = performance.now();
+    app.dataset.holding = '1';
+    const target = bulbs[TOTAL - 1];
+    if (target) { target.classList.remove('next'); target.classList.add('holding'); target.style.setProperty('--charge', '0'); }
+    if (bulbRings[TOTAL - 1]) bulbRings[TOTAL - 1].style.strokeDashoffset = RING_LENGTH.toFixed(2);
+    setLead(HOLD_LEAD, true);
+    setHint('再按一会儿……', false);
+    updateLightLabel();
+    Sound.holdStart(HOLD_MS);
+    state.holdRaf = requestAnimationFrame(tickHold);
+  }
+
+  function tickHold(now) {
+    if (!state.holding) return;
+    const p = clamp((now - state.holdStartedAt) / HOLD_MS, 0, 1);
+    const target = bulbs[TOTAL - 1];
+    if (target) target.style.setProperty('--charge', p.toFixed(3));
+    if (bulbRings[TOTAL - 1]) bulbRings[TOTAL - 1].style.strokeDashoffset = (RING_LENGTH * (1 - p)).toFixed(2);
+    if (p >= 1) { state.holdRaf = 0; lightSeventh(); return; }
+    state.holdRaf = requestAnimationFrame(tickHold);
+  }
+
+  function endHold() {
+    if (!state.holding || state.holdAuto) return;
+    if (state.holdRaf) cancelAnimationFrame(state.holdRaf);
+    state.holdRaf = 0; state.holding = false; state.holdAuto = false; state.holdPointerId = null;
+    resetHoldVisual();
+    Sound.holdStop(.05);
+    if (state.holdAttempts >= 2) { startHold(true); return; }
+    setLead(HOLD_RETRY, true);
+    setHint('最后一盏 · 按住不放', true);
+    updateLightLabel();
+  }
+
+  function revealBulb(index, opts) {
+    if (index < 0 || index >= TOTAL || state.revealed[index]) return false;
+    state.revealed[index] = true;
+    const target = bulbs[index];
+    if (target) { target.classList.remove('next', 'holdable', 'holding'); target.classList.add('lit'); target.style.removeProperty('--charge'); }
+    if (bulbRings[index]) bulbRings[index].style.strokeDashoffset = RING_LENGTH.toFixed(2);
+    if (TREE.sparks[index]) TREE.sparks[index].circles.forEach((c) => c.classList.add('lit'));
+    if (!opts || opts.burst !== false) spawnBurstAt(index, index === TOTAL - 1 ? 28 : 16);
+    return true;
+  }
+
+  function lightSeventh() {
+    if (state.view !== 'intro' || state.lit !== TOTAL - 1 || state.finishing) return;
+    clearHoldTimers();
+    if (state.holdRaf) cancelAnimationFrame(state.holdRaf);
+    state.holdRaf = 0; state.holding = false; state.holdAuto = false; state.holdPointerId = null;
+    app.dataset.holding = '0';
+    state.lit = TOTAL;
+    app.dataset.lit = String(TOTAL);
+    app.style.setProperty('--warm', '1');
+    revealBulb(TOTAL - 1, { burst: true });
+    setNextBulb(-1);
+    syncDots();
+    setLead(PROGRESS_LINES[TOTAL - 1], true);
+    setHint('七盏灯都亮了', true);
+    state.finishing = true;
+    lightButton.disabled = true;
+    updateLightLabel();
+    Sound.playLight(TOTAL - 1);
+    if (footprints) footprints.sync();
+    clearTimeout(state.timer);
+    state.timer = setTimeout(() => {
+      state.timer = 0; state.finishing = false;
+      openFinale(false);
+    }, reduceMotion ? 220 : FINAL_CARD_DELAY);
+  }
+
+  function lightNext(opts) {
+    const auto = !!(opts && opts.auto);
+    if (state.view !== 'intro' || state.finishing || state.holding || state.lit >= TOTAL) return;
     const index = state.lit;
+    if (index === TOTAL - 1) {
+      if (auto || reduceMotion) lightSeventh();
+      return;
+    }
     state.lit += 1;
     app.dataset.lit = String(state.lit);
     app.style.setProperty('--warm', (state.lit / TOTAL).toFixed(3));
-
-    if (bulbs[index]) { bulbs[index].classList.remove('next'); bulbs[index].classList.add('lit'); }
-    setNextBulb(state.lit < TOTAL ? state.lit : -1);
-    if (TREE.sparks[index]) TREE.sparks[index].circles.forEach((c) => c.classList.add('lit'));
+    if (bulbs[index]) bulbs[index].classList.remove('next');
+    setNextBulb(state.lit);
     if (state.lit === 5) $('cabin').classList.add('lit');
     syncDots();
     setLead(PROGRESS_LINES[index], true);
-
-    if (state.lit < TOTAL) {
-      const remain = TOTAL - state.lit;
-      setHint(remain === 1 ? '最后一盏 · 再点一下' : '再点一下 · 还剩 ' + remain + ' 盏', true);
-      updateLightLabel();
-    } else {
-      setHint('七盏灯都亮了', true);
-      state.finishing = true;
-      lightButton.disabled = true;
-      updateLightLabel();
-      clearTimeout(state.timer);
-      state.timer = setTimeout(() => {
-        state.timer = 0; state.finishing = false;
-        openFinale(false);
-      }, reduceMotion ? 220 : 1250);
-    }
+    if (footprints) footprints.sync();
     Sound.playLight(index);
+    if (auto || reduceMotion) revealBulb(index, { burst: true });
+    else launchSeed(index, (opts && opts.origin) || null);
+    if (state.lit === TOTAL - 1) {
+      if (reduceMotion) setHint('最后一盏 · 再点一下', true);
+      else enterHoldPhase();
+    } else {
+      const remain = TOTAL - state.lit;
+      setHint('再点一下 · 还剩 ' + remain + ' 盏', true);
+    }
+    updateLightLabel();
+  }
+
+  function onLightClick(event) {
+    if (state.view !== 'intro' || state.finishing) return;
+    if (state.lit === TOTAL - 1) {
+      if (reduceMotion || (event && event.detail === 0)) lightNext({ auto: true });
+      return;
+    }
+    if (state.lit >= TOTAL || state.holding) return;
+    let origin = null;
+    if (event && event.detail !== 0) {
+      if (event.clientX || event.clientY) origin = { x: event.clientX, y: event.clientY };
+      else if (lastPointer.has) origin = { x: lastPointer.x, y: lastPointer.y };
+    }
+    lightNext({ origin });
+  }
+
+  function onLightPointerDown(event) {
+    if (event.isPrimary === false) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    lastPointer.x = event.clientX; lastPointer.y = event.clientY; lastPointer.has = true;
+    if (state.view === 'intro' && state.lit === TOTAL - 1 && !reduceMotion && !state.finishing && !state.holding && state.holdPointerId === null) {
+      state.holdPointerId = event.pointerId;
+      startHold(false);
+    }
+  }
+
+  function onPointerRelease(event) {
+    if (state.holdPointerId !== null && event.pointerId === state.holdPointerId) {
+      state.holdPointerId = null;
+      endHold();
+    }
+  }
+
+  function pulseBulb(index) {
+    const target = bulbs[index];
+    if (!target) return;
+    target.classList.remove('pulse'); void target.getBoundingClientRect(); target.classList.add('pulse');
+    clearTimeout(target._pulseTimer);
+    target._pulseTimer = setTimeout(() => target.classList.remove('pulse'), 950);
+    spawnBurstAt(index, 12);
+    Sound.playLight(index);
+  }
+
+  function bulbAtPoint(clientX, clientY) {
+    const treeEl = $('tree');
+    if (!treeEl) return -1;
+    const rect = treeEl.getBoundingClientRect();
+    if (!rect.width) return -1;
+    const limit = Math.max(30, Math.min(46, rect.width * .085));
+    let best = -1, bestD = Infinity;
+    TREE.bulbs.forEach((b, i) => {
+      const x = rect.left + (b.x / 760) * rect.width, y = rect.top + (b.y / 980) * rect.height;
+      const d = Math.hypot(clientX - x, clientY - y);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return bestD <= limit ? best : -1;
+  }
+
+  function onRestPointerDown(event) {
+    if (state.view !== 'rest' || !exportLayer.hidden) return;
+    const t = event.target;
+    if (t && t.closest && t.closest('button, a, .afterglow, .topbar')) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const index = bulbAtPoint(event.clientX, event.clientY);
+    if (index >= 0) pulseBulb(index);
+  }
+
+  function flushPendingLights() {
+    for (let i = 0; i < TOTAL; i++) if (!state.revealed[i]) revealBulb(i, { burst: false });
+    if (FX) FX.clear(false);
+    if (footprints) footprints.sync();
   }
 
   function openFinale(keep) {
@@ -1176,12 +1708,20 @@ h1 span { display: block; width: max-content; }
       state.lastLine = picked.text;
       state.note = getSolsticeNote(new Date());
     }
-    cardLine.replaceChildren(...splitDisplayLine(state.line).map((seg) => {
+    flushPendingLights();
+    // split into characters so the sentence can settle in like ink (disabled under reduced motion)
+    let charIndex = 0;
+    const nodes = splitDisplayLine(state.line).map((seg) => {
       const span = document.createElement('span');
       span.className = 'card-seg';
-      span.textContent = seg;
+      Array.from(seg).forEach((ch) => {
+        const c = document.createElement('span');
+        c.className = 'ch'; c.textContent = ch; c.style.setProperty('--i', String(charIndex)); charIndex += 1;
+        span.appendChild(c);
+      });
       return span;
-    }));
+    });
+    cardLine.replaceChildren(...nodes);
     cardNote.textContent = state.note || '';
     state.view = 'finale';
     app.dataset.view = 'finale';
@@ -1202,6 +1742,13 @@ h1 span { display: block; width: max-content; }
 
   function resetExperience() {
     clearTimeout(state.timer); state.timer = 0; state.finishing = false;
+    clearHoldTimers();
+    if (state.holdRaf) cancelAnimationFrame(state.holdRaf);
+    state.holdRaf = 0; state.holding = false; state.holdAuto = false; state.holdAttempts = 0; state.holdPointerId = null;
+    resetHoldVisual();
+    if (FX) FX.clear(false);
+    if (state.exportUrl) { try { URL.revokeObjectURL(state.exportUrl); } catch (err) {} state.exportUrl = ''; }
+    state.revealed = new Array(TOTAL).fill(false);
     finale.hidden = true;
     afterglow.hidden = true;
     state.view = 'intro';
@@ -1209,9 +1756,11 @@ h1 span { display: block; width: max-content; }
     state.lit = 0;
     app.dataset.lit = '0';
     app.style.setProperty('--warm', '0');
-    bulbs.forEach((b) => b.classList.remove('lit', 'next'));
+    bulbs.forEach((b) => { b.classList.remove('lit', 'next', 'holdable', 'holding', 'pulse'); b.style.removeProperty('--charge'); clearTimeout(b._pulseTimer); });
+    bulbRings.forEach((r) => { r.style.strokeDashoffset = RING_LENGTH.toFixed(2); });
     TREE.sparks.forEach((s) => s.circles.forEach((c) => c.classList.remove('lit')));
     $('cabin').classList.remove('lit');
+    if (footprints) footprints.sync();
     setNextBulb(0);
     syncDots();
     setLead(INTRO_LEAD, false);
@@ -1269,7 +1818,7 @@ h1 span { display: block; width: max-content; }
     if (state.view === 'intro' && (event.key === ' ' || event.key === 'Enter')) {
       const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : '';
       if (tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-        event.preventDefault(); lightNext();
+        event.preventDefault(); lightNext({ auto: true });
       }
     }
   }
@@ -1353,6 +1902,15 @@ h1 span { display: block; width: max-content; }
     hill(884, 34, '#0a1831');
     hill(916, 24, '#071124');
 
+    // 4b. a thin crescent moon, upper right
+    ctx.save();
+    ctx.fillStyle = 'rgba(226, 235, 252, .76)';
+    ctx.beginPath();
+    ctx.arc(914, 160, 27, Math.PI * .32, Math.PI * 1.68, false);
+    ctx.arc(922, 155, 22.5, Math.PI * 1.6, Math.PI * .4, true);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
     // 5. a tiny cabin on the left ridge, one window lit
     (function drawCabin() {
       const bx = 150, by = 864;
@@ -1364,6 +1922,11 @@ h1 span { display: block; width: max-content; }
       ctx.beginPath(); ctx.moveTo(bx - 36, by - 38); ctx.lineTo(bx + 9, by - 64); ctx.lineTo(bx + 54, by - 38); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(143,169,218,.38)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(bx - 33, by - 41); ctx.lineTo(bx + 9, by - 66); ctx.lineTo(bx + 51, by - 41); ctx.stroke();
+      ctx.fillStyle = '#050c19'; ctx.fillRect(bx + 31, by - 62, 9, 22);
+      ctx.fillStyle = 'rgba(178, 198, 232, .07)';
+      ctx.beginPath(); ctx.arc(bx + 35, by - 71, 4.5, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + 31, by - 87, 6.5, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + 37, by - 104, 8.5, 0, TAU); ctx.fill();
       ctx.fillStyle = '#ffd58c'; ctx.fillRect(bx + 14, by - 31, 20, 19);
       ctx.fillStyle = '#050c19'; ctx.fillRect(bx + 23, by - 31, 2.4, 19); ctx.fillRect(bx + 14, by - 23, 20, 2.4);
       ctx.restore();
@@ -1412,6 +1975,24 @@ h1 span { display: block; width: max-content; }
     const bank = ctx.createLinearGradient(0, 860, 0, H);
     bank.addColorStop(0, 'rgba(5,11,23,0)'); bank.addColorStop(.16, 'rgba(5,11,23,.84)'); bank.addColorStop(.5, 'rgba(4,9,20,.95)'); bank.addColorStop(1, '#030812');
     ctx.fillStyle = bank; ctx.fillRect(0, 860, W, H - 860);
+
+    // 7b. footprints leading from the tree to the cabin
+    (function drawFootprints() {
+      const p0 = { x: 540, y: 900 }, c1 = { x: 444, y: 922 }, c2 = { x: 304, y: 908 }, p1 = { x: 188, y: 884 };
+      ctx.fillStyle = 'rgba(183, 205, 241, .3)';
+      for (let i = 0; i < 10; i++) {
+        const t = (i + .5) / 10, u = 1 - t;
+        const x = u * u * u * p0.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p1.x;
+        const y = u * u * u * p0.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p1.y;
+        const tx = 3 * u * u * (c1.x - p0.x) + 6 * u * t * (c2.x - c1.x) + 3 * t * t * (p1.x - c2.x);
+        const ty = 3 * u * u * (c1.y - p0.y) + 6 * u * t * (c2.y - c1.y) + 3 * t * t * (p1.y - c2.y);
+        const ang = Math.atan2(ty, tx);
+        [-2.5, 2.5].forEach((off) => {
+          ctx.save(); ctx.translate(x - Math.sin(ang) * off, y + Math.cos(ang) * off); ctx.rotate(ang);
+          ctx.beginPath(); ctx.ellipse(0, 0, 4.8, 2.3, 0, 0, TAU); ctx.fill(); ctx.restore();
+        });
+      }
+    })();
 
     // 8. static snow
     const frnd = seededRandom(1212);
@@ -1543,12 +2124,22 @@ h1 span { display: block; width: max-content; }
     buildDots();
     try { buildStars(); } catch (err) { /* decorative only */ }
     try { buildTree(); } catch (err) { /* the words and lights still work without the silhouette */ }
+    try { FX = initFX(); } catch (err) { FX = null; }
+    try { initPointerGlow(); } catch (err) {}
+    try { initSnow(); } catch (err) { const c = $('snow'); if (c) c.style.display = 'none'; }
+    try { footprints = initFootprints(); } catch (err) { footprints = null; }
     setNextBulb(0);
     syncDots();
     updateLightLabel();
-    try { initSnow(); } catch (err) { const c = $('snow'); if (c) c.style.display = 'none'; }
+    if (footprints) footprints.sync();
 
-    lightButton.addEventListener('click', lightNext);
+    window.addEventListener('pointerdown', (event) => { lastPointer.x = event.clientX; lastPointer.y = event.clientY; lastPointer.has = true; }, { capture: true, passive: true });
+    lightButton.addEventListener('pointerdown', onLightPointerDown);
+    lightButton.addEventListener('click', onLightClick);
+    lightButton.addEventListener('contextmenu', (event) => event.preventDefault());
+    window.addEventListener('pointerup', onPointerRelease);
+    window.addEventListener('pointercancel', onPointerRelease);
+    app.addEventListener('pointerdown', onRestPointerDown);
     soundBtn.addEventListener('click', toggleSound);
     lookBtn.addEventListener('click', closeFinale);
     reopenBtn.addEventListener('click', () => { if (state.view === 'rest') openFinale(true); });
@@ -1563,7 +2154,8 @@ h1 span { display: block; width: max-content; }
 
   /* Small, dependency-free inspection surface for QA; it exposes no personal data. */
   window.DZGH = {
-    version: '1.0.0',
+    version: '2.0.0',
+    timings: { holdMs: HOLD_MS, finalCardDelay: FINAL_CARD_DELAY },
     progressLines: PROGRESS_LINES,
     copy: COPY,
     splitDisplayLine,
@@ -1573,7 +2165,12 @@ h1 span { display: block; width: max-content; }
     pickLine,
     getState: () => ({
       lit: state.lit, view: state.view, line: state.line, note: state.note,
-      category: state.category, soundOn: state.soundOn, finishing: state.finishing, reducedMotion: reduceMotion
+      category: state.category, soundOn: state.soundOn, finishing: state.finishing, reducedMotion: reduceMotion,
+      holding: state.holding, holdAuto: state.holdAuto, holdAttempts: state.holdAttempts,
+      holdable: !!(bulbs[TOTAL - 1] && bulbs[TOTAL - 1].classList.contains('holdable')),
+      revealed: state.revealed.filter(Boolean).length,
+      footprintsShown: footprintsEl ? footprintsEl.querySelectorAll('.step.show').length : 0,
+      footprintsTotal: footprintsEl ? footprintsEl.querySelectorAll('.step').length : 0
     }),
     getTree: () => ({
       branches: TREE.branches.length, tips: TREE.tips.length,
