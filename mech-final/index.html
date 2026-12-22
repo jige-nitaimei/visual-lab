@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MECH//FINAL · 理论力学 图解 / 大题 / 实验室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111d24'/%3E%3Ctext x='3' y='22' font-family='monospace' font-size='15' font-weight='bold' fill='%23ffd166'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.css">
+<script defer src="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.js"></script>
+<script defer src="https://jige-nitaimei.github.io/optics-book/assets/katex/contrib/auto-render.min.js"></script>
+<style>
+:root{--paper:#f6f1e7;--paper2:#fffdf8;--ink:#1b282f;--muted:#67777d;--line:#d8d1c2;--red:#b23a2b;--blue:#1f5f8b;--gold:#a57317;--green:#2f7a50;--mono:"Cascadia Mono","JetBrains Mono",Consolas,monospace;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:50;display:flex;align-items:center;gap:18px;padding:0 18px;background:rgba(17,29,36,.97);color:#d9efe9;border-bottom:1px solid #29414d;backdrop-filter:blur(8px)}
+.brand{font:700 17px/1 var(--mono);letter-spacing:-.03em;color:#ffd166;white-space:nowrap}
+.brand span{color:#7fe1c3}
+.topbar nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{color:#a9c4c0;font-size:12px;padding:7px 10px;white-space:nowrap}
+.topbar nav a:hover{color:#ffd166;text-decoration:none}
+.topbar .back{font:10px/1.4 var(--mono);color:#7fe1c3;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#10232b,#111d24 65%,#1d2b2d);color:#eef8f4;padding:104px 22px 42px;border-bottom:4px solid var(--red)}
+.hero-in{max-width:1100px;margin:0 auto}
+.kicker{font:11px/1.6 var(--mono);color:#7fe1c3;letter-spacing:.15em}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.05em;margin:12px 0 12px}
+.hero h1 em{font-style:normal;color:#ffd166}
+.hero p{font-family:var(--serif);font-size:16px;line-height:1.95;color:#bfd3ce;max-width:820px;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.stat{border:1px solid #35505a;padding:7px 11px;font-size:10px;color:#9bb6b2}
+.stat b{font:400 22px/1 var(--mono);color:#ffd166;margin-right:5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:8px 13px;border:1px solid #44606a;color:#d7ebe5;font-size:12px;background:rgba(0,0,0,.16)}
+.btn:hover{border-color:#ffd166;color:#ffd166;text-decoration:none}
+.btn.primary{border-color:#ffd166;color:#ffd166}
+main{max-width:1100px;margin:0 auto;padding:0 22px 60px}
+.section{padding-top:40px}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.shead h2{font-family:var(--serif);font-size:29px;margin:0;letter-spacing:-.04em}
+.shead p{font-size:12px;color:var(--muted);margin:0;max-width:620px;line-height:1.7}
+.problem{background:var(--paper2);border:1px solid var(--line);box-shadow:0 10px 24px rgba(44,39,28,.06);margin:18px 0;scroll-margin-top:70px}
+.p-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(178,58,43,.06),transparent)}
+.p-no{font:11px/1 var(--mono);color:var(--red);border:1px solid var(--red);padding:4px 6px}
+.p-ch{font:10px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.p-head h3{font-family:var(--serif);font-size:21px;margin:0;flex:1;letter-spacing:-.03em}
+.p-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:16px}
+.statement{font-family:var(--serif);font-size:14px;line-height:1.95;background:#fbf6ea;border-left:3px solid var(--gold);padding:11px 13px;margin:0 0 13px}
+.fig{background:#f4efe3;border:1px solid var(--line);padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start;min-height:190px}
+.fig svg{width:100%;height:auto;max-height:220px}
+.fig figcaption{font:10px/1.5 var(--mono);color:var(--muted);margin-top:5px;text-align:center}
+.steps{display:grid;gap:9px}
+.step{display:flex;gap:10px;align-items:flex-start;border-top:1px dashed var(--line);padding-top:9px}
+.step:first-child{border-top:0;padding-top:0}
+.step-n{font:11px/1.2 var(--mono);color:var(--paper2);background:var(--blue);padding:4px 6px;min-width:22px;text-align:center;margin-top:3px}
+.step h4{font-family:var(--serif);font-size:14px;margin:0 0 3px}
+.step p{font-size:13px;line-height:1.95;margin:0;color:#33464d}
+.step .why{font-size:12px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px;margin-top:5px}
+.check{font-size:12px;line-height:1.85;color:var(--green);border-top:1px solid var(--line);padding-top:9px;margin-top:6px}
+.related{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.related a,.related span{font-size:10px;border:1px solid var(--line);padding:3px 6px;color:var(--muted)}
+.related a:hover{color:var(--red);border-color:var(--red);text-decoration:none}
+details.fold{margin-top:10px}
+details.fold summary{cursor:pointer;font:11px/1.4 var(--mono);color:var(--blue)}
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab{background:var(--paper2);border:1px solid var(--line);padding:13px;scroll-margin-top:70px}
+.lab h3{font-family:var(--serif);font-size:18px;margin:0 0 2px}
+.lab .sub{font:10px/1.5 var(--mono);color:var(--muted);margin-bottom:8px}
+.lab canvas{display:block;width:100%;height:220px;background:#f4efe3;border:1px solid var(--line)}
+.controls{display:grid;gap:7px;margin-top:9px}
+.control{display:grid;grid-template-columns:80px 1fr 46px;gap:7px;align-items:center;font-size:11px;color:var(--muted)}
+.control input[type=range]{width:100%;accent-color:var(--red)}
+.control output{font:11px/1.2 var(--mono);color:var(--ink);text-align:right}
+.control select{font-size:11px;padding:3px;border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
+.lab .readout{font:11px/1.7 var(--mono);color:var(--blue);margin-top:8px;white-space:pre-line}
+.notes{font-size:12px;line-height:1.9;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.next a{display:block;border:1px solid var(--line);padding:12px;background:var(--paper2);font-size:12px;color:var(--ink)}
+.next a:hover{border-color:var(--red);text-decoration:none}
+.next b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:3px;color:var(--ink)}
+.next span{display:block;color:var(--muted);font-size:11px;line-height:1.7}
+.footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:11px;line-height:1.8;color:var(--muted)}
+.katex{font-size:1.04em}
+.katex-display{margin:.65em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (max-width:850px){.p-body{grid-template-columns:1fr}.fig{order:-1;min-height:160px}.labs{grid-template-columns:1fr}.next{grid-template-columns:1fr}.hero{padding-top:88px}.shead{display:block}.shead p{margin-top:7px}}
+@media (max-width:520px){.topbar{padding:0 10px;gap:8px}.brand{font-size:14px}.topbar nav a{padding:7px 6px;font-size:11px}.topbar .back{display:none}main{padding:0 12px 40px}.hero{padding-left:14px;padding-right:14px}.p-head{padding:9px 10px;flex-wrap:wrap}.p-head h3{font-size:18px;flex-basis:100%;order:3}.p-body{padding:11px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">MECH<span>//FINAL</span></a>
+  <nav><a href="#big">大题</a><a href="#labs">实验室</a><a href="#next">题库 / 公式</a></nav>
+  <a class="back" href="https://jige-nitaimei.github.io/visual-lab/final4/#mech">← 四门总站</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="kicker">// ANALYTICAL MECHANICS · MECH//FINAL</div>
+    <h1>理论力学，<em>把过程摆出来</em>。</h1>
+    <p>6 道标准题型的大题拆解、4 台可拖动的实验。和 160 题题库、23 张公式卡共用一套四章结构：拉格朗日方程 → 拉氏方程应用 → 哈密顿力学 → 刚体。</p>
+    <div class="stats"><div class="stat"><b>6</b>大题拆解</div><div class="stat"><b>4</b>可视化实验</div><div class="stat"><b>23</b>公式卡</div><div class="stat"><b>160</b>题库</div></div>
+    <div class="actions"><a class="btn primary" href="#big">[ 看大题 ]</a><a class="btn" href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice">[ 去题库 ]</a><a class="btn" href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">[ 公式卡 ]</a></div>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="big">
+    <div class="shead"><h2>大题拆解</h2><p>每题按「选坐标 → 写 T、V、L → 列方程 → 解/读结果 → 检查极限」走；蓝色是步骤，绿色是自检。公式用 KaTeX，字母与教材一致。</p></div>
+
+    <article class="problem" id="p1">
+      <div class="p-head"><span class="p-no">01</span><span class="p-ch">拉氏方程应用 // ATWOOD</span><h3>阿特伍德机：用拉格朗日方程求加速度与张力</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">两质量 $m_1,m_2$，用不可伸长的轻绳跨过定滑轮连接，绳与轮间无滑动，忽略轮质量和摩擦。取 $m_1$ 向下为正，求系统加速度 $a$ 与绳张力 $T$。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>约束与广义坐标</h4><p>只有一个自由度。设 $m_1$ 向下位移为 $x$，则 $m_2$ 向上位移也为 $x$；$\dot x$ 是唯一速度。理想绳约束不做功，直接用 $x$ 写即可。</p><div class="why">定滑轮、不可伸长绳、无滑动 → 两个质量的速度大小相同。</div></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>写动能与势能</h4><p>$$T=\frac12(m_1+m_2)\dot x^2,\qquad V=-m_1gx+m_2gx+\text{const}.$$ $m_2$ 上升时重力势能增加；$m_1$ 下降时减少。常数在 EL 方程里会消失。</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>拉格朗日量</h4><p>$$L=T-V=\frac12(m_1+m_2)\dot x^2+(m_1-m_2)gx+\text{const}.$$ 注意 $L$ 里出现的是 $m_1-m_2$，不是 $m_1+m_2$。</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>列欧拉–拉格朗日方程</h4><p>$$\frac{\partial L}{\partial \dot x}=(m_1+m_2)\dot x,\qquad \frac{\partial L}{\partial x}=(m_1-m_2)g,$$ $$\frac{d}{dt}\frac{\partial L}{\partial \dot x}-\frac{\partial L}{\partial x}=0\;\Longrightarrow\;(m_1+m_2)\ddot x=(m_1-m_2)g.$$ 所以 $a=\ddot x=\dfrac{m_1-m_2}{m_1+m_2}g$。</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>张力</h4><p>对 $m_1$ 用牛顿第二定律：$m_1g-T=m_1a$，解出 $$T=m_1(g-a)=\frac{2m_1m_2}{m_1+m_2}g.$$ 也可对 $m_2$ 检查：$T-m_2g=m_2a$ 给出同一个结果。</p></div></div>
+          </div>
+          <div class="check">自检：$m_1=m_2$ 时 $a=0,T=m_1g$；$m_2\gg m_1$ 时 $a\to -g,T\to 2m_1g$（$m_1$ 被猛拉向上）；$m_2=0$ 时 $T=0,a=g$。四个极限都与直觉一致。</div>
+          <div class="related"><a href="#p2">相关：圆环上的珠子（约束）</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：拉格朗日方程</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice">第 1–2 章题库</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 190" aria-label="阿特伍德机"><circle cx="110" cy="36" r="18" fill="#e8dfce" stroke="#1f5f8b" stroke-width="2"/><circle cx="110" cy="36" r="3" fill="#1f5f8b"/><path d="M92 36 L60 36 L60 118" stroke="#b23a2b" stroke-width="2" fill="none"/><path d="M128 36 L160 36 L160 80" stroke="#b23a2b" stroke-width="2" fill="none"/><rect x="42" y="118" width="36" height="36" fill="#e9cfa4" stroke="#1f5f8b" stroke-width="2"/><text x="60" y="141" text-anchor="middle" font-size="13" fill="#1b282f" font-family="serif">m₁</text><rect x="142" y="80" width="36" height="36" fill="#e9cfa4" stroke="#1f5f8b" stroke-width="2"/><text x="160" y="103" text-anchor="middle" font-size="13" fill="#1b282f" font-family="serif">m₂</text><path d="M60 163 L60 177 M52 170 L60 177 L68 170" stroke="#2f7a50" stroke-width="2" fill="none"/><text x="60" y="188" text-anchor="middle" font-size="10" fill="#2f7a50">x↓</text></svg><figcaption>取 x 为 m₁ 向下的位移，m₂ 向上同样 x</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="problem" id="p2">
+      <div class="p-head"><span class="p-no">02</span><span class="p-ch">拉氏方程应用 // BEAD ON HOOP</span><h3>旋转圆环上的珠子：分岔与有效势</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">半径 $R$ 的圆环绕竖直直径以恒定角速度 $\omega$ 转动，质量为 $m$ 的珠子穿在环上、无摩擦。$\theta$ 从环底起量，求运动方程与平衡位置，并讨论 $\omega$ 变化时平衡点的稳定性。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>坐标与速度</h4><p>珠子位置在随环转动的平面里取 $\theta$；环本身还带着绕竖直轴的转动。动能分成“$\dot\theta$”与“$\omega$”两块：$$T=\frac12mR^2\left(\dot\theta^2+\omega^2\sin^2\theta\right).$$ 第一项是沿环滑动，第二项是绕轴转动的向心速度 $R\sin\theta\,\omega$。</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>势能与拉格朗日量</h4><p>取环底为零势能：$V=-mgR\cos\theta$。于是 $$L=T-V=\frac12mR^2\dot\theta^2+\frac12mR^2\omega^2\sin^2\theta+mgR\cos\theta.$$ 注意 $\omega$ 是参数，不是广义速度；不要对 $\omega$ 写 EL。</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>列方程</h4><p>$$\frac{\partial L}{\partial\dot\theta}=mR^2\dot\theta,\qquad \frac{\partial L}{\partial\theta}=mR^2\omega^2\sin\theta\cos\theta-mgR\sin\theta.$$ 所以 $$mR^2\ddot\theta=mR^2\omega^2\sin\theta\cos\theta-mgR\sin\theta,$$ 即 $$\ddot\theta=\left(\omega^2\cos\theta-\frac{g}{R}\right)\sin\theta.$$</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>平衡点</h4><p>令 $\ddot\theta=0$：$\sin\theta=0$ 给 $\theta=0,\pi$；若 $\omega^2R&gt;g$，还多出 $$\cos\theta_*=\frac{g}{\omega^2R}\quad(\theta_*\in(0,\pi/2)).$$ 用有效势 $U_\mathrm{eff}(\theta)=-mgR\cos\theta-\tfrac12mR^2\omega^2\sin^2\theta$ 看更直观：平衡点就是 $U_\mathrm{eff}'=0$ 的点。</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>稳定性</h4><p>在 $\theta=0$ 附近，$$\ddot\theta\approx\left(\omega^2-\frac gR\right)\theta.$$ 当 $\omega^2R&lt;g$ 时 $\theta=0$ 稳定；当 $\omega^2R&gt;g$ 时 $\theta=0$ 失稳——珠子离开底部，停在 $\theta_*$。这是典型的 <b>叉式分岔</b>：新平衡点从 $\theta=0$ 分出来。</p></div></div>
+          </div>
+          <div class="check">自检：$\omega=0$ 时退化成普通单摆，$\theta=0$ 稳定、$\theta=\pi$ 不稳定；$\omega$ 很大时 $\theta_*\approx\pi/2$，珠子被甩到接近水平。无量纲数 $g/(\omega^2R)$ 正是判断“被甩起来”的阈值。</div>
+          <div class="related"><a href="#p1">相关：阿特伍德机（约束）</a><a href="#lab-hoop">实验室：圆环上的珠子</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：拉氏方程应用</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 190" aria-label="旋转圆环上的珠子"><circle cx="110" cy="92" r="62" fill="none" stroke="#1f5f8b" stroke-width="3"/><line x1="110" y1="20" x2="110" y2="164" stroke="#67777d" stroke-width="1" stroke-dasharray="4 4"/><line x1="110" y1="154" x2="145" y2="118" stroke="#b23a2b" stroke-width="2"/><circle cx="145" cy="118" r="8" fill="#b23a2b"/><path d="M110 154 Q 135 140 145 118" stroke="#a57317" stroke-width="1.5" fill="none"/><text x="128" y="145" font-size="12" fill="#1b282f" font-family="serif">θ</text><path d="M90 22 Q 110 10 130 22" stroke="#2f7a50" stroke-width="2" fill="none"/><text x="140" y="28" font-size="12" fill="#2f7a50" font-family="serif">ω</text><text x="110" y="185" text-anchor="middle" font-size="10" fill="#67777d">环底 θ=0；竖直轴为转轴</text></svg><figcaption>珠子沿环滑动，环以 ω 绕竖直轴转</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="problem" id="p3">
+      <div class="p-head"><span class="p-no">03</span><span class="p-ch">微振动 // NORMAL MODES</span><h3>两个耦合振子：求简正频率</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">两个质量均为 $m$ 的滑块，由三根劲度系数均为 $k$ 的弹簧连接：左墙—$m_1$—$m_2$—右墙。忽略摩擦，$x_1,x_2$ 为偏离平衡的位移。求运动方程与两个简正频率。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>动能与势能</h4><p>$$T=\frac12m(\dot x_1^2+\dot x_2^2),$$ 三根弹簧的伸长分别是 $x_1,\;x_2-x_1,\;x_2$：$$V=\frac12k x_1^2+\frac12k(x_2-x_1)^2+\frac12k x_2^2.$$</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>写 L 并展开</h4><p>$$L=\frac12m(\dot x_1^2+\dot x_2^2)-\frac12k\left(2x_1^2+2x_2^2-2x_1x_2\right).$$ 交叉项 $+k x_1x_2$ 是耦合来源；若没有它，两个振子各自独立。</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>运动方程</h4><p>$$\frac{\partial L}{\partial x_1}=-k(2x_1-x_2),\qquad \frac{\partial L}{\partial x_2}=-k(2x_2-x_1).$$ 因此 $$m\ddot x_1=-2kx_1+kx_2,\qquad m\ddot x_2=kx_1-2kx_2.$$ 写成 $m\ddot{\mathbf x}=-K\mathbf x$，$K=k\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$。</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>求本征值</h4><p>设 $\mathbf x=\mathbf A e^{i\omega t}$，得 $K\mathbf A=m\omega^2\mathbf A$。$K$ 的本征值为 $k,3k$（对称/反对称），所以 $$\omega_1=\sqrt{\frac{k}{m}}\quad(\text{同相}),\qquad \omega_2=\sqrt{\frac{3k}{m}}\quad(\text{反相}).$$</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>读模态</h4><p>$\omega_1$ 对应 $A_1=A_2$：两质量一起向同一方向动，中间弹簧不伸长；$\omega_2$ 对应 $A_1=-A_2$：两质量反向运动，中间弹簧被压缩/拉伸，所以频率更高。</p></div></div>
+          </div>
+          <div class="check">自检：若 $k\to 0$，两频率都趋近 $0$（自由平移）；若把中间弹簧换硬，反对称频率升高、对称频率不变——只有中间弹簧在反相模态里被拉伸。</div>
+          <div class="related"><a href="#p4">相关：哈密顿相空间</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：微振动 / 简正模</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice">第 2 章题库</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 150" aria-label="两个耦合振子"><line x1="20" y1="84" x2="200" y2="84" stroke="#c9c0b0" stroke-width="1"/><rect x="14" y="50" width="8" height="66" fill="#67777d"/><path d="M22 82 l8 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l8 -8" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="70" y="64" width="34" height="36" fill="#e9cfa4" stroke="#1f5f8b" stroke-width="2"/><text x="87" y="87" text-anchor="middle" font-size="12" font-family="serif" fill="#1b282f">m₁</text><path d="M104 82 l8 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l8 -8" stroke="#b23a2b" stroke-width="2" fill="none"/><rect x="152" y="64" width="34" height="36" fill="#e9cfa4" stroke="#1f5f8b" stroke-width="2"/><text x="169" y="87" text-anchor="middle" font-size="12" font-family="serif" fill="#1b282f">m₂</text><rect x="196" y="50" width="8" height="66" fill="#67777d"/><text x="110" y="130" text-anchor="middle" font-size="10" fill="#67777d">三根 k：墙–m₁ / m₁–m₂ / m₂–墙</text></svg><figcaption>两个等质量振子，三根等劲度弹簧</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="problem" id="p4">
+      <div class="p-head"><span class="p-no">04</span><span class="p-ch">哈密顿力学 // HARMONIC</span><h3>谐振子：从哈密顿量到相空间椭圆</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">一维谐振子 $H(q,p)=\dfrac{p^2}{2m}+\dfrac12m\omega^2q^2$。写出哈密顿正则方程，解出 $q(t)$，并说明相空间轨道为什么是椭圆。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>正则方程</h4><p>$$\dot q=\frac{\partial H}{\partial p}=\frac{p}{m},\qquad \dot p=-\frac{\partial H}{\partial q}=-m\omega^2q.$$ 第一条把 $p$ 与 $\dot q$ 对上；第二条就是牛顿方程。合并得 $\ddot q+\omega^2q=0$。</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>解</h4><p>$$q(t)=A\cos(\omega t+\phi),\qquad p(t)=m\dot q=-m\omega A\sin(\omega t+\phi).$$ 初始条件 $q_0,p_0$ 定 $A,\phi$；能量 $E=\frac12m\omega^2A^2$。</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>相空间椭圆</h4><p>消去时间：$$\frac{q^2}{A^2}+\frac{p^2}{(m\omega A)^2}=1.$$ 这是 $(q,p)$ 平面上的椭圆；长半轴 $A$、短半轴 $m\omega A$。能量越大，椭圆越大，但轨道不交叉。</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>泊松括号</h4><p>$$\{q,p\}=\frac{\partial q}{\partial q}\frac{\partial p}{\partial p}-\frac{\partial q}{\partial p}\frac{\partial p}{\partial q}=1.$$ 一般地 $\{f,h\}=\sum_i(\partial f/\partial q_i\,\partial h/\partial p_i-\partial f/\partial p_i\,\partial h/\partial q_i)$，正则方程可写成 $\dot f=\{f,H\}$。于是 $\dot q=\{q,H\}=p/m$，$\dot p=\{p,H\}=-m\omega^2q$。</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>能量守恒</h4><p>$$\frac{dH}{dt}=\frac{\partial H}{\partial q}\dot q+\frac{\partial H}{\partial p}\dot p=-m\omega^2q\cdot\frac pm+\frac pm\cdot(-m\omega^2q)=0.$$ 相空间里表现为轨道被限制在 $H=E$ 的等能线上。</p></div></div>
+          </div>
+          <div class="check">自检：$t=0$ 时 $q=A,p=0$，对应椭圆右端点；$t=\pi/(2\omega)$ 时 $q=0,p=-m\omega A$，对应下端点。两个时刻的能量都是 $\frac12m\omega^2A^2$。</div>
+          <div class="related"><a href="#lab-phase">实验室：相空间椭圆</a><a href="#p3">相关：耦合振子</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：哈密顿力学 / 泊松括号</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 190" aria-label="相空间椭圆"><line x1="30" y1="140" x2="195" y2="140" stroke="#67777d" stroke-width="1"/><line x1="100" y1="30" x2="100" y2="165" stroke="#67777d" stroke-width="1"/><ellipse cx="100" cy="100" rx="68" ry="46" fill="none" stroke="#b23a2b" stroke-width="2"/><path d="M170 100 l-12 -7 M170 100 l-12 7" stroke="#b23a2b" stroke-width="2" fill="none"/><text x="195" y="157" font-size="12" fill="#1b282f" font-family="serif">q</text><text x="106" y="28" font-size="12" fill="#1b282f" font-family="serif">p</text><text x="134" y="64" font-size="11" fill="#b23a2b">E 等能线</text><text x="42" y="120" font-size="10" fill="#67777d">q=0</text></svg><figcaption>谐振子的相空间轨道是椭圆，面积正比于能量</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="problem" id="p5">
+      <div class="p-head"><span class="p-no">05</span><span class="p-ch">中心力 // EFFECTIVE POTENTIAL</span><h3>中心力：有效势与圆轨道稳定性</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">粒子质量 $m$，在中心势 $V(r)=-k/r$ 中运动，角动量大小为 $l$。写出径向有效势，求圆轨道半径与稳定条件，并求圆轨道能量。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>拉格朗日量与守恒量</h4><p>$$L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r).$$ $\varphi$ 是循环坐标，$p_\varphi=mr^2\dot\varphi=l$ 守恒；能量 $$E=\frac12m\dot r^2+\frac{l^2}{2mr^2}+V(r).$$</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>有效势</h4><p>把角动量项并入势：$$U_\mathrm{eff}(r)=V(r)+\frac{l^2}{2mr^2}=-\frac kr+\frac{l^2}{2mr^2}.$$ 径向运动等价于一维势能 $U_\mathrm{eff}$ 里的运动；$E\ge U_\mathrm{eff}$ 才允许。</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>圆轨道</h4><p>圆轨道要求 $\dot r=0$ 且 $\ddot r=0$，即 $U_\mathrm{eff}'(r_0)=0$：$$\frac{k}{r_0^2}-\frac{l^2}{mr_0^3}=0\;\Longrightarrow\;r_0=\frac{l^2}{mk}.$$ 此时速度由 $l=mr_0^2\dot\varphi$ 给出，$\dot\varphi=l/(mr_0^2)$。</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>稳定性</h4><p>$$U_\mathrm{eff}''(r)=-\frac{2k}{r^3}+\frac{3l^2}{mr^4}.$$ 在 $r_0$ 处代入 $l^2=mkr_0$，得 $U_\mathrm{eff}''(r_0)=k/r_0^3&gt;0$。有效势在 $r_0$ 处为极小 → 圆轨道对径向扰动稳定。</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>能量</h4><p>$$E=U_\mathrm{eff}(r_0)=-\frac{k}{r_0}+\frac{l^2}{2mr_0^2}=-\frac{k}{2r_0}=-\frac{mk^2}{2l^2}.$$ 与开普勒圆轨道 $E=-GMm/(2r_0)$ 一致；$E&lt;0$ 表示束缚。</p></div></div>
+          </div>
+          <div class="check">自检：$r_0$ 增大时 $E$ 更接近 $0$（束缚更松）；$l=0$ 时 $r_0=0$，径向自由落体，没有圆轨道；$V=-k/r$ 的 $1/r$ 项与离心势的 $1/r^2$ 项在 $r_0$ 处恰好平衡。</div>
+          <div class="related"><a href="#lab-hoop">相关：有效势方法</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：中心力 / 有效势</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice">第 2 章题库</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 190" aria-label="有效势"><line x1="25" y1="150" x2="200" y2="150" stroke="#67777d" stroke-width="1"/><line x1="25" y1="25" x2="25" y2="150" stroke="#67777d" stroke-width="1"/><path d="M35 35 C 60 70, 80 120, 105 140 C 130 160, 160 148, 190 140" stroke="#b23a2b" stroke-width="2" fill="none"/><line x1="118" y1="155" x2="118" y2="118" stroke="#1f5f8b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="118" cy="132" r="5" fill="#1f5f8b"/><text x="125" y="135" font-size="11" fill="#1f5f8b">r₀</text><text x="160" y="155" font-size="11" fill="#1b282f" font-family="serif">r</text><text x="32" y="35" font-size="11" fill="#1b282f" font-family="serif">U_eff</text></svg><figcaption>U_eff = -k/r + l²/(2mr²) 在 r₀ 处有极小值</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="problem" id="p6">
+      <div class="p-head"><span class="p-no">06</span><span class="p-ch">刚体 // INERTIA TENSOR</span><h3>均匀矩形薄板：绕三条主轴的转动惯量</h3></div>
+      <div class="p-body">
+        <div>
+          <p class="statement">质量 $m$、边长 $a,b$ 的均匀矩形薄板，放在 $xy$ 平面内，中心在原点，边分别平行 $x,y$ 轴。求绕 $x,y,z$ 轴的转动惯量 $I_x,I_y,I_z$，并说明主轴。</p>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><h4>面密度与积分</h4><p>面密度 $\sigma=m/(ab)$；转动惯量定义 $I_z=\int(x^2+y^2)\,dm$，$dm=\sigma\,dx\,dy$。积分区域 $x\in[-a/2,a/2],\;y\in[-b/2,b/2]$。</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><h4>绕 z 轴</h4><p>$$I_z=\sigma\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy =\sigma\left(b\frac{a^3}{12}+a\frac{b^3}{12}\right)=\frac{m(a^2+b^2)}{12}.$$</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><h4>绕 x、y 轴</h4><p>绕 $x$ 轴只有 $y^2$ 项（薄板 $z=0$）：$$I_x=\sigma\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}y^2\,dx\,dy=\frac{mb^2}{12}.$$ 同理 $$I_y=\frac{ma^2}{12}.$$</p></div></div>
+            <div class="step"><span class="step-n">4</span><div><h4>垂直轴定理</h4><p>薄板：$I_z=I_x+I_y$。检查：$\frac{mb^2}{12}+\frac{ma^2}{12}=\frac{m(a^2+b^2)}{12}$，一致。这不是巧合，而是 $z$ 轴垂直于板面时 $(x^2+y^2)=y^2+x^2$。</p></div></div>
+            <div class="step"><span class="step-n">5</span><div><h4>主轴与对称性</h4><p>质量分布关于 $x,y$ 轴均对称，惯量积 $\int xy\,dm=0$，所以 $x,y,z$ 轴就是主惯性轴；惯量张量为对角：$$\mathbf I=\frac m{12}\begin{pmatrix}b^2&0&0\\0&a^2&0\\0&0&a^2+b^2\end{pmatrix}.$$</p></div></div>
+          </div>
+          <div class="check">自检：正方形 $a=b$ → $I_x=I_y=ma^2/12,I_z=ma^2/6$；细杆 $b\to0$ → $I_x\to0,I_y\to ma^2/12,I_z\to ma^2/12$，与绕中心棒的结果一致。</div>
+          <div class="related"><a href="#lab-inertia">实验室：转动惯量</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula">公式：惯量张量 / 主轴</a><a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice">第 4 章题库</a></div>
+        </div>
+        <figure class="fig"><svg viewBox="0 0 220 190" aria-label="矩形薄板"><rect x="55" y="45" width="110" height="76" fill="#e9cfa4" stroke="#1f5f8b" stroke-width="2"/><line x1="110" y1="20" x2="110" y2="165" stroke="#67777d" stroke-width="1"/><line x1="30" y1="83" x2="190" y2="83" stroke="#67777d" stroke-width="1"/><text x="180" y="78" font-size="12" font-family="serif" fill="#1b282f">x</text><text x="115" y="28" font-size="12" font-family="serif" fill="#1b282f">y</text><text x="160" y="44" font-size="11" font-family="serif" fill="#67777d">b</text><text x="88" y="136" font-size="11" font-family="serif" fill="#67777d">a</text><circle cx="110" cy="83" r="3" fill="#b23a2b"/></svg><figcaption>薄板在 xy 平面，z 轴垂直板面向外</figcaption></figure>
+      </div>
+    </article>
+  </section>
+  <section class="section" id="labs">
+    <div class="shead"><h2>可视化实验室</h2><p>四台小实验，分别对应拉氏方程应用、阿特伍德机、哈密顿相空间、刚体惯量。拖滑杆，先看图形怎么变，再回去看上面的大题。</p></div>
+    <div class="labs">
+      <div class="lab" id="lab-hoop">
+        <h3>圆环上的珠子</h3><div class="sub">有效势 U_eff(θ) · α = ω²R/g</div>
+        <canvas id="cHoop" width="640" height="300"></canvas>
+        <div class="controls"><label class="control"><span>α = ω²R/g</span><input id="hoopA" type="range" min="0" max="3" step="0.05" value="0.8"><output id="hoopAO">0.80</output></label></div>
+        <div class="readout" id="hoopOut"></div>
+      </div>
+      <div class="lab" id="lab-atwood">
+        <h3>阿特伍德机</h3><div class="sub">a / g 与 T / (m₁g)</div>
+        <canvas id="cAtwood" width="640" height="300"></canvas>
+        <div class="controls">
+          <label class="control"><span>m₁ / m₂</span><input id="atR" type="range" min="0.1" max="3" step="0.05" value="1"><output id="atRO">1.00</output></label>
+        </div>
+        <div class="readout" id="atOut"></div>
+      </div>
+      <div class="lab" id="lab-phase">
+        <h3>谐振子相空间</h3><div class="sub">E 等能线 · 横轴 q，纵轴 p</div>
+        <canvas id="cPhase" width="640" height="300"></canvas>
+        <div class="controls"><label class="control"><span>能量 E</span><input id="phaseE" type="range" min="0.2" max="2" step="0.05" value="1"><output id="phaseEO">1.00</output></label></div>
+        <div class="readout" id="phaseOut"></div>
+      </div>
+      <div class="lab" id="lab-inertia">
+        <h3>刚体转动惯量</h3><div class="sub">形状 / 尺寸 · 与 m 归一的 I</div>
+        <canvas id="cInertia" width="640" height="300"></canvas>
+        <div class="controls">
+          <label class="control"><span>形状</span><select id="inShape"><option value="rod">细杆（长 L）</option><option value="disk">圆盘（半径 R）</option><option value="plate">矩形板（a×b）</option></select></label>
+          <label class="control"><span>长宽比</span><input id="inRatio" type="range" min="0.2" max="2" step="0.05" value="1"><output id="inRatioO">1.00</output></label>
+        </div>
+        <div class="readout" id="inOut"></div>
+      </div>
+    </div>
+    <div class="notes">实验中的 $U_\\mathrm{eff}$、$T$、$E$ 均取无量纲化显示；目的是看趋势与分岔，不是替代数值实验。圆环的 $\theta$ 从底部起量，$\alpha&lt;1$ 时底部稳定；$\alpha&gt;1$ 时底部失稳、出现 $\cos\theta_*=1/\alpha$ 的新平衡。</div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="shead"><h2>接着去哪</h2><p>题库是主战场；这一页负责把四章里最常考的“标准模型”拆成能复述的步骤。</p></div>
+    <div class="next">
+      <a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice"><b>160 题题库</b><span>64 选择 / 48 判断 / 48 辨析，四章全覆盖；含错题、收藏、线索与数据。</span></a>
+      <a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=formula"><b>23 张公式卡</b><span>拉格朗日量、虚功原理、哈密顿方程、泊松括号、惯量张量 / 主轴。</span></a>
+      <a href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=graph"><b>知识图谱</b><span>拉格朗日方程 → 拉氏方程应用 → 哈密顿力学 → 刚体；与题库章节对应。</span></a>
+    </div>
+    <div class="notes">说明：这里的 6 道大题是按四章结构整理的<b>标准模型题</b>，不是历年真题；题目、公式与 160 题题库共用同一套章节命名。题库中的 48 道辨析题可作为“先判断、再解释”的口头热身；本页的步骤来自标准推导，数值实验可复现关键极限。</div>
+  </section>
+
+  <footer class="footer">
+    MECH//FINAL · 理论力学 · 图解 / 大题 / 实验室 · 与 EXAM//OS 题库、23 张公式卡、160 题共用四章结构。公式使用 KaTeX；本页不替代教材与老师答疑。
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  function $(s){return document.querySelector(s);}
+  function fit(c){
+    var ratio=window.devicePixelRatio||1;
+    var w=c.clientWidth||640, h=c.clientHeight||300;
+    if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){
+      c.width=Math.round(w*ratio); c.height=Math.round(h*ratio);
+    }
+    var ctx=c.getContext('2d');
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    return {ctx:ctx,w:w,h:h};
+  }
+  function axes(ctx,w,h,labelX,labelY){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#f4efe3'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='#d8d1c2'; ctx.lineWidth=1;
+    for(var i=1;i<6;i++){ var x=40+(w-70)*i/6; ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,h-35); ctx.stroke(); }
+    for(var j=1;j<5;j++){ var y=20+(h-55)*j/5; ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(w-30,y); ctx.stroke(); }
+    ctx.strokeStyle='#67777d'; ctx.beginPath(); ctx.moveTo(40,h-35); ctx.lineTo(w-30,h-35); ctx.stroke(); ctx.beginPath(); ctx.moveTo(40,20); ctx.lineTo(40,h-35); ctx.stroke();
+    ctx.fillStyle='#67777d'; ctx.font='11px Consolas, monospace';
+    if(labelX) ctx.fillText(labelX,w-42,h-18);
+    if(labelY) ctx.fillText(labelY,46,16);
+  }
+  function initHoop(){
+    var c=$('#cHoop'), sl=$('#hoopA'), out=$('#hoopOut'); if(!c||!sl) return;
+    function draw(){
+      var a=parseFloat(sl.value), d=fit(c), ctx=d.ctx,w=d.w,h=d.h;
+      $('#hoopAO').value=a.toFixed(2);
+      axes(ctx,w,h,'θ','U/mgR');
+      // U = -cos θ - 0.5 a sin²θ ; θ 0..π
+      var x0=40, x1=w-30, y0=20, y1=h-35, umin=-1.5*(1+a*0.5), umax=1;
+      function X(t){return x0+(x1-x0)*t/Math.PI;}
+      function Y(u){return y1-(y1-y0)*(u-umin)/(umax-umin);}
+      ctx.strokeStyle='#b23a2b'; ctx.lineWidth=2.5; ctx.beginPath();
+      for(var k=0;k<=200;k++){ var t=Math.PI*k/200, u=-Math.cos(t)-0.5*a*Math.sin(t)*Math.sin(t); if(k===0)ctx.moveTo(X(t),Y(u)); else ctx.lineTo(X(t),Y(u)); }
+      ctx.stroke();
+      // equilibrium
+      var eqs=[0,Math.PI]; if(a>1){ eqs.push(Math.acos(1/a)); }
+      eqs.forEach(function(t){ var u=-Math.cos(t)-0.5*a*Math.sin(t)*Math.sin(t); ctx.fillStyle=(a>1&&t>0.0001&&t<Math.PI-0.0001)?'#1f5f8b':'#2f7a50'; ctx.beginPath(); ctx.arc(X(t),Y(u),4,0,Math.PI*2); ctx.fill(); });
+      ctx.fillStyle='#1b282f'; ctx.font='12px "Microsoft YaHei", sans-serif';
+      var stable=(a<1)?'θ=0 稳定':'θ=0 失稳；θ*=arccos(1/α)';
+      out.textContent='α='+a.toFixed(2)+'  ·  '+(a<1?'ω²R/g < 1：球停在底部':'ω²R/g > 1：底部失稳')+'\n'+stable+'  ·  α=1 是分岔点';
+    }
+    sl.addEventListener('input',draw); window.addEventListener('resize',draw); draw();
+  }
+  function initAtwood(){
+    var c=$('#cAtwood'), sl=$('#atR'), out=$('#atOut'); if(!c||!sl) return;
+    function draw(){
+      var r=parseFloat(sl.value), d=fit(c), ctx=d.ctx,w=d.w,h=d.h;
+      $('#atRO').value=r.toFixed(2);
+      axes(ctx,w,h,'m₁/m₂','加速度 a/g');
+      var ag=(r-1)/(r+1), T=2*r/(r+1); // T/(m2g)? T = 2 m1 m2 g/(sum) = 2r/(1+r) m2 g
+      var x0=40,x1=w-30,y0=20,y1=h-35;
+      function Y(v){return y1-(y1-y0)*(v+1)/2.2;}
+      ctx.fillStyle='rgba(31,95,139,.18)'; var y=Y(ag);
+      ctx.fillRect(x0,y,x1-x0,y1-y);
+      ctx.strokeStyle='#1f5f8b'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+      ctx.fillStyle='#b23a2b'; ctx.beginPath(); ctx.arc(x0+(x1-x0)*(r/3),y,6,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#1b282f'; ctx.font='12px "Microsoft YaHei", sans-serif';
+      out.textContent='m₁/m₂='+r.toFixed(2)+'  ·  a/g='+ag.toFixed(3)+'\nT/(m₂g)='+T.toFixed(3)+'  ·  张力 T=2m₁m₂g/(m₁+m₂)';
+    }
+    sl.addEventListener('input',draw); window.addEventListener('resize',draw); draw();
+  }
+  function initPhase(){
+    var c=$('#cPhase'), sl=$('#phaseE'), out=$('#phaseOut'); if(!c||!sl) return;
+    function draw(){
+      var E=parseFloat(sl.value), d=fit(c), ctx=d.ctx,w=d.w,h=d.h;
+      $('#phaseEO').value=E.toFixed(2);
+      axes(ctx,w,h,'q','p');
+      var x0=40,x1=w-30,y0=20,y1=h-35,cx=(x0+x1)/2,cy=(y0+y1)/2;
+      var A=Math.sqrt(E)*0.9; var a=(x1-x0)*0.42*A, b=(y1-y0)*0.42*A;
+      ctx.strokeStyle='#1f5f8b'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(cx,cy,a,b,0,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='#b23a2b'; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+a*Math.cos(0.9),cy-b*Math.sin(0.9)); ctx.stroke();
+      ctx.fillStyle='#b23a2b'; ctx.beginPath(); ctx.arc(cx+a*Math.cos(0.9),cy-b*Math.sin(0.9),5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#1b282f'; ctx.font='12px "Microsoft YaHei", sans-serif';
+      out.textContent='E='+E.toFixed(2)+'  ·  H=(p²/2m)+(mω²q²/2)\n相空间轨道：q=√(2E/(mω²)) cos(ωt+φ), p=-√(2mE) sin(ωt+φ)';
+    }
+    sl.addEventListener('input',draw); window.addEventListener('resize',draw); draw();
+  }
+  function initInertia(){
+    var c=$('#cInertia'), sh=$('#inShape'), rat=$('#inRatio'), out=$('#inOut'); if(!c||!sh||!rat) return;
+    function draw(){
+      var shape=sh.value, r=parseFloat(rat.value), d=fit(c), ctx=d.ctx,w=d.w,h=d.h;
+      $('#inRatioO').value=r.toFixed(2);
+      axes(ctx,w,h,'尺寸比','I / m');
+      var x0=40,x1=w-30,y0=20,y1=h-35;
+      var vals=[]; var labels=[];
+      if(shape==='rod'){ vals=[0, r*r/12, r*r/12]; labels=['I_x','I_y','I_z']; }
+      else if(shape==='disk'){ vals=[r*r/4, r*r/4, r*r/2]; labels=['I_x','I_y','I_z']; }
+      else { vals=[1/12, r*r/12, (r*r+1)/12]; labels=['I_x','I_y','I_z']; }
+      var max=Math.max.apply(null,vals)||1;
+      var bw=(x1-x0)/3*0.55;
+      vals.forEach(function(v,i){
+        var x=x0+(x1-x0)*(i+0.5)/3, hh=(y1-y0)*0.8*v/max;
+        ctx.fillStyle=i===2?'#b23a2b':'#1f5f8b'; ctx.fillRect(x-bw/2,y1-hh,bw,hh);
+        ctx.fillStyle='#1b282f'; ctx.font='11px Consolas, monospace'; ctx.fillText(labels[i],x-10,y1+16);
+        ctx.fillText(v.toFixed(3),x-15,y1-hh-6);
+      });
+      ctx.fillStyle='#1b282f'; ctx.font='12px "Microsoft YaHei", sans-serif';
+      out.textContent='形状：'+({'rod':'细杆','disk':'圆盘','plate':'矩形板'}[shape])+'  ·  I 已按 m=1 归一\n'+(shape==='plate'?'I_x=b²/12, I_y=a²/12, I_z=(a²+b²)/12（a/b='+r.toFixed(2)+'）':(shape==='rod'?'细杆沿 x：I_x=0, I_y=I_z=L²/12':'圆盘：I_x=I_y=R²/4, I_z=R²/2'));
+    }
+    sh.addEventListener('change',draw); rat.addEventListener('input',draw); window.addEventListener('resize',draw); draw();
+  }
+  function renderAll(){
+    if(window.renderMathInElement){
+      try{ window.renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }catch(e){}
+    }
+    initHoop(); initAtwood(); initPhase(); initInertia();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll); else renderAll();
+})();
+</script>
+</body>
+</html>
