@@ -150,7 +150,7 @@ main{padding-top:var(--top)}
       <div class="hero-stats">
         <div class="hero-stat"><b>4</b><span>门主站</span></div>
         <div class="hero-stat"><b>1,997</b><span>道题</span></div>
-        <div class="hero-stat"><b>90</b><span>道大题详解</span></div>
+        <div class="hero-stat"><b>96</b><span>道大题详解</span></div>
         <div class="hero-stat"><b>155</b><span>条光学词条</span></div>
       </div>
       <div class="hero-actions">
@@ -203,8 +203,8 @@ main{padding-top:var(--top)}
         <div class="card-top"><span class="card-no">04</span><span class="card-tag">EXAM//OS · MECH</span></div>
         <h3>理论力学</h3>
         <div class="course-en">ANALYTICAL MECHANICS</div>
-        <p>160 道题覆盖拉格朗日方程、拉氏方程应用、哈密顿力学、刚体四章；公式卡、知识图谱、错题与数据已接入。当前以题库/公式/图谱为主，图解与大题还在补强。</p>
-        <div class="chips"><span class="chip hot">160 题</span><span class="chip">4 章</span><span class="chip">公式卡</span><span class="chip">图谱</span></div>
+        <p>160 道题覆盖拉格朗日方程、拉氏方程应用、哈密顿力学、刚体四章；6 道标准模型大题拆解、4 台可拖动实验；公式卡、知识图谱、错题与数据已接入。</p>
+        <div class="chips"><span class="chip hot">160 题</span><span class="chip">6 大题</span><span class="chip">4 实验</span><span class="chip">23 公式</span></div>
         <div class="card-actions"><a class="btn primary" href="#mech">[ 进入总站 ]</a><a class="btn ghost" href="https://jige-nitaimei.github.io/exam-quiz/?course=mech&amp;view=practice" target="_blank" rel="noopener">单独打开 ↗</a></div>
         <div class="card-actions" style="margin-top:8px"><span class="path">/exam-quiz/ · 理论力学入口</span></div>
       </article>
@@ -261,7 +261,7 @@ main{padding-top:var(--top)}
 </section>
 
 <section id="mech" class="view subject" data-subject="mech">
-  <div class="subject-bar"><div class="subject-title"><span class="subject-no">04</span><h2>理论力学</h2><small>160 题 · 4 章 · 公式卡 · 图谱</small></div><div class="subject-tools"><a class="btn" data-open="mech" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
+  <div class="subject-bar"><div class="subject-title"><span class="subject-no">04</span><h2>理论力学</h2><small>160 题 · 4 章 · 公式卡 · 图谱</small></div><div class="subject-tools"><div class="seg" id="mechSeg"><button data-mech="bank" class="on">160 题库</button><button data-mech="final">图解·大题</button></div><a class="btn" data-open="mech" target="_blank" rel="noopener">[ 全屏打开 ↗ ]</a></div></div>
   <div class="frame-wrap"><div class="frame-loading">载入理论力学…</div><iframe data-frame="mech" title="理论力学 EXAM//OS"></iframe></div>
 </section>
 
@@ -274,9 +274,11 @@ main{padding-top:var(--top)}
     opticsBook:BASE+'optics-book/',
     opticsQuiz:BASE+'visual-lab/optics-quiz/',
     complex:BASE+'exam-quiz/?course=complex&view=practice',
-    mech:BASE+'exam-quiz/?course=mech&view=practice'
+    mech:BASE+'exam-quiz/?course=mech&view=practice',
+    mechFinal:BASE+'visual-lab/mech-final/'
   };
   var opticsMode='book';
+  var mechMode='bank';
   var lastLoaded={};
   var files={prob:SRC.prob,optics:SRC.opticsBook,complex:SRC.complex,mech:SRC.mech};
   var loaded={};
@@ -284,6 +286,7 @@ main{padding-top:var(--top)}
   function all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
   function sourceFor(name){
     if(name==='optics') return opticsMode==='quiz'?SRC.opticsQuiz:SRC.opticsBook;
+    if(name==='mech') return mechMode==='final'?SRC.mechFinal:SRC.mech;
     return SRC[name]||'';
   }
   function updateOpen(name){
@@ -326,6 +329,13 @@ main{padding-top:var(--top)}
     all('#opticsSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
     loadSubject('optics');
   });}
+  var mseg=$('#mechSeg');
+  if(mseg){mseg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-mech]'); if(!b)return;
+    mechMode=b.getAttribute('data-mech');
+    all('#mechSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+    loadSubject('mech');
+  });}
   var rs=$('#randomSubject');
   if(rs){rs.addEventListener('click',function(){
     var arr=['prob','optics','complex','mech'];
@@ -346,19 +356,19 @@ main{padding-top:var(--top)}
       {t:'16 张概念图',h:BASE+'visual-lab/pstat/#gallery'},
       {t:'155 词条 + 21 内嵌',h:BASE+'optics-book/'},
       {t:'12 张高频图',h:BASE+'exam-quiz/?course=complex&view=gallery'},
-      {t:'待补',m:true}
+      {t:'6 道配图',h:BASE+'visual-lab/mech-final/'}
     ]},
     {t:'可视化实验', cells:[
       {t:'14 个交互实验',h:BASE+'visual-lab/pstat/#lab'},
       {t:'9 类互动实验室',h:BASE+'optics-book/'},
       {t:'域着色 / 12 函数',h:BASE+'exam-quiz/?course=complex&view=visual'},
-      {t:'待补',m:true}
+      {t:'4 台实验',h:BASE+'visual-lab/mech-final/'}
     ]},
     {t:'大题 / 步骤', cells:[
       {t:'45 道计算题',h:BASE+'visual-lab/pstat/#worked'},
       {t:'25 道计算题图解',h:BASE+'optics-book/'},
       {t:'20 类高频大题',h:BASE+'exam-quiz/?course=complex&view=worked'},
-      {t:'待补',m:true}
+      {t:'6 道拆解',h:BASE+'visual-lab/mech-final/'}
     ]},
     {t:'考点 / 公式', cells:[
       {t:'9 章基础卡',h:BASE+'visual-lab/pstat/#basics'},
