@@ -82,7 +82,9 @@ select{width:auto;padding:7px 8px}
 .copyhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .copyhead b{font-family:var(--sans);font-size:12px;color:#15803d}
 .copybtn{font-family:var(--sans);font-size:11px;border:1px solid #86efac;background:#fff;color:#15803d;border-radius:6px;padding:3px 8px}
-pre.copy{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:1.95;margin:0;color:#172033}
+pre.copy{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:1.95;margin:0;color:#172033;overflow-x:auto}
+pre.copy .katex{font-size:1.02em}
+pre.copy .katex-display{margin:.3em 0}
 .learn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:13px;line-height:1.9}
 .learn .lbl{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--accent2);margin-top:7px}
 .learn .lbl:first-child{margin-top:0}
@@ -290,6 +292,7 @@ const SECTIONS = window.MATH_SECTIONS || [];
       window.renderMathInElement(document.body,{
         delimiters:[{left:DOLLAR+DOLLAR,right:DOLLAR+DOLLAR,display:true},{left:DOLLAR,right:DOLLAR,display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
         throwOnError:false,strict:false,
+        ignoredTags:['script','noscript','style','textarea','option'],
         macros:{'\\Arg':'\\operatorname{Arg}','\\Log':'\\operatorname{Log}','\\Res':'\\operatorname{Res}','\\C':'\\mathbb{C}','\\R':'\\mathbb{R}'}
       });
     }
@@ -345,6 +348,7 @@ const SECTIONS = window.MATH_SECTIONS || [];
       window.renderMathInElement(document.body,{
         delimiters:[{left:DOLLAR+DOLLAR,right:DOLLAR+DOLLAR,display:true},{left:DOLLAR,right:DOLLAR,display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
         throwOnError:false,strict:false,
+        ignoredTags:['script','noscript','style','textarea','option'],
         macros:{'\\Arg':'\\operatorname{Arg}','\\Log':'\\operatorname{Log}','\\Res':'\\operatorname{Res}','\\C':'\\mathbb{C}','\\R':'\\mathbb{R}'}
       });
     }
