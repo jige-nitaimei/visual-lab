@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>围道图鉴 · CONTOUR//ATLAS</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f3eee2;--paper:#fffdf8;--ink:#102e36;--muted:#65736f;--line:#ddd2bd;--line2:#e8dfce;--teal:#0e6f68;--teal2:#0a5450;--amber:#b45309;--red:#b91c1c;--gold:#e9b25f;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+button,input{font:inherit}
+a{color:var(--teal)}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 87% 18%,rgba(233,178,95,.18),transparent 32%),radial-gradient(circle at 10% 100%,rgba(14,111,104,.35),transparent 40%),#0d2f36;color:#fff;padding:42px 0 34px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#99f6e4;text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.2vw,58px);line-height:1.08;margin:12px 0 10px;letter-spacing:.5px}
+h1 span{display:block;font-family:var(--sans);font-weight:400;font-size:.28em;letter-spacing:2px;color:#d7e7e8;margin-top:10px}
+.lede{max-width:780px;color:#d7e7e8;font-size:14px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-meta span{font-family:var(--mono);font-size:11px;border:1px solid rgba(153,246,228,.35);border-radius:999px;padding:3px 10px;color:#ccfbf1}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(243,238,226,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+.toolbar-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.searchbox{flex:1 1 260px;max-width:380px;position:relative}
+.searchbox input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none;color:var(--ink)}
+.searchbox input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,111,104,.1)}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:thin}
+.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+section{margin-top:30px}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:1.8px;color:var(--teal);text-transform:uppercase;margin:0 0 8px}
+h2{font-family:var(--serif);font-size:21px;line-height:1.3;margin:0 0 10px}
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.guide-item{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.guide-item:hover{border-color:var(--teal);transform:translateY(-2px)}
+.guide-item b{display:block;font-size:13px}
+.guide-item span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px}
+.guide-item em{display:block;font-style:normal;font-size:11px;color:var(--teal);margin-top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,248,.6);font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid var(--teal);vertical-align:middle;margin-right:6px}
+.legend i.cut{border-top:2px dashed var(--red)}
+.legend i.aux{border-top:2px dashed var(--amber)}
+.legend i.pole{width:8px;height:8px;border:0;border-radius:50%;background:var(--red);margin-right:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:#a7c9c4;transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,46,54,.07)}
+.card[hidden]{display:none}
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:700}
+.badge{font-size:10px;border-radius:999px;padding:2px 7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.high{background:#e9f7f4;border-color:#b6e1d9;color:var(--teal2)}
+.badge.exam{background:#fff7e6;border-color:#f0d29c;color:#8a4b05}
+.badge.ext{background:#f5eef7;border-color:#d9c5e0;color:#6d3a78}
+.badge.size{color:var(--muted);background:#f5f1e7}
+h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
+.en{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:#93a09c;text-transform:uppercase}
+.diagram{width:100%;height:auto;aspect-ratio:340/220;background:#fbf8ef;border:1px solid var(--line2);border-radius:11px;margin:12px 0 13px;display:block}
+.when{font-size:13px;margin:0 0 8px;color:#314c50}
+.formula{font-family:var(--mono);font-size:11.5px;line-height:1.65;background:#f8f4ea;border:1px solid var(--line2);border-radius:9px;padding:8px 9px;margin:0 0 9px;color:#1f3a3e;overflow-wrap:anywhere}
+.formula b{font-family:var(--sans);font-weight:700;color:var(--teal2);font-size:11px;margin-right:4px}
+.anchor{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:0 0 9px}
+.trap{font-size:12px;line-height:1.6;background:#fff8e8;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:8px 10px;margin:0;color:#593b17}
+.trap b{color:#8a4b05}
+.outro{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:36px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 18px}
+.panel h2{font-size:19px}
+.panel ul{margin:0;padding-left:18px;color:#314c50;font-size:13px}
+.panel li{margin:6px 0}
+.check{list-style:none;padding:0!important;margin:0}
+.check li{position:relative;padding-left:22px;margin:10px 0!important}
+.check li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border:1.5px solid var(--teal);border-radius:3px}
+.footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;color:var(--muted);font-size:12px}
+.footer p{margin:5px 0}
+.exam-link{display:inline-block;margin-top:12px;background:var(--teal);color:#fff;text-decoration:none;border-radius:9px;padding:8px 13px;font-size:12px}
+.empty{display:none;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);margin-top:18px}
+.empty.on{display:block}
+.lbl{font-family:var(--mono);font-size:10px;fill:#5d6d69}
+.lbl-red{font-family:var(--mono);font-size:10px;fill:#b91c1c}
+.lbl-amber{font-family:var(--mono);font-size:10px;fill:#9a4e07}
+.ax{stroke:#cfc5b1;stroke-width:1}
+.axis-label{font-family:var(--mono);font-size:9px;fill:#9aa6a1}
+.contour{fill:none;stroke:#0e6f68;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.contour-thin{fill:none;stroke:#0e6f68;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aux{fill:none;stroke:#b45309;stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.cut{stroke:#b91c1c;stroke-width:2;stroke-dasharray:4 4;fill:none}
+.pole{fill:#b91c1c;stroke:#fff;stroke-width:1.4}
+.zero{fill:#0e6f68;stroke:#fff;stroke-width:1.4}
+.core{fill:#f3eee2}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-grid{grid-template-columns:repeat(2,1fr)}.outro{grid-template-columns:1fr}}
+@media(max-width:680px){.wrap{padding:0 14px}.hero{padding:32px 0 26px}.toolbar-inner{gap:9px}.searchbox{max-width:none;flex-basis:100%}.count{display:none}.grid{grid-template-columns:1fr;gap:14px}.guide-grid{grid-template-columns:1fr}.lede{font-size:13px}.chip{font-size:11px}.card{padding:13px}.legend{gap:10px;font-size:11px}h3{font-size:18px}.panel{padding:15px}}
+@media print{.toolbar{display:none}.hero{background:#fff;color:#000;padding:0 0 12px}.hero::before{display:none}.hero .kicker,.hero .lede,.hero-meta{display:none}h1{font-size:28px;color:#000}h1 span{color:#333}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid;box-shadow:none}.footer{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">CONTOUR//ATLAS · COMPLEX ANALYSIS A/B</div>
+    <h1>围道图鉴<span>看清每条线，到底在躲谁、围谁、漏谁</span></h1>
+    <p class="lede">把复变里的“画个圈”拆成可辨认的题型：Cauchy 小圆、双极点大圈、上半圆、压入半圆、匙孔、扇形、矩形、Bromwich、Rouché……按 322 道题库和历年 A/B 卷的积分题整理。左边是样子，右边是题眼；先认图，再套公式。</p>
+    <div class="hero-meta">
+      <span>19 种围道</span><span>7 类场景</span><span>9 章考点</span><span>高频优先</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="搜：上半圆 / 支割 / 留数 / C6-013 / Jordan…" aria-label="搜索围道">
+    </div>
+    <div class="filters" role="group" aria-label="按场景筛选">
+      <button class="chip on" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="freq" aria-pressed="false">高频</button>
+      <button class="chip" data-filter="basic" aria-pressed="false">基础闭路</button>
+      <button class="chip" data-filter="real" aria-pressed="false">实积分</button>
+      <button class="chip" data-filter="branch" aria-pressed="false">支割</button>
+      <button class="chip" data-filter="arc" aria-pressed="false">弧/估计</button>
+      <button class="chip" data-filter="inverse" aria-pressed="false">反演</button>
+      <button class="chip" data-filter="count" aria-pressed="false">计数</button>
+      <button class="chip" data-filter="path" aria-pressed="false">路径</button>
+    </div>
+    <div class="count">显示 <b id="count">19</b> / 19</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <p class="eyebrow">00 / HOW TO PICK</p>
+    <h2>先看题目长什么样，再决定把圈画在哪</h2>
+    <div class="guide-grid">
+      <a class="guide-item" href="#c1" data-guide><b>f 解析，求 f(z₀)</b><span>Cauchy 公式</span><em>→ C1 / C3</em></a>
+      <a class="guide-item" href="#c5" data-guide><b>∫₀²π 三角函数</b><span>单位圆 z=e^{iθ}</span><em>→ C5</em></a>
+      <a class="guide-item" href="#c7" data-guide><b>∫ 有理函数 × e^{iax}</b><span>上半圆 + Jordan</span><em>→ C7 / C8</em></a>
+      <a class="guide-item" href="#c9" data-guide><b>实轴上有极点</b><span>压入小半圆 + PV</span><em>→ C9</em></a>
+      <a class="guide-item" href="#c11" data-guide><b>x^{α−1} / log x</b><span>支割 + 匙孔 / 扇形</span><em>→ C11 / C12</em></a>
+      <a class="guide-item" href="#c17" data-guide><b>Laplace 反演</b><span>Bromwich 竖直 + 左半圆</span><em>→ C17</em></a>
+      <a class="guide-item" href="#c16" data-guide><b>数零点 / Rouché</b><span>f′(z)/f(z) 绕圈</span><em>→ C16</em></a>
+      <a class="guide-item" href="#c18" data-guide><b>半圆/直线路径</b><span>不闭合，只能参数化</span><em>→ C18</em></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="legend" aria-label="图例">
+      <span><i></i> 主围道（正向为逆时针，图上用箭头）</span>
+      <span><i class="aux"></i> 辅助弧 / 边界 / 估计</span>
+      <span><i class="cut"></i> 支割线</span>
+      <span><i class="pole"></i> 极点 / 奇点</span>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">01 / THE ATLAS</p>
+    <h2>19 种围道</h2>
+    <article class="card" id="c0" data-cat="basic" data-freq="高频" data-search="正向简单闭路 simple closed curve f 在 c 内及 c 上解析；c 是简单闭路。先用来判断积分是不是 0，或用它做证明。  cauchy 定理  ∮ c  f(z) dz = 0 题锚：c3-107 先找 c 内的奇点：只要有一个就不能写 0。方向取正向；c 内不解析时，改看 c1/c2。 basic 高频 小题 c0">
+  <div class="card-top"><span class="num">01</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>正向简单闭路</h3><div class="en">SIMPLE CLOSED CURVE</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="正向简单闭路，内部解析"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="136" y="18" class="axis-label">Im</text><path d="M 222 110 A 62 62 0 1 0 98 110 A 62 62 0 1 0 222 110" class="contour" marker-end="url(#arrT)"/><text x="146" y="72" class="lbl">f 解析</text><text x="228" y="86" class="lbl">C</text></svg>
+  <p class="when">f 在 C 内及 C 上解析；C 是简单闭路。先用来判断积分是不是 0，或用它做证明。</p>
+  <p class="formula"><b>Cauchy 定理</b> ∮<sub>C</sub> f(z) dz = 0</p>
+  <p class="anchor">题锚：C3-107</p>
+  <p class="trap"><b>题眼 / 坑</b> 先找 C 内的奇点：只要有一个就不能写 0。方向取正向；C 内不解析时，改看 C1/C2。</p>
+ </article>
+<article class="card" id="c1" data-cat="basic" data-freq="高频" data-search="小圆绕一个点 small circle · cauchy formula f 解析，z₀ 在 c 内；求 f(z₀) 或 ∮ f(z)/(z−z₀) dz。  cauchy 公式  f(z₀) = 1/(2πi) ∮ c  f(z)/(z−z₀) dz 题锚：c3-010 / c3-014 z₀ 必须在 c 内；在外面积分为 0。别漏 1/(2πi)，也别把方向画反。 basic 高频 小题 c1">
+  <div class="card-top"><span class="num">02</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>小圆绕一个点</h3><div class="en">SMALL CIRCLE · CAUCHY FORMULA</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="绕 z₀ 的小圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 223 110 A 63 63 0 1 0 97 110 A 63 63 0 1 0 223 110" class="contour" marker-end="url(#arrT)"/><circle cx="160" cy="110" r="4.6" class="pole"/><text x="168" y="103" class="lbl-red">z₀</text><text x="223" y="64" class="lbl">C</text></svg>
+  <p class="when">f 解析，z₀ 在 C 内；求 f(z₀) 或 ∮ f(z)/(z−z₀) dz。</p>
+  <p class="formula"><b>Cauchy 公式</b> f(z₀) = 1/(2πi) ∮<sub>C</sub> f(z)/(z−z₀) dz</p>
+  <p class="anchor">题锚：C3-010 / C3-014</p>
+  <p class="trap"><b>题眼 / 坑</b> z₀ 必须在 C 内；在外面积分为 0。别漏 1/(2πi)，也别把方向画反。</p>
+ </article>
+<article class="card" id="c2" data-cat="basic" data-freq="高频" data-search="多奇点大圈 multiple poles · residue theorem c 内有多个孤立奇点；或要把大圈拆成每个极点的小圈。  留数定理  ∮ c  f dz = 2πi σ k  res(f,z k ) 题锚：c3-011 / c3-013 极点在 c 上不能直接套；res∞ 另算（c4）。每个小圈也要取正向。 basic 高频 小题 c2">
+  <div class="card-top"><span class="num">03</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>多奇点大圈</h3><div class="en">MULTIPLE POLES · RESIDUE THEOREM</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="大圈内有三个极点，分解为小圈"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 256 110 A 86 86 0 1 0 84 110 A 86 86 0 1 0 256 110" class="contour" marker-end="url(#arrT)"/><path d="M 138 78 A 13 13 0 1 0 112 78 A 13 13 0 1 0 138 78" class="contour-thin" marker-end="url(#arrT)"/><path d="M 228 78 A 13 13 0 1 0 202 78 A 13 13 0 1 0 228 78" class="contour-thin" marker-end="url(#arrT)"/><path d="M 183 153 A 13 13 0 1 0 157 153 A 13 13 0 1 0 183 153" class="contour-thin" marker-end="url(#arrT)"/><circle cx="125" cy="78" r="4.6" class="pole"/><text x="133" y="71" class="lbl-red">z₁</text><circle cx="215" cy="78" r="4.6" class="pole"/><text x="223" y="71" class="lbl-red">z₂</text><circle cx="170" cy="153" r="4.6" class="pole"/><text x="178" y="146" class="lbl-red">z₃</text><text x="224" y="104" class="lbl">C</text></svg>
+  <p class="when">C 内有多个孤立奇点；或要把大圈拆成每个极点的小圈。</p>
+  <p class="formula"><b>留数定理</b> ∮<sub>C</sub> f dz = 2πi Σ<sub>k</sub> Res(f,z<sub>k</sub>)</p>
+  <p class="anchor">题锚：C3-011 / C3-013</p>
+  <p class="trap"><b>题眼 / 坑</b> 极点在 C 上不能直接套；Res∞ 另算（C4）。每个小圈也要取正向。</p>
+ </article>
+<article class="card" id="c3" data-cat="basic" data-freq="高频" data-search="高阶导数圆 cauchy derivative formula 分母是 (z−z₀)ⁿ⁺¹；或出现 f⁽ⁿ⁾(z₀)、高阶极点。  高阶导数  f (n) (z₀) = n!/(2πi) ∮ c  f(z)/(z−z₀)ⁿ⁺¹ dz 题锚：c3-015 / c3-022 n! 在分子，不是分母；z₀ 在 c 内。另一个坑是 f 必须在 c 内及上解析。 basic 高频 小题 c3">
+  <div class="card-top"><span class="num">04</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>高阶导数圆</h3><div class="en">CAUCHY DERIVATIVE FORMULA</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="绕 z₀ 的高阶导数圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 224 110 A 64 64 0 1 0 96 110 A 64 64 0 1 0 224 110" class="contour" marker-end="url(#arrT)"/><circle cx="160" cy="110" r="4.6" class="pole"/><text x="168" y="103" class="lbl-red">z₀</text><text x="94" y="70" class="lbl">(z−z₀)ⁿ⁺¹</text></svg>
+  <p class="when">分母是 (z−z₀)ⁿ⁺¹；或出现 f⁽ⁿ⁾(z₀)、高阶极点。</p>
+  <p class="formula"><b>高阶导数</b> f<sup>(n)</sup>(z₀) = n!/(2πi) ∮<sub>C</sub> f(z)/(z−z₀)ⁿ⁺¹ dz</p>
+  <p class="anchor">题锚：C3-015 / C3-022</p>
+  <p class="trap"><b>题眼 / 坑</b> n! 在分子，不是分母；z₀ 在 C 内。另一个坑是 f 必须在 C 内及上解析。</p>
+ </article>
+<article class="card" id="c4" data-cat="basic" data-freq="常考" data-search="无穷远大圆 residue at infinity · large circle 大圆包住所有有限极点；求 res∞、所有留数之和，或实积分中要让大弧消失。  关键  res(f,∞) = −c −1 ；σ finite res + res∞ = 0；∮ |z|=r，顺时针  = 2πi res∞ 题锚：c6-006 res∞ 自带负号；顺时针大圆才有上面那个等式。不要把 res∞ 当成某个有限点的留数。 basic 常考 小题 c4">
+  <div class="card-top"><span class="num">05</span><span class="badge exam">常考</span><span class="badge size">小题</span></div>
+  <h3>无穷远大圆</h3><div class="en">RESIDUE AT INFINITY · LARGE CIRCLE</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="顺时针无穷远大圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 240 110 A 80 80 0 1 1 80 110 A 80 80 0 1 1 240 110" class="contour" marker-end="url(#arrT)"/><text x="226" y="58" class="lbl">CW</text><text x="150" y="77" class="lbl">∞</text><text x="248" y="132" class="lbl">|z|=R</text></svg>
+  <p class="when">大圆包住所有有限极点；求 Res∞、所有留数之和，或实积分中要让大弧消失。</p>
+  <p class="formula"><b>关键</b> Res(f,∞) = −c<sub>−1</sub>；Σ finite Res + Res∞ = 0；∮<sub>|z|=R，顺时针</sub> = 2πi Res∞</p>
+  <p class="anchor">题锚：C6-006</p>
+  <p class="trap"><b>题眼 / 坑</b> Res∞ 自带负号；顺时针大圆才有上面那个等式。不要把 Res∞ 当成某个有限点的留数。</p>
+ </article>
+<article class="card" id="c5" data-cat="real" data-freq="高频" data-search="单位圆 unit circle · trig integrals ∫₀²π r(cosθ,sinθ)dθ；或分母是 2−e^{iθ}、a+b cosθ 这种。  换元  z=e iθ ，dz=iz dθ；cosθ=(z+z⁻¹)/2，sinθ=(z−z⁻¹)/(2i) 题锚：c6-013；2019-20 a：∫₀²π (2−e^{iθ})⁻⁴ dθ dz=iz dθ 里的 i 别丢；单位圆上的极点要先单独处理。方向是逆时针。 real 高频 小题 c5">
+  <div class="card-top"><span class="num">06</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>单位圆</h3><div class="en">UNIT CIRCLE · TRIG INTEGRALS</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="单位圆与圆内极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 230 110 A 70 70 0 1 0 90 110 A 70 70 0 1 0 230 110" class="contour" marker-end="url(#arrT)"/><circle cx="135" cy="82" r="4.6" class="pole"/><circle cx="190" cy="145" r="4.6" class="pole"/><text x="88" y="58" class="lbl">|z|=1</text><text x="220" y="54" class="lbl">z=e^{iθ}</text></svg>
+  <p class="when">∫₀²π R(cosθ,sinθ)dθ；或分母是 2−e^{iθ}、a+b cosθ 这种。</p>
+  <p class="formula"><b>换元</b> z=e<sup>iθ</sup>，dz=iz dθ；cosθ=(z+z⁻¹)/2，sinθ=(z−z⁻¹)/(2i)</p>
+  <p class="anchor">题锚：C6-013（单位圆换元）</p>
+  <p class="trap"><b>题眼 / 坑</b> dz=iz dθ 里的 i 别丢；单位圆上的极点要先单独处理。方向是逆时针。</p>
+ </article>
+<article class="card" id="c6" data-cat="real" data-freq="高频" data-search="上半圆（无 e^{iaz}） upper semicircle · rational integral ∫₋∞^∞ r(x)dx，r 是有理函数，无实轴极点；deg q ≥ deg p+2。  闭合  ∫₋∞^∞ r(x)dx = 2πi σ im z&gt;0  res r(z) 题锚：c6-014 实轴有极点不能直接套（改 c9）；次数不够大弧不消失；可能要用矩形（c10）。 real 高频 大题 c6">
+  <div class="card-top"><span class="num">07</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
+  <h3>上半圆（无 e^{iaz}）</h3><div class="en">UPPER SEMICIRCLE · RATIONAL INTEGRAL</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="上半圆闭合与上半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 0 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="80" r="4.6" class="pole"/><text x="148" y="73" class="lbl-red">z₁</text><circle cx="205" cy="78" r="4.6" class="pole"/><text x="213" y="71" class="lbl-red">z₂</text><text x="205" y="36" class="lbl">R</text></svg>
+  <p class="when">∫₋∞^∞ R(x)dx，R 是有理函数，无实轴极点；deg Q ≥ deg P+2。</p>
+  <p class="formula"><b>闭合</b> ∫₋∞^∞ R(x)dx = 2πi Σ<sub>Im z&gt;0</sub> Res R(z)</p>
+  <p class="anchor">题锚：C6-014</p>
+  <p class="trap"><b>题眼 / 坑</b> 实轴有极点不能直接套（改 C9）；次数不够大弧不消失；可能要用矩形（C10）。</p>
+ </article>
+<article class="card" id="c7" data-cat="real" data-freq="高频" data-search="上半圆 + jordan jordan lemma · fourier integral ∫ r(x)e^{iax}dx，a>0；或 ∫ r(x)cos ax、∫ r(x)sin ax。  上半闭  ∫₋∞^∞ r(x)e^{iax}dx = 2πi σ im z&gt;0  res(r(z)e^{iaz})；a>0 题锚：c6-015 / c6-018；2019-20 a：∫ sin(x−1)/((x²+4)(x−1))dx a>0 才上半；a<0 下半（c8）。∫sin 要取 e^{iz} 的虚部；别忘实轴极点要先压入。 real 高频 大题 c7">
+  <div class="card-top"><span class="num">08</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
+  <h3>上半圆 + Jordan</h3><div class="en">JORDAN LEMMA · FOURIER INTEGRAL</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="上半圆 Jordan 引理与上半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 0 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="80" r="4.6" class="pole"/><text x="148" y="73" class="lbl-red">z₁</text><circle cx="205" cy="78" r="4.6" class="pole"/><text x="213" y="71" class="lbl-red">z₂</text><text x="196" y="36" class="lbl">e^{iaz}</text></svg>
+  <p class="when">∫ R(x)e^{iax}dx，a>0；或 ∫ R(x)cos ax、∫ R(x)sin ax。</p>
+  <p class="formula"><b>上半闭</b> ∫₋∞^∞ R(x)e^{iax}dx = 2πi Σ<sub>Im z&gt;0</sub> Res(R(z)e^{iaz})；a>0</p>
+  <p class="anchor">题锚：C6-015 / C6-018；2019-20 A：∫ sin(x−1)/((x²+4)(x−1))dx</p>
+  <p class="trap"><b>题眼 / 坑</b> a>0 才上半；a<0 下半（C8）。∫sin 要取 e^{iz} 的虚部；别忘实轴极点要先压入。</p>
+ </article>
+<article class="card" id="c8" data-cat="real" data-freq="常考" data-search="下半圆 lower semicircle · negative a ∫ r(x)e^{−iax}dx（a>0），或 e^{iaz} 中 a<0。  下半闭  ∫₋∞^∞ r(x)e^{−iax}dx = −2πi σ im z&lt;0  res(r(z)e^{−iaz}) 与 c7 配对；题锚：实积分符号训练 下半圆是顺时针，前面出负号；不要与上半圆的公式混。 real 常考 大题 c8">
+  <div class="card-top"><span class="num">09</span><span class="badge exam">常考</span><span class="badge size">大题</span></div>
+  <h3>下半圆</h3><div class="en">LOWER SEMICIRCLE · NEGATIVE a</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="下半圆与下半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 1 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="145" r="4.6" class="pole"/><text x="148" y="138" class="lbl-red">z₁</text><circle cx="205" cy="145" r="4.6" class="pole"/><text x="213" y="138" class="lbl-red">z₂</text><text x="195" y="188" class="lbl">e^{−iaz}</text></svg>
+  <p class="when">∫ R(x)e^{−iax}dx（a>0），或 e^{iaz} 中 a<0。</p>
+  <p class="formula"><b>下半闭</b> ∫₋∞^∞ R(x)e^{−iax}dx = −2πi Σ<sub>Im z&lt;0</sub> Res(R(z)e^{−iaz})</p>
+  <p class="anchor">与 C7 配对；题锚：实积分符号训练</p>
+  <p class="trap"><b>题眼 / 坑</b> 下半圆是顺时针，前面出负号；不要与上半圆的公式混。</p>
+ </article>
+<article class="card" id="c9" data-cat="real" data-freq="常考" data-search="实轴压入小半圆 indented contour · principal value 实轴上有简单极点；积分要取主值 pv，或题目明确写 pv/刺穿。  pv  pv∫₋∞^∞ f(x)dx = 2πi σ 上半  res + iπ σ 实轴简单极点  res 题锚：标准 ∫ sin x/x dx；2019-20 a 的实轴积分题 压入上方的小半圆是顺时针，贡献 −iπ res；公式里补 iπ。高阶极点不能直接“半留数”。 real 常考 大题 c9">
+  <div class="card-top"><span class="num">10</span><span class="badge exam">常考</span><span class="badge size">大题</span></div>
+  <h3>实轴压入小半圆</h3><div class="en">INDENTED CONTOUR · PRINCIPAL VALUE</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="实轴极点压入小半圆的围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 65 110 L 150 110 A 20 20 0 0 1 190 110 L 275 110 A 105 105 0 0 0 65 110" class="contour" marker-end="url(#arrT)"/><circle cx="160" cy="110" r="4.6" class="pole"/><text x="168" y="103" class="lbl-red">x₀</text><text x="144" y="92" class="lbl-red">−iπ Res</text><text x="205" y="36" class="lbl">上半闭</text></svg>
+  <p class="when">实轴上有简单极点；积分要取主值 PV，或题目明确写 PV/刺穿。</p>
+  <p class="formula"><b>PV</b> PV∫₋∞^∞ f(x)dx = 2πi Σ<sub>上半</sub> Res + iπ Σ<sub>实轴简单极点</sub> Res</p>
+  <p class="anchor">题锚：标准 PV：PV∫₋∞^∞ e^{ix}/x dx = iπ</p>
+  <p class="trap"><b>题眼 / 坑</b> 压入上方的小半圆是顺时针，贡献 −iπ Res；公式里补 iπ。高阶极点不能直接“半留数”。</p>
+ </article>
+<article class="card" id="c10" data-cat="real" data-freq="常考" data-search="矩形 rectangle · fourier / strip ∫ r(x)e^{iaz}dx；或横带内有可数极点、上下边不能简单合成半圆时。  矩形闭  ∮ ∂rect  f dz = 2πi σ 带内  res；上下边 → 实积分，左右边 → 0 题锚：c6-018；2019-20 a 的 fourier 型定积分 上下边方向不同；带高 h 要选到包含或不包含极点；e^{iaz} 在高度 h 上有 e^{−ah} 衰减。 real 常考 大题 c10">
+  <div class="card-top"><span class="num">11</span><span class="badge exam">常考</span><span class="badge size">大题</span></div>
+  <h3>矩形</h3><div class="en">RECTANGLE · FOURIER / STRIP</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="矩形围道与带内极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 65 155 L 275 155 L 275 55 L 65 55 Z" class="contour" marker-end="url(#arrT)"/><circle cx="145" cy="92" r="4.6" class="pole"/><text x="153" y="85" class="lbl-red">z₁</text><circle cx="220" cy="92" r="4.6" class="pole"/><text x="228" y="85" class="lbl-red">z₂</text><text x="262" y="174" class="lbl">H</text><text x="285" y="100" class="lbl">R</text></svg>
+  <p class="when">∫ R(x)e^{iaz}dx；或横带内有可数极点、上下边不能简单合成半圆时。</p>
+  <p class="formula"><b>矩形闭</b> ∮<sub>∂rect</sub> f dz = 2πi Σ<sub>带内</sub> Res；上下边 → 实积分，左右边 → 0</p>
+  <p class="anchor">题锚：C6-018（Jordan 对照）；横带内极点计数</p>
+  <p class="trap"><b>题眼 / 坑</b> 上下边方向不同；带高 H 要选到包含或不包含极点；e^{iaz} 在高度 H 上有 e^{−aH} 衰减。</p>
+ </article>
+<article class="card" id="c11" data-cat="branch" data-freq="按课件" data-search="匙孔（正实轴支割） keyhole contour · branch cut x^{α−1}、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。  支割因子  (1−e^{2πiα}) i = 2πi σ res(z^{α−1}/(…))；0&lt;α&lt;1 题锚：多值函数积分；先确认老师是否讲过 支割因子 e^{2πiα} 是考点；内外圆都要估计；0 是支点，小圈不能直接丢；支割可旋转，负实轴同理。 branch 按课件 大题 c11">
+  <div class="card-top"><span class="num">12</span><span class="badge exam">按课件</span><span class="badge size">大题</span></div>
+  <h3>匙孔（正实轴支割）</h3><div class="en">KEYHOLE CONTOUR · BRANCH CUT</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="正实轴支割的匙孔围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 241 110 A 81 81 0 1 0 79 110 A 81 81 0 1 0 241 110" class="contour" marker-end="url(#arrT)"/><path d="M 180 110 A 20 20 0 1 1 140 110 A 20 20 0 1 1 180 110" class="contour-thin" marker-end="url(#arrT)"/><line x1="160" y1="110" x2="241" y2="110" class="cut"/><path d="M 180 104 L 238 104" class="contour" marker-end="url(#arrT)"/><path d="M 238 116 L 180 116" class="contour" marker-end="url(#arrT)"/><text x="143" y="104" class="lbl">ε</text><text x="230" y="142" class="lbl">R</text><text x="196" y="158" class="lbl">支割 [0,∞)</text></svg>
+  <p class="when">x^{α−1}、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。</p>
+  <p class="formula"><b>支割因子</b> (1−e^{2πiα}) I = 2πi Σ Res(z^{α−1}/(…))；0&lt;α&lt;1</p>
+  <p class="anchor">题锚：多值函数积分；先确认老师是否讲过</p>
+  <p class="trap"><b>题眼 / 坑</b> 支割因子 e^{2πiα} 是考点；内外圆都要估计；0 是支点，小圈不能直接丢。</p>
+ </article>
+<article class="card" id="c12" data-cat="branch" data-freq="按课件" data-search="扇形（楔形） sector / wedge ∫₀∞ x^{α−1}/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。  楔形闭  (1−e^{2πiα/n}) i = 2πi σ 楔内  res；结果 i = π/(n sin(πα/n)) 题锚：多值函数积分；先确认老师是否讲过 楔角必须是 2π/n；只算楔形内的极点；支割因子与弧估计都容易漏。 branch 按课件 大题 c12">
+  <div class="card-top"><span class="num">13</span><span class="badge exam">按课件</span><span class="badge size">大题</span></div>
+  <h3>扇形（楔形）</h3><div class="en">SECTOR / WEDGE</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="扇形围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 160 110 L 256 110 A 96 96 0 0 0 112 27 Z" class="contour" marker-end="url(#arrT)"/><circle cx="217" cy="56" r="4.6" class="pole"/><text x="225" y="49" class="lbl-red">z₁</text><text x="124" y="48" class="lbl">2π/n</text><text x="244" y="128" class="lbl">R</text><text x="158" y="154" class="lbl">0</text></svg>
+  <p class="when">∫₀∞ x^{α−1}/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。</p>
+  <p class="formula"><b>楔形闭</b> (1−e^{2πiα/n}) I = 2πi Σ<sub>楔内</sub> Res；结果 I = π/(n sin(πα/n))</p>
+  <p class="anchor">题锚：多值函数积分；先确认老师是否讲过</p>
+  <p class="trap"><b>题眼 / 坑</b> 楔角必须是 2π/n；只算楔形内的极点；支割因子与弧估计都容易漏。</p>
+ </article>
+<article class="card" id="c13" data-cat="branch" data-freq="拓展" data-search="哑铃 / 线段支割 dogbone contour √((z−a)(z−b)) 这类两个支点的函数；支割是线段 [a,b]。  哑铃  ∮ dogbone  f dz = 2πi σ res；∫ a  b  由上下岸跳变得到 题锚：拓展；课件出现再背 上下岸的支值符号相反；端点小圆；不要和 c11 的匙孔混。 branch 拓展 大题 c13">
+  <div class="card-top"><span class="num">14</span><span class="badge ext">拓展</span><span class="badge size">大题</span></div>
+  <h3>哑铃 / 线段支割</h3><div class="en">DOGBONE CONTOUR</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="两个支点之间的线段支割与哑铃围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><line x1="118" y1="110" x2="222" y2="110" class="cut"/><path d="M 132 110 A 14 14 0 1 1 104 110 A 14 14 0 1 1 132 110" class="contour-thin" marker-end="url(#arrT)"/><path d="M 236 110 A 14 14 0 1 1 208 110 A 14 14 0 1 1 236 110" class="contour-thin" marker-end="url(#arrT)"/><path d="M 118 96 L 222 96" class="contour" marker-end="url(#arrT)"/><path d="M 222 124 L 118 124" class="contour" marker-end="url(#arrT)"/><text x="104" y="130" class="lbl">a</text><text x="232" y="130" class="lbl">b</text><text x="156" y="164" class="lbl">上/下岸</text></svg>
+  <p class="when">√((z−a)(z−b)) 这类两个支点的函数；支割是线段 [a,b]。</p>
+  <p class="formula"><b>哑铃</b> ∮<sub>dogbone</sub> f dz = 2πi Σ Res；∫<sub>a</sub><sup>b</sup> 由上下岸跳变得到</p>
+  <p class="anchor">题锚：拓展；课件出现再背</p>
+  <p class="trap"><b>题眼 / 坑</b> 上下岸的支值符号相反；端点小圆；不要和 C11 的匙孔混。</p>
+ </article>
+<article class="card" id="c14" data-cat="arc" data-freq="常考" data-search="绕支点的小圆 small circle around branch point 支点/极点的局部；判小圈是否趋于 0，或在匙孔里估计 0 附近。  估计  |∫ |z−z₀|=ε  f dz| ≤ 2πε · max|f|；|f| 的阶决定是否消失 题锚：c3-008 1/z 的小圈不消失；要先把 |f| 的阶数算清。顺时针/逆时针会影响符号。 arc 常考 小题 c14">
+  <div class="card-top"><span class="num">15</span><span class="badge exam">常考</span><span class="badge size">小题</span></div>
+  <h3>绕支点的小圆</h3><div class="en">SMALL CIRCLE AROUND BRANCH POINT</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="绕支点 z₀ 的小圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 187 110 A 27 27 0 1 0 133 110 A 27 27 0 1 0 187 110" class="contour" marker-end="url(#arrT)"/><line x1="160" y1="110" x2="245" y2="110" class="cut"/><circle cx="160" cy="110" r="4.6" class="pole"/><text x="168" y="103" class="lbl-red">z₀</text><text x="186" y="142" class="lbl">ε</text><text x="188" y="87" class="lbl">α</text></svg>
+  <p class="when">支点/极点的局部；判小圈是否趋于 0，或在匙孔里估计 0 附近。</p>
+  <p class="formula"><b>估计</b> |∫<sub>|z−z₀|=ε</sub> f dz| ≤ 2πε · max|f|；|f| 的阶决定是否消失</p>
+  <p class="anchor">题锚：C3-008</p>
+  <p class="trap"><b>题眼 / 坑</b> 1/z 的小圈不消失；要先把 |f| 的阶数算清。顺时针/逆时针会影响符号。</p>
+ </article>
+<article class="card" id="c15" data-cat="arc" data-freq="高频" data-search="小弧 / 大弧估计 arc estimates · jordan 闭合时大弧是否趋于 0；实轴极点压入时小弧贡献多少。  估计  |∫ c_r  f| ≤ πr max|f|；jordan：∫ c_r  r(z)e^{iaz}dz → 0（a>0） 题锚：c3-009 / c6-018 不是“圈画大就消失”；要在弧上真正估计。小弧贡献是 iδθ·res（方向决定正负）。 arc 高频 大题 c15">
+  <div class="card-top"><span class="num">16</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
+  <h3>小弧 / 大弧估计</h3><div class="en">ARC ESTIMATES · JORDAN</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="大弧与小弧的估计"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 A 100 100 0 0 1 270 110" class="contour" marker-end="url(#arrT)"/><path d="M 192 110 A 22 22 0 1 0 148 110 A 22 22 0 1 0 192 110" class="contour" marker-end="url(#arrT)"/><text x="100" y="72" class="lbl">大弧 R</text><text x="195" y="140" class="lbl">小弧 ε</text><text x="268" y="100" class="lbl">Jordan</text></svg>
+  <p class="when">闭合时大弧是否趋于 0；实轴极点压入时小弧贡献多少。</p>
+  <p class="formula"><b>估计</b> |∫<sub>C_R</sub> f| ≤ πR max|f|；Jordan：∫<sub>C_R</sub> R(z)e^{iaz}dz → 0（a>0）</p>
+  <p class="anchor">题锚：C3-009 / C6-018</p>
+  <p class="trap"><b>题眼 / 坑</b> 不是“圈画大就消失”；要在弧上真正估计。小弧贡献是 iΔθ·Res（方向决定正负）。</p>
+ </article>
+<article class="card" id="c16" data-cat="count" data-freq="高频" data-search="儒歇 / 辐角原理 argument principle · rouché 数零点/极点、证明零点个数；或比较 f 与 φ 的大小来数 f+φ。  计数  (1/(2πi))∮ c  f′/f dz = z−p；c 上 |φ| &lt; |f| ⇒ f+φ 与 f 同零点数 题锚：c6-020 / c6-106 是 z−p 不是 z；c 上不能有零点/极点；rouché 的不等式必须严格；方向正向。 count 高频 大题 c16">
+  <div class="card-top"><span class="num">17</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
+  <h3>儒歇 / 辐角原理</h3><div class="en">ARGUMENT PRINCIPLE · ROUCHÉ</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="儒歇与辐角原理的闭路计数"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 253 110 A 83 83 0 1 0 87 110 A 83 83 0 1 0 253 110" class="contour" marker-end="url(#arrT)"/><circle cx="130" cy="82" r="4.6" class="zero"/><text x="138" y="75" class="lbl">Z</text><circle cx="200" cy="75" r="4.6" class="zero"/><text x="208" y="68" class="lbl">Z</text><circle cx="170" cy="158" r="4.6" class="pole"/><text x="178" y="151" class="lbl-red">P</text><text x="238" y="88" class="lbl">C</text><text x="150" y="54" class="lbl">Z−P</text></svg>
+  <p class="when">数零点/极点、证明零点个数；或比较 f 与 φ 的大小来数 f+φ。</p>
+  <p class="formula"><b>计数</b> (1/(2πi))∮<sub>C</sub> f′/f dz = Z−P；C 上 |φ| &lt; |f| ⇒ f+φ 与 f 同零点数</p>
+  <p class="anchor">题锚：C6-020 / C6-106</p>
+  <p class="trap"><b>题眼 / 坑</b> 是 Z−P 不是 Z；C 上不能有零点/极点；Rouché 的不等式必须严格；方向正向。</p>
+ </article>
+<article class="card" id="c17" data-cat="inverse" data-freq="高频" data-search="bromwich 反演 bromwich contour · inverse laplace laplace 反演 f(t)=l⁻¹[f(p)]；f 是有理/衰减函数。  反演  f(t)=1/(2πi)∫ c−i∞  c+i∞  e^{pt}f(p)dp；t&gt;0 时向左闭 题锚：c9-023；2019-20 a：l⁻¹[1/((p²−p)(p−2))] c 要在所有极点右边；t>0 闭左、t<0 闭右；大弧和支点要另判。 inverse 高频 大题 c17">
+  <div class="card-top"><span class="num">18</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
+  <h3>Bromwich 反演</h3><div class="en">BROMWICH CONTOUR · INVERSE LAPLACE</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="Bromwich 竖直围道与左半圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 245 18 A 92 92 0 0 0 245 202 L 245 18" class="aux" marker-end="url(#arrT)"/><path d="M 245 202 L 245 18" class="contour" marker-end="url(#arrT)"/><circle cx="180" cy="80" r="4.6" class="pole"/><text x="188" y="73" class="lbl-red">p₁</text><circle cx="200" cy="140" r="4.6" class="pole"/><text x="208" y="133" class="lbl-red">p₂</text><text x="252" y="122" class="lbl">c</text><text x="164" y="45" class="lbl">t>0</text></svg>
+  <p class="when">Laplace 反演 f(t)=L⁻¹[F(p)]；F 是有理/衰减函数。</p>
+  <p class="formula"><b>反演</b> f(t)=1/(2πi)∫<sub>c−i∞</sub><sup>c+i∞</sup> e^{pt}F(p)dp；t&gt;0 时向左闭</p>
+  <p class="anchor">题锚：C9-023；2019-20 A：L⁻¹[1/((p²−p)(p−2))]</p>
+  <p class="trap"><b>题眼 / 坑</b> c 要在所有极点右边；t>0 闭左、t<0 闭右；大弧和支点要另判。</p>
+ </article>
+<article class="card" id="c18" data-cat="path" data-freq="高频" data-search="半圆路径（不闭合） open semicircle path “c 是从 −2 到 2 的上半圆”这类：是路径，不是闭路；只能参数化。  参数  z=z₀+re^{iθ}，dz=ire^{iθ}dθ；由端点定 θ 的范围 题锚：c3-001 / c3-002 不闭合时不能直接写留数定理；注意端点与方向；路径上如果有奇点要小心。 path 高频 小题 c18">
+  <div class="card-top"><span class="num">19</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
+  <h3>半圆路径（不闭合）</h3><div class="en">OPEN SEMICIRCLE PATH</div>
+  <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="从 −2 到 2 的上半圆开路径"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 A 100 100 0 0 1 270 110" class="contour" marker-end="url(#arrT)"/><text x="58" y="134" class="lbl">−2</text><text x="264" y="134" class="lbl">2</text><text x="182" y="38" class="lbl">θ</text></svg>
+  <p class="when">“C 是从 −2 到 2 的上半圆”这类：是路径，不是闭路；只能参数化。</p>
+  <p class="formula"><b>参数</b> z=z₀+Re^{iθ}，dz=iRe^{iθ}dθ；由端点定 θ 的范围</p>
+  <p class="anchor">题锚：C3-001 / C3-002</p>
+  <p class="trap"><b>题眼 / 坑</b> 不闭合时不能直接写留数定理；注意端点与方向；路径上如果有奇点要小心。</p>
+ </article>
+    <div class="empty" id="empty">没有匹配的围道。换个关键词，或者点“全部”。</div>
+  </section>
+
+  <section class="outro">
+    <div class="panel">
+      <p class="eyebrow">02 / EXAM CHECKLIST</p>
+      <h2>动笔前，先检查这 5 件事</h2>
+      <ul class="check">
+        <li><b>方向：</b>主圈是不是逆时针？下半圆/大圆反向时，符号会翻。</li>
+        <li><b>奇点：</b>哪些在圈内？圈上有没有极点？C 内不解析就不能写 Cauchy 定理。</li>
+        <li><b>大弧：</b>真的趋于 0 吗？有理函数看次数；有 e^{iaz} 看 Jordan；不是“画大一点”就行。</li>
+        <li><b>支割：</b>对数/幂函数先选支割与辐角范围；匙孔的 1−e^{2πiα} 别漏。</li>
+        <li><b>符号：</b>Res∞ 的负号、实轴压入的 iπ、Laplace 的 t>0/左闭、Rouché 的 Z−P。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">03 / HOW TO USE</p>
+      <h2>这两天怎么用这张图</h2>
+      <ul>
+        <li><b>先扫 C0–C9：</b>这是 Cauchy/留数/实积分的主干；看到题先对“识别”那一行。</li>
+        <li><b>再做 C16–C17：</b>Rouché 计数、Laplace 反演是综合题常客。</li>
+        <li><b>C11–C13 支割：</b>如果老师没讲到多值函数积分，先跳过；讲过再背匙孔/扇形。</li>
+        <li><b>错题回看：</b>把错题按“圈画错/符号错/条件漏”分类，比再刷 100 道新题有用。</li>
+      </ul>
+      <a class="exam-link" href="https://jige-nitaimei.github.io/exam-quiz/">去 EXAM//OS 刷题 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>依据：复变题库 322 小题（C3/C6/C9 等）＋ 2019–2026 A/B 卷中出现的积分/留数/Laplace 题型。真题例子包括 2019-20 A 的实轴积分和 Laplace 反演。</p>
+    <p>这是题型图鉴，不是定理证明集；C11–C13 的支割/多值积分请以你们老师课件为准。方向与符号请在每次落笔前自己复核。</p>
+  </div>
+</footer>
+
+<!-- shared arrowheads -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e6f68"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('q');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var filter = 'all';
+  function apply(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = filter === 'all' || (filter === 'freq' ? c.getAttribute('data-freq') === '高频' : c.getAttribute('data-cat') === filter);
+      var hay = (c.getAttribute('data-search') || '').toLowerCase();
+      var okQ = !q || hay.indexOf(q) !== -1;
+      var ok = okCat && okQ;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = shown;
+    empty.classList.toggle('on', shown === 0);
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      filter = b.getAttribute('data-filter');
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
