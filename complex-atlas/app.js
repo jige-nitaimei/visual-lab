@@ -341,6 +341,7 @@
   function route(){
     var h=(location.hash||'').slice(1);
     closeAllModals();
+    if(h.indexOf('q=')===0){ state.query=decodeURIComponent(h.slice(2)); var qi=$('#dictSearch'); if(qi) qi.value=state.query; showView('dict'); applyFilters(); return; }
     if(h.indexOf('entry=')===0){ showView('dict'); openEntry(decodeURIComponent(h.slice(6)),true); return; }
     if(h.indexOf('func=')===0){ showView('atlas'); openFunction(decodeURIComponent(h.slice(5)),true); return; }
     if(h.indexOf('diagram=')===0){ showView('atlas'); openDiagram(decodeURIComponent(h.slice(8)),true); return; }
