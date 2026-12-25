@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明天就考 · 4小时急救 | 复变</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f1ece1;--paper:#fffdf7;--ink:#1c2b2d;--muted:#66706c;--line:#d9cebb;--line2:#e8dfd0;--red:#9f2f2a;--red2:#7d211e;--amber:#a05e0a;--teal:#0c6b62;--mono:"JetBrains Mono",Consolas,monospace;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(circle at 85% 16%,rgba(233,178,95,.18),transparent 30%),radial-gradient(circle at 8% 100%,rgba(159,47,42,.26),transparent 40%),#23191a;color:#fff;padding:32px 0 28px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#f3c98c;text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(32px,5vw,54px);line-height:1.08;margin:9px 0 7px}
+h1 span{display:block;font-family:var(--sans);font-weight:400;font-size:.26em;letter-spacing:1.5px;color:#f1d7c4;margin-top:9px}
+.lede{max-width:770px;color:#f0ddd4;font-size:13.5px;margin:0}
+.timerbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.timer{font-family:var(--mono);font-size:26px;letter-spacing:2px;border:1px solid rgba(243,201,140,.4);background:rgba(255,255,255,.06);border-radius:10px;padding:7px 11px;color:#fff}
+.btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:7px 11px;font-size:12px}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.hero-note{font-size:11px;color:#d9beb3;margin:5px 0 0}
+.nav{position:sticky;top:0;z-index:20;background:rgba(241,236,225,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 0}
+.nav-inner{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{font-size:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 10px}
+.nav a:hover{border-color:var(--teal)}
+.nav .grow{flex:1}
+.progressline{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+section{margin-top:26px}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;color:var(--red);text-transform:uppercase;margin:0 0 7px}
+h2{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0 0 9px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat b{display:block;font-family:var(--mono);font-size:19px;line-height:1.1}
+.stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:rgba(255,253,247,.6);border-radius:999px;padding:3px 8px}
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:13px}
+.timeblock{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+.timeblock b{font-family:var(--mono);font-size:10px;color:var(--red);display:block}
+.timeblock strong{display:block;font-size:12px;margin:4px 0}
+.timeblock span{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
+.rule{font-size:12.5px;color:#4c4a43;background:#fff7e9;border-left:3px solid var(--amber);padding:9px 12px;border-radius:0 9px 9px 0;margin:12px 0 0}
+.priority{width:100%;border-collapse:collapse;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.priority th,.priority td{border-bottom:1px solid var(--line2);padding:8px 9px;vertical-align:top;text-align:left}
+.priority th{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);background:#f8f3e9}
+.priority tr:last-child td{border-bottom:0}
+.p0{color:var(--red);font-weight:700}
+.p1{color:var(--amber);font-weight:700}
+.p2{color:#7c8581;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:14px}
+.card-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;border-radius:999px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.badge.p0{background:#fbe9e5;border-color:#e2b2aa;color:var(--red2)}
+.badge.p1{background:#fff3dc;border-color:#e7ce9d;color:#7f4a08}
+.badge.p2{background:#eef0ec;color:#68726d}
+.card h3{font-family:var(--serif);font-size:18px;margin:8px 0 4px}
+.copy{font-size:13px;line-height:1.75;margin:7px 0 0;color:#34464a}
+.copy b{color:var(--red2)}
+.copy .m{font-family:var(--mono);font-size:11.5px;background:#f8f3e9;border-radius:5px;padding:1px 4px}
+.trap{font-size:11.5px;color:#6a4b1f;background:#fff8e9;border-left:3px solid var(--amber);padding:7px 9px;border-radius:0 7px 7px 0;margin:9px 0 0}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line2);font-size:11.5px;color:var(--muted)}
+.checks label{cursor:pointer}
+.checks input{accent-color:var(--red);vertical-align:-1px;margin-right:4px}
+.p1box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h2{font-size:18px}
+.panel ul{margin:0;padding-left:18px;font-size:12.5px;color:#3d4b4e}
+.panel li{margin:5px 0}
+.p0list{list-style:none;padding-left:0!important}
+.p0list li{padding-left:18px;position:relative}
+.p0list li::before{content:"P0";position:absolute;left:0;color:var(--red);font-family:var(--mono);font-size:9px;top:4px}
+.errintro{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:11px}
+.errintro p{margin:0;font-size:12px;color:var(--muted);max-width:700px}
+.errors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.ecard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}
+.ecard-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ecard h3{font-family:var(--serif);font-size:16px;margin:8px 0 4px}
+.eq{font-size:12.5px;color:#31464a;margin:0 0 8px}
+.eq .m{font-family:var(--mono);font-size:11.5px;background:#f8f3e9;border-radius:5px;padding:1px 4px}
+.efields{display:grid;gap:7px}
+.efields label{font-size:10.5px;color:var(--muted);display:grid;gap:4px}
+.efields select,.efields textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#fbf8ef;padding:7px 8px;color:var(--ink);font-size:12px;outline:none}
+.efields textarea{min-height:54px;resize:vertical}
+.efields select:focus,.efields textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(159,47,42,.08)}
+.efoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px}
+.efoot label{font-size:11px;color:var(--muted)}
+.efoot input{accent-color:var(--red)}
+details{margin-top:8px;font-size:11.5px;color:#4b5b5c}
+summary{cursor:pointer;color:var(--teal);font-size:11px}
+details div{background:#f8f3e9;border-radius:7px;padding:7px 9px;margin-top:5px;line-height:1.6}
+.data{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12px;color:#3f4f51}
+.data p{margin:0 0 9px}
+.data .row{display:flex;gap:8px;flex-wrap:wrap}
+.data button{border:1px solid var(--line);background:#fbf8ef;border-radius:8px;padding:7px 10px;font-size:11.5px;color:var(--ink)}
+.data button:hover{border-color:var(--teal)}
+.data .danger{color:var(--red);border-color:#deb1aa}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 34px;color:var(--muted);font-size:11.5px}
+.footer p{margin:4px 0}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.plan{grid-template-columns:repeat(2,1fr)}.cards,.errors,.p1box{grid-template-columns:1fr}.priority{font-size:11px}}
+@media(max-width:560px){.wrap{padding:0 13px}.hero{padding:27px 0 22px}.stats{grid-template-columns:repeat(2,1fr)}.plan{grid-template-columns:1fr}.timer{font-size:22px}.prio-scroll{overflow-x:auto}.priority{min-width:690px}.priority th,.priority td{padding:7px}.nav a{font-size:11px}.progressline{width:100%;margin-left:0}.data .row{flex-direction:column}.data button{width:100%}.card{padding:12px}.ecard{padding:12px}}
+@media print{.nav,.timerbar,.hero-note,.data,.footer,.checks,.efields,.efoot,details{display:none!important}.hero{background:#fff;color:#000;padding:0 0 10px}.hero .lede,.kicker{display:none}h1{font-size:26px;color:#000}h1 span{color:#333}.body{background:#fff}.cards,.errors{grid-template-columns:1fr 1fr}.card,.ecard{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">FINAL//4H · 假设明天就考</div>
+    <h1>四小时急救<span>只做 P0。不再开新题，不再刷视频。</span></h1>
+    <p class="lede">这是按你 v4 进度做的应急版：你已经见过 279/322 题，但还有 84 道错题、43 道没碰；真正的问题不是“没刷够”，是错题没消化、第5–9章没成型。下面只保留明天四个小时能执行的。</p>
+    <div class="timerbar">
+      <div class="timer" id="timer">04:00:00</div>
+      <button class="btn red" id="startTimer">开始 4 小时</button>
+      <button class="btn" id="pauseTimer">暂停</button>
+      <button class="btn" id="resetTimer">重置</button>
+    </div>
+    <p class="hero-note">计时只是帮助进入状态；到 0 不会锁页面。建议一次做完 2 小时再休息 10 分钟。</p>
+  </div>
+</header>
+
+<nav class="nav"><div class="wrap nav-inner">
+  <a href="#plan">4h 路线</a><a href="#priority">优先级</a><a href="#p0">P0 抄写</a><a href="#errors">10 道错题</a><a href="#data">保存/导出</a>
+  <span class="grow"></span><span class="progressline" id="progressline">抄过 0/8 · 默过 0/8 · 错题 0/10</span>
+</div></nav>
+
+<main class="wrap">
+  <section>
+    <p class="eyebrow">00 / V4 SNAPSHOT</p>
+    <h2>你现在的位置</h2>
+    <div class="stats">
+      <div class="stat"><b>279<span style="font-size:12px;color:#888"> / 322</span></b><span>见过（43 道没碰）</span></div>
+      <div class="stat"><b>348</b><span>次作答</span></div>
+      <div class="stat"><b>73.0%</b><span>正确率（254 对）</span></div>
+      <div class="stat"><b>84</b><span>道错题</span></div>
+      <div class="stat"><b>16 / 3</b><span>fragile / 现在到期</span></div>
+    </div>
+    <div class="chips"><span class="chip">错题最多：第5章 15</span><span class="chip">第4章 14</span><span class="chip">第9章 12</span><span class="chip">第3章 11</span><span class="chip">第1/6章 各8</span><span class="chip">第7章 6</span></div>
+    <p class="rule">4 小时的取舍：不再补 43 道没见过的题；只补 <b>最容易在考试里换分</b> 的 P0。P1 只看时间；P2 直接跳过。</p>
+  </section>
+
+  <section id="plan">
+    <p class="eyebrow">01 / THE 4-HOUR ROUTE</p>
+    <h2>四个小时怎么用</h2>
+    <div class="plan">
+      <div class="timeblock"><b>0:00–1:00</b><strong>7 / 8 章</strong><span>Γ + Beta → 解析开拓 → Möbius → 标准映射</span></div>
+      <div class="timeblock"><b>1:00–2:00</b><strong>9 / 5 章</strong><span>Laplace → Taylor/Laurent → 奇点分类</span></div>
+      <div class="timeblock"><b>2:00–2:50</b><strong>2 / 3 / 4 / 6 章</strong><span>C-R/调和 → Cauchy → 留数 → 实积分/Rouché</span></div>
+      <div class="timeblock"><b>2:50–3:40</b><strong>错题台</strong><span>10 道高错题，按 5 步纠错；只补错因</span></div>
+      <div class="timeblock"><b>3:40–4:00</b><strong>P1 / 收尾</strong><span>Res∞、Bromwich、Riemann；最后检查</span></div>
+    </div>
+    <p class="rule"><b>如果只有 2 小时：</b>只做 P0 抄写卡 + 10 道错题的前 5 道。不要碰 P1，更不要开新题。</p>
+  </section>
+
+  <section id="priority">
+    <p class="eyebrow">02 / PRIORITY MAP</p>
+    <h2>每个小部分的优先级</h2>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px"><span class="p0">P0</span> = 这 4 小时必须做；<span class="p1">P1</span> = 做完 P0 有余力再看；<span class="p2">P2</span> = 直接跳过。</p>
+    <div class="prio-scroll">
+      <table class="priority">
+        <thead><tr><th>章</th><th>P0 / 必须</th><th>P1 / 有余力</th><th>P2 / 跳过</th></tr></thead>
+        <tbody>
+          <tr><td>1 复数</td><td class="p0">辐角主值、区域</td><td class="p1">四则、方根、极限</td><td class="p2">历史/几何证明</td></tr>
+          <tr><td>2 解析函数</td><td class="p0">C-R、解析、调和</td><td class="p1">初等函数、多值对数</td><td class="p2">连续性细节</td></tr>
+          <tr><td>3 复变积分</td><td class="p0">Cauchy 定理/公式/高阶导数</td><td class="p1">路径积分、最大模、Cauchy 不等式</td><td class="p2">复杂证明</td></tr>
+          <tr><td>4 调和</td><td class="p0">判定、共轭、构造解析</td><td class="p1">Poisson、均值公式</td><td class="p2">极值原理证明</td></tr>
+          <tr><td>5 级数</td><td class="p0">Taylor、Laurent、奇点分类</td><td class="p1">零点阶、一致收敛</td><td class="p2">Poisson 核</td></tr>
+          <tr><td>6 留数</td><td class="p0">留数、三角/无穷限、约当、Rouché</td><td class="p1">Res∞、矩形</td><td class="p2">匙孔、扇形、哑铃</td></tr>
+          <tr><td>7 Γ/开拓</td><td class="p0">Γ 定义/递推/反射/Beta/负整数留数；解析开拓/唯一性</td><td class="p1">多值路径</td><td class="p2">奇特例子</td></tr>
+          <tr><td>8 保形</td><td class="p0">Möbius、交比、标准映射</td><td class="p1">Riemann、Joukowski</td><td class="p2">保圆性证明</td></tr>
+          <tr><td>9 Laplace</td><td class="p0">定义、性质、反演、ODE</td><td class="p1">Bromwich、卷积</td><td class="p2">存在定理证明</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rule">这张表按 v4 的错题数和“第7–9章基础弱”排。**不是按教材顺序**；第5/4/9/3章排在最前，是因为你在这四章错得最多。</p>
+  </section>
+
+  <section id="p0">
+    <p class="eyebrow">03 / P0 COPYBOOK</p>
+    <h2>8 张必须抄的卡</h2>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 4px">先抄“条件 → 结论 → 一步关键”；再合上，在白纸上默写。卡里已经去掉推导，只留能换分的。</p>
+    <article class="card" id="g1">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 1/8</span></div>
+  <h3>Γ 函数 & Beta</h3>
+  <div class="copy"><b>定义</b> <span class="m">Γ(z)=∫₀∞ t<sup>z−1</sup>e<sup>−t</sup>dt</span>（Re z&gt;0），再解析开拓。<br>
+<b>递推</b> <span class="m">Γ(z+1)=zΓ(z)</span>，<span class="m">Γ(n+1)=n!</span>，<span class="m">Γ(1/2)=√π</span>。<br>
+<b>反射/ Beta</b> <span class="m">Γ(z)Γ(1−z)=π/sin(πz)</span>；<span class="m">B(p,q)=Γ(p)Γ(q)/Γ(p+q)</span>。<br>
+<b>留数</b> <span class="m">Res(Γ,−n)=(−1)ⁿ/n!</span>（n=0,1,2,…）；Γ 无零点。</div>
+  <div class="trap"><b>坑</b> Γ(5)=4!=24；Γ(z) 的极点在 0,−1,−2,…；反射公式别写错符号；Beta 的积分条件先看。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g1" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g1" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g2">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 2/8</span></div>
+  <h3>解析开拓 / 唯一性 / 支割</h3>
+  <div class="copy"><b>唯一性</b> 两解析函数在区域内有聚点处相等 ⇒ 处处相等。<br>
+<b>解析开拓</b> 沿路径延拓；绕支点一周可能换支（多值）。<br>
+<b>对数</b> <span class="m">log z=ln|z|+i(arg z+2kπ)</span>；支割处不连续。<br>
+<b>路径</b> <span class="m">∮<sub>|z|=1</sub> dz/z=2πi</span>；<span class="m">C\{0}</span> 不是单连通。</div>
+  <div class="trap"><b>坑</b> 1/z 解析但无单值原函数；不是“解析就一定有无原函数”。看区域是否单连通；看支割与辐角。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g2" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g2" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g3">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 3/8</span></div>
+  <h3>Möbius 变换 & 标准映射</h3>
+  <div class="copy"><b>形式</b> <span class="m">w=(az+b)/(cz+d)</span>，<span class="m">ad−bc≠0</span>；三点定一个。<br>
+<b>交比</b> <span class="m">(z,z₁;z₂,z₃)=((z−z₂)(z₁−z₃))/((z−z₃)(z₁−z₂))</span> 在 Möbius 下不变。<br>
+<b>保圆/对称</b> 圆/直线 ↔ 圆/直线；关于圆的对称点 → 关于像圆的对称点。<br>
+<b>标准</b> 单位圆→上半平面 <span class="m">w=i(1−z)/(1+z)</span>；上半→圆 <span class="m">w=(z−i)/(z+i)</span>；带域 <span class="m">0&lt;Im z&lt;π</span> → 上半平面用 <span class="m">eᶻ</span>；象限用 <span class="m">z²</span>。</div>
+  <div class="trap"><b>坑</b> 题给边界到边界时，用三个边界点定变换；不要用“看起来像”的映射；Joukowski 另看 P1。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g3" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g3" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g4">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 4/8</span></div>
+  <h3>Laplace 变换</h3>
+  <div class="copy"><b>定义</b> <span class="m">F(p)=∫₀∞ e<sup>−pt</sup>f(t)dt</span>，<span class="m">Re p&gt;c</span>。<br>
+<b>性质</b> <span class="m">L[f′]=pF−f(0)</span>；<span class="m">L[f″]=p²F−pf(0)−f′(0)</span>；<span class="m">L[tf]=−F′</span>；<span class="m">L[e<sup>at</sup>f]=F(p−a)</span>；<span class="m">L[f(at)]=F(p/a)/a</span>；卷积 → 乘积。<br>
+<b>常用反演</b> <span class="m">L⁻¹[1/(p−a)]=e<sup>at</sup></span>；<span class="m">L⁻¹[1/(p²+a²)]=sin(at)/a</span>；<span class="m">L⁻¹[1/(p(p+a))]=(1/a)(1−e<sup>−at</sup>)</span>。</div>
+  <div class="trap"><b>坑</b> L[tf] 是 −F′(p)，不是 +；解 ODE 时初始条件 f(0), f′(0) 要带上；部分分式分子次数。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g4" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g4" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g5">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 5/8</span></div>
+  <h3>Taylor / Laurent / 奇点</h3>
+  <div class="copy"><b>Taylor</b> <span class="m">f(z)=Σ f⁽ⁿ⁾(z₀)/n! (z−z₀)ⁿ</span>，半径到最近奇点。<br>
+<b>Laurent</b> 圆环内 <span class="m">Σ<sub>n=−∞</sub><sup>∞</sup> cₙ(z−z₀)ⁿ</span>，唯一。<br>
+<b>奇点</b> 可去（主部为 0）/ 极点（主部有限）/ 本性（无限负次项）。<br>
+<b>例</b> <span class="m">z/(1−z)²=Σ<sub>n≥1</sub> n zⁿ</span>；<span class="m">e<sup>1/z</sup>=Σ<sub>k≥0</sub> 1/(k!zᵏ)</span> 本性；<span class="m">1/z²</span> 二阶极点；<span class="m">sin z/z</span> 可去。</div>
+  <div class="trap"><b>坑</b> 不同圆环展开不同；看“主部”而不是看分母；极点阶数要算最低负次幂；展开半径到最近奇点。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g5" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g5" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g6">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 6/8</span></div>
+  <h3>C-R / 调和 / 共轭</h3>
+  <div class="copy"><b>C-R</b> <span class="m">uₓ=v_y</span>，<span class="m">u_y=−vₓ</span>；解析 ⇒ C-R（反之要加可微条件）。<br>
+<b>调和</b> <span class="m">Δu=uₓₓ+u_yy=0</span>；解析函数 f=u+iv ⇒ u,v 调和；v 是 u 的共轭。<br>
+<b>构造</b> 已知 u，从 C-R 积分求 v；或已知 u 求 f（Milne-Thomson：f(z)=2u(z/2, z/(2i))−u(0,0) 的实部形式）。</div>
+  <div class="trap"><b>坑</b> u、v 都调和，f=u+iv 不一定解析，必须共轭/C-R；u 的共轭是 v，方向别反；调和函数的线性组合仍调和，乘积一般不是。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g6" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g6" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g7">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 7/8</span></div>
+  <h3>Cauchy 定理 / 公式</h3>
+  <div class="copy"><b>定理</b> f 在 C 内及 C 上解析，C 简单闭路正向 ⇒ <span class="m">∮_C f dz=0</span>。<br>
+<b>公式</b> <span class="m">f(z₀)=(1/2πi)∮_C f(z)/(z−z₀)dz</span>，z₀ 在 C 内。<br>
+<b>高阶</b> <span class="m">f⁽ⁿ⁾(z₀)=n!/(2πi)∮_C f(z)/(z−z₀)ⁿ⁺¹ dz</span>。<br>
+<b>基本</b> <span class="m">∮ dz/(z−z₀)=2πi</span>（内含）；<span class="m">∮ dz/(z−z₀)ⁿ=0</span>（n≥2）。</div>
+  <div class="trap"><b>坑</b> 方向正向；z₀ 必须在内部；f 必须在 C 内及上解析；高阶公式 n! 在分子；C 上有奇点不能直接用。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g7" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g7" data-kind="recall"> 合上默过</label></div>
+</article>
+<article class="card" id="g8">
+  <div class="card-top"><span class="badge p0">P0</span><span class="badge">抄写卡 8/8</span></div>
+  <h3>留数 / 实积分 / Rouché</h3>
+  <div class="copy"><b>留数</b> 一阶极点 <span class="m">Res=lim(z−z₀)f</span>；m 阶 <span class="m">Res=1/(m−1)! lim d<sup>m−1</sup>/dz<sup>m−1</sup>[(z−z₀)^m f]</span>。<br>
+<b>实积分</b> 上半圆 + 上半平面留数；<span class="m">e<sup>iaz</sup></span> 用 Jordan；实轴极点压小半圆（PV + iπ）。<br>
+<b>单位圆/三角</b> <span class="m">z=e<sup>iθ</sup></span>；<span class="m">dz=izdθ</span>；只算圆内留数。<br>
+<b>Rouché</b> C 上 <span class="m">|φ|&lt;|f|</span> ⇒ f+φ 与 f 在 C 内零点数相同；辐角原理 <span class="m">(1/2πi)∮ f′/f=Z−P</span>。</div>
+  <div class="trap"><b>坑</b> 大弧要看是否真的 vanish；实轴极点贡献半留数 +iπ；Rouché 要严格小于且 C 上无零极点；是 Z−P。</div>
+  <div class="checks"><label><input type="checkbox" data-card="g8" data-kind="copy"> 抄过</label><label><input type="checkbox" data-card="g8" data-kind="recall"> 合上默过</label></div>
+</article>
+  </section>
+
+  <section class="p1box">
+    <div class="panel">
+      <p class="eyebrow">P1 / IF AHEAD</p>
+      <h2>有余力再看</h2>
+      <ul>
+        <li>第1章：四则、方根、单位根、极限（C1-034 另见错题台）</li>
+        <li>第2章：初等函数、多值对数、极限/连续</li>
+        <li>第3章：路径积分、最大模、Cauchy 不等式</li>
+        <li>第4章：Poisson 公式、平均值公式</li>
+        <li>第5章：零点阶、零点的运算、一致收敛</li>
+        <li>第6章：Res∞、矩形；匙孔/扇形按课件</li>
+        <li>第7章：更深的路径解析开拓、多值性例子</li>
+        <li>第8章：Riemann 映射定理、Joukowski</li>
+        <li>第9章：Bromwich 反演、卷积、存在定理</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">P2 / SKIP</p>
+      <h2>这 4 小时不要碰</h2>
+      <ul>
+        <li>多值积分的匙孔、扇形、哑铃（老师没讲就跳）</li>
+        <li>整函数估计、最大模的完整证明、Riemann 定理证明</li>
+        <li>幂级数在单位圆周上一致收敛的证明</li>
+        <li>Gamma 函数的路径解析开拓、Monodromy</li>
+        <li>任何新的 322 题库选择题</li>
+        <li>任何视频、社交媒体、换一个“更完美”的复习法</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="errors">
+    <p class="eyebrow">04 / ERROR CORRECTION</p>
+    <h2>10 道高错题：按 5 步纠错</h2>
+    <div class="errintro">
+      <p>不要抄整题。只填：① 错因分类；② 正确第一步；③ 合上重做；④ 看参考；⑤ 标记。全部从你 v4 的错题里抽，不从新题海里抽。</p>
+    </div>
+    <div class="errors">
+      <article class="ecard" id="e1">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C9-010</span></div>
+  <h3>1. Laplace 微分性质</h3>
+  <p class="eq">L[f′(t)] 等于？<br>A. pF(p)−f(0)　B. pF(p)+f(0)　C. pF(p)　D. F(p)/p</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e1" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e1" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e1" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>A。分部积分：L[f′]=pF−f(0)。</div></details>
+</article>
+<article class="ecard" id="e2">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C9-012</span></div>
+  <h3>2. 像函数微分</h3>
+  <p class="eq">L[t f(t)] 等于？<br>A. −F′(p)　B. F′(p)　C. pF(p)　D. F(p)/p</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e2" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e2" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e2" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>A。L[tⁿf]=(-1)ⁿF⁽ⁿ⁾，这里 n=1。</div></details>
+</article>
+<article class="ecard" id="e3">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C5-005</span></div>
+  <h3>3. Taylor 展开</h3>
+  <p class="eq">z/(1−z)² 的 Taylor 展开？<br>A. Σ nzⁿ（n≥1）　B. Σ(n+1)zⁿ（n≥0）　C. Σ zⁿ/n　D. Σ nzⁿ（n≥0）</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e3" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e3" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e3" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>A。1/(1−z)²=Σ(n+1)zⁿ；乘 z 得 Σ<sub>n≥1</sub> n zⁿ。</div></details>
+</article>
+<article class="ecard" id="e4">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C4-002</span></div>
+  <h3>4. 调和函数判定</h3>
+  <p class="eq">下列函数中在复平面内为调和函数的是？<br>A. x²+y²　B. x²　C. e<sup>x+y</sup>　D. x³−3xy²</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e4" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e4" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e4" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>D。Δ(x³−3xy²)=6x−6x=0；其余 Δ 分别为 4、2、2e<sup>x+y</sup>。</div></details>
+</article>
+<article class="ecard" id="e5">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 1 次</span><span class="badge">C4-011</span></div>
+  <h3>5. 解析与调和的关系</h3>
+  <p class="eq">若 u、v 都是区域 D 内的调和函数，则 f=u+iv 在 D 内一定解析。判断正确/错误。</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e5" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e5" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e5" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>错误。还需 C-R；例 u=x²−y²、v=2 都调和，但 u+2i 不解析。</div></details>
+</article>
+<article class="ecard" id="e6">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C3-024</span></div>
+  <h3>6. 原函数·单连通</h3>
+  <p class="eq">1/z 在 C\{0} 内解析，所以它在该区域内存在单值原函数。判断正确/错误。</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e6" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e6" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e6" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>错误。∮<sub>|z|=1</sub> dz/z=2πi，若有原函数应为 0；C\{0} 不是单连通。</div></details>
+</article>
+<article class="ecard" id="e7">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C6-014</span></div>
+  <h3>7. 无穷限积分</h3>
+  <p class="eq">∫<sub>−∞</sub><sup>∞</sup> dx/(1+x²) 等于？<br>A. π　B. 2π　C. π/2　D. 0</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e7" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e7" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e7" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>A。上半平面一阶极点 i，Res=1/(2i)；2πi·1/(2i)=π。</div></details>
+</article>
+<article class="ecard" id="e8">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C7-006</span></div>
+  <h3>8. Γ 特殊值</h3>
+  <p class="eq">Γ(5) 等于？<br>A. 24　B. 120　C. 6　D. 1</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e8" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e8" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e8" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>A。Γ(n+1)=n!，Γ(5)=4!=24。</div></details>
+</article>
+<article class="ecard" id="e9">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C8-002</span></div>
+  <h3>9. 单叶</h3>
+  <p class="eq">若 f′(z)≠0 在区域 D 内处处成立，则 f 在 D 内一定是单叶的。判断正确/错误。</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e9" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e9" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e9" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>错误。f′≠0 只保证局部；e<sup>2πiz</sup> 在 C 上 f′≠0 但周期 1，不单叶。</div></details>
+</article>
+<article class="ecard" id="e10">
+  <div class="ecard-top"><span class="badge p0">P0</span><span class="badge">错 2 次</span><span class="badge">C1-034</span></div>
+  <h3>10. 辐角主值</h3>
+  <p class="eq">若 zₙ→z₀，且 z₀ 为负实数，则主值 arg zₙ→arg z₀ 一定成立。判断正确/错误。</p>
+  <div class="efields">
+    <label>错因分类<select data-error="e10" data-kind="cause"><option value="">选择…</option><option value="定义/条件">定义/条件</option><option value="公式记反">公式记反</option><option value="计算">计算</option><option value="方向/符号">方向/符号</option><option value="漏步/看错">漏步/看错</option><option value="概念混淆">概念混淆</option></select></label>
+    <label>正确第一步 / 关键一步<textarea data-error="e10" data-kind="note" placeholder="只写一句，不抄整题…"></textarea></label>
+  </div>
+  <div class="efoot"><label><input type="checkbox" data-error="e10" data-kind="redo"> 已重做</label></div>
+  <details><summary>参考第一步</summary><div>错误。arg 主值在负实轴不连续：上半趋近→π，下半趋近→−π。</div></details>
+</article>
+    </div>
+  </section>
+
+  <section id="data">
+    <p class="eyebrow">05 / SAVE</p>
+    <h2>保存、导出、打印</h2>
+    <div class="data">
+      <p>数据保存在当前浏览器（localStorage）：抄/默勾选、错题错因、正确第一步、重做状态。换设备时用“导出 JSON”带走。</p>
+      <div class="row">
+        <button id="exportBtn">导出 JSON</button>
+        <button id="importBtn">导入 JSON</button>
+        <button id="printBtn">打印 / 存 PDF</button>
+        <button id="resetBtn" class="danger">清空本页记录</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+      <p style="margin-top:10px;font-size:11px;color:var(--muted)">导出文件命名：<code>complex-4h-progress.json</code>。下一步：把这份页面先做完，再回 <a href="https://jige-nitaimei.github.io/exam-quiz/">EXAM//OS</a> 刷错题；围道选择看 <a href="https://jige-nitaimei.github.io/visual-lab/contour-atlas/index.html">围道图鉴</a>。</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="rule">最后：明天就考，不代表今晚要把所有东西学会。把 8 张卡和 10 道错题做完，就够了。不要再看“还剩 41 道没碰”的数字。</p>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  <p>依据：复变题库 v4（2026-12-25 导出）、题库 C3/C4/C5/C6/C7/C8/C9、2019-20 A 卷的积分/Laplace 题型。优先级是按你的错误分布与第7–9章基础弱做的应急取舍，不是标准考纲。</p>
+  <p>P0 只保证覆盖最值钱的骨架，不代替证明训练；C11–C13 的支割类围道请以老师课件为准。</p>
+</div></footer>
+
+<script>
+(function(){
+  var KEY='complex-4h-v1';
+  var state={cards:{},errors:{}};
+  try{var raw=localStorage.getItem(KEY); if(raw) state=JSON.parse(raw)||state;}catch(e){}
+  state.cards=state.cards||{}; state.errors=state.errors||{};
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function el(id){return document.getElementById(id);}
+  function update(){
+    var copy=0,recall=0,err=0;
+    document.querySelectorAll('input[data-card][data-kind="copy"]').forEach(function(x){if(x.checked)copy++;});
+    document.querySelectorAll('input[data-card][data-kind="recall"]').forEach(function(x){if(x.checked)recall++;});
+    document.querySelectorAll('input[data-error][data-kind="redo"]').forEach(function(x){if(x.checked)err++;});
+    el('progressline').textContent='抄过 '+copy+'/8 · 默过 '+recall+'/8 · 错题 '+err+'/10';
+  }
+  document.querySelectorAll('input[data-card][data-kind]').forEach(function(x){
+    var id=x.getAttribute('data-card'), kind=x.getAttribute('data-kind');
+    x.checked=!!(state.cards[id]&&state.cards[id][kind]);
+    x.addEventListener('change',function(){ state.cards[id]=state.cards[id]||{}; state.cards[id][kind]=x.checked; save(); update(); });
+  });
+  document.querySelectorAll('[data-error]').forEach(function(elm){
+    var id=elm.getAttribute('data-error'), kind=elm.getAttribute('data-kind');
+    if(elm.type==='checkbox') elm.checked=!!(state.errors[id]&&state.errors[id][kind]);
+    else elm.value=(state.errors[id]&&state.errors[id][kind])||'';
+    var ev=elm.tagName==='SELECT'?'change':'input';
+    elm.addEventListener(ev,function(){ state.errors[id]=state.errors[id]||{}; state.errors[id][kind]=elm.type==='checkbox'?elm.checked:elm.value; save(); if(kind==='redo')update(); });
+  });
+  update();
+  el('exportBtn').addEventListener('click',function(){
+    var out={version:1,app:'complex-4h',exportedAt:new Date().toISOString(),cards:state.cards,errors:state.errors};
+    var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}); var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='complex-4h-progress.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  el('importBtn').addEventListener('click',function(){el('importFile').click();});
+  el('importFile').addEventListener('change',function(e){
+    var f=e.target.files[0]; if(!f)return; var r=new FileReader();
+    r.onload=function(){try{var j=JSON.parse(r.result); if(j&&j.cards&&j.errors){state={cards:j.cards,errors:j.errors};save();location.reload();}else alert('文件格式不对：需要本页导出的 JSON。');}catch(err){alert('导入失败：JSON 解析错误。');}};
+    r.readAsText(f); e.target.value='';
+  });
+  el('resetBtn').addEventListener('click',function(){if(confirm('清空本页的勾选、错因和文字？')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();}});
+  el('printBtn').addEventListener('click',function(){window.print();});
+
+  var total=4*3600, left=total, tid=null;
+  function draw(){var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60; el('timer').textContent=('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2);}
+  function tick(){if(left<=0){left=0;draw();clearInterval(tid);tid=null;el('startTimer').textContent='时间到';return;} left--;draw();}
+  el('startTimer').addEventListener('click',function(){if(tid)return; el('startTimer').textContent='进行中'; tid=setInterval(tick,1000);});
+  el('pauseTimer').addEventListener('click',function(){if(tid){clearInterval(tid);tid=null;el('startTimer').textContent='继续';}});
+  el('resetTimer').addEventListener('click',function(){if(tid){clearInterval(tid);tid=null;} left=total; draw(); el('startTimer').textContent='开始 4 小时';});
+  draw();
+})();
+</script>
+</body>
+</html>
