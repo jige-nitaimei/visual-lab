@@ -94,6 +94,38 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-grid{grid-template-columns:repeat(2,1fr)}.outro{grid-template-columns:1fr}}
 @media(max-width:680px){.wrap{padding:0 14px}.hero{padding:32px 0 26px}.toolbar-inner{gap:9px}.searchbox{max-width:none;flex-basis:100%}.count{display:none}.grid{grid-template-columns:1fr;gap:14px}.guide-grid{grid-template-columns:1fr}.lede{font-size:13px}.chip{font-size:11px}.card{padding:13px}.legend{gap:10px;font-size:11px}h3{font-size:18px}.panel{padding:15px}}
 @media print{.toolbar{display:none}.hero{background:#fff;color:#000;padding:0 0 12px}.hero::before{display:none}.hero .kicker,.hero .lede,.hero-meta{display:none}h1{font-size:28px;color:#000}h1 span{color:#333}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid;box-shadow:none}.footer{display:none}}
+
+.deep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.deepcard{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}
+.deepcard h3{font-family:var(--serif);font-size:18px;line-height:1.35;margin:7px 0 6px}
+.deepcard p{margin:6px 0;font-size:13px;color:#314c50}
+.deep{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px 18px;margin-top:16px}
+.deep h2{font-size:21px;margin:0 0 4px}
+.deep h3{font-family:var(--serif);font-size:18px;margin:14px 0 5px}
+.deep p,.deep li{font-size:13px;color:#31464a}
+.deep .sub{font-size:12px;color:var(--muted);margin:0 0 10px}
+.callout{background:#fff8e8;border-left:3px solid var(--amber);border-radius:0 9px 9px 0;padding:10px 12px;margin:11px 0;font-size:12.5px;color:#5d431b}
+.callout b{color:#8a4b05}
+.derive{background:#f8f4ea;border:1px solid var(--line2);border-radius:11px;padding:11px 13px;margin:10px 0;font-size:12.5px;color:#34484b}
+.derive b{color:var(--teal2)}
+.steps{margin:8px 0 8px 19px;padding:0}
+.steps li{margin:7px 0;padding-left:3px}
+.steps li::marker{font-family:var(--mono);font-size:11px;color:var(--red)}
+.ex{background:#f7fbf9;border:1px solid #d3e6df;border-radius:11px;padding:11px 13px;margin:11px 0}
+.ex .label{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--teal2);text-transform:uppercase;margin-bottom:3px}
+.pit{background:#fff5f3;border-left:3px solid #cf8e86;border-radius:0 9px 9px 0;padding:9px 11px;margin:10px 0;font-size:12.5px;color:#643a34}
+.case-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.case-table th,.case-table td{border-bottom:1px solid var(--line2);padding:8px 9px;text-align:left;vertical-align:top}
+.case-table th{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);background:#f8f3e9}
+.case-table tr:last-child td{border-bottom:0}
+.case-table a{font-family:var(--mono);font-size:11px;text-decoration:none}
+.tablewrap{overflow-x:auto;margin:12px 0}
+.deep code{font-family:var(--mono);font-size:11px;background:#f8f3e9;border-radius:4px;padding:1px 4px;color:#243d41}
+.deep .pill{font-family:var(--mono);font-size:9px;letter-spacing:1px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--muted);vertical-align:2px;margin-left:5px}
+.deep .pill.p0{background:#fbe9e5;border-color:#e2b2aa;color:#7d211e}
+.deep .pill.p1{background:#fff3dc;border-color:#e7ce9d;color:#7f4a08}
+@media(max-width:680px){.deep-grid{grid-template-columns:1fr}.deep{padding:14px}.case-table{min-width:690px}}
+
 </style>
 </head>
 <body>
@@ -134,13 +166,44 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
     <h2>先看题目长什么样，再决定把圈画在哪</h2>
     <div class="guide-grid">
       <a class="guide-item" href="#c1" data-guide><b>f 解析，求 f(z₀)</b><span>Cauchy 公式</span><em>→ C1 / C3</em></a>
-      <a class="guide-item" href="#c5" data-guide><b>∫₀²π 三角函数</b><span>单位圆 z=e^{iθ}</span><em>→ C5</em></a>
-      <a class="guide-item" href="#c7" data-guide><b>∫ 有理函数 × e^{iax}</b><span>上半圆 + Jordan</span><em>→ C7 / C8</em></a>
+      <a class="guide-item" href="#c5" data-guide><b>∫₀²π 三角函数</b><span>单位圆 z=e<sup>iθ</sup></span><em>→ C5</em></a>
+      <a class="guide-item" href="#c7" data-guide><b>∫ 有理函数 × e<sup>iax</sup></b><span>上半圆 + Jordan</span><em>→ C7 / C8</em></a>
       <a class="guide-item" href="#c9" data-guide><b>实轴上有极点</b><span>压入小半圆 + PV</span><em>→ C9</em></a>
-      <a class="guide-item" href="#c11" data-guide><b>x^{α−1} / log x</b><span>支割 + 匙孔 / 扇形</span><em>→ C11 / C12</em></a>
+      <a class="guide-item" href="#c11" data-guide><b>x<sup>α−1</sup> / log x</b><span>支割 + 匙孔 / 扇形</span><em>→ C11 / C12</em></a>
       <a class="guide-item" href="#c17" data-guide><b>Laplace 反演</b><span>Bromwich 竖直 + 左半圆</span><em>→ C17</em></a>
       <a class="guide-item" href="#c16" data-guide><b>数零点 / Rouché</b><span>f′(z)/f(z) 绕圈</span><em>→ C16</em></a>
       <a class="guide-item" href="#c18" data-guide><b>半圆/直线路径</b><span>不闭合，只能参数化</span><em>→ C18</em></a>
+    </div>
+  </section>
+
+  <section id="why">
+    <p class="eyebrow">IMPORTANCE / OBJECTIVE</p>
+    <h2>围道到底有多重要？先说实话</h2>
+    <div class="deep-grid">
+      <div class="deepcard">
+        <span class="badge high">高权重</span>
+        <h3>它是积分题的主要工具，不是单独一章</h3>
+        <p>按你们 2019–2026 A/B 卷的结构：2019-20 A 是 30 分计算 + 31 分综合；2024-25 B 有 49 分积分；2025-26 A 有 36 分积分、B 有 42 分积分。围道是 Cauchy 定理/公式、留数、实积分、三角积分、Rouché、Laplace 反演的共同语言。</p>
+        <p>但它不等于“积分题全部分数”：有些积分只是换元/参数化，有些分在证明、级数、保形、Laplace 的公式上。</p>
+      </div>
+      <div class="deepcard">
+        <span class="badge high">你的现实</span>
+        <h3>你不是零基础</h3>
+        <p>v4 里你已经见过 279/322 题，正确率 73.0%。但错题里第3章 11、第6章 8、第9章 12、第4章 14、第5章 15——围道是最高 ROI 的补洞之一，不是唯一补洞。</p>
+        <p>C3/C6 里不少题你做对过；现在缺的是“从题面到围道再到符号”的稳定链条，不是重新学一遍书。</p>
+      </div>
+      <div class="deepcard">
+        <span class="badge exam">掌握标准</span>
+        <h3>什么算“拿下”</h3>
+        <p>合上书，能把下面 6 个例子从头写到尾；看到新积分能说清“为什么选这个围道”；能自己复述大弧为什么消失、为什么出现半留数、支割因子从哪来。</p>
+        <p>只认得 19 个图、只会背公式，不算拿下；大题会卡在条件与符号。</p>
+      </div>
+      <div class="deepcard">
+        <span class="badge high">结论</span>
+        <h3>重要，但不值得恐惧</h3>
+        <p>它确实能把积分题从“碰运气”变成“能写出完整过程”；但不是全部考试。真正要掌握的是 <b>8 个核心模式</b>，不是 19 个都背。</p>
+        <p>如果你掌握这些，GPA/分数上会是一个明显的支点；但仍要补 Γ、保形、Laplace 的独立内容和错题。不要用“研究围道”逃避第7–9章。</p>
+      </div>
     </div>
   </section>
 
@@ -201,39 +264,39 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
   <p class="anchor">题锚：C6-006</p>
   <p class="trap"><b>题眼 / 坑</b> Res∞ 自带负号；顺时针大圆才有上面那个等式。不要把 Res∞ 当成某个有限点的留数。</p>
  </article>
-<article class="card" id="c5" data-cat="real" data-freq="高频" data-search="单位圆 unit circle · trig integrals ∫₀²π r(cosθ,sinθ)dθ；或分母是 2−e^{iθ}、a+b cosθ 这种。  换元  z=e iθ ，dz=iz dθ；cosθ=(z+z⁻¹)/2，sinθ=(z−z⁻¹)/(2i) 题锚：c6-013；2019-20 a：∫₀²π (2−e^{iθ})⁻⁴ dθ dz=iz dθ 里的 i 别丢；单位圆上的极点要先单独处理。方向是逆时针。 real 高频 小题 c5">
+<article class="card" id="c5" data-cat="real" data-freq="高频" data-search="单位圆 unit circle · trig integrals ∫₀²π r(cosθ,sinθ)dθ；或分母是 2−e<sup>iθ</sup>、a+b cosθ 这种。  换元  z=e iθ ，dz=iz dθ；cosθ=(z+z⁻¹)/2，sinθ=(z−z⁻¹)/(2i) 题锚：c6-013；2019-20 a：∫₀²π (2−e<sup>iθ</sup>)⁻⁴ dθ dz=iz dθ 里的 i 别丢；单位圆上的极点要先单独处理。方向是逆时针。 real 高频 小题 c5">
   <div class="card-top"><span class="num">06</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
   <h3>单位圆</h3><div class="en">UNIT CIRCLE · TRIG INTEGRALS</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="单位圆与圆内极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 230 110 A 70 70 0 1 0 90 110 A 70 70 0 1 0 230 110" class="contour" marker-end="url(#arrT)"/><circle cx="135" cy="82" r="4.6" class="pole"/><circle cx="190" cy="145" r="4.6" class="pole"/><text x="88" y="58" class="lbl">|z|=1</text><text x="220" y="54" class="lbl">z=e^{iθ}</text></svg>
-  <p class="when">∫₀²π R(cosθ,sinθ)dθ；或分母是 2−e^{iθ}、a+b cosθ 这种。</p>
+  <p class="when">∫₀²π R(cosθ,sinθ)dθ；或分母是 2−e<sup>iθ</sup>、a+b cosθ 这种。</p>
   <p class="formula"><b>换元</b> z=e<sup>iθ</sup>，dz=iz dθ；cosθ=(z+z⁻¹)/2，sinθ=(z−z⁻¹)/(2i)</p>
   <p class="anchor">题锚：C6-013（单位圆换元）</p>
   <p class="trap"><b>题眼 / 坑</b> dz=iz dθ 里的 i 别丢；单位圆上的极点要先单独处理。方向是逆时针。</p>
  </article>
-<article class="card" id="c6" data-cat="real" data-freq="高频" data-search="上半圆（无 e^{iaz}） upper semicircle · rational integral ∫₋∞^∞ r(x)dx，r 是有理函数，无实轴极点；deg q ≥ deg p+2。  闭合  ∫₋∞^∞ r(x)dx = 2πi σ im z&gt;0  res r(z) 题锚：c6-014 实轴有极点不能直接套（改 c9）；次数不够大弧不消失；可能要用矩形（c10）。 real 高频 大题 c6">
+<article class="card" id="c6" data-cat="real" data-freq="高频" data-search="上半圆（无 e<sup>iaz</sup>） upper semicircle · rational integral ∫₋∞^∞ r(x)dx，r 是有理函数，无实轴极点；deg q ≥ deg p+2。  闭合  ∫₋∞^∞ r(x)dx = 2πi σ im z&gt;0  res r(z) 题锚：c6-014 实轴有极点不能直接套（改 c9）；次数不够大弧不消失；可能要用矩形（c10）。 real 高频 大题 c6">
   <div class="card-top"><span class="num">07</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
-  <h3>上半圆（无 e^{iaz}）</h3><div class="en">UPPER SEMICIRCLE · RATIONAL INTEGRAL</div>
+  <h3>上半圆（无 e<sup>iaz</sup>）</h3><div class="en">UPPER SEMICIRCLE · RATIONAL INTEGRAL</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="上半圆闭合与上半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 0 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="80" r="4.6" class="pole"/><text x="148" y="73" class="lbl-red">z₁</text><circle cx="205" cy="78" r="4.6" class="pole"/><text x="213" y="71" class="lbl-red">z₂</text><text x="205" y="36" class="lbl">R</text></svg>
   <p class="when">∫₋∞^∞ R(x)dx，R 是有理函数，无实轴极点；deg Q ≥ deg P+2。</p>
   <p class="formula"><b>闭合</b> ∫₋∞^∞ R(x)dx = 2πi Σ<sub>Im z&gt;0</sub> Res R(z)</p>
   <p class="anchor">题锚：C6-014</p>
   <p class="trap"><b>题眼 / 坑</b> 实轴有极点不能直接套（改 C9）；次数不够大弧不消失；可能要用矩形（C10）。</p>
  </article>
-<article class="card" id="c7" data-cat="real" data-freq="高频" data-search="上半圆 + jordan jordan lemma · fourier integral ∫ r(x)e^{iax}dx，a>0；或 ∫ r(x)cos ax、∫ r(x)sin ax。  上半闭  ∫₋∞^∞ r(x)e^{iax}dx = 2πi σ im z&gt;0  res(r(z)e^{iaz})；a>0 题锚：c6-015 / c6-018；2019-20 a：∫ sin(x−1)/((x²+4)(x−1))dx a>0 才上半；a<0 下半（c8）。∫sin 要取 e^{iz} 的虚部；别忘实轴极点要先压入。 real 高频 大题 c7">
+<article class="card" id="c7" data-cat="real" data-freq="高频" data-search="上半圆 + jordan jordan lemma · fourier integral ∫ r(x)e<sup>iax</sup>dx，a>0；或 ∫ r(x)cos ax、∫ r(x)sin ax。  上半闭  ∫₋∞^∞ r(x)e<sup>iax</sup>dx = 2πi σ im z&gt;0  res(r(z)e<sup>iaz</sup>)；a>0 题锚：c6-015 / c6-018；2019-20 a：∫ sin(x−1)/((x²+4)(x−1))dx a>0 才上半；a<0 下半（c8）。∫sin 要取 e<sup>iz</sup> 的虚部；别忘实轴极点要先压入。 real 高频 大题 c7">
   <div class="card-top"><span class="num">08</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
   <h3>上半圆 + Jordan</h3><div class="en">JORDAN LEMMA · FOURIER INTEGRAL</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="上半圆 Jordan 引理与上半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 0 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="80" r="4.6" class="pole"/><text x="148" y="73" class="lbl-red">z₁</text><circle cx="205" cy="78" r="4.6" class="pole"/><text x="213" y="71" class="lbl-red">z₂</text><text x="196" y="36" class="lbl">e^{iaz}</text></svg>
-  <p class="when">∫ R(x)e^{iax}dx，a>0；或 ∫ R(x)cos ax、∫ R(x)sin ax。</p>
-  <p class="formula"><b>上半闭</b> ∫₋∞^∞ R(x)e^{iax}dx = 2πi Σ<sub>Im z&gt;0</sub> Res(R(z)e^{iaz})；a>0</p>
+  <p class="when">∫ R(x)e<sup>iax</sup>dx，a>0；或 ∫ R(x)cos ax、∫ R(x)sin ax。</p>
+  <p class="formula"><b>上半闭</b> ∫₋∞^∞ R(x)e<sup>iax</sup>dx = 2πi Σ<sub>Im z&gt;0</sub> Res(R(z)e<sup>iaz</sup>)；a>0</p>
   <p class="anchor">题锚：C6-015 / C6-018；2019-20 A：∫ sin(x−1)/((x²+4)(x−1))dx</p>
-  <p class="trap"><b>题眼 / 坑</b> a>0 才上半；a<0 下半（C8）。∫sin 要取 e^{iz} 的虚部；别忘实轴极点要先压入。</p>
+  <p class="trap"><b>题眼 / 坑</b> a>0 才上半；a<0 下半（C8）。∫sin 要取 e<sup>iz</sup> 的虚部；别忘实轴极点要先压入。</p>
  </article>
-<article class="card" id="c8" data-cat="real" data-freq="常考" data-search="下半圆 lower semicircle · negative a ∫ r(x)e^{−iax}dx（a>0），或 e^{iaz} 中 a<0。  下半闭  ∫₋∞^∞ r(x)e^{−iax}dx = −2πi σ im z&lt;0  res(r(z)e^{−iaz}) 与 c7 配对；题锚：实积分符号训练 下半圆是顺时针，前面出负号；不要与上半圆的公式混。 real 常考 大题 c8">
+<article class="card" id="c8" data-cat="real" data-freq="常考" data-search="下半圆 lower semicircle · negative a ∫ r(x)e<sup>−iax</sup>dx（a>0），或 e<sup>iaz</sup> 中 a<0。  下半闭  ∫₋∞^∞ r(x)e<sup>−iax</sup>dx = −2πi σ im z&lt;0  res(r(z)e<sup>−iaz</sup>) 与 c7 配对；题锚：实积分符号训练 下半圆是顺时针，前面出负号；不要与上半圆的公式混。 real 常考 大题 c8">
   <div class="card-top"><span class="num">09</span><span class="badge exam">常考</span><span class="badge size">大题</span></div>
   <h3>下半圆</h3><div class="en">LOWER SEMICIRCLE · NEGATIVE a</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="下半圆与下半平面极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 L 270 110 A 100 100 0 0 1 70 110" class="contour" marker-end="url(#arrT)"/><circle cx="140" cy="145" r="4.6" class="pole"/><text x="148" y="138" class="lbl-red">z₁</text><circle cx="205" cy="145" r="4.6" class="pole"/><text x="213" y="138" class="lbl-red">z₂</text><text x="195" y="188" class="lbl">e^{−iaz}</text></svg>
-  <p class="when">∫ R(x)e^{−iax}dx（a>0），或 e^{iaz} 中 a<0。</p>
-  <p class="formula"><b>下半闭</b> ∫₋∞^∞ R(x)e^{−iax}dx = −2πi Σ<sub>Im z&lt;0</sub> Res(R(z)e^{−iaz})</p>
+  <p class="when">∫ R(x)e<sup>−iax</sup>dx（a>0），或 e<sup>iaz</sup> 中 a<0。</p>
+  <p class="formula"><b>下半闭</b> ∫₋∞^∞ R(x)e<sup>−iax</sup>dx = −2πi Σ<sub>Im z&lt;0</sub> Res(R(z)e<sup>−iaz</sup>)</p>
   <p class="anchor">与 C7 配对；题锚：实积分符号训练</p>
   <p class="trap"><b>题眼 / 坑</b> 下半圆是顺时针，前面出负号；不要与上半圆的公式混。</p>
  </article>
@@ -243,33 +306,33 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="实轴极点压入小半圆的围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 65 110 L 150 110 A 20 20 0 0 1 190 110 L 275 110 A 105 105 0 0 0 65 110" class="contour" marker-end="url(#arrT)"/><circle cx="160" cy="110" r="4.6" class="pole"/><text x="168" y="103" class="lbl-red">x₀</text><text x="144" y="92" class="lbl-red">−iπ Res</text><text x="205" y="36" class="lbl">上半闭</text></svg>
   <p class="when">实轴上有简单极点；积分要取主值 PV，或题目明确写 PV/刺穿。</p>
   <p class="formula"><b>PV</b> PV∫₋∞^∞ f(x)dx = 2πi Σ<sub>上半</sub> Res + iπ Σ<sub>实轴简单极点</sub> Res</p>
-  <p class="anchor">题锚：标准 PV：PV∫₋∞^∞ e^{ix}/x dx = iπ</p>
+  <p class="anchor">题锚：标准 PV：PV∫₋∞^∞ e<sup>ix</sup>/x dx = iπ</p>
   <p class="trap"><b>题眼 / 坑</b> 压入上方的小半圆是顺时针，贡献 −iπ Res；公式里补 iπ。高阶极点不能直接“半留数”。</p>
  </article>
-<article class="card" id="c10" data-cat="real" data-freq="常考" data-search="矩形 rectangle · fourier / strip ∫ r(x)e^{iaz}dx；或横带内有可数极点、上下边不能简单合成半圆时。  矩形闭  ∮ ∂rect  f dz = 2πi σ 带内  res；上下边 → 实积分，左右边 → 0 题锚：c6-018；2019-20 a 的 fourier 型定积分 上下边方向不同；带高 h 要选到包含或不包含极点；e^{iaz} 在高度 h 上有 e^{−ah} 衰减。 real 常考 大题 c10">
+<article class="card" id="c10" data-cat="real" data-freq="常考" data-search="矩形 rectangle · fourier / strip ∫ r(x)e<sup>iaz</sup>dx；或横带内有可数极点、上下边不能简单合成半圆时。  矩形闭  ∮ ∂rect  f dz = 2πi σ 带内  res；上下边 → 实积分，左右边 → 0 题锚：c6-018；2019-20 a 的 fourier 型定积分 上下边方向不同；带高 h 要选到包含或不包含极点；e<sup>iaz</sup> 在高度 h 上有 e<sup>−ah</sup> 衰减。 real 常考 大题 c10">
   <div class="card-top"><span class="num">11</span><span class="badge exam">常考</span><span class="badge size">大题</span></div>
   <h3>矩形</h3><div class="en">RECTANGLE · FOURIER / STRIP</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="矩形围道与带内极点"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 65 155 L 275 155 L 275 55 L 65 55 Z" class="contour" marker-end="url(#arrT)"/><circle cx="145" cy="92" r="4.6" class="pole"/><text x="153" y="85" class="lbl-red">z₁</text><circle cx="220" cy="92" r="4.6" class="pole"/><text x="228" y="85" class="lbl-red">z₂</text><text x="262" y="174" class="lbl">H</text><text x="285" y="100" class="lbl">R</text></svg>
-  <p class="when">∫ R(x)e^{iaz}dx；或横带内有可数极点、上下边不能简单合成半圆时。</p>
+  <p class="when">∫ R(x)e<sup>iaz</sup>dx；或横带内有可数极点、上下边不能简单合成半圆时。</p>
   <p class="formula"><b>矩形闭</b> ∮<sub>∂rect</sub> f dz = 2πi Σ<sub>带内</sub> Res；上下边 → 实积分，左右边 → 0</p>
   <p class="anchor">题锚：C6-018（Jordan 对照）；横带内极点计数</p>
-  <p class="trap"><b>题眼 / 坑</b> 上下边方向不同；带高 H 要选到包含或不包含极点；e^{iaz} 在高度 H 上有 e^{−aH} 衰减。</p>
+  <p class="trap"><b>题眼 / 坑</b> 上下边方向不同；带高 H 要选到包含或不包含极点；e<sup>iaz</sup> 在高度 H 上有 e<sup>−aH</sup> 衰减。</p>
  </article>
-<article class="card" id="c11" data-cat="branch" data-freq="按课件" data-search="匙孔（正实轴支割） keyhole contour · branch cut x^{α−1}、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。  支割因子  (1−e^{2πiα}) i = 2πi σ res(z^{α−1}/(…))；0&lt;α&lt;1 题锚：多值函数积分；先确认老师是否讲过 支割因子 e^{2πiα} 是考点；内外圆都要估计；0 是支点，小圈不能直接丢；支割可旋转，负实轴同理。 branch 按课件 大题 c11">
+<article class="card" id="c11" data-cat="branch" data-freq="按课件" data-search="匙孔（正实轴支割） keyhole contour · branch cut x<sup>α−1</sup>、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。  支割因子  (1−e<sup>2πiα</sup>) i = 2πi σ res(z<sup>α−1</sup>/(…))；0&lt;α&lt;1 题锚：多值函数积分；先确认老师是否讲过 支割因子 e<sup>2πiα</sup> 是考点；内外圆都要估计；0 是支点，小圈不能直接丢；支割可旋转，负实轴同理。 branch 按课件 大题 c11">
   <div class="card-top"><span class="num">12</span><span class="badge exam">按课件</span><span class="badge size">大题</span></div>
   <h3>匙孔（正实轴支割）</h3><div class="en">KEYHOLE CONTOUR · BRANCH CUT</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="正实轴支割的匙孔围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 241 110 A 81 81 0 1 0 79 110 A 81 81 0 1 0 241 110" class="contour" marker-end="url(#arrT)"/><path d="M 180 110 A 20 20 0 1 1 140 110 A 20 20 0 1 1 180 110" class="contour-thin" marker-end="url(#arrT)"/><line x1="160" y1="110" x2="241" y2="110" class="cut"/><path d="M 180 104 L 238 104" class="contour" marker-end="url(#arrT)"/><path d="M 238 116 L 180 116" class="contour" marker-end="url(#arrT)"/><text x="143" y="104" class="lbl">ε</text><text x="230" y="142" class="lbl">R</text><text x="196" y="158" class="lbl">支割 [0,∞)</text></svg>
-  <p class="when">x^{α−1}、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。</p>
-  <p class="formula"><b>支割因子</b> (1−e^{2πiα}) I = 2πi Σ Res(z^{α−1}/(…))；0&lt;α&lt;1</p>
+  <p class="when">x<sup>α−1</sup>、log x 等多值函数；支割选 [0,∞)；沿正实轴上、下岸走。</p>
+  <p class="formula"><b>支割因子</b> (1−e<sup>2πiα</sup>) I = 2πi Σ Res(z<sup>α−1</sup>/(…))；0&lt;α&lt;1</p>
   <p class="anchor">题锚：多值函数积分；先确认老师是否讲过</p>
-  <p class="trap"><b>题眼 / 坑</b> 支割因子 e^{2πiα} 是考点；内外圆都要估计；0 是支点，小圈不能直接丢。</p>
+  <p class="trap"><b>题眼 / 坑</b> 支割因子 e<sup>2πiα</sup> 是考点；内外圆都要估计；0 是支点，小圈不能直接丢。</p>
  </article>
-<article class="card" id="c12" data-cat="branch" data-freq="按课件" data-search="扇形（楔形） sector / wedge ∫₀∞ x^{α−1}/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。  楔形闭  (1−e^{2πiα/n}) i = 2πi σ 楔内  res；结果 i = π/(n sin(πα/n)) 题锚：多值函数积分；先确认老师是否讲过 楔角必须是 2π/n；只算楔形内的极点；支割因子与弧估计都容易漏。 branch 按课件 大题 c12">
+<article class="card" id="c12" data-cat="branch" data-freq="按课件" data-search="扇形（楔形） sector / wedge ∫₀∞ x<sup>α−1</sup>/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。  楔形闭  (1−e<sup>2πiα/n</sup>) i = 2πi σ 楔内  res；结果 i = π/(n sin(πα/n)) 题锚：多值函数积分；先确认老师是否讲过 楔角必须是 2π/n；只算楔形内的极点；支割因子与弧估计都容易漏。 branch 按课件 大题 c12">
   <div class="card-top"><span class="num">13</span><span class="badge exam">按课件</span><span class="badge size">大题</span></div>
   <h3>扇形（楔形）</h3><div class="en">SECTOR / WEDGE</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="扇形围道"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 160 110 L 256 110 A 96 96 0 0 0 112 27 Z" class="contour" marker-end="url(#arrT)"/><circle cx="217" cy="56" r="4.6" class="pole"/><text x="225" y="49" class="lbl-red">z₁</text><text x="124" y="48" class="lbl">2π/n</text><text x="244" y="128" class="lbl">R</text><text x="158" y="154" class="lbl">0</text></svg>
-  <p class="when">∫₀∞ x^{α−1}/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。</p>
-  <p class="formula"><b>楔形闭</b> (1−e^{2πiα/n}) I = 2πi Σ<sub>楔内</sub> Res；结果 I = π/(n sin(πα/n))</p>
+  <p class="when">∫₀∞ x<sup>α−1</sup>/(1+xⁿ)dx；或要把角度凑出 2π/n 的幂函数积分。</p>
+  <p class="formula"><b>楔形闭</b> (1−e<sup>2πiα/n</sup>) I = 2πi Σ<sub>楔内</sub> Res；结果 I = π/(n sin(πα/n))</p>
   <p class="anchor">题锚：多值函数积分；先确认老师是否讲过</p>
   <p class="trap"><b>题眼 / 坑</b> 楔角必须是 2π/n；只算楔形内的极点；支割因子与弧估计都容易漏。</p>
  </article>
@@ -291,12 +354,12 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
   <p class="anchor">题锚：C3-008</p>
   <p class="trap"><b>题眼 / 坑</b> 1/z 的小圈不消失；要先把 |f| 的阶数算清。顺时针/逆时针会影响符号。</p>
  </article>
-<article class="card" id="c15" data-cat="arc" data-freq="高频" data-search="小弧 / 大弧估计 arc estimates · jordan 闭合时大弧是否趋于 0；实轴极点压入时小弧贡献多少。  估计  |∫ c_r  f| ≤ πr max|f|；jordan：∫ c_r  r(z)e^{iaz}dz → 0（a>0） 题锚：c3-009 / c6-018 不是“圈画大就消失”；要在弧上真正估计。小弧贡献是 iδθ·res（方向决定正负）。 arc 高频 大题 c15">
+<article class="card" id="c15" data-cat="arc" data-freq="高频" data-search="小弧 / 大弧估计 arc estimates · jordan 闭合时大弧是否趋于 0；实轴极点压入时小弧贡献多少。  估计  |∫ c_r  f| ≤ πr max|f|；jordan：∫ c_r  r(z)e<sup>iaz</sup>dz → 0（a>0） 题锚：c3-009 / c6-018 不是“圈画大就消失”；要在弧上真正估计。小弧贡献是 iδθ·res（方向决定正负）。 arc 高频 大题 c15">
   <div class="card-top"><span class="num">16</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
   <h3>小弧 / 大弧估计</h3><div class="en">ARC ESTIMATES · JORDAN</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="大弧与小弧的估计"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 A 100 100 0 0 1 270 110" class="contour" marker-end="url(#arrT)"/><path d="M 192 110 A 22 22 0 1 0 148 110 A 22 22 0 1 0 192 110" class="contour" marker-end="url(#arrT)"/><text x="100" y="72" class="lbl">大弧 R</text><text x="195" y="140" class="lbl">小弧 ε</text><text x="268" y="100" class="lbl">Jordan</text></svg>
   <p class="when">闭合时大弧是否趋于 0；实轴极点压入时小弧贡献多少。</p>
-  <p class="formula"><b>估计</b> |∫<sub>C_R</sub> f| ≤ πR max|f|；Jordan：∫<sub>C_R</sub> R(z)e^{iaz}dz → 0（a>0）</p>
+  <p class="formula"><b>估计</b> |∫<sub>C<sub>R</sub></sub> f| ≤ πR max|f|；Jordan：∫<sub>C<sub>R</sub></sub> R(z)e<sup>iaz</sup>dz → 0（a>0）</p>
   <p class="anchor">题锚：C3-009 / C6-018</p>
   <p class="trap"><b>题眼 / 坑</b> 不是“圈画大就消失”；要在弧上真正估计。小弧贡献是 iΔθ·Res（方向决定正负）。</p>
  </article>
@@ -309,27 +372,197 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
   <p class="anchor">题锚：C6-020 / C6-106</p>
   <p class="trap"><b>题眼 / 坑</b> 是 Z−P 不是 Z；C 上不能有零点/极点；Rouché 的不等式必须严格；方向正向。</p>
  </article>
-<article class="card" id="c17" data-cat="inverse" data-freq="高频" data-search="bromwich 反演 bromwich contour · inverse laplace laplace 反演 f(t)=l⁻¹[f(p)]；f 是有理/衰减函数。  反演  f(t)=1/(2πi)∫ c−i∞  c+i∞  e^{pt}f(p)dp；t&gt;0 时向左闭 题锚：c9-023；2019-20 a：l⁻¹[1/((p²−p)(p−2))] c 要在所有极点右边；t>0 闭左、t<0 闭右；大弧和支点要另判。 inverse 高频 大题 c17">
+<article class="card" id="c17" data-cat="inverse" data-freq="高频" data-search="bromwich 反演 bromwich contour · inverse laplace laplace 反演 f(t)=l⁻¹[f(p)]；f 是有理/衰减函数。  反演  f(t)=1/(2πi)∫ c−i∞  c+i∞  e<sup>pt</sup>f(p)dp；t&gt;0 时向左闭 题锚：c9-023；2019-20 a：l⁻¹[1/((p²−p)(p−2))] c 要在所有极点右边；t>0 闭左、t<0 闭右；大弧和支点要另判。 inverse 高频 大题 c17">
   <div class="card-top"><span class="num">18</span><span class="badge high">高频</span><span class="badge size">大题</span></div>
   <h3>Bromwich 反演</h3><div class="en">BROMWICH CONTOUR · INVERSE LAPLACE</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="Bromwich 竖直围道与左半圆"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 245 18 A 92 92 0 0 0 245 202 L 245 18" class="aux" marker-end="url(#arrT)"/><path d="M 245 202 L 245 18" class="contour" marker-end="url(#arrT)"/><circle cx="180" cy="80" r="4.6" class="pole"/><text x="188" y="73" class="lbl-red">p₁</text><circle cx="200" cy="140" r="4.6" class="pole"/><text x="208" y="133" class="lbl-red">p₂</text><text x="252" y="122" class="lbl">c</text><text x="164" y="45" class="lbl">t>0</text></svg>
   <p class="when">Laplace 反演 f(t)=L⁻¹[F(p)]；F 是有理/衰减函数。</p>
-  <p class="formula"><b>反演</b> f(t)=1/(2πi)∫<sub>c−i∞</sub><sup>c+i∞</sup> e^{pt}F(p)dp；t&gt;0 时向左闭</p>
+  <p class="formula"><b>反演</b> f(t)=1/(2πi)∫<sub>c−i∞</sub><sup>c+i∞</sup> e<sup>pt</sup>F(p)dp；t&gt;0 时向左闭</p>
   <p class="anchor">题锚：C9-023；2019-20 A：L⁻¹[1/((p²−p)(p−2))]</p>
   <p class="trap"><b>题眼 / 坑</b> c 要在所有极点右边；t>0 闭左、t<0 闭右；大弧和支点要另判。</p>
  </article>
-<article class="card" id="c18" data-cat="path" data-freq="高频" data-search="半圆路径（不闭合） open semicircle path “c 是从 −2 到 2 的上半圆”这类：是路径，不是闭路；只能参数化。  参数  z=z₀+re^{iθ}，dz=ire^{iθ}dθ；由端点定 θ 的范围 题锚：c3-001 / c3-002 不闭合时不能直接写留数定理；注意端点与方向；路径上如果有奇点要小心。 path 高频 小题 c18">
+<article class="card" id="c18" data-cat="path" data-freq="高频" data-search="半圆路径（不闭合） open semicircle path “c 是从 −2 到 2 的上半圆”这类：是路径，不是闭路；只能参数化。  参数  z=z₀+re<sup>iθ</sup>，dz=ire<sup>iθ</sup>dθ；由端点定 θ 的范围 题锚：c3-001 / c3-002 不闭合时不能直接写留数定理；注意端点与方向；路径上如果有奇点要小心。 path 高频 小题 c18">
   <div class="card-top"><span class="num">19</span><span class="badge high">高频</span><span class="badge size">小题</span></div>
   <h3>半圆路径（不闭合）</h3><div class="en">OPEN SEMICIRCLE PATH</div>
   <svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="从 −2 到 2 的上半圆开路径"><line x1="16" y1="110" x2="324" y2="110" class="ax"/><line x1="170" y1="14" x2="170" y2="206" class="ax"/><text x="326" y="114" class="axis-label">Re</text><text x="176" y="14" class="axis-label">Im</text><path d="M 70 110 A 100 100 0 0 1 270 110" class="contour" marker-end="url(#arrT)"/><text x="58" y="134" class="lbl">−2</text><text x="264" y="134" class="lbl">2</text><text x="182" y="38" class="lbl">θ</text></svg>
   <p class="when">“C 是从 −2 到 2 的上半圆”这类：是路径，不是闭路；只能参数化。</p>
-  <p class="formula"><b>参数</b> z=z₀+Re^{iθ}，dz=iRe^{iθ}dθ；由端点定 θ 的范围</p>
+  <p class="formula"><b>参数</b> z=z₀+Re<sup>iθ</sup>，dz=iRe<sup>iθ</sup>dθ；由端点定 θ 的范围</p>
   <p class="anchor">题锚：C3-001 / C3-002</p>
   <p class="trap"><b>题眼 / 坑</b> 不闭合时不能直接写留数定理；注意端点与方向；路径上如果有奇点要小心。</p>
  </article>
     <div class="empty" id="empty">没有匹配的围道。换个关键词，或者点“全部”。</div>
   </section>
 
+  <section id="cases">
+    <p class="eyebrow">CASE MATRIX</p>
+    <h2>看到积分，先查这张表</h2>
+    <div class="tablewrap">
+      <table class="case-table">
+        <thead><tr><th>题面</th><th>优先围道</th><th>必须先查</th><th>得到什么</th></tr></thead>
+        <tbody>
+          <tr><td>∫₀²π R(cosθ,sinθ)dθ</td><td><a href="#c5">C5 单位圆</a></td><td>z=e<sup>iθ</sup>；|z|=1 上有没有极点</td><td>2πi·圆内留数和</td></tr>
+          <tr><td>∫₋∞^∞ R(x)dx</td><td><a href="#c6">C6 上半圆</a></td><td>无实轴极点；deg Q≥deg P+2</td><td>2πi·上半平面留数和</td></tr>
+          <tr><td>∫₋∞^∞ R(x)e<sup>iax</sup>dx</td><td><a href="#c7">C7 上半圆 + Jordan</a> / <a href="#c8">C8 下半圆</a></td><td>a&gt;0 还是 a&lt;0；别选反</td><td>2πi·对应半平面留数和（下半带负号）</td></tr>
+          <tr><td>实轴上有简单极点</td><td><a href="#c9">C9 压入小半圆</a></td><td>是 PV 吗；极点是一阶吗</td><td>2πi·上留数 + iπ·实轴留数</td></tr>
+          <tr><td>x<sup>α−1</sup> / log x / 支割</td><td><a href="#c11">C11 匙孔</a> / <a href="#c12">C12 扇形</a></td><td>支割选哪条；支割因子；楔角</td><td>(1−e<sup>2πiα</sup>)I = 2πi·ΣRes</td></tr>
+          <tr><td>Laplace 反演 L⁻¹[F]</td><td><a href="#c17">C17 Bromwich</a></td><td>c 在所有极点右边；t&gt;0 还是 t&lt;0</td><td>左半平面留数之和</td></tr>
+          <tr><td>数零点 / Rouché</td><td><a href="#c16">C16 闭路计数</a></td><td>|φ|&lt;|f| 严格；C 上无零极点</td><td>Z−P 或零点数</td></tr>
+          <tr><td>“C 是从 a 到 b 的半圆”</td><td><a href="#c18">C18 开路径</a></td><td>不闭合；路径方向；路径上奇点</td><td>参数化积分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><b>先看题面，不要先看公式。</b> 选错围道，后面写得再漂亮也是 0。先回答三个问题：① 这是闭路还是开路径？② 奇点在哪里（内/外/在围道上）？③ 大弧/支割/符号会不会出问题？</div>
+  </section>
+
+  <section id="deep">
+    <p class="eyebrow">DEEP READ / DERIVATIONS &amp; WORKED EXAMPLES</p>
+    <h2>把“画圈”拆成可推导的步骤</h2>
+    <p class="sub">下面不是更多卡片，而是 7 个核心模块：为什么、怎么构造、推导、例题、会在哪卡住。先读 1–4；第 5–7 按时间。</p>
+
+    <article class="deep">
+      <h3>深读 1 · Cauchy：为什么解析函数绕一圈是 0 <span class="pill p0">P0</span></h3>
+      <p><b>定理</b>：f 在简单闭路 C 内及 C 上解析，C 取正向，则 <code>∮<sub>C</sub> f dz = 0</code>。方向是“区域在左手边”。</p>
+      <div class="derive"><b>推导（Green）</b>：写 <code>f=u+iv</code>，<code>dz=dx+i dy</code>，则 <code>∮<sub>C</sub> f dz = ∮<sub>C</sub>(u dx−v dy)+i∮<sub>C</sub>(v dx+u dy)</code>。两式分别用 Green：区域内的 <code>(−v<sub>x</sub>−u<sub>y</sub>)</code> 与 <code>(u<sub>x</sub>−v<sub>y</sub>)</code> 积分；C-R <code>u<sub>x</sub>=v<sub>y</sub></code>、<code>u<sub>y</sub>=−v<sub>x</sub></code> 使两个被积函数都为 0。所以 <code>∮=0</code>。</div>
+      <p><b>公式</b>：若 z₀ 在 C 内，<code>f(z₀)=1/(2πi)∮<sub>C</sub> f(z)/(z−z₀) dz</code>。<b>推导</b>：用半径 ε 的小圆 C_ε 代替 C（挖去小圆，应用 Cauchy 定理）；<code>∮ f(z₀)/(z−z₀)=2πi f(z₀)</code>，余项 <code>∮ (f(z)−f(z₀))/(z−z₀)</code> 在 ε→0 时被 <code>2π ε · sup|f(z)−f(z₀)|/ε</code> 控制；连续性使它趋于 0。</p>
+      <p><b>高阶导数</b>：对 <code>f(z₀)=1/(2πi)∮ f(z)/(z−z₀) dz</code> 关于 z₀ 求导 n 次，得 <code>f⁽ⁿ⁾(z₀)=n!/(2πi)∮ f(z)/(z−z₀)ⁿ⁺¹ dz</code>。n! 来自每次求导的 n 个因子。</p>
+      <ol class="steps">
+        <li><b>看奇点</b>：先列 C 内所有奇点；只要有一个不在解析范围内，C0 的 0 就不能直接用。</li>
+        <li><b>选工具</b>：求 f(z₀) 或 ∮ f/(z−z₀) → C1；求高阶导数或 ∮ f/(z−z₀)ⁿ⁺¹ → C2；多个极点 → 留数（深读 2）。</li>
+        <li><b>定方向</b>：主圈默认逆时针；顺时针会带负号。</li>
+        <li><b>检查边界</b>：奇点在 C 上时不能直接套；需要压入或排除（深读 3）。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 1 · 2019-20 A 型</div>
+        <p>求 <code>∮<sub>|z|=2</sub> e<sup>z</sup>/(z−1) dz</code>。解：C 内唯一奇点 z=1；f=e<sup>z</sup> 解析；<code>=2πi·e¹=2πi e</code>。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：z₀ 在圈外积分为 0；把 <code>f(z₀)</code> 误写成 <code>f(z)</code>；高阶公式漏 n!；C 上有奇点仍直接套；忘记 f 在 C 内及 C 上解析。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 2 · 留数：为什么只取 1/(z−z₀) 的系数 <span class="pill p0">P0</span></h3>
+      <p><b>推导</b>：在孤立奇点 z₀ 的圆环内，f 有 Laurent 展开 <code>f(z)=Σ<sub>n=−∞</sub><sup>∞</sup> cₙ(z−z₀)ⁿ</code>。逐项积分：<code>∮<sub>C_ε</sub>(z−z₀)ⁿ dz</code> 在 n=−1 时为 <code>2πi</code>，n≠−1 时为 0（n=−2,−3,… 用 <code>z=z₀+εe<sup>iθ</sup></code>；n≥0 用 Cauchy 定理）。所以每一项只有 <code>c<sub>−1</sub></code> 留下，正是 <code>Res(f,z₀)</code>。挖去所有奇点，外部大圈等于各个小圈之和：<code>∮<sub>C</sub> f dz=2πi Σ Res</code>。</p>
+      <p><b>算留数</b>：一阶极点 <code>Res=lim<sub>z→z₀</sub>(z−z₀)f(z)</code>；m 阶极点 <code>Res=1/(m−1)! lim d<sup>m−1</sup>/dz<sup>m−1</sup>[(z−z₀)<sup>m</sup> f]</code>。若判断是一阶，优先用极限，别上导数公式。</p>
+      <p><b>无穷远</b>：在 |z|&gt;R 的 Laurent 中 <code>Res(f,∞)=−c<sub>−1</sub></code>；所有有限点留数与 Res∞ 之和为 0。顺时针大圈 <code>∮<sub>|z|=R</sub><sup>CW</sup>=2πi Res(f,∞)</code>（所有有限极点都在圈内时）。</p>
+      <ol class="steps">
+        <li>找孤立奇点，分类：可去/极点/本性；可去点留数 0，直接跳过。</li>
+        <li>简单极点用极限；高阶用公式；本质奇点展开求 c<sub>−1</sub>。</li>
+        <li>圈内全算，圈外不算；圈上留一半（深读 3）——但“留一半”只在简单极点且压入时成立。</li>
+        <li>检查方向；大圈顺时针时用 Res∞ 的符号。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 2 · 标准实积分</div>
+        <p>求 <code>∫<sub>-∞</sub><sup>∞</sup> dx/(1+x²)</code>。上半平面极点 z=i，Res=1/(2i)，<code>I=2πi·1/(2i)=π</code>。</p>
+      </div>
+      <div class="ex"><div class="label">Example 2b · 谁在圈内</div>
+        <p><code>∮<sub>|z|=2</sub> dz/(z²+1)</code>：两个极点 ±i 都在圈内，Res 各为 1/(±2i)，和 0，所以积分为 0。不要只算一个。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：把“极点”当“奇点”就完事；高阶公式 n! 位置；可去奇点也硬算；Res∞ 符号；大圈方向；留数总和公式漏有限点。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 3 · 上半圆、Jordan、下半圆与压入 <span class="pill p0">P0</span></h3>
+      <p><b>为什么能闭</b>：闭路 = 实轴段 + 大弧。要能只留实积分，必须证明大弧为 0。对 <code>R(z)=P/Q</code>，<code>deg Q≥deg P+2</code> 时 <code>|R(z)|≤C/|z|²</code>，弧长 πR，故 <code>|∫<sub>C<sub>R</sub></sub>R dz|≤πR·C/R²→0</code>。</p>
+      <p><b>Jordan</b>：<code>|e<sup>iaz</sup>|=e<sup>−a Im z</sup></code>（z 在上半平面、a&gt;0 时 ≤1）。在弧上 <code>|e^{iaRe<sup>iθ</sup>}|=e<sup>−aR sinθ</sup></code>；用 <code>sinθ≥2θ/π</code>（0≤θ≤π/2）控制积分，<code>∫ e<sup>−aR sinθ</sup> R dθ→0</code>。所以 <code>∫ R(z)e<sup>iaz</sup> dz→0</code>（a&gt;0）。a&lt;0 改下半圆。</p>
+      <p><b>下半圆</b>：<code>e<sup>−iaz</sup></code>（a&gt;0）或 a&lt;0 的 e<sup>iaz</sup>；闭合是顺时针，积分变 <code>−2πi Σ<sub>下半</sub> Res</code>。这正是 C7 与 C8 的符号差别。</p>
+      <div class="derive"><b>实轴压入（PV）</b>：设 x₀ 是实轴简单极点，取上方小半圆 <code>z=x₀+εe<sup>iθ</sup></code>，从 θ=π 到 0（顺时针）。<code>f≈Res/(z−x₀)</code>，<code>dz/(z−x₀)=i dθ</code>，所以小弧贡献 <code>∫_π<sup>0</sup> i dθ·Res=−iπ Res</code>。大闭路 = PV + 小弧 + 大弧 = 2πi 上留数；移项得 <code>PV=2πi Σ<sub>上</sub>Res+iπ Σ<sub>实轴简单</sub>Res</code>。</div>
+      <ol class="steps">
+        <li>先判 R 的次数；不满足 deg Q≥deg P+2 时别直接上半圆（改矩形或先减项）。</li>
+        <li>有 e<sup>iaz</sup>：先看 a 符号，选上/下；只有 a&gt;0 用上半。</li>
+        <li>有实轴极点：先判是不是简单极点，再选压入；压入方向一定在闭合侧（上方闭合就向上压）。</li>
+        <li>写 p.v. 时把 iπ 项单独写；别忘大弧已被证明为 0。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 3 · Jordan</div>
+        <p>对 a&gt;0，<code>∫<sub>-∞</sub><sup>∞</sup> e<sup>iax</sup>/(1+x²)dx</code>：上半极点 i，Res <code>e<sup>−a</sup>/(2i)</code>，<code>=2πi·e<sup>−a</sup>/(2i)=πe<sup>−a</sup></code>。取实部得 <code>∫ cos(ax)/(1+x²)=πe<sup>−a</sup></code>。</p>
+      </div>
+      <div class="ex"><div class="label">Example 3b · PV</div>
+        <p><code>PV∫<sub>-∞</sub><sup>∞</sup> e<sup>ix</sup>/x dx</code>：x=0 为简单极点，上半压入；无上半留数，<code>=iπ·Res(e<sup>iz</sup>/z,0)=iπ</code>。取虚部得 <code>∫ sin x/x dx=π</code>。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：把 sin 直接写进上半圆而不变成 e<sup>iz</sup>；a 符号；下半圆负号；压入方向；高阶实轴极点；大弧次数；实轴极点却直接写 2πi。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 4 · 单位圆：三角积分变成留数 <span class="pill p0">P0</span></h3>
+      <p><b>替换</b>：<code>z=e<sup>iθ</sup></code>，<code>dz=iz dθ</code>，<code>cosθ=(z+z⁻¹)/2</code>，<code>sinθ=(z−z⁻¹)/(2i)</code>。θ:0→2π 对应 |z|=1 逆时针。因此 <code>∫₀²π R(cosθ,sinθ)dθ=∮<sub>|z|=1</sub> R((z+z⁻¹)/2,(z−z⁻¹)/(2i)) dz/(iz)</code>。</p>
+      <ol class="steps">
+        <li>先化简分母；判断 |z|=1 上有没有极点。</li>
+        <li>把 cos/sin 换掉；不要漏 dz 带来的 1/i。</li>
+        <li>找单位圆内极点（通常是二次方程的一个根）。</li>
+        <li>用 2πi 求和；若圆上极点，先压入单位圆或取 PV。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 4 · C6-013</div>
+        <p>a&gt;|b|&gt;0 时 <code>∫₀²π dθ/(a+b cosθ)=2π/√(a²−b²)</code>。代换后有 <code>∮ 2 dz/(i(bz²+2az+b))</code>；两根 (-a±√(a²−b²))/b，只有 (-a+√(a²−b²))/b 在单位圆内；算该点留数即得。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：dz=iz dθ 的 i；cos/sin 的 1/2 和 1/(2i)；两个根选错（圈外根不取）；|z|=1 上的极点；忘记圆内/圆外。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 5 · 支割、匙孔、扇形：多值函数怎么闭合 <span class="pill p1">P1 / 按课件</span></h3>
+      <p><b>为什么需要支割</b>：log z、z<sup>α</sup> 在绕原点一周后会多出 <code>2πi</code> 或 <code>e<sup>2πiα</sup></code>；必须切开平面，使单值分支存在。常见支割：正实轴、负实轴；选择要避开奇点/积分路径。</p>
+      <div class="derive"><b>匙孔（切正实轴）</b>：取分支 <code>0&lt;arg z&lt;2π</code>，上、下岸分别是 <code>x+i0</code> 与 <code>x−i0</code>。下岸的 <code>z<sup>α−1</sup></code> 因子是 <code>e<sup>2πi(α−1)</sup>=e<sup>2πiα</sup></code>，所以两次实轴积分合为 <code>(1−e<sup>2πiα</sup>)I</code>。外圆、内圆分别由 <code>R<sup>...</sup>→0</code>、<code>ε<sup>...</sup>→0</code> 消失（需看阶与 α 范围）。于是 <code>(1−e<sup>2πiα</sup>)I=2πi Σ<sub>圈内</sub>Res</code>。</div>
+      <p><b>扇形（切正实轴）</b>：若分母是 <code>1+z<sup>n</sup></code>，取楔角 <code>2π/n</code>；沿第二边的因子来自 <code>z<sup>α−1</sup></code> 和 dz 的旋转，合起来是 <code>e<sup>2πiα/n</sup></code>，所以 <code>(1−e<sup>2πiα/n</sup>)I=2πi Σ<sub>楔内</sub>Res</code>。对 <code>∫₀∞ x<sup>α−1</sup>/(1+x<sup>n</sup>)</code> 的结果是 <code>π/(n sin(πα/n))</code>。</p>
+      <ol class="steps">
+        <li>先确定老师是否要求多值积分；没讲就只背 C11/C12 的“构造”，别花时间在 dogbone。</li>
+        <li>选支割与辐角范围；写出上下岸/第二边的因子。</li>
+        <li>检查 0 和 ∞：小圆/大圆是否真的消失；不消失就不能丢。</li>
+        <li>算圈内/楔内留数；用因子解出 I；核对实、正、量级。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 5 · 匙孔</div>
+        <p><code>∫₀∞ x<sup>α−1</sup>/(1+x)dx</code>（0&lt;α&lt;1）：<code>(1−e<sup>2πiα</sup>)I=2πi Res<sub>z=−1</sub></code>，Res 取上分支 <code>e<sup>iπ(α−1)</sup>=−e<sup>iπα</sup></code>，得 <code>I=π/sin(πα)</code>。</p>
+      </div>
+      <div class="ex"><div class="label">Example 5b · 扇形</div>
+        <p><code>∫₀∞ x<sup>−1/2</sup>/(1+x³)dx</code>：n=3、α=1/2，扇形角 2π/3；结果 <code>π/(3 sin(π/6))=2π/3</code>。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：上下岸因子；dz 旋转带来的因子；0 附近小圆不消失；楔角不对；把负实轴/正实轴的支割混；忘记 α 范围；把“多值”当成“多算一个 2πi”。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 6 · Bromwich：Laplace 反演为什么要“左闭” <span class="pill p1">P1</span></h3>
+      <p><b>公式</b>：<code>f(t)=(1/2πi)∫<sub>c−i∞</sub><sup>c+i∞</sup>e<sup>pt</sup>F(p)dp</code>，c 在所有极点右边。t&gt;0 时向左闭（左半圆），t&lt;0 时向右闭；左闭后大弧在 <code>e<sup>pt</sup></code> 的衰减下消失，积分 = 左半平面留数之和。</p>
+      <div class="derive"><b>来源</b>：Fourier/Laplace 反演；把 p=c+iω 代入得 <code>f(t)=e<sup>ct</sup>/(2π)∫ e<sup>iωt</sup>F(c+iω)dω</code>。对 t&gt;0，ω 复平面下半/上半闭合并用 Jordan；这正是把 p 平面向左闭。实际计算只写“左闭 + 留数”，但要能说出 t&gt;0 的条件。</div>
+      <ol class="steps">
+        <li>先部分分式，找所有极点；确认 c 在全体极点右边。</li>
+        <li>t&gt;0 → 左闭；t&lt;0 → 右闭；t=0 单独看。</li>
+        <li>求左半平面（或右）留数；乘 e<sup>pt</sup> 后再代入 t。</li>
+        <li>检查大弧：F 为有理函数时按次数；有支点/指数增长时另判。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 6 · C9-023 型</div>
+        <p><code>F(p)=1/[p(p+1)]</code>：极点 0、−1，t&gt;0 左闭；Res 在 0 为 1，在 −1 为 −e<sup>−t</sup>；所以 <code>f(t)=1−e<sup>−t</sup></code>。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：c 不在极点右边；t&gt;0 却右闭；部分分式错了；乘 e<sup>pt</sup> 漏；大弧/支点；把 L⁻¹ 当成普通留数题而不写条件。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 7 · Rouché / 辐角原理：数零点不是“猜” <span class="pill p1">P1</span></h3>
+      <p><b>辐角原理</b>：C 正向简单闭路，f 在 C 上及内部亚纯，C 上无零/极点，则 <code>(1/2πi)∮<sub>C</sub> f′/f dz=Z−P</code>。推导：在零点/极点附近展开 f 的因子，<code>f′/f</code> 的留数分别为 +1 / −1；其余点解析，留数定理即得。</p>
+      <p><b>Rouché</b>：C 上 <code>|φ|&lt;|f|</code>，则 <code>f+φ</code> 与 f 在 C 内零点数相同。证法：<code>f+tφ</code>，t∈[0,1]，在 C 上不为 0；零点数由辐角原理连续，不能变。</p>
+      <ol class="steps">
+        <li>先找 C，使 C 上无零/极点；条件严格小于。</li>
+        <li>把“难数”的多项式拆成 f+φ，f 是容易数的项（如 5z），φ 是余项。</li>
+        <li>在 C 上估 |φ|&lt;|f|；不够就换 C 或换 f。</li>
+        <li>得个数后，若还要“零点在哪”，另用辐角/图示；Rouché 只给个数。</li>
+      </ol>
+      <div class="ex"><div class="label">Example 7 · C6-106</div>
+        <p><code>z⁵+5z+1</code> 在 |z|&lt;1 内有几个零点？取 f=5z，φ=z⁵+1；|z|=1 上 |φ|≤2&lt;5=|f|；f 有 5 个零点，所以 f+φ 也有 5 个。</p>
+      </div>
+      <div class="pit"><b>易卡</b>：Z−P 写成 Z；C 上有零/极点；不等式不严格；把“零点数”与“零点位置”混；Rouché 用在整个复平面而不先指定 C。</div>
+    </article>
+
+    <article class="deep">
+      <h3>深读 8 · 卡住时的检查顺序 <span class="pill p0">P0</span></h3>
+      <table class="case-table" style="min-width:640px">
+        <thead><tr><th>症状</th><th>先查</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr><td>不知道圈画在哪</td><td>题面积分上下限/奇点位置</td><td>回查 Case Matrix；先判闭/开、奇点内/外/上</td></tr>
+          <tr><td>算出来符号不对</td><td>方向、下半圆、Res∞、小弧</td><td>重画箭头；下半圆加负号；小弧 −iπ</td></tr>
+          <tr><td>大弧不消失</td><td>次数、e<sup>iaz</sup> 的 a 符号</td><td>改矩形/换闭合侧/先减项</td></tr>
+          <tr><td>多了/少了一个 2πi</td><td>高阶导数 n!、dz=izdθ、留数公式</td><td>逐项检查；量纲/实性核对</td></tr>
+          <tr><td>支割结果复杂</td><td>支割、辐角范围、上下岸因子</td><td>写清 log/z<sup>α</sup> 的取值；再算因子</td></tr>
+          <tr><td>零点数不对</td><td>|φ|&lt;|f|、C 上无零极点、Z−P</td><td>重估边界；换 f；画图验算</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>真正需要背的只有 5 件事：</b>方向、奇点在不在内、大弧是否消失、支割因子、半留数/Res∞ 的符号。其他都是这 5 件的组合。考试前如果只剩 30 分钟，默写这 5 条 + 6 个例子，比再认 19 张图有用。</div>
+    </article>
+  </section>
+
+    <div class="callout" style="margin-top:18px"><b>2 小时怎么读这一页：</b>20 分钟看“重要性 + Case Matrix”→ 25 分钟深读 1（Cauchy）→ 25 分钟深读 2（留数）→ 25 分钟深读 3（上半圆/Jordan/压入）→ 15 分钟深读 4（单位圆）→ 10 分钟把 6 个例子遮住重做。第 5–7 模块（支割、Bromwich、Rouché）能看多少看多少；不要逐字读 19 张卡。<br><b>只有 30 分钟：</b>只看 Case Matrix + “卡住时的检查顺序” + 6 个例子，不要从头背。</div>
   <section class="outro">
     <div class="panel">
       <p class="eyebrow">02 / EXAM CHECKLIST</p>
@@ -337,8 +570,8 @@ h3{font-family:var(--serif);font-size:19px;line-height:1.35;margin:9px 0 1px}
       <ul class="check">
         <li><b>方向：</b>主圈是不是逆时针？下半圆/大圆反向时，符号会翻。</li>
         <li><b>奇点：</b>哪些在圈内？圈上有没有极点？C 内不解析就不能写 Cauchy 定理。</li>
-        <li><b>大弧：</b>真的趋于 0 吗？有理函数看次数；有 e^{iaz} 看 Jordan；不是“画大一点”就行。</li>
-        <li><b>支割：</b>对数/幂函数先选支割与辐角范围；匙孔的 1−e^{2πiα} 别漏。</li>
+        <li><b>大弧：</b>真的趋于 0 吗？有理函数看次数；有 e<sup>iaz</sup> 看 Jordan；不是“画大一点”就行。</li>
+        <li><b>支割：</b>对数/幂函数先选支割与辐角范围；匙孔的 1−e<sup>2πiα</sup> 别漏。</li>
         <li><b>符号：</b>Res∞ 的负号、实轴压入的 iπ、Laplace 的 t>0/左闭、Rouché 的 Z−P。</li>
       </ul>
     </div>
