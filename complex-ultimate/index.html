@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复变函数 · 终极复盘 / 抄写与互动问答</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.css">
+<style>
+:root{--paper:#f6f1e6;--paper2:#fffaf0;--ink:#14282b;--teal:#0d5c56;--teal2:#176e67;--amber:#a86212;--red:#982f28;--muted:#6d7c76;--line:#d9cdb8;--line2:#e8ddc8;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono",Consolas,monospace;--ka:"KaTeX_Main","Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75}
+.top{height:60px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:rgba(246,241,230,.96);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:1.8px;color:var(--teal);white-space:nowrap}.brand b{font-family:var(--serif);font-size:17px;letter-spacing:0;margin-left:8px;color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-left:8px}.tab{border:1px solid var(--line);background:transparent;color:#435650;border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.view{display:block}.view[hidden]{display:none}
+.copy{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.toc{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:24px 18px 40px;border-right:1px solid var(--line);background:rgba(246,241,230,.65)}
+.toc p{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--muted);margin:0 0 10px}.toc a{display:block;padding:6px 0;color:#38534e;text-decoration:none;font-size:12px;border-bottom:1px dotted var(--line2)}.toc a:hover{color:var(--teal)}.toc .tocsub{margin-left:10px;font-size:11px;color:#7e8e88}
+.doc{max-width:1020px;padding:34px 46px 80px;min-width:0}
+.hero{border:1px solid var(--line);background:var(--paper2);border-radius:18px;padding:26px 28px;margin-bottom:26px;position:relative;overflow:hidden}
+.hero:after{content:"FINAL";position:absolute;right:18px;top:12px;font-family:var(--mono);font-size:46px;letter-spacing:3px;color:rgba(13,92,86,.07)}
+.hero .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--teal);margin:0 0 7px}.hero h1{font-family:var(--serif);font-size:44px;line-height:1.12;margin:0 0 10px;font-weight:800}.hero p{margin:7px 0;color:#3a504b}.hero .big{font-size:15px;color:var(--ink)}
+.doc h2{font-family:var(--serif);font-size:28px;line-height:1.25;margin:38px 0 8px;padding-top:14px;border-top:2px solid var(--ink);display:flex;align-items:baseline;gap:9px}.doc h2 small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;font-weight:400}
+.doc h3{font-family:var(--serif);font-size:20px;margin:23px 0 7px}.doc h4{font-size:13px;margin:14px 0 4px;color:var(--teal2)}
+.doc p{margin:7px 0;color:#2b4240}.doc li{color:#2b4240;margin:4px 0}.doc ul,.doc ol{padding-left:22px}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.5px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-right:5px;color:var(--muted);vertical-align:2px}.tag.p0{background:#f6e4d7;border-color:#d9ad8d;color:#7f3e13}.tag.p1{background:#f1ecd9;border-color:#d9caa5;color:#66521d}.tag.p2{background:#edf2eb;border-color:#c9d8c7;color:#4d6650}
+.thm{background:var(--paper2);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}.thm b{color:var(--teal)}
+.proof{background:#faf5ea;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:11px 0;font-size:13px;color:#314846}.proof b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0;margin:8px 0}.steps li{counter-increment:s;position:relative;padding-left:31px;margin:9px 0}.steps li:before{content:counter(s);position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--mono);font-size:10px;display:flex;align-items:center;justify-content:center}
+.example{background:#f3f7f2;border:1px solid #d4e4d4;border-radius:12px;padding:12px 16px;margin:12px 0}.example .lab{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--teal2);margin-bottom:3px}
+.trap{background:#fbf0eb;border-left:4px solid #be7a68;border-radius:0 10px 10px 0;padding:9px 13px;margin:10px 0;color:#6d3a2c;font-size:13px}
+.past{background:#f3f1e8;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:12.5px}.past b{color:var(--amber)}
+.formula{font-family:var(--mono);font-size:12px;background:#f5eedf;border-radius:8px;padding:8px 11px;margin:7px 0;overflow-x:auto}
+.katex{font-size:1.02em}.katex-display{margin:11px 0}.doc code{font-family:var(--mono);font-size:11.5px;background:#f1e8d7;padding:1px 4px;border-radius:4px}
+.qa{min-height:calc(100vh - 60px);padding:22px 26px 40px;max-width:1200px;margin:0 auto}
+.qaTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.qaCats{display:flex;gap:6px;flex-wrap:wrap}.cat{border:1px solid var(--line);background:var(--paper2);color:#445d57;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}.cat.on{background:var(--teal);border-color:var(--teal);color:#fff}.qaProgress{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}.btn{border:1px solid var(--line);background:var(--paper2);color:#314f49;border-radius:9px;padding:8px 12px;font-size:12px;cursor:pointer}.btn:hover{border-color:var(--teal)}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.ghost{background:transparent}.qaWrap{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:26px 28px;min-height:380px;position:relative}.qaItem{display:none}.qaItem.on{display:block}.qaMeta{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:8px}.qaQ{font-family:var(--serif);font-size:27px;line-height:1.45;margin:0 0 14px;font-weight:700}.qaHint,.qaAnswer{border-radius:12px;padding:13px 16px;margin-top:12px;font-size:14px;line-height:1.8}.qaHint{background:#f7eedb;border:1px dashed #d8c39d;color:#5c4b2c}.qaAnswer{background:#edf5ef;border:1px solid #cadfcf;color:#263f38}.qaAnswer b{color:var(--teal)}.qaHide{display:none}.qaAnswer .katex{font-size:1.05em}.qaBottom{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}.qaNav{margin-left:auto;display:flex;gap:8px}.qaNote{font-size:11px;color:var(--muted);line-height:1.65;margin-top:12px}
+.present{background:#fbf8f0}.present .top,.present .qaTop{display:none!important}.present .qa{padding-top:44px;max-width:1500px}.present .qaWrap{min-height:76vh;padding:40px 50px;display:flex;flex-direction:column;justify-content:center}.present .qaQ{font-size:38px;line-height:1.35}.present .qaHint,.present .qaAnswer{font-size:20px;padding:18px 22px}.present .qaBottom{position:fixed;bottom:20px;left:22px;right:22px;background:rgba(251,248,240,.94);padding:10px 14px;border:1px solid var(--line);border-radius:14px}.present .qaMeta{font-size:13px}.present .qaNote{display:none}.present #exitPresent{display:inline-block!important}.present .qaProgress{display:none}
+#exitPresent{display:none;position:fixed;top:14px;right:18px;z-index:60}
+@media(max-width:980px){.copy{display:block}.toc{display:none}.doc{padding:22px 18px 60px}.hero h1{font-size:34px}.doc h2{font-size:24px}.qa{padding:16px 12px 30px}.qaQ{font-size:23px}.qaWrap{padding:18px 15px}.present .qaQ{font-size:29px}}
+@media print{.top,.toc,.qa,.hero:after{display:none!important}.copy{display:block}.doc{max-width:none;padding:0}.hero{break-inside:avoid}.thm,.proof,.example,.past,.trap{break-inside:avoid}}
+</style></head><body>
+<header class="top">
+ <div class="brand">COMPLEX//FINAL <b>复变终极复盘</b></div>
+ <nav class="tabs"><button class="tab on" data-mode="copy">✍ 抄写模式</button><button class="tab" data-mode="qa">◉ 互动问答</button></nav>
+ <div class="count" id="count">距复变 A · --</div>
+</header>
+<main id="copyView" class="view copy">
+ <aside class="toc">
+  <p>ROADMAP / 按顺序</p>
+  <a href="#start">0 · 先看这里</a>
+  <a href="#ch1">1 · 基础与 C-R</a>
+  <a href="#ch2">2 · Cauchy 与积分</a>
+  <a href="#ch3">3 · Taylor / Laurent</a>
+  <a href="#ch4">4 · 留数 / 实积分</a>
+  <a href="#ch5">5 · Rouché / 辐角</a>
+  <a href="#ch6">6 · Γ / 解析开拓</a>
+  <a href="#ch7">7 · Möbius / 保形</a>
+  <a href="#ch8">8 · Laplace</a>
+  <a href="#ch9">9 · 往年卷 / 陷阱</a>
+  <a href="#ch10">10 · 最后 20 分钟</a>
+ </aside>
+ <article class="doc" id="doc"><section id="start">
+<p class="eyebrow">FINAL / COMPLEX ANALYSIS A · 2026-12-27 14:30 · 5204</p>
+<h1 style="font-family:var(--serif);font-size:42px;line-height:1.15;margin:0 0 10px">复变函数<br><span style="color:var(--teal)">抄写与问答 · 终极复盘</span></h1>
+<p class="big" style="font-size:16px">这不是“再看一遍书”。这是把你已有的讲义、错题和往年 A 卷压缩成：<b>能抄的推导、能问的题、能带进考场的判断顺序</b>。</p>
+<div class="thm"><b>两种模式</b>：<b>抄写模式</b>按章节给完整步骤、证明和例题；<b>互动问答</b>是屏幕共享用的 Q&A，点开、讨论、下一题。右上角“共享视图”会放大题目。</div>
+<p><b>今晚优先级</b>：第 5 章 Taylor/Laurent/奇点 → 第 6 章留数/积分/Rouché → 第 9 章 Laplace → 第 3/4 章 Cauchy/调和。第 7/8 章只背 Γ 与 Möbius 的基础，第 1/2 章只回看错题。不要从第 1 章顺序通读。</p>
+<p><b>你的 v4</b>：279/322 见过、84 错、43 没做、15 fragile，正确率约 73%。错题最多：第5章 15、第4章 14、第9章 12、第3章 11；第6章有 10 道没做。所以“第6章错题少”是错觉，今晚仍要补模板。</p>
+<div class="past"><b>往年卷结构（用来定分值，不靠猜）</b><br>
+2019-20 A：39 填空 + 30 计算 + 31 综合；2024-25 A：30 填空 + 40 计算 + 30 综合；2025-26 A：30 基础 + 36 积分 + 34 综合。2025-26 B：20 基础 + 42 积分 + 16 级数 + 16 变换 + 6 证明。<br>
+结论：<b>基础约 30 分、积分约 36–42 分、综合约 30–34 分</b>。积分题不是只有围道：Cauchy、留数、实积分、三角积分、Laplace、Rouché、保形都会混在综合里。</div>
+<p class="trap"><b>4天冲刺的小错误</b>：它第7章标题写成“傅里叶变换（若考）”，但你的题库、2小时速通和未遇到清单里，第7章是 <b>Γ 函数 + 解析开拓</b>。除非老师明确把 Fourier 列入范围，否则今晚不要学 Fourier。以老师范围为准。</p>
+<p class="trap"><b>未遇到清单是 v3</b>：该文件说“240 做过、82 没做”；最新 v4 是 <b>279 做过、43 没做</b>。不要再按 82 道去补；用知识星图 v4 或下面的错题。</p>
+</section>
+
+<section id="ch1">
+<h2>1 · 基础与 C-R <small>P0 · 30 min</small></h2>
+<p>基础题最容易被扣条件分。先把“解析”和“可导”的差别、C-R 的条件、调和函数、初等函数的分支搞清楚。</p>
+<h3>1.1 C-R 方程：从导数定义推出来</h3>
+<div class="thm"><b>定理</b>：$f(z)=u(x,y)+iv(x,y)$ 在 $z_0=x_0+iy_0$ 可导，则 $u,v$ 在该点满足<br>$u_x=v_y,\qquad u_y=-v_x.$ 且 $f'(z_0)=u_x+iv_x=v_y-iu_y$。</div>
+<div class="proof"><b>证明</b>：设 $z-z_0=h+ik$。先取 $k=0$，沿实轴：
+$f'(z_0)=\lim_{h\to0}\frac{u(x_0+h,y_0)-u(x_0,y_0)+i[v(x_0+h,y_0)-v(x_0,y_0)]}{h}=u_x+iv_x.$
+再取 $h=0$，沿虚轴：
+$f'(z_0)=\lim_{k\to0}\frac{u(x_0,y_0+k)-u(x_0,y_0)+i[v(x_0,y_0+k)-v(x_0,y_0)]}{ik}=\frac{u_y+iv_y}{i}=v_y-iu_y.$
+两个极限相等，比较实部虚部即得 $u_x=v_y$、$v_x=-u_y$。</div>
+<div class="thm"><b>充分条件</b>：若 $u,v$ 在 $z_0$ 的邻域内 $C^1$，且在 $z_0$ 满足 C-R，则 $f$ 在 $z_0$ 可导。</div>
+<div class="proof"><b>证明</b>：由全微分，$h=\Delta x$、$k=\Delta y$：
+$\Delta u=u_xh+u_yk+o(|h|),\quad \Delta v=v_xh+v_yk+o(|h|).$
+用 C-R 换掉 $u_y=-v_x$、$v_y=u_x$，得
+$\Delta f=\Delta u+i\Delta v=(u_x+iv_x)(h+ik)+o(|h|).$
+两边除以 $h+ik$，令 $|h+ik|\to0$，极限就是 $u_x+iv_x$。所以可导。</div>
+<div class="trap"><b>易错</b>：只说“$u,v$ 满足 C-R”不够，还要 $u,v$ 可微（$C^1$）且邻域内解析；只在一个点 C-R 不能推出邻域解析。</div>
+<h3>1.2 调和函数与构造解析函数</h3>
+<div class="thm"><b>定理</b>：解析函数的实部与虚部都是调和函数：$\Delta u=u_{xx}+u_{yy}=0$，$\Delta v=0$。若 $v$ 是 $u$ 的共轭调和，则 $f=u+iv$ 解析。</div>
+<div class="proof"><b>证明</b>：$f$ 解析 ⇒ $u_x=v_y$、$u_y=-v_x$，再求一次偏导：$u_{xx}=v_{yx}$、$u_{yy}=-v_{xy}$。混合偏导连续，故 $u_{xx}+u_{yy}=v_{yx}-v_{xy}=0$。同理 $\Delta v=0$。</div>
+<div class="steps"><li>已知 $u$，先求 $v$：由 $v_y=u_x$ 对 $y$ 积分，得到 $v(x,y)=\int u_x\,dy+\varphi(x)$。</li><li>用 $v_x=-u_y$ 求 $\varphi'(x)$，再积分；检验。</li><li>已知 $v$ 求 $u$ 同理；最后 $f=u+iv$。</li></div><div class="example"><div class="lab">Example · 由实部构造</div><p>$u=x^2-y^2$。$v_y=u_x=2x$ ⇒ $v=2xy+\varphi(x)$；$v_x=2y+\varphi'(x)=-u_y=2y$ ⇒ $\varphi'=0$；$f=z^2+C$。</p></div>
+<h3>1.3 初等函数与分支</h3>
+<p>$\Log z=\ln|z|+i\arg z$（主值取 $-\pi<\arg z\le\pi$）；$\Log(-1)=i\pi$，$\Log i=i\pi/2$。一般 $z^\alpha=e^{\alpha\Log z}$，是多值的；题目若写“主值”，只取 $k=0$。幂函数、根式必须先确认支割线与分支，再谈可导。</p>
+<p>$\sin z$、$\cos z$、$e^z$ 均整函数；$e^z$ 以 $2\pi i$ 为周期，无零点；$\cos z=0$ 的解是 $z=(k+\tfrac12)\pi$，$\sin z=0$ 是 $z=k\pi$。</p>
+</section>
+
+<section id="ch2">
+<h2>2 · Cauchy 与积分 <small>P0 · 45 min</small></h2>
+<h3>2.1 Cauchy 定理（Green 证明）</h3>
+<div class="thm"><b>定理</b>：$f$ 在单连通区域 $D$ 内解析，$C$ 是 $D$ 内简单闭曲线，取正向，则 $\displaystyle\oint_C f(z)\,dz=0$。</div>
+<div class="proof"><b>证明</b>：写 $f=u+iv$，$dz=dx+i\,dy$：
+$\oint_C f\,dz=\oint_C(u\,dx-v\,dy)+i\oint_C(v\,dx+u\,dy).$
+由 Green 公式，第一项等于 $\iint_D(-v_x-u_y)\,dxdy$，第二项等于 $\iint_D(u_x-v_y)\,dxdy$。C-R 恰好使两个被积函数都为 0，所以积分为 0。</div>
+<p>若 $D$ 不是单连通，需要“挖孔”：外圈积分等于各内圈积分之和（内圈取顺时针时带负号）。这就是多奇点大圈与内圈的公式来源。</p>
+<h3>2.2 Cauchy 公式</h3>
+<div class="thm"><b>定理</b>：$f$ 在 $C$ 内及 $C$ 上解析，$z_0$ 在 $C$ 内，$C$ 正向，则
+$f(z_0)=\frac1{2\pi i}\oint_C\frac{f(z)}{z-z_0}\,dz.$</div>
+<div class="proof"><b>证明</b>：取小圆 $C_\varepsilon:|z-z_0|=\varepsilon$，方向与 $C$ 相同。由 Cauchy 定理，$C$ 与 $C_\varepsilon$ 的积分相等（中间环形区域解析）。写
+$\frac{f(z)}{z-z_0}=\frac{f(z_0)}{z-z_0}+\frac{f(z)-f(z_0)}{z-z_0}.$
+第一项积分为 $2\pi i f(z_0)$。第二项在 $C_\varepsilon$ 上满足
+$\left|\oint_{C_\varepsilon}\frac{f(z)-f(z_0)}{z-z_0}\,dz\right|\le 2\pi\varepsilon\cdot\frac{\sup|f(z)-f(z_0)|}{\varepsilon}=2\pi\sup_{|z-z_0|=\varepsilon}|f(z)-f(z_0)|\to0.$
+令 $\varepsilon\to0$，由 $f$ 连续，余项为 0。</div>
+<div class="trap"><b>易错</b>：$z_0$ 必须在圈内；在圈外则积分为 0。$f$ 必须在圈内及圈上解析；圈上有奇点不能直接用公式。正向是逆时针。</div>
+<h3>2.3 高阶导数</h3>
+<div class="thm"><b>公式</b>：$n=0,1,2,\dots$
+$f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz.$</div>
+<div class="proof"><b>证明</b>：对 $f(z_0)=\dfrac1{2\pi i}\oint_C\dfrac{f(z)}{z-z_0}dz$ 在积分号下对参数 $z_0$ 求导。每次求导产生因子 $(z-z_0)^{-1}$，$n$ 次后为 $(z-z_0)^{-(n+1)}$ 乘 $n!$；$f$ 及导数在 $C$ 上连续，积分可交换。形式验证如下：
+$\frac{d^n}{dz_0^n}\frac1{z-z_0}=\frac{n!}{(z-z_0)^{n+1}}.$</div>
+<div class="example"><div class="lab">Example · 2.2</div><p>$\displaystyle\oint_{|z|=2}\frac{e^z}{z-1}dz=2\pi i e$（唯一奇点 $z=1$ 在圈内）。</p></div>
+<div class="example"><div class="lab">Example · 2.3</div><p>$\displaystyle\oint_{|z|=2}\frac{e^z}{z^4}dz=\frac{2\pi i}{3!}f'''(0)=\frac{2\pi i}{6}=\frac{\pi i}{3}$（$f=e^z$，$f'''=e^z$，在 0 为 1）。</p></div>
+<h3>2.4 ML 不等式、Cauchy 不等式、Liouville</h3>
+<div class="thm"><b>ML</b>：若 $|f(z)|\le M$ 在曲线 $C$ 上，$C$ 长 $L$，则 $\left|\int_C f dz\right|\le ML$。</div>
+<div class="thm"><b>Cauchy 不等式</b>：$f$ 在 $|z-z_0|\le R$ 上解析，$M=\max_{|z-z_0|=R}|f|$，则 $|f^{(n)}(z_0)|\le \dfrac{n!M}{R^n}$。</div>
+<div class="proof"><b>证明</b>：用高阶导数公式，$|f^{(n)}(z_0)|\le \frac{n!}{2\pi} \frac{M}{R^{n+1}}\cdot 2\pi R=\frac{n!M}{R^n}$。</div>
+<div class="thm"><b>Liouville</b>：有界整函数是常数。更一般：若整函数满足 $|f(z)|\le A+B|z|^m$，则 $f$ 是次数不超过 $m$ 的多项式。</div>
+<div class="proof"><b>证明</b>：对任意 $z_0$、任意 $R$，有 $|f'(z_0)|\le M_R/R$（Cauchy 不等式 $n=1$，$z_0$ 为圆心）。有界时 $M_R\le M$，令 $R\to\infty$ 得 $f'(z_0)=0$。整函数在连通区域导数为 0 ⇒ 常数。</div>
+<div class="thm"><b>最大模原理</b>：非常数解析函数在区域内部不能取到 $|f|$ 的最大值。</div>
+<div class="proof"><b>证明思路</b>：设 $z_0$ 为内部最大点，$f(z_0)\ne0$。由 Cauchy 积分公式（半径 $r$ 的圆）：
+$f(z_0)=\frac1{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\,d\theta.$
+若 $|f|\le |f(z_0)|$，三角不等式取等迫使圆周上 $f$ 恒等于 $f(z_0)$。由 $r$ 任意，$f$ 局部恒定；区域连通，$f$ 为常数。</div>
+<h3>2.5 路径积分与参数法</h3>
+<p>若 $C$ 是开路径，不能直接用 Cauchy/留数。参数化 $z=\gamma(t)$，$a\le t\le b$，则 $\int_C f dz=\int_a^b f(\gamma(t))\gamma'(t)dt$；方向相反变号。若 $f$ 有原函数 $F$，则 $\int_C f dz=F(\gamma(b))-F(\gamma(a))$，只与端点有关。</p>
+<div class="example"><div class="lab">Example · 路径</div><p>$C:|z|=2$ 从 $-2$ 到 $2$ 的上半圆，$\int_C \frac{2z-3}{z}dz=\int_C(2-\frac3z)dz$。$2$ 的积分为 $2(z_2-z_1)=8$；$\frac3z$ 沿上半圆：$z=2e^{i\theta}$，$\theta:\pi\to0$，$\int \frac3{2e^{i\theta}}2ie^{i\theta}d\theta=3i\pi$（从 $\pi$ 到 $0$ 是 $-3i\pi$? 注意：$dz/z=i\,d\theta$，从 $\pi$ 到 $0$，积分为 $3\int_\pi^0 i\,d\theta=-3i\pi$）。所以总积分 $8-3i\pi$。</p></div>
+<div class="trap"><b>方向</b>：$\theta$ 从 $\pi$ 到 $0$ 时 $\int dz/z=-i\pi$，不是 $+i\pi$。开路径的端点与方向必须先写清楚。</div>
+</section>
+
+<section id="ch3">
+<h2>3 · Taylor / Laurent / 奇点 <small>P0 · 50 min</small></h2>
+<h3>3.1 Taylor 定理</h3>
+<div class="thm"><b>定理</b>：$f$ 在圆盘 $|z-z_0|<R$ 内解析，则在该圆盘内
+$f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n,$ 收敛半径至少 $R$；若到最近奇点的距离为 $R$，则半径正是 $R$。</div>
+<div class="proof"><b>证明</b>：取 $|z-z_0|=\rho<R$，对 $z$ 在 $|z-z_0|<r<\rho$ 内用 Cauchy 公式：
+$f(z)=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{\zeta-z_0-(z-z_0)}d\zeta.$
+把 $\frac1{\zeta-z_0-(z-z_0)}=\frac1{\zeta-z_0}\sum_{n\ge0}(\frac{z-z_0}{\zeta-z_0})^n$（因 $|z-z_0|<\rho$）逐项积分，得到 $\sum \frac{f^{(n)}(z_0)}{n!}(z-z_0)^n$；逐项积分由闭圆上的绝对一致收敛保证。</div>
+<h3>3.2 Laurent 定理</h3>
+<div class="thm"><b>定理</b>：$f$ 在圆环 $r<|z-z_0|<R$ 内解析，则
+$f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta,$
+$r<\rho<R$。正幂部分在 $|z-z_0|<R$ 收敛，负幂部分在 $|z-z_0|>r$ 收敛。</div>
+<div class="proof"><b>证明思路</b>：取 $r<\rho_1<|z-z_0|<\rho_2<R$，用两个圆 $C_1$（内，顺时针）和 $C_2$（外，逆时针）把 $f(z)$ 写成两个 Cauchy 型积分；外圆展开成正幂，内圆展开成负幂。合并同次项即得上式。系数表达式由逐项积分唯一确定。</div>
+<h3>3.3 孤立奇点</h3>
+<div class="thm"><b>分类</b>：在 $0<|z-z_0|<R$ 的 Laurent 展开中：<br>① 负幂项全无（可去）；② 负幂项有限且最低为 $(z-z_0)^{-m}$（$m$ 阶极点）；③ 负幂项无穷（本性）。</div>
+<p>常见判别：<b>可去</b>：$\lim_{z\to z_0}f(z)$ 存在且有限；<b>极点</b>：$\lim |f|=\infty$（且有限阶）；<b>本性</b>：路径极限不存在/无界且不是极点。零点与极点的关系：$f$ 在 $z_0$ 有 $m$ 阶零点 ⇔ $1/f$ 有 $m$ 阶极点。</p>
+<div class="example"><div class="lab">Example · 展开</div>
+<p>$z/(1-z)^2=z\sum_{n\ge0}(n+1)z^n=\sum_{n\ge1}n z^n$（$|z|<1$）。</p>
+<p>$1/(z^2-3z+2)=1/[(z-1)(z-2)]=\frac1{z-2}-\frac1{z-1}$。$1/(z-2)=-\frac12\frac1{1-z/2}=-\sum\frac{z^n}{2^{n+1}}$，$-\frac1{z-1}=\frac1{1-z}=\sum z^n$；所以 $\sum(1-2^{-(n+1)})z^n$，半径 $1$。</p>
+<p>$z^2e^{1/z}=z^2(1+\frac1z+\frac1{2!z^2}+\cdots)=z^2+z+\frac12+\frac1{6z}+\cdots$；$z=0$ 是本性奇点，$\operatorname{Res}(f,0)=\frac16$。</p>
+<p>$\sin\frac1{1-z}$：在 $z=1$ 处，$1/(1-z)\to\infty$ 且展开含无穷多负幂，$\sin$ 复合后为本性；$\frac1{1-e^z}$：在 $z=0$ 是简单极点，$2\pi ik$ 都是简单极点。</p>
+</div>
+<div class="trap"><b>别背错</b>：$z^2e^{1/z}$ 是本性奇点，不是极点；$1/(1-e^z)$ 在 0 是简单极点，不是可去。Taylor 展开的半径由“到最近奇点”决定；Laurent 展开的圆环范围决定系数。</div>
+<h3>3.4 零点、商与唯一性</h3>
+<p>若 $z_0$ 是 $f$ 的 $m$ 阶零点、$\varphi$ 的 $n$ 阶零点，且 $m\ge n$，则 $f/\varphi$ 在 $z_0$ 有 $m-n$ 阶零点（若 $m=n$ 则可去，极限为 $f^{(n)}(z_0)/\varphi^{(n)}(z_0)$ 之比）。<b>唯一性定理</b>：解析函数在区域内有聚点零集则恒为 0；这是解析开拓的核心。</p>
+</section>
+
+<section id="ch4">
+<h2>4 · 留数 / 实积分 / 围道 <small>P0 · 60 min</small></h2>
+<h3>4.1 留数定理</h3>
+<div class="thm"><b>定理</b>：$C$ 正向简单闭曲线，$f$ 在 $C$ 内除有限奇点 $z_1,\dots,z_m$ 外解析，在 $C$ 上解析，则
+$\oint_C f(z)\,dz=2\pi i\sum_{k=1}^m\operatorname{Res}(f,z_k).$</div>
+<div class="proof"><b>证明</b>：每个奇点取小圆 $C_k$，挖去小圆后用多连通 Cauchy 定理：外圈积分 = 各小圆积分之和。在小圆内 $f=\sum_{n=-\infty}^{\infty}c_n(z-z_k)^n$，逐项积分；$\oint(z-z_k)^n dz$ 仅 $n=-1$ 时为 $2\pi i$，其余为 0，所以小圆积分 $=2\pi i c_{-1}=2\pi i\operatorname{Res}(f,z_k)$。</div>
+<h3>4.2 留数计算</h3>
+<div class="steps"><li><b>一阶极点</b>：$\operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)$。</li><li><b>$m$ 阶极点</b>：$\operatorname{Res}(f,z_0)=\frac1{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^m f(z)]$。</li><li><b>本性奇点</b>：展开，取 $(z-z_0)^{-1}$ 系数。</li><li><b>无穷远</b>：在 $|z|>R$ 展开，$\operatorname{Res}(f,\infty)=-c_{-1}$；所有有限留数与无穷远留数之和为 0。</li></ol>
+<div class="proof"><b>无穷远公式</b>：取大圆 $C_R$ 正向，所有有限奇点在内：$\oint_{C_R} f dz=2\pi i\sum_{\text{finite}}\operatorname{Res}$。另一方面在 $|z|>R$ 展开 $f=\sum c_n z^n$，逐项积分只剩 $z^{-1}$ 项，$\oint_{C_R} f dz=2\pi i c_{-1}$。两式比较得 $\sum_{\text{finite}}\operatorname{Res}=c_{-1}$；按定义 $\operatorname{Res}(f,\infty)=-c_{-1}$，所以 $\sum_{\text{finite}}+\operatorname{Res}(f,\infty)=0$。</div>
+<div class="trap"><b>符号</b>：$C_R$ 逆时针时 $\sum_{\text{finite}}$ 前是 $+2\pi i$；用无穷远留数写成顺时针大圈时是 $+2\pi i\operatorname{Res}(f,\infty)$。考试中先画箭头再写符号。</div>
+<h3>4.3 有理函数的无穷限积分</h3>
+<div class="thm"><b>模板</b>：$R$ 为有理函数，$\deg Q\ge\deg P+2$，实轴上无极点，则
+$\int_{-\infty}^{\infty}R(x)\,dx=2\pi i\sum_{\operatorname{Im}z>0}\operatorname{Res}(R,z).$</div>
+<div class="proof"><b>大弧消失</b>：$\deg Q\ge\deg P+2$ ⇒ $|R(z)|\le C/|z|^2$（大 $|z|$）；上半圆弧长 $\pi R$，所以 $\left|\int_{C_R}R dz\right|\le \pi R\cdot C/R^2\to0$。</div>
+<h3>4.4 含 $e^{iaz}$ 与 Jordan 引理</h3>
+<div class="thm"><b>Jordan</b>：$a>0$，$R(z)\to0$ 一致（例如 $\deg Q>\deg P$），则 $\int_{C_R}R(z)e^{iaz}dz\to0$，其中 $C_R$ 是上半圆。</div>
+<div class="proof"><b>证明</b>：在上半平面 $|e^{iaz}|=e^{-a\operatorname{Im}z}\le1$，且 $|e^{iaRe^{i\theta}}|=e^{-aR\sin\theta}$。于是
+$\left|\int_{C_R}R e^{iaz}dz\right|\le M_R R\int_0^\pi e^{-aR\sin\theta}d\theta.$
+利用 $\sin\theta\ge 2\theta/\pi$（$0\le\theta\le\pi/2$）及对称性，$\int_0^\pi e^{-aR\sin\theta}d\theta\le \pi/(aR)(1-e^{-aR})$，所以上界 $\le M_R\pi/a\to0$。</div>
+<div class="trap"><b>方向</b>：$a>0$ 用上半圆；$a<0$ 用下半圆，闭合方向顺时针，积分是 $-2\pi i\sum_{\text{lower}}\operatorname{Res}$。别把 $\sin$ 直接写进上半圆；要把 $\sin$ 换成 $e^{iz}$ 的虚部。</div>
+<h3>4.5 实轴压入（PV）</h3>
+<div class="proof"><b>推导</b>：$x_0$ 为实轴一阶极点，取上方小半圆 $z=x_0+\varepsilon e^{i\theta}$，$\theta:\pi\to0$（顺时针）。$f(z)\approx \operatorname{Res}/(z-x_0)$，$dz/(z-x_0)=i\,d\theta$，小弧贡献
+$\int_\pi^0 i\,d\theta\cdot\operatorname{Res}=-i\pi\operatorname{Res}.$
+闭合大圈 = PV + 小弧 + 大弧 $=2\pi i\sum_{\text{upper}}\operatorname{Res}$。大弧为 0，移项得
+$\operatorname{PV}\int_{-\infty}^{\infty}f(x)dx=2\pi i\sum_{\text{upper}}\operatorname{Res}+i\pi\sum_{\text{real simple}}\operatorname{Res}.$</div>
+<div class="example"><div class="lab">Example · PV</div><p>$\operatorname{PV}\int_{-\infty}^{\infty}\frac{e^{ix}}xdx$：$x=0$ 一阶极点，上半压入；无上半留数，$\operatorname{Res}=1$，所以 $=i\pi$。取虚部得 $\int_{-\infty}^{\infty}\frac{\sin x}xdx=\pi$。</p></div>
+<h3>4.6 单位圆</h3>
+<div class="proof"><b>代换</b>：$z=e^{i\theta}$，$d\theta=dz/(iz)$，$\cos\theta=(z+z^{-1})/2$，$\sin\theta=(z-z^{-1})/(2i)$；$\theta:0\to2\pi$ 对应 $|z|=1$ 逆时针。因此
+$\int_0^{2\pi}R(\cos\theta,\sin\theta)d\theta=\oint_{|z|=1}R\left(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2i}\right)\frac{dz}{iz}.$</div>
+<div class="example"><div class="lab">Example · 三角积分</div><p>$a>|b|>0$ 时，$\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}$。代入后为 $\oint\frac{2\,dz}{i(bz^2+2az+b)}$；两根 $(-a\pm\sqrt{a^2-b^2})/b$，只有 $(-a+\sqrt{a^2-b^2})/b$ 在单位圆内；算该点留数。</p></div>
+<h3>4.7 支割、钥匙孔、扇形（P1，按课件）</h3>
+<div class="proof"><b>钥匙孔</b>：$I=\int_0^\infty x^{\alpha-1}/(1+x)dx$，$0<\alpha<1$。取支割正实轴，$0<\arg z<2\pi$；上下岸分别 $x+i0$、$x-i0$，下岸因子 $e^{2\pi i(\alpha-1)}=e^{2\pi i\alpha}$。大圆、小圆消失，于是
+$(1-e^{2\pi i\alpha})I=2\pi i\operatorname{Res}_{z=-1}\frac{z^{\alpha-1}}{1+z}.$
+在上岸分支，$-1=e^{i\pi}$，留数 $=e^{i\pi(\alpha-1)}=-e^{i\pi\alpha}$，解得 $I=\pi/\sin\pi\alpha$。</div>
+<div class="proof"><b>扇形</b>：$\int_0^\infty x^{\alpha-1}/(1+x^n)dx$，取楔角 $2\pi/n$；第二边因子为 $e^{2\pi i\alpha/n}$，所以
+$(1-e^{2\pi i\alpha/n})I=2\pi i\sum_{\text{wedge}}\operatorname{Res}.$
+结果为 $I=\dfrac{\pi}{n\sin(\pi\alpha/n)}$。例：$n=3,\alpha=1/2$ 得 $2\pi/3$。</div>
+<p class="trap"><b>范围</b>：钥匙孔/扇形在 A 卷不是每年必考；先确认老师讲过。没讲就把时间给第5/6/9章，不要在这里卡住。</p>
+</section>
+
+<section id="ch5">
+<h2>5 · Rouché / 辐角原理 <small>P0 · 20 min</small></h2>
+<div class="thm"><b>辐角原理</b>：$f$ 在 $C$ 内及 $C$ 上亚纯，$C$ 上无零点极点，$C$ 正向，则
+$\frac1{2\pi i}\oint_C\frac{f'(z)}{f(z)}dz=Z-P,$ $Z$ 为零点个数，$P$ 为极点个数，均计重数。</div>
+<div class="proof"><b>证明</b>：在零点 $z_0$ 附近 $f=(z-z_0)^m g$，$g(z_0)\ne0$，则 $f'/f=m/(z-z_0)+g'/g$，留数 $m$；极点处同理留数 $-m$。其余解析点留数 0。由留数定理即得 $Z-P$。</div>
+<div class="thm"><b>Rouché</b>：$C$ 正向简单闭路，$f,\varphi$ 在 $C$ 内及 $C$ 上解析，$C$ 上 $|f|>|\varphi|$，则 $f+\varphi$ 与 $f$ 在 $C$ 内零点数相同。</div>
+<div class="proof"><b>证明</b>：令 $f_t=f+t\varphi$，$0\le t\le1$。在 $C$ 上 $|f_t|\ge|f|-t|\varphi|>0$，故 $f_t$ 在 $C$ 上无零点；由辐角原理，零点数 $N(t)=\frac1{2\pi i}\oint f_t'/f_t$ 是 $t$ 的连续整数，只能不变，故 $N(1)=N(0)$。</div>
+<div class="example"><div class="lab">Example</div><p>$z^5+5z+1$ 在 $|z|<1$ 内零点数：取 $f=5z$，$\varphi=z^5+1$；$|z|=1$ 上 $|\varphi|\le2<5=|f|$；$f$ 有 5 个零点（计重），故原式也有 5 个。</p></div>
+<div class="trap"><b>条件</b>：严格小于；$C$ 上不能有零/极点；“零点数”不是“零点位置”；Rouché 不能在整个复平面用，先指定圈。</div>
+</section><section id="ch6">
+<h2>6 · Γ 函数与解析开拓 <small>P1 · 20 min</small></h2>
+<p>这一章不是“证明大杂烩”，A 卷通常考特殊值、递推/反射、解析开拓的唯一性和支割。把递推、反射、极点和常见值写熟。</p>
+<div class="thm"><b>定义</b>：$\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,dt$（$\operatorname{Re}z>0$），然后解析开拓到 $\mathbb C\setminus\{0,-1,-2,\dots\}$。</div>
+<div class="proof"><b>递推</b>：分部积分
+$\Gamma(z+1)=\int_0^\infty t^ze^{-t}dt=[-t^ze^{-t}]_0^\infty+z\int_0^\infty t^{z-1}e^{-t}dt=z\Gamma(z).$
+因此 $\Gamma(n+1)=n!$；$\Gamma(1)=1$；$\Gamma(1/2)=\sqrt\pi$。</div>
+<div class="thm"><b>反射/余元</b>：$\Gamma(z)\Gamma(1-z)=\dfrac{\pi}{\sin\pi z}$；$\Gamma(z)$ 在每个非正整数处有简单极点。</div>
+<div class="proof"><b>证明思路</b>：对 $0<\operatorname{Re}z<1$，Beta 积分
+$B(z,1-z)=\int_0^\infty\frac{t^{z-1}}{1+t}dt.$
+取正实轴支割的钥匙孔围道，上下岸相减，得 $(1-e^{2\pi iz})B=2\pi i\,(-e^{i\pi z})$，所以 $B=\pi/\sin\pi z$。而 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$，令 $q=1-z$ 即得反射公式。</div>
+<div class="example"><div class="lab">Example</div><p>$\Gamma(5)=4!=24$；$\Gamma(1/2)=\sqrt\pi$；$\Gamma(-1/2)=-2\sqrt\pi$（由 $\Gamma(1/2)=(-1/2)\Gamma(-1/2)$）。$\operatorname{Res}(\Gamma,-n)=\frac{(-1)^n}{n!}$。</p></div>
+<div class="thm"><b>解析开拓唯一性</b>：若两个在区域 $D$ 内解析的函数在 $D$ 内有聚点的一列点上相等，则它们在 $D$ 内恒等。由此可把 $\Gamma$ 从右半平面延拓；也用于“选对分支”。</div>
+<p>$\log z$、$z^\alpha$ 在绕原点一周后多出 $2\pi i$ 或 $e^{2\pi i\alpha}$；支割线改变时，上下岸的取值要重算。A 卷若只考“分支选对”，先确认主值/支割；不要背所有多值公式。</p>
+</section>
+
+<section id="ch7">
+<h2>7 · Möbius / 保形 <small>P1 · 30 min</small></h2>
+<div class="thm"><b>Möbius</b>：$T(z)=\dfrac{az+b}{cz+d}$，$ad-bc\ne0$；由三对点唯一确定。交叉比
+$(z_1,z_2;z_3,z_4)=\frac{(z_3-z_1)(z_4-z_2)}{(z_3-z_2)(z_4-z_1)}$
+在 Möbius 变换下不变，因此可用三对点求 $T$。</div>
+<div class="proof"><b>保圆性</b>：把 $w=(az+b)/(cz+d)$ 反解为 $z=(dw-b)/(a-cw)$。圆的方程可写成 $A|z|^2+Bz+\bar B\bar z+C=0$（直线是 $A=0$ 的极限情形）；把 $z$ 的表达式代入并乘 $|a-cw|^2$，仍得到广义圆方程 $A'|w|^2+B'w+\bar B'\bar w+C'=0$。所以 Möbius 把圆/直线映成圆/直线，并保持边界定向（按行列式符号）。</div>
+<div class="example"><div class="lab">Example · $w=1/z$</div><p>直线 $x=1$：$z=1+iy$，$w=1/z=(1-iy)/(1+y^2)$，$u=1/(1+y^2)$，$v=-y/(1+y^2)$。消去 $y$：$u^2+v^2=u$，即 $(u-\frac12)^2+v^2=\frac14$；$y=0$ 对应 $w=1$，边界方向反转，若取正向需注意。</p></div>
+<div class="thm"><b>标准映射</b>：上半平面 → 单位圆盘：$w=\dfrac{z-i}{z+i}$（实轴映到单位圆，$z=i$ 映到 0）。单位圆盘自同构：$w=e^{i\theta}\dfrac{z-a}{1-\bar a z}$，$|a|<1$。单位圆盘 → 右半平面：$w=\dfrac{1+z}{1-z}$。</div>
+<p><b>保角</b>：若 $f'(z_0)\ne0$，在 $z_0$ 局部保角且伸缩率为 $|f'(z_0)|$。注意 $f'\ne0$ 只保证局部单叶，不保证整体单叶（例如 $e^z$ 在 $\mathbb C$ 上）。</p>
+<div class="trap"><b>方向</b>：Möbius 变换把上半平面映到单位圆内部还是外部，由一点代入判断；边界方向也由“内部在左手边”决定。考试写综合题时先画边界箭头。</div>
+</section>
+
+<section id="ch8">
+<h2>8 · Laplace 变换 <small>P0 · 40 min</small></h2>
+<div class="thm"><b>定义</b>：$F(p)=\mathcal L[f(t)]=\int_0^\infty e^{-pt}f(t)dt$，在 $\operatorname{Re}p>\sigma$ 收敛（ROC）。</div>
+<div class="proof"><b>微分性质</b>：分部积分
+$\mathcal L[f']=\int_0^\infty e^{-pt}f'(t)dt=[e^{-pt}f(t)]_0^\infty+p\int_0^\infty e^{-pt}f(t)dt=pF(p)-f(0).$
+再应用一次：$\mathcal L[f'']=p[pF-f(0)]-f'(0)=p^2F-pf(0)-f'(0)$。</div>
+<div class="proof"><b>像函数微分</b>：在积分号下对 $p$ 求导：
+$\frac{d}{dp}F(p)=\int_0^\infty(-t)e^{-pt}f(t)dt=-\mathcal L[tf(t)],$
+所以 $\mathcal L[tf(t)]=-F'(p)$；更一般 $\mathcal L[t^nf]=(-1)^nF^{(n)}(p)$。</div>
+<div class="formula">$\mathcal L[1]=1/p$，$\mathcal L[t^n]=n!/p^{n+1}$，$\mathcal L[e^{at}]=1/(p-a)$，
+$\mathcal L[\sin at]=a/(p^2+a^2)$，$\mathcal L[\cos at]=p/(p^2+a^2)$，$\mathcal L[e^{at}f(t)]=F(p-a)$。</div>
+<h3>8.1 反演</h3>
+<p>有理函数先部分分式，再用 $\mathcal L^{-1}[1/(p-a)]=e^{at}$、$\mathcal L^{-1}[1/p^n]=t^{n-1}/(n-1)!$。更一般地，Bromwich 反演
+$f(t)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}e^{pt}F(p)dp,$ $c$ 在所有极点右边；$t>0$ 时向左闭合，等于左半平面留数之和（大弧由 $e^{pt}$ 衰减）。</p>
+<div class="example"><div class="lab">Example · 反演</div><p>$F(p)=\frac1{p(p+1)}$：部分分式 $\frac1p-\frac1{p+1}$，所以 $f(t)=1-e^{-t}$。</p></div>
+<div class="example"><div class="lab">Example · 2019-20 A</div><p>$F(p)=\frac1{(p^2-p)(p-2)}=\frac1{p(p-1)(p-2)}$。部分分式 $\frac{1/2}{p}-\frac1{p-1}+\frac{1/2}{p-2}$，所以
+$f(t)=\frac12-e^t+\frac12e^{2t}.$</p></div>
+<div class="example"><div class="lab">Example · 微分方程</div><p>$y'+y=1$，$y(0)=0$。设 $Y=\mathcal L[y]$：$pY+Y=1/p$，$Y=\frac1{p(p+1)}$，故 $y=1-e^{-t}$。</p></div>
+<div class="trap"><b>易错</b>：$\mathcal L[f']$ 漏 $-f(0)$；$\mathcal L[tf]$ 漏负号；部分分式系数错；反演时用错 ROC/收敛条件；大弧不消失还硬用留数。微分方程记得把初始条件代入。</div>
+</section>
+
+<section id="ch9">
+<h2>9 · 往年卷 / 陷阱 <small>P0 · 10 min</small></h2>
+<div class="past"><b>A 卷结构</b>：2019-20 A 39 填空 + 30 计算 + 31 综合；2024-25 A 30 填空 + 40 计算 + 30 综合；2025-26 A 30 基础 + 36 积分 + 34 综合。2025-26 A 的基础 6 题涉及复算/调和/Laurent/路径/奇点/Rouché；积分 6 题；综合 4 题（保形、路径积分、Laplace、整函数估计）。</div>
+<div class="example"><div class="lab">2019-20 A · 共轭在围道上</div><p>$\displaystyle\oint_{|z|=3}\frac{z+\bar z}{|z|}dz$：在 $|z|=3$ 上 $\bar z=9/z$、$|z|=3$，但 $\bar z$ 不是解析函数，不能用留数定理。参数化 $z=3e^{i\theta}$ 或直接用 $|z|=3$：
+$\oint_{|z|=3}\frac{z+9/z}{3}dz=\frac13\oint z\,dz+3\oint\frac{dz}{z}=0+3\cdot2\pi i=6\pi i.$</p></div>
+<div class="past"><b>真题不是题海</b>：2019-20 A 的实积分、Laplace 反演、路径/共轭围道；2025-26 A 的积分/Rouché/保形/Laplace；这些和你今晚的 5/6/9 章完全重合。不要去做 B 卷的奇技淫巧；A 卷优先。</div>
+<div class="trap"><b>四个高频丢分点</b>：① 围道方向/下半圆符号；② 留数前漏 $2\pi i$ 或 $n!$；③ 实轴极点压入时漏 $i\pi$；④ 支割上下岸因子。每道积分题做完，用“符号/量级/实性”检查一次。</div>
+<div class="past"><b>错题热区（v4）</b>：第9章反演 3；第5章 Taylor 3、奇点分类 3；第6章简单留数 2、无穷限积分 2；第9章像函数微分 2；第3章参数路径 2；第4章由实部构造解析 2；第7章特殊值 2。先把这些“错过的题型”重做，而不是看新题。</div>
+<p>优先题号：<b>C5-005 / C5-022 / C6-004 / C6-013 / C6-014 / C6-020 / C9-010 / C9-012 / C9-014 / C3-015 / C3-024 / C4-007 / C7-012 / C8-013</b>。它们分别覆盖 Taylor、奇点、m阶留数、三角/无穷限、Rouché、Laplace 微分/反演、高阶导数、Cauchy、调和、Γ、Möbius。</p>
+</section>
+
+<section id="ch10">
+<h2>10 · 最后 20 分钟 <small>考前只看这些</small></h2>
+<ol class="steps">
+<li><b>条件</b>：Cauchy 要“圈内/圈上解析”；Cauchy 公式 $z_0$ 在圈内；Rouché 要 $|φ|<|f|$ 严格；“正”是逆时针。</li>
+<li><b>公式</b>：$f(z_0)=\frac1{2\pi i}\oint\frac f{z-z_0}$；$f^{(n)}=\frac{n!}{2πi}\oint\frac f{(z-z_0)^{n+1}}$；$\operatorname{Res}=\frac1{(m-1)!}\lim(\cdot)^{(m-1)}$；$\operatorname{Res}(f,∞)=-c_{-1}$。</li>
+<li><b>积分</b>：$\int R=\ 2πi\sum_{\rm upper}$；$e^{iaz}$ 看 $a$ 符号；$\sin$ 取虚部；实轴极点加 $iπ$；单位圆 $dθ=dz/(iz)$。</li>
+<li><b>级数</b>：Taylor 半径到最近奇点；Laurent 区域决定展开；$z²e^{1/z}$ 本性，$1/(1-e^z)$ 在 0 一阶极点。</li>
+<li><b>Laplace</b>：$\mathcal L[f']=pF-f(0)$；$\mathcal L[tf]=-F'$；$\mathcal L[f'']=p²F-pf(0)-f'(0)$；有理函数先部分分式再反演。</li>
+<li><b>保形/Γ</b>：$\Gamma(z+1)=zΓ(z)$，$\Gamma(z)Γ(1-z)=π/\sinπz$；上半平面到圆盘 $w=(z-i)/(z+i)$；Möbius 用三点/交叉比。</li>
+</ol>
+<div class="thm"><b>目标不是 90，是把能拿的分拿稳</b>：按你 v4 的 73% 底子，现实目标 60–70：基础 24/30、积分 24/36、综合 15/34。先写“条件 + 设式”，不会的题也要写公式和局部步骤，别空着。</div>
+<p class="trap"><b>今晚别做</b>：不读整本 70 页手册；不补 43 道没做题；不学 Fourier（除非老师明确）；不纠结钥匙孔/狗骨；不通宵。22:30 睡，明早做 2025-26 A 卷的计时模拟。</p>
+</section></article>
+</main>
+<main id="qaView" class="view qa" hidden>
+ <div class="qaTop">
+  <div class="qaCats"><button class="cat on" data-cat="all">全部</button><button class="cat" data-cat="概念">概念</button><button class="cat" data-cat="计算">计算</button><button class="cat" data-cat="综合">综合</button></div>
+  <div class="qaProgress" id="qaProgress">1 / 1</div>
+  <button class="btn ghost" id="presentBtn">共享视图</button>
+ </div>
+ <section class="qaWrap">
+  <section class="qaItem" data-cat="概念" data-diff="基础">
+<div class="qaMeta">概念 · 基础 · 对应抄写 1.1</div><div class="qaQ">C-R 方程是什么？为什么它只是“必要条件”，还需要加什么条件才能推出解析？</div>
+<div class="qaHint qaHide"><b>思路</b>：从实轴、虚轴两个方向求极限，比较。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$u_x=v_y$，$u_y=-v_x$（或 $v_x=-u_y$）。它来自 $f'(z)$ 沿实轴/虚轴的两个表达式相等。要推出在 $z_0$ 可导，还需要 $u,v$ 在 $z_0$ 的邻域内可微（通常 $C^1$）；解析还要求在邻域内每点可导。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="基础">
+<div class="qaMeta">概念 · 基础 · 对应抄写 1.1</div><div class="qaQ">$f(z)=|z|^2$ 在哪些点可导？在哪些点解析？</div>
+<div class="qaHint qaHide"><b>思路</b>：写 $u=x^2+y^2$，$v=0$，用 C-R。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：C-R：$u_x=2x=v_y=0$，$u_y=2y=-v_x=0$，只有 $z=0$ 满足。故只在 0 可导；任何邻域内都不是处处可导，所以处处不解析。可导≠解析。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 2.1</div><div class="qaQ">$1/z$ 在 $\mathbb C\setminus\{0\}$ 内解析，为什么它没有单值原函数？</div>
+<div class="qaHint qaHide"><b>思路</b>：绕原点一周的积分。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$\oint_{|z|=1}\frac{dz}{z}=2\pi i\ne0$。若存在单值原函数 $F$，沿闭路积分应为 0，矛盾。$\mathbb C\setminus\{0\}$ 不是单连通，Cauchy 定理不适用。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 7</div><div class="qaQ">$f'(z)\ne0$ 能推出 $f$ 单叶吗？举例。</div>
+<div class="qaHint qaHide"><b>思路</b>：局部单叶不等于整体单叶。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：不能。$f(z)=e^z$ 在 $\mathbb C$ 上 $f'=e^z\ne0$，但 $e^{z+2\pi i}=e^z$，不单叶。需要区域/附加条件；局部保角只保证邻域内单叶。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 2.1/5</div><div class="qaQ">Cauchy 定理的条件是什么？多连通区域怎么办？</div>
+<div class="qaHint qaHide"><b>思路</b>：解析 + 单连通 + 简单闭路正方向；多连通要挖孔。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$f$ 在简单闭路 $C$ 内及 $C$ 上解析、$C$ 正向，则 $\oint_C f=0$。多连通时外圈积分等于各内圈积分之和（内圈顺时针时带负号）；若区域内有奇点，不能用 0。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 3.1</div><div class="qaQ">Taylor 展开的收敛半径由什么决定？</div>
+<div class="qaHint qaHide"><b>思路</b>：到最近奇点的距离。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：以展开点 $z_0$ 为圆心，半径是 $z_0$ 到 $f$ 最近奇点的距离；若 $f$ 整函数，半径为 $\infty$。Laurent 则先看圆环范围。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 3.3</div><div class="qaQ">$z^2e^{1/z}$ 在 $z=0$ 是什么奇点？留数是多少？</div>
+<div class="qaHint qaHide"><b>思路</b>：展开 $e^{1/z}$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$z^2e^{1/z}=z^2+z+\frac12+\frac1{6z}+\cdots$；负幂无穷，故为本性奇点；$z^{-1}$ 系数为 $\frac16$，所以 $\operatorname{Res}(f,0)=\frac16$。</div></section>
+<section class="qaItem" data-cat="概念" data-diff="中档">
+<div class="qaMeta">概念 · 中档 · 对应抄写 3.3</div><div class="qaQ">$1/(1-e^z)$ 在 $z=0$ 是什么奇点？为什么不是可去？</div>
+<div class="qaHint qaHide"><b>思路</b>：看 $1-e^z$ 在 0 的零点阶数。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$1-e^z=-z-\frac{z^2}{2}-\cdots$，0 是一阶零点，故 $1/(1-e^z)$ 是一阶极点，$\operatorname{Res}=-1$。若只看“分子常数”会误判可去；要看分母的零点阶数。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="基础">
+<div class="qaMeta">计算 · 基础 · 对应抄写 2.2</div><div class="qaQ">求 $\displaystyle\oint_{|z|=2}\frac{e^z}{z-1}dz$ 与 $\displaystyle\oint_{|z|=2}\frac{e^z}{z^4}dz$。</div>
+<div class="qaHint qaHide"><b>思路</b>：前者 Cauchy 公式；后者高阶导数。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：前者 $2\pi i e$。后者 $\frac{2\pi i}{3!}f'''(0)$，$f=e^z$，$f'''(0)=1$，所以 $\frac{2\pi i}{6}=\frac{\pi i}{3}$。两题都要检查奇点在不在圈内。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 4.3</div><div class="qaQ">计算 $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$。</div>
+<div class="qaHint qaHide"><b>思路</b>：上半圆，极点 $i$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$R(z)$ 次数条件满足，上半极点 $i$，$\operatorname{Res}=\frac1{2i}$；大弧为 0，所以积分 $=2\pi i\cdot\frac1{2i}=\pi$。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 4.4</div><div class="qaQ">对 $a>0$，计算 $\displaystyle\int_{-\infty}^{\infty}\frac{e^{iax}}{1+x^2}dx$，并说明为什么取上半平面。</div>
+<div class="qaHint qaHide"><b>思路</b>：$|e^{iaz}|$ 在上半平面有界，Jordan。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$a>0$ 时上半平面 $|e^{iaz}|=e^{-a\operatorname{Im}z}\le1$，用上半圆；极点 $i$，留数 $\frac{e^{-a}}{2i}$，积分 $=2\pi i\cdot\frac{e^{-a}}{2i}=\pi e^{-a}$。若 $a<0$，用下半圆并带负号。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 4.5</div><div class="qaQ">为什么 $\operatorname{PV}\int_{-\infty}^{\infty}\frac{e^{ix}}xdx=i\pi$？$i\pi$ 从哪来？</div>
+<div class="qaHint qaHide"><b>思路</b>：$x=0$ 一阶极点，上方小半圆。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$x=0$ 处 $\operatorname{Res}=1$；取上方小半圆，$\theta:\pi\to0$，贡献 $-i\pi\operatorname{Res}=-i\pi$；闭合大圈 $=2\pi i\sum_{\text{upper}}=0$，PV 加小弧为 0，所以 PV $=i\pi$。取虚部得 $\int\sin x/x=\pi$。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 4.6</div><div class="qaQ">$a>|b|>0$ 时，$\displaystyle\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}$ 怎么算？</div>
+<div class="qaHint qaHide"><b>思路</b>：$z=e^{i\theta}$，$d\theta=dz/(iz)$，$|z|=1$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$I=\oint_{|z|=1}\frac{2\,dz}{i(bz^2+2az+b)}$。两根 $(-a\pm\sqrt{a^2-b^2})/b$，仅 $(-a+\sqrt{a^2-b^2})/b$ 在圈内；算该点留数，结果 $\frac{2\pi}{\sqrt{a^2-b^2}}$。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 5</div><div class="qaQ">$z^5+5z+1$ 在 $|z|<1$ 内有几个零点？</div>
+<div class="qaHint qaHide"><b>思路</b>：Rouché，取 $f=5z$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$|z|=1$ 上 $|z^5+1|\le2<5=|5z|$，所以 $z^5+5z+1$ 与 $5z$ 在 $|z|<1$ 内零点数相同；$5z$ 有 5 个，故原式有 5 个（计重）。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 6</div><div class="qaQ">$\Gamma(5)$ 和 $\Gamma(-1/2)$ 怎么求？</div>
+<div class="qaHint qaHide"><b>思路</b>：$\Gamma(z+1)=z\Gamma(z)$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$\Gamma(5)=4!=24$；由 $\Gamma(1/2)=\sqrt\pi$，$\Gamma(1/2)=(-1/2)\Gamma(-1/2)$，所以 $\Gamma(-1/2)=-2\sqrt\pi$。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 7</div><div class="qaQ">$w=1/z$ 把直线 $x=1$ 映成什么？</div>
+<div class="qaHint qaHide"><b>思路</b>：令 $z=1+iy$，求 $u,v$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$z=1+iy$，$w=(1-iy)/(1+y^2)$，$u=1/(1+y^2)$，$v=-y/(1+y^2)$；消去 $y$ 得 $u^2+v^2=u$，即 $(u-\frac12)^2+v^2=\frac14$。注意这是圆，不是直线；$w=1/z$ 把不过原点的直线映成过原点的圆。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 8</div><div class="qaQ">$\mathcal L[f']$、$\mathcal L[tf(t)]$、$\mathcal L[f'']$ 分别是什么？</div>
+<div class="qaHint qaHide"><b>思路</b>：分部积分；对 $p$ 求导。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$\mathcal L[f']=pF-f(0)$；$\mathcal L[tf]=-F'(p)$；$\mathcal L[f'']=p^2F-pf(0)-f'(0)$。注意初始条件与负号。</div></section>
+<section class="qaItem" data-cat="计算" data-diff="中档">
+<div class="qaMeta">计算 · 中档 · 对应抄写 8</div><div class="qaQ">求 $\mathcal L^{-1}\left[\frac1{p(p+1)}\right]$。</div>
+<div class="qaHint qaHide"><b>思路</b>：部分分式 $\frac1p-\frac1{p+1}$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：部分分式得 $\frac1p-\frac1{p+1}$，反演为 $1-e^{-t}$（$t\ge0$）。也可解 $y'+y=1$，$y(0)=0$ 验证。</div></section>
+<section class="qaItem" data-cat="综合" data-diff="中档">
+<div class="qaMeta">综合 · 中档 · 对应抄写 9</div><div class="qaQ">求 $\displaystyle\oint_{|z|=3}\frac{z+\bar z}{|z|}dz$。为什么不能直接用留数定理？</div>
+<div class="qaHint qaHide"><b>思路</b>：$\bar z$ 不是解析函数；在圆周上代入。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：在 $|z|=3$ 上 $\bar z=9/z$、$|z|=3$，但 $\bar z$ 不是解析函数，所以不能把被积函数当作内部的解析/亚纯函数用留数定理。沿圆周积分：
+$\oint_{|z|=3}\frac{z+9/z}{3}dz=\frac13\oint z\,dz+3\oint\frac{dz}{z}=0+3(2\pi i)=6\pi i.$</div></section>
+<section class="qaItem" data-cat="综合" data-diff="中档">
+<div class="qaMeta">综合 · 中档 · 对应抄写 4.4/5</div><div class="qaQ">为什么 $\int_{C_R}R(z)e^{iaz}dz\to0$（$a>0$）？</div>
+<div class="qaHint qaHide"><b>思路</b>：$|e^{iaz}|=e^{-aR\sin\theta}$，用 $\sin\theta\ge2\theta/\pi$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：$\left|\int_{C_R}R e^{iaz}dz\right|\le M_R R\int_0^\pi e^{-aR\sin\theta}d\theta$；在 $[0,\pi/2]$ 用 $\sin\theta\ge2\theta/\pi$，对称后得 $\int\le\pi/(aR)(1-e^{-aR})$，上界 $\le M_R\pi/a\to0$。$R\to0$ 一致即可。</div></section>
+<section class="qaItem" data-cat="综合" data-diff="中档">
+<div class="qaMeta">综合 · 中档 · 对应抄写 2.4</div><div class="qaQ">Liouville 定理怎么用 Cauchy 不等式证明？</div>
+<div class="qaHint qaHide"><b>思路</b>：有界整函数，$f'$ 的 Cauchy 不等式。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：若 $|f|\le M$，对任意 $z_0$、任意 $R$，$|f'(z_0)|\le M/R$；令 $R\to\infty$，$f'(z_0)=0$。整函数导数恒 0，故常数。</div></section>
+<section class="qaItem" data-cat="综合" data-diff="中档">
+<div class="qaMeta">综合 · 中档 · 对应抄写 4.1</div><div class="qaQ">留数定理为什么只取 Laurent 展开的 $c_{-1}$？</div>
+<div class="qaHint qaHide"><b>思路</b>：逐项积分 $\oint(z-z_0)^n dz$。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：小圆上 $z-z_0=\varepsilon e^{i\theta}$，$n=-1$ 时积分为 $2\pi i$；$n\ne-1$ 时积分 0（$n\ge0$ 用 Cauchy，$n\le-2$ 直接积出 0）。故只剩 $c_{-1}$。</div></section>
+<section class="qaItem" data-cat="综合" data-diff="中档">
+<div class="qaMeta">综合 · 中档 · 对应抄写 10</div><div class="qaQ">考试如果一道积分题卡住，第一步应该检查什么？</div>
+<div class="qaHint qaHide"><b>思路</b>：先判断“圈/奇点/方向/弧/符号”。</div>
+<div class="qaAnswer qaHide"><b>答案</b>：先判闭路还是开路径；奇点在内/外/在围道上；方向；大弧是否消失（次数/$a$ 符号）；支割/支点；最后检查 $2\pi i$、$i\pi$、$n!$ 与负号。卡住时先写出条件和设式，常能拿步骤分。</div></section>
+  <div class="qaBottom">
+    <button class="btn" id="hintBtn">显示思路</button>
+    <button class="btn primary" id="revealBtn">显示答案</button>
+    <button class="btn ghost" id="resetBtn">重置本题</button>
+    <div class="qaNav"><button class="btn" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn">下一题 →</button></div>
+  </div>
+  <p class="qaNote">键盘：←/→ 切题，空格显示答案，Esc 退出共享。共享视图下题目会放大，适合屏幕共享讨论。</p>
+ </section>
+</main>
+<button class="btn" id="exitPresent">退出共享视图</button>
+<script src="https://jige-nitaimei.github.io/optics-book/assets/katex/katex.min.js"></script>
+<script src="https://jige-nitaimei.github.io/optics-book/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+ const exam=new Date('2026-12-27T14:30:00+08:00');
+ const count=document.getElementById('count');
+ function tick(){var d=exam-new Date(); if(d<=0){count.textContent='复变 A · 考试时间';return;} var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000); count.textContent='距复变 A · '+h+'h '+m+'m';}
+ tick(); setInterval(tick,30000);
+ const tabs=document.querySelectorAll('.tab'), copyView=document.getElementById('copyView'), qaView=document.getElementById('qaView');
+ tabs.forEach(b=>b.addEventListener('click',function(){tabs.forEach(x=>x.classList.toggle('on',x===b)); var qa=b.dataset.mode==='qa'; copyView.hidden=qa; qaView.hidden=!qa; document.body.classList.remove('present'); if(qa) renderMath(qaView); window.scrollTo(0,0);}));
+ function renderMath(el){if(!window.renderMathInElement)return; try{window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}catch(e){console.warn(e);}}
+ const items=Array.from(document.querySelectorAll('.qaItem')); let visible=items.slice(); let cur=0; let cat='all';
+ const prog=document.getElementById('qaProgress'), hintBtn=document.getElementById('hintBtn'), revealBtn=document.getElementById('revealBtn'), resetBtn=document.getElementById('resetBtn'), prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn');
+ function show(){items.forEach(x=>x.classList.remove('on')); const it=visible[cur]; if(it){it.classList.add('on'); prog.textContent=(cur+1)+' / '+visible.length; it.querySelector('.qaHint').classList.add('qaHide'); it.querySelector('.qaAnswer').classList.add('qaHide'); hintBtn.disabled=!it.querySelector('.qaHint'); revealBtn.disabled=!it.querySelector('.qaAnswer'); renderMath(it);} else {prog.textContent='0 / 0';}}
+ function setCat(c){cat=c; document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x.dataset.cat===cat)); visible=items.filter(x=>cat==='all'||x.dataset.cat===cat); cur=0; show();}
+ document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));
+ function next(){if(!visible.length)return; cur=(cur+1)%visible.length; show();}
+ function prev(){if(!visible.length)return; cur=(cur-1+visible.length)%visible.length; show();}
+ nextBtn.addEventListener('click',next); prevBtn.addEventListener('click',prev);
+ hintBtn.addEventListener('click',()=>{const it=visible[cur]; if(it)it.querySelector('.qaHint').classList.toggle('qaHide');});
+ revealBtn.addEventListener('click',()=>{const it=visible[cur]; if(it){it.querySelector('.qaAnswer').classList.toggle('qaHide'); renderMath(it);}});
+ resetBtn.addEventListener('click',()=>{const it=visible[cur]; if(it){it.querySelector('.qaHint').classList.add('qaHide'); it.querySelector('.qaAnswer').classList.add('qaHide');}});
+ const presentBtn=document.getElementById('presentBtn'), exitPresent=document.getElementById('exitPresent');
+ presentBtn.addEventListener('click',()=>document.body.classList.add('present'));
+ exitPresent.addEventListener('click',()=>document.body.classList.remove('present'));
+ document.addEventListener('keydown',e=>{if(qaView.hidden)return; if(e.key==='Escape'){document.body.classList.remove('present');} else if(e.key==='ArrowRight'){next();} else if(e.key==='ArrowLeft'){prev();} else if(e.key===' '){e.preventDefault(); revealBtn.click();}});
+ setCat('all'); renderMath(document.getElementById('doc'));
+})();
+</script></body></html>
