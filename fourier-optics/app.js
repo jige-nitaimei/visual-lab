@@ -64,7 +64,7 @@ function drawSpec(cv,G,mask,fc,showMask){
 }
 function axis(ctx,cv,label){ctx.fillStyle='#9dc3be';ctx.font='11px Consolas';ctx.fillText(label,10,20);}
 // tabs
-document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});document.querySelectorAll('.tabPanel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.tab);});if(b.dataset.tab==='m4')requestAnimationFrame(drawM4);});});
+document.querySelectorAll('.tab[data-tab]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab[data-tab]').forEach(function(x){x.classList.toggle('on',x===b);});document.querySelectorAll('.tabPanel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.tab);});if(b.dataset.tab==='m4')requestAnimationFrame(drawM4);});});
 // Module 1
 var showComp=true;
 function drawM1(){
@@ -84,7 +84,7 @@ function drawM1(){
 // Module 2
 var m2play=true,m2t=0;
 function drawM2(){
- const cv=$('m2bench'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const d=parseFloat($('m2d').value),mask=$('m2mask').value;$('m2dv').textContent=d.toFixed(2)+' mm';$('m2X').textContent=(LAM*FOC/d).toFixed(3)+' mm';
+ const cv=$('m2bench'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const d=parseFloat($('m2d').value),mask=$('m2mask').value,focal=parseFloat($('m2f').value);$('m2dv').textContent=d.toFixed(2)+' mm';$('m2fv').textContent=focal+' mm';$('m2X').textContent=(LAM*focal/d).toFixed(3)+' mm';
  const cy=190;ctx.fillStyle='#07171d';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(120,190,180,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(30,cy);ctx.lineTo(W-20,cy);ctx.stroke();
  function lens(x){ctx.strokeStyle='#4fe6d2';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,cy,13,82,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(79,230,210,.18)';ctx.beginPath();ctx.moveTo(x,cy-82);ctx.lineTo(x,cy+82);ctx.stroke();ctx.fillStyle='#81a7a3';ctx.font='10px Consolas';ctx.fillText('L',x-3,cy+102);}
  // object
@@ -140,11 +140,16 @@ function drawM4(){
 const m4cv=$('m4canvas');m4cv.addEventListener('pointerdown',function(e){m4drag=true;m4lx=e.clientX;m4ly=e.clientY;m4cv.setPointerCapture(e.pointerId);});m4cv.addEventListener('pointermove',function(e){if(!m4drag)return;yaw+=(e.clientX-m4lx)*0.01;m4lx=e.clientX;m4ly=e.clientY;});m4cv.addEventListener('pointerup',function(){m4drag=false;});m4cv.addEventListener('dblclick',function(){yaw=0.6;});
 // events
 $('m1N').addEventListener('input',drawM1);$('m1comp').addEventListener('click',function(){showComp=true;$('m1comp').classList.add('on');$('m1clean').classList.remove('on');drawM1();});$('m1clean').addEventListener('click',function(){showComp=false;$('m1clean').classList.add('on');$('m1comp').classList.remove('on');drawM1();});
-$('m2d').addEventListener('input',drawM2);$('m2mask').addEventListener('change',drawM2);$('m2play').addEventListener('click',function(){m2play=!m2play;$('m2play').classList.toggle('on',m2play);drawM2();});$('m2reset').addEventListener('click',function(){$('m2d').value='0.6';$('m2mask').value='none';m2t=0;drawM2();});
+$('m2d').addEventListener('input',drawM2);$('m2f').addEventListener('input',drawM2);$('m2mask').addEventListener('change',drawM2);$('m2play').addEventListener('click',function(){m2play=!m2play;$('m2play').classList.toggle('on',m2play);drawM2();});$('m2reset').addEventListener('click',function(){$('m2d').value='0.6';$('m2f').value='200';$('m2mask').value='none';m2t=0;drawM2();});
 $('m3objSel').addEventListener('change',renderM3);$('m3mask').addEventListener('change',renderM3);$('m3fc').addEventListener('input',renderM3);
 $('m4obj').addEventListener('change',drawM4);$('m4log').addEventListener('change',drawM4);$('m4auto').addEventListener('click',function(){m4auto=!m4auto;$('m4auto').classList.toggle('on',m4auto);});$('m4reset').addEventListener('click',function(){yaw=0.6;});
+// focus
+$('focusBtn').addEventListener('click',function(){document.body.classList.toggle('focus');this.classList.toggle('on',document.body.classList.contains('focus'));});
+// m6 calculator
+function updateM6(){if(!$('m6out'))return;const d=parseFloat($('m6d').value),f=parseFloat($('m6f').value),lam=parseFloat($('m6l').value)*1e-6;const s=lam/d;const X=lam*f/d;let line='<b>f<sub>0</sub></b>='+(1/d).toFixed(2)+' cycles/mm &nbsp; <b>X<sub>±1</sub></b>='+X.toFixed(3)+' mm<br>';if(s>=1){line+='<b>sinθ</b>='+s.toExponential(2)+'，该级不能传播（倏逝/超出孔径）。';}else{line+='<b>sinθ</b>='+s.toExponential(2)+'，<b>θ</b>='+(Math.asin(s)*180/Math.PI).toFixed(3)+'°；d 越大，谱点越靠中心。';}$('m6out').innerHTML=line;$('m6dv').textContent=d.toFixed(2)+' mm';$('m6fv').textContent=f+' mm';$('m6lv').textContent=parseFloat($('m6l').value)+' nm';}
+$('m6d').addEventListener('input',updateM6);$('m6f').addEventListener('input',updateM6);$('m6l').addEventListener('input',updateM6);
 // start
 function frame(){drawM4();requestAnimationFrame(frame);}
-drawM1();drawM2();renderM3();drawM4();requestAnimationFrame(frame);
+drawM1();drawM2();renderM3();drawM4();updateM6();requestAnimationFrame(frame);
 if(window.renderMathInElement)window.renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
 })();
