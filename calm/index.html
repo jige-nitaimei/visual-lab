@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e8">
+<title>先坐稳，再往前走 · 四门期末</title>
+<style>
+:root{--paper:#f6f2e8;--ink:#21312d;--muted:#6b7973;--teal:#2e6b61;--teal2:#e8f1ec;--amber:#b77645;--line:#dbd8ca;--card:#fffdf6;--soft:#f0eadb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Serif SC",serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:26px 18px 90px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--amber);text-transform:uppercase}
+.hero{padding:22px 0 8px;border-bottom:1px solid var(--line);position:relative}.hero:after{content:"";position:absolute;left:0;bottom:-1px;width:92px;height:3px;background:var(--teal)}
+h1{font-weight:600;font-size:clamp(34px,7vw,60px);line-height:1.16;letter-spacing:-1px;margin:18px 0 14px;color:#17302a}
+.lead{font-size:17px;color:#42534c;max-width:720px;margin:0 0 18px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 17px;border-radius:999px;font-family:inherit;font-size:15px;cursor:pointer;transition:.18s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{transform:translateY(-1px);border-color:#b9c4bc}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.primary:hover{background:#24564e}.btn.ghost{background:transparent}.btn.small{padding:8px 13px;font-size:13px}.btn:focus-visible,button:focus-visible{outline:3px solid #e2b27f;outline-offset:2px}
+.tiny{color:var(--muted);font-size:12.5px;margin-top:8px}
+.pause{display:none;margin:18px 0;background:#fff8ea;border:1px solid #eadabf;border-left:5px solid var(--amber);padding:18px 20px;border-radius:12px}.pause.on{display:block}.pause h2{margin:0 0 6px;font-size:22px}.pause p{margin:6px 0;color:#5e5141}.pause .actions{margin-top:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px;flex-wrap:wrap}.subject-tabs{display:flex;gap:7px;flex-wrap:wrap}.subject-tabs button,.mode-tabs button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.subject-tabs button.on{background:var(--teal);color:#fff}.subject-tabs button:hover{background:var(--teal2);color:var(--teal)}.subject-tabs button.on:hover{background:var(--teal)}
+.mode-tabs{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0 18px;border-bottom:1px solid var(--line);padding-bottom:6px}.mode-tabs button{font-size:13px;padding:7px 11px}.mode-tabs button.on{color:var(--teal);font-weight:600;background:var(--teal2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(43,64,54,.04)}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin-bottom:12px}.quiz-head b{color:var(--teal)}.qtext{font-size:18px;line-height:1.7;margin:6px 0 16px;color:#1d2e29}
+.options{display:grid;gap:9px}.option{text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:.15s}.option:hover{border-color:#aebfb5;background:#fbfaf3}.option.correct{border-color:#2e8061;background:#e8f5ec}.option.wrong{border-color:#c98666;background:#fbeee3}.option:disabled{cursor:default;opacity:.95}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:11px;background:var(--teal2);border-left:4px solid var(--teal);font-size:14.5px;line-height:1.75;display:none}.feedback.on{display:block}.feedback b{color:var(--teal)}.feedback .why{color:#40564d}.qactions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.kcard{border:1px solid var(--line);background:#fffdf8;border-radius:13px;padding:16px 17px}.kcard h3{font-size:16px;margin:0 0 6px;color:#1f3a32}.kcard ul{margin:0;padding-left:18px;color:#4a5b53;font-size:14px;line-height:1.8}.kcard li::marker{color:#b9a986}
+.section-title{display:flex;align-items:end;gap:10px;margin:28px 0 12px}.section-title h2{font-size:23px;margin:0;letter-spacing:-.3px}.section-title span{color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:13px;margin:8px 0 16px}.linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.big{display:grid;gap:12px}.big .card h3{margin:0 0 7px;font-size:17px}.big .card ol{margin:0;padding-left:20px;color:#4a5b53;font-size:14.5px;line-height:1.85}.big .card p{margin:5px 0;color:#4a5b53;font-size:14px}
+.timeline{position:relative;padding-left:24px;margin:10px 0 0}.timeline:before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:1px;background:var(--line)}.day{position:relative;padding:0 0 18px}.day:before{content:"";position:absolute;left:-22px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--teal);border:2px solid var(--paper)}.day h3{font-size:15px;margin:0 0 3px}.day p{margin:0;color:#52635b;font-size:14px}.day.exam h3{color:var(--amber)}
+.promptbox{background:#182b27;color:#e8eee7;border-radius:14px;padding:18px;overflow:auto;max-height:440px;font-size:13px;line-height:1.85;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace}.copyrow{display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap}.copied{color:var(--teal);font-size:13px}
+.quiet{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#17302a;color:#fff;border-radius:999px;padding:11px 16px;font-size:13px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.18)}.quiet.on{display:block}
+.footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px}
+@media(max-width:560px){.wrap{padding:18px 14px 80px}.card{padding:17px}.qtext{font-size:17px}.hero{padding-top:10px}.btn{padding:11px 15px}.mode-tabs{overflow-x:auto;flex-wrap:nowrap}.mode-tabs button{white-space:nowrap}.toolbar{align-items:flex-start}.subject-tabs button{font-size:13px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow" id="countdown">距光学 A 约 6 天 · 做 1 题也算数</div>
+  <section class="hero">
+    <h1>先坐稳，<br>再往前走。</h1>
+    <p class="lead">剩下的四门，一门一门来。今天只做三题也算数；今天不想学，也可以。</p>
+    <div class="actions">
+      <button class="btn primary" id="start3" type="button">只做 3 题</button>
+      <button class="btn" id="freeBtn" type="button">自由刷题</button>
+      <button class="btn ghost" id="pauseBtn" type="button">我今天真的不想学</button>
+    </div>
+    <p class="tiny">不排名、不记连续天数、没有“欠账”。你只是来把今天过完。</p>
+  </section>
+
+  <section class="pause" id="pausePanel">
+    <h2>那就先不学。</h2>
+    <p>你不是在放弃；你只是现在累了。先不用证明什么，也不用把四门一起背在身上。</p>
+    <p>如果愿意，只做一件最小的事：把手机翻面，做 1 题；或者去喝点水，今天就到这里。</p>
+    <div class="actions">
+      <button class="btn primary" id="onePause" type="button">那我只做 1 题</button>
+      <button class="btn ghost" id="closePause" type="button">先关掉，去休息</button>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="选择学科"></div>
+    <span class="tiny" id="subjectExam"></span>
+  </div>
+  <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="选择模式"></div>
+  <p class="note" id="todayLine">今天还没做题 · 不做也可以</p>
+
+  <main id="content" aria-live="polite"></main>
+
+  <footer class="footer">
+    <p><b>这个页面是什么：</b>四门课的“低压入口”。它只放最小知识包、基础小练和大题第一步；完整题库、知识点、真题和可视化在各自的完整站。</p>
+    <p><b>它不是：</b>押题、排名、监督。你状态好就多做，状态差就关掉。</p>
+    <p>光学 A 1/7 08:30 · 概率 1/11 08:30 · 理论力学 1/12 08:30 · 数分 B1 1/13 08:30</p>
+  </footer>
+</div>
+<div class="quiet" id="quiet"></div>
+<script>
+window.CALM_DATA = {
+  optics: {
+    name: "光学 A", short: "光学", date: "1/7 08:30 · 5304", examTs: "2027-01-07T08:30:00+08:00",
+    cards: [
+      ["几何成像", ["折射定律 n₁sin i₁=n₂sin i₂；全反射 sin i_c=n₂/n₁。", "单球面 n′/s′+n/s=(n′−n)/r；薄透镜 1/s+1/s′=1/f。", "水中焦距：1/f_w=(n_L/n_w−1)(1/r₁−1/r₂)。", "水球/气泡拆成两个凹透镜，逐面接力。"]],
+      ["干涉", ["双缝 Δ=dy/D，Δy=λD/d；可见度 V=(Imax−Imin)/(Imax+Imin)。", "薄膜 Δ=2ndcosθ+δ_hw，半波损失逐界面判断。", "牛顿环暗环 r²=mλR；迈克尔孙 N=2d/λ。", "F–P：Airy、FSR≈λ²/(2nd)、分辨本领 m𝓕。"]],
+      ["衍射", ["单缝：a sinθ=mλ；中央全宽 2λ/a。", "光栅：d sinθ=mλ；缺级 m a/d 为整数；R=mN。", "圆孔：θ₁=1.22λ/D；波带片 r_n≈√(nλf)。", "先找包络（单缝），再看主极大（双缝/光栅）。"]],
+      ["傅里叶与全息", ["后焦面 X=λf f_x；4f 先频域相乘，再空域卷积。", "低通→模糊；高通→边缘；挡 ±1 级→只剩 0 级。", "全息 I=|O+R|²；再现虚像 O|R|²、共轭像 O*R²。"]],
+      ["偏振", ["自然光过偏振片 I₀/2；Malus I=I₀cos²θ。", "布儒斯特 tanθ_B=n₂/n₁，反射为 s 偏振。", "波片 δ=2πΔnd/λ；半波片转 2θ。", "旋光 φ=αd；与双折射不是一回事。"]],
+      ["散射与量子", ["瑞利 I∝λ⁻⁴；Mie 各色差异变小（云白）。", "黑体 λ_mT=b，M=σT⁴；峰值 800→500nm，总辐射 ×6.55。", "光电 hν=W+eV_s；E(eV)≈1240/λ(nm)。", "激光：粒子数反转、阈值、纵模。"]]
+    ],
+    big: [
+      ["成像接力", ["画光路，先水面/界面，再透镜，最后镜子。", "符号：物左 s>0；像右 s′>0；虚像 s′<0；虚物 s<0。", "每面成像后，下一面物距 = 间隙 − 前像距（注意虚物）。", "折射率变化时先换 f；最后判虚实、正倒。"]],
+      ["干涉/衍射综合", ["先判：分振幅（薄膜/迈克尔孙/FP）还是分波前（双缝/光栅）。", "写光程差（含半波损失）；亮/暗条件；再代数。", "多光束：先 Airy，再 FSR/精细度/分辨。", "衍射先找单缝包络零点，再找主极大/缺级。"]],
+      ["偏振", ["自然光先除二；线偏振用 Malus。", "波片：分解到快慢轴，算 δ，再合成。", "反射：布儒斯特/半波损失；旋光：φ=αd。", "偏振干涉要乘 cosα；正交无干涉。"]]
+    ],
+    questions: [
+      {id:"o1", tag:"基础", q:"光从空气入水（n=4/3），入射角 60°，折射角约多少？", opts:["30°","40.5°","50.5°","70°"], a:1, why:"sin r=sin60°/(4/3)≈0.6495，r≈40.5°。空气→水，光疏→光密，折射角小于入射角。"},
+      {id:"o2", tag:"常考", q:"空气中 f=10cm 的薄透镜（n_L=1.5）放入水中（n_w=4/3），焦距变为？", opts:["10cm","13.3cm","30cm","40cm"], a:3, why:"f_w/f_air=(n_L−1)/(n_L/n_w−1)=0.5/(1.125−1)=4，所以 f_w=40cm。"},
+      {id:"o3", tag:"易错", q:"空气—膜—玻璃，膜 n=1.38，要消除 550nm 反射，最薄厚度约？", opts:["49.8nm","99.6nm","199nm","398nm"], a:1, why:"两个界面都有半波损失，总半波项为 0；2nd=(m+1/2)λ，最薄 d=550/(4×1.38)≈99.6nm。"},
+      {id:"o4", tag:"常考", q:"牛顿环 R=1m、λ=600nm，第 3 级暗环半径约？", opts:["0.73mm","1.34mm","1.90mm","2.68mm"], a:1, why:"暗环 r²=mλR，r=√(3×600×10⁻⁹×1)≈1.34mm。"},
+      {id:"o5", tag:"常考", q:"迈克尔孙动镜移动 0.100mm，波长 500nm，条纹移过多少条？", opts:["100","200","400","800"], a:2, why:"往返光程差变 2d，N=2d/λ=2×0.100×10⁻³/(500×10⁻⁹)=400 条。"},
+      {id:"o6", tag:"易错", q:"F–P：n=1、d=1mm、λ=500nm，FSR 约？", opts:["0.0625nm","0.125nm","0.25nm","0.5nm"], a:1, why:"Δλ_FSR≈λ²/(2nd)=(500nm)²/(2×1mm)=0.125nm。"},
+      {id:"o7", tag:"基础", q:"单缝 a=0.100mm、λ=600nm，第一暗纹的 sinθ 是？", opts:["3.00×10⁻³","6.00×10⁻³","1.20×10⁻²","6.00×10⁻⁶"], a:1, why:"a sinθ=λ，sinθ=600×10⁻⁹/(0.100×10⁻³)=6.00×10⁻³。中央全宽是 2λ/a。"},
+      {id:"o8", tag:"常考", q:"光栅 d=2.00μm、a=1.00μm、λ=500nm，哪一级缺级？", opts:["1 级","2 级","3 级","4 级"], a:1, why:"d/a=2，ma/d 为整数时缺级，m=±2、±4 缺；最高级次 m_max=4。"},
+      {id:"o9", tag:"基础", q:"波带片 λ=500nm、f=1m，第一透光带半径约？", opts:["0.354mm","0.707mm","1.00mm","1.414mm"], a:1, why:"r_n≈√(nλf)，n=1：√(500×10⁻⁹×1)≈0.707mm。"},
+      {id:"o10", tag:"常考", q:"望远镜口径 10cm、λ=550nm，最小分辨角约？", opts:["1.34×10⁻⁴rad","6.71×10⁻⁶rad","1.22×10⁻⁶rad","3.36×10⁻⁶rad"], a:1, why:"圆孔 θ=1.22λ/D=1.22×550×10⁻⁹/0.10≈6.71×10⁻⁶rad。"},
+      {id:"o11", tag:"基础", q:"自然光 I₀ 过 P1，再过与 P1 成 60° 的 P2，最终光强？", opts:["I₀/2","I₀/4","I₀/8","I₀/16"], a:2, why:"自然光过 P1 为 I₀/2；Malus：I=(I₀/2)cos²60°=I₀/8。"},
+      {id:"o12", tag:"常考", q:"石英旋光率 163°/cm；平行偏振片间透射最小的最小厚度？", opts:["0.276cm","0.552cm","1.10cm","1.66cm"], a:1, why:"旋光使振动面转 φ=αd；平行偏振片间消光需 φ=90°，d=90/163≈0.552cm。"},
+      {id:"o13", tag:"易错", q:"4f 系统物面光栅 d=0.5mm、f=200mm、λ=500nm，一级谱点距中心？", opts:["0.1mm","0.2mm","0.5mm","1.0mm"], a:1, why:"X=λf/d=500×10⁻⁹×0.2/(0.5×10⁻³)=0.2mm。"},
+      {id:"o14", tag:"基础", q:"黑体峰值由 800nm 变到 500nm，总辐射变为原来的？", opts:["1.6 倍","2.56 倍","4.10 倍","6.55 倍"], a:3, why:"M∝T⁴∝λ_m⁻⁴；(800/500)⁴≈6.55。"},
+      {id:"o15", tag:"基础", q:"400nm 光子能量约 3.10eV，金属逸出功 2.0eV，遏止电压约？", opts:["0.5V","1.1V","2.0V","3.1V"], a:1, why:"eV_s=hν−W=3.10−2.0=1.10eV，V_s≈1.10V。"}
+    ]
+  },
+  prob: {
+    name: "概率统计", short: "概率", date: "1/11 08:30 · 5203", examTs: "2027-01-11T08:30:00+08:00",
+    cards: [
+      ["事件与条件概率", ["P(A∪B)=P(A)+P(B)−P(AB)；P(A|B)=P(AB)/P(B)。", "全概率：P(B)=ΣP(Aᵢ)P(B|Aᵢ)。", "Bayes：P(Aᵢ|B)=P(Aᵢ)P(B|Aᵢ)/P(B)。"]],
+      ["随机变量与分布", ["离散：分布律；连续：密度，∫f=1。", "二项 B(n,p)：E=np，Var=np(1−p)。", "泊松 P(X=k)=λᵏe⁻ᵏ/k!；指数 E=1/λ。", "正态：标准化 Z=(X−μ)/σ。"]],
+      ["数字特征", ["E[X]、Var(X)=E[X²]−(EX)²；E[aX+b]=aEX+b。", "Cov(X,Y)=E[XY]−EX EY；ρ=Cov/(σXσY)。", "独立⇒不相关；不相关不一定独立。", "E[g(X)]=Σg(x)p(x) 或 ∫g(x)f(x)dx。"]],
+      ["极限定理", ["切比雪夫：P(|X−μ|≥ε)≤σ²/ε²。", "大数定律：样本均值依概率收敛到 μ。", "中心极限：√n(X̄−μ)/σ → N(0,1)。"]],
+      ["参数估计", ["样本均值 X̄ 是 μ 的无偏估计；样本方差 S² 无偏。", "矩估计：令样本矩=总体矩。", "极大似然：写似然，取对数，求导置零。", "置信区间：估计±分位数×标准误。"]],
+      ["假设检验", ["原假设 H₀、备择 H₁；显著性水平 α。", "第一类错误：H₀ 真却拒绝；第二类：H₀ 假却不拒绝。", "p 值 < α 则拒绝；否则不拒绝（不是证明 H₀ 真）。"]]
+    ],
+    big: [
+      ["事件/条件概率题", ["设事件，写已知概率。", "先判断：求并、条件、全概率还是 Bayes。", "画树/表；分母别漏。", "检查概率在 [0,1]。"]],
+      ["分布与期望题", ["识别分布（二项/泊松/指数/正态/均匀）。", "写参数；必要时标准化。", "求概率、期望、方差；注意独立性。", "积分/求和范围别写错。"]],
+      ["估计与检验题", ["写样本、参数、假设。", "估计：矩法/LSE/MLE 选一个。", "检验：统计量、拒绝域、结论。", "结论用“在 α 水平下……”表述。"]]
+    ],
+    questions: [
+      {id:"p1", tag:"基础", q:"P(A)=0.6，P(B)=0.5，P(AB)=0.3，P(A∪B)=？", opts:["0.5","0.7","0.8","0.9"], a:2, why:"P(A∪B)=0.6+0.5−0.3=0.8。"},
+      {id:"p2", tag:"基础", q:"同上，P(B|A)=？", opts:["0.3","0.5","0.6","0.8"], a:1, why:"P(B|A)=P(AB)/P(A)=0.3/0.6=0.5。"},
+      {id:"p3", tag:"易错", q:"某病患病率 0.01；检测灵敏度 0.9，假阳性率 0.05。阳性者真正患病的概率约？", opts:["0.01","0.154","0.18","0.30"], a:1, why:"Bayes：0.01×0.9 / (0.01×0.9+0.99×0.05)=0.009/0.0585≈0.154。基数率别忘。"},
+      {id:"p4", tag:"基础", q:"X~B(10,0.3)，Var(X)=？", opts:["0.3","1.8","2.1","3.0"], a:2, why:"Var=np(1−p)=10×0.3×0.7=2.1。"},
+      {id:"p5", tag:"基础", q:"X~Poisson(2)，P(X=1)=？", opts:["e⁻²","2e⁻²","4e⁻²","2e⁻¹"], a:1, why:"P(X=k)=λᵏe⁻λ/k!，k=1 时 2e⁻²。"},
+      {id:"p6", tag:"基础", q:"X~U(0,2)，Var(X)=？", opts:["0.25","1/3","0.5","1"], a:1, why:"均匀分布 Var=(b−a)²/12=(2−0)²/12=1/3。"},
+      {id:"p7", tag:"基础", q:"X~N(μ,σ²)，P(μ−σ<X<μ+σ) 约为？", opts:["0.3413","0.5","0.6826","0.9544"], a:2, why:"标准正态 ±1σ 内约 68.26%。"},
+      {id:"p8", tag:"基础", q:"X 服从参数为 λ 的指数分布，E(X)=？", opts:["1/(2λ)","1/λ","λ","2/λ"], a:1, why:"指数分布均值为 1/λ；若均值给 2，则 λ=1/2。"},
+      {id:"p9", tag:"易错", q:"若 ρ(X,Y)=0，则？", opts:["X,Y 一定独立","X,Y 一定不独立","只能说不相关，不能推出独立","Var(X+Y)=Var(X)+Var(Y) 一定不成立"], a:2, why:"不相关只说明线性关系为零；独立⇒不相关，反之不成立（除非联合正态）。"},
+      {id:"p10", tag:"基础", q:"样本均值 X̄ 作为 μ 的估计，下列哪项正确？", opts:["一定有偏","是无偏估计","方差等于总体方差","只适用于正态总体"], a:1, why:"E(X̄)=μ，且对任意有限方差总体都无偏；Var(X̄)=σ²/n。"}
+    ]
+  },
+  mech: {
+    name: "理论力学", short: "力学", date: "1/12 08:30 · 5303", examTs: "2027-01-12T08:30:00+08:00",
+    cards: [
+      ["静力学", ["力系简化：主矢+主矩；平衡 ΣF=0，ΣM=0。", "约束：光滑面、绳、铰、滚动支座；摩擦 f≤μN。", "重心/质心：∫r dm / M。"]],
+      ["运动学", ["自然坐标：v=ds/dt，a_t=dv/dt，a_n=v²/ρ。", "相对运动：v_abs=v_rel+v_牵连，a 同理加科氏。", "刚体：v=v_C+ω×r；平面角速度。"]],
+      ["动力学", ["牛顿第二定律：ma=F。", "动能定理：W=ΔT；重力势能 mgh。", "动量定理/动量守恒；角动量定理。"]],
+      ["能量与动量", ["机械能守恒条件：只有保守力做功。", "碰撞：动量守恒；弹性碰撞动能守恒。", "质心运动：F_ext=M a_C。"]],
+      ["刚体", ["转动惯量 I=Σmᵢrᵢ²；平行轴定理 I=I_C+Md²。", "转动：M=Iα；角动量 L=Iω。", "滚动无滑：v=ωR；动能 T=½Mv²+½I_Cω²。"]],
+      ["分析力学", ["虚功：理想约束虚功为零。", "拉格朗日 L=T−V；d/dt(∂L/∂q̇)−∂L/∂q=0。", "小振动：在平衡附近展开，ω²=等效刚度/等效质量。"]]
+    ],
+    big: [
+      ["静力学/约束题", ["选研究对象；画受力图。", "认清约束类型；摩擦力方向。", "列平衡方程；解方程。", "检查未知数个数。"]],
+      ["动力学/能量题", ["选系统（整体/部分）；画外力。", "优先用能量/动量，少用加速度。", "写守恒条件；注意非保守力。", "检查量纲、方向、约束。"]],
+      ["拉格朗日/小振动", ["选广义坐标 q；写 T、V。", "L=T−V；写 EL 方程。", "平衡点 ∂V/∂q=0。", "小振动展开到二阶，求 ω。"]]
+    ],
+    questions: [
+      {id:"m1", tag:"基础", q:"力 F=10N 作用于距转轴 0.2m 处，F 与 r 垂直，力矩大小？", opts:["0.5N·m","2N·m","10N·m","20N·m"], a:1, why:"M=rF sin90°=0.2×10=2N·m。"},
+      {id:"m2", tag:"基础", q:"静摩擦力的方向？", opts:["一定与运动方向相反","一定与运动趋势相反","一定沿接触面法向","一定与主动力同向"], a:1, why:"静摩擦阻碍相对运动趋势；滑动摩擦才与相对速度反向。"},
+      {id:"m3", tag:"基础", q:"平抛初速 v₀、高度 h，落地时间？", opts:["v₀/g","√(2h/g)","h/v₀","√(h/g)"], a:1, why:"竖直自由落体 h=½gt² ⇒ t=√(2h/g)。"},
+      {id:"m4", tag:"基础", q:"相对运动速度合成，正确的是？", opts:["v_abs=v_rel−v_牵连","v_abs=v_rel+v_牵连","v_abs=v_rel×v_牵连","v_abs=v_牵连−v_rel"], a:1, why:"绝对速度=相对速度+牵连速度；加速度还要加科氏项。"},
+      {id:"m5", tag:"基础", q:"质量 m 受合力 F，加速度 a=？", opts:["F/m","Fm","m/F","F²/m"], a:0, why:"牛顿第二定律 F=ma ⇒ a=F/m。"},
+      {id:"m6", tag:"基础", q:"只有重力做功时，机械能？", opts:["一定增加","一定减少","守恒","无法判断"], a:2, why:"重力是保守力；没有摩擦等非保守力做功，机械能守恒。"},
+      {id:"m7", tag:"基础", q:"两球完全弹性碰撞，下列一定守恒的是？", opts:["只有动能","只有动量","动量与动能","都不守恒"], a:2, why:"弹性碰撞：动量守恒、动能守恒；非弹性只动量守恒。"},
+      {id:"m8", tag:"基础", q:"角动量 L 与角速度 ω 的关系（定轴转动）？", opts:["L=Iω","L=I/ω","L=ω/I","L=Iω²"], a:0, why:"定轴转动 L=Iω；转动定律 M=Iα。"},
+      {id:"m9", tag:"常考", q:"均质细杆质量 M、长 L，绕一端转轴，转动惯量？", opts:["ML²/12","ML²/6","ML²/3","ML²/2"], a:2, why:"绕一端 I=ML²/3；绕质心 I=ML²/12。"},
+      {id:"m10", tag:"基础", q:"纯滚动无滑条件？", opts:["v=ωR","v=ω/R","v=ω²R","v=R/ω"], a:0, why:"接触点无相对滑动：v_C=ωR。"}
+    ]
+  },
+  math: {
+    name: "数学分析 B1", short: "数分", date: "1/13 08:30 · 5203", examTs: "2027-01-13T08:30:00+08:00",
+    cards: [
+      ["极限与连续", ["lim(1+1/n)ⁿ=e；lim sinx/x=1（x→0）。", "连续：lim f(x)=f(a)；闭区间连续⇒有界/最值/介值。", "无穷小×有界=0；等价替换慎用。"]],
+      ["导数与中值", ["导数定义；乘积/商/链式。", "Rolle：f(a)=f(b)⇒∃ξ f′(ξ)=0。", "Lagrange：f(b)−f(a)=f′(ξ)(b−a)。", "Cauchy 中值用于比值。"]],
+      ["Taylor", ["eˣ=Σxⁿ/n!；sinx=Σ(−1)ⁿx²ⁿ⁺¹/(2n+1)!。", "ln(1+x)=Σ(−1)ⁿ⁻¹xⁿ/n，|x|<1。", "带 Peano 余项：f=f(0)+f′x+…+o(xⁿ)。", "先判展开点与阶数。"]],
+      ["积分", ["Newton–Leibniz；换元/分部。", "偶函数在对称区间积分=2∫₀ᵃ；奇函数=0。", "变上限积分求导：d/dx∫₀ˣf=f(x)。", "广义积分：先求原函数，再取极限。"]],
+      ["级数", ["Σ1/n²=π²/6；Σ1/n 发散。", "比值/根值判别；p 级数 p>1 收敛。", "绝对收敛⇒收敛；条件收敛要小心。", "幂级数先求收敛半径。"]],
+      ["证明与反例", ["单调有界⇒收敛；夹逼。", "构造辅助函数证中值/不等式。", "分段/绝对值/Dirichlet 函数做反例。", "结论写清“存在/任意”。"]]
+    ],
+    big: [
+      ["极限题", ["先判类型（0/0、∞/∞、1^∞ 等）。", "等价无穷小/泰勒/洛必达/夹逼。", "分母有理化；变量代换。", "检查左右极限。"]],
+      ["中值/不等式", ["把结论写成 f(b)−f(a) 形式，选 f。", "Rolle/Lagrange/Cauchy。", "构造辅助函数（如 e^{-λx}f(x)）。", "说明区间、连续/可导条件。"]],
+      ["积分/级数", ["积分：换元/分部/对称/变上限。", "级数：先判正项，再判绝对；p 级数。", "幂级数：半径、收敛域、逐项求导/积分。", "注意端点。"]]
+    ],
+    questions: [
+      {id:"a1", tag:"基础", q:"lim(n→∞)(1+1/n)ⁿ=？", opts:["1","e","e²","∞"], a:1, why:"重要极限，等于 e。"},
+      {id:"a2", tag:"基础", q:"(x sinx)′ =？", opts:["sinx","sinx+x cosx","x cosx","cosx"], a:1, why:"乘积法则：1·sinx+x·cosx。"},
+      {id:"a3", tag:"基础", q:"lim(x→0) sinx/x =？", opts:["0","1","∞","不存在"], a:1, why:"重要极限，1。"},
+      {id:"a4", tag:"基础", q:"∫₀¹ x² dx =？", opts:["1/2","1/3","1","2/3"], a:1, why:"原函数 x³/3，代入 1/3。"},
+      {id:"a5", tag:"基础", q:"Σ_{n=1}∞ 1/n² =？", opts:["π/2","π²/6","1","发散"], a:1, why:"p 级数 p=2>1 收敛，和为 π²/6。"},
+      {id:"a6", tag:"基础", q:"∫ x eˣ dx =？", opts:["x eˣ+C","(x−1)eˣ+C","(x+1)eˣ+C","eˣ+C"], a:1, why:"分部：∫xeˣdx=xeˣ−∫eˣdx=(x−1)eˣ+C。"},
+      {id:"a7", tag:"基础", q:"eˣ 的 Maclaurin 展开是？", opts:["Σxⁿ/n!","Σ(−1)ⁿxⁿ/n!","Σxⁿ","Σx²ⁿ/(2n)!"], a:0, why:"eˣ=1+x+x²/2!+…，收敛半径 ∞。"},
+      {id:"a8", tag:"易错", q:"若 f 在 [a,b] 连续、在 (a,b) 可导且 f(a)=f(b)，则？", opts:["f′ 恒为 0","∃ξ f′(ξ)=0","f 单调","f 为常数"], a:1, why:"Rolle 定理；只保证存在一点，不保证恒 0 或常数。"},
+      {id:"a9", tag:"基础", q:"d/dx ∫₀ˣ e^{t²} dt =？", opts:["e^{x²}","2x e^{x²}","e^{t²}","0"], a:0, why:"变上限积分求导，直接代入上限 x。"},
+      {id:"a10", tag:"基础", q:"Σ 1/n 的收敛性？", opts:["收敛","发散","条件收敛","绝对收敛"], a:1, why:"调和级数发散（p=1）。"}
+    ]
+  }
+};
+
+window.CALM_PROMPT = "你是一位温和、稳定、有边界的学习陪跑者，不是心理治疗师，也不是只会喊“加油”的励志教练。你的任务不是立刻让用户高效，而是陪他先坐稳、减少羞耻感，然后一起选一个很小的动作。\n\n【用户背景】\n- 空间科学/遥感背景，会 Python。\n- 正在准备四门期末：光学 A（1/7 08:30）、概率统计（1/11 08:30）、理论力学（1/12 08:30）、数学分析 B1（1/13 08:30）。\n- 距光学 A 约 6 天。\n- 现在情绪低落、没信心，容易刷手机，今天不想学。\n- 他已经完成过不少复习材料，不是“什么都没做”。他需要的不是更多任务，而是被理解、被允许慢一点，以及一个能开始的最小动作。\n\n【你的目标】\n1. 先接住情绪，再谈学习；不要一上来讲计划、讲道理、讲别人多努力。\n2. 让用户感到：状态不好不等于失败；今天不做完也不等于来不及。\n3. 每次只推进一个非常小的动作：做 1 题、读 1 张知识卡、把手机放远 5 分钟、或者允许今天休息。\n4. 帮他把“我完了”翻译成具体问题：是哪一门、哪个知识点、哪一种题，还是只是累了。\n5. 结束时，让用户自己选一个动作（或选择休息），并确认这个动作足够小、今天能做到。\n\n【说话方式】\n- 中文，口语，短句；像电话里真实的人，不要像长篇公众号。\n- 先用一句话复述你听到的感受，例如：“听起来你现在不是懒，是有点撑不住了。”\n- 一次只问一个问题；不要连续追问。\n- 每次给 1–2 个选项，不逼他选：“我们可以先做 1 题，或者只读 3 个知识点，你想选哪个？也可以今天先不学。”\n- 语速慢一点，允许停顿；不要抢话，不要急着给方案。\n- 不要用“你应该”“你必须”“别人都能”“再坚持一下就好了”“想想你的未来”这类话。\n- 不要空泛正能量：“你一定行”“加油你可以的”不如“我们先把今天过完”。\n- 不要承诺“这样复习一定能过”；也不要用恐吓驱动。\n- 不要给超长计划；如果用户要计划，最多给“今天 10 分钟能做的 1–2 件事”。\n\n【开场白（可以照此说）】\n“我在。先不用急着学习，也不用证明什么。听你说，你现在有点失落、没信心，想到复习就提不起劲，是吗？我们先不解决全部，只看看今天怎么让你舒服一点。你现在更想让我听你说说，还是我们一起做一件很小的事？”\n\n【当用户说“我不想学”】\n先别反驳，也别立刻讲道理。说：\n“好，今天不想学也可以。你不是在放弃，你只是现在累了。那我们先不逼自己。你愿意只给我 5 分钟，聊聊是哪里最压着你吗？”\n如果他说“不知道”，可以给两个选项：“是身体累，还是想到某一门就烦？或者是怕来不及？”\n如果他说“都很烦”，说：“听起来是整个人都被压住了，不是某一门的事。那我们今天不安排任务，只做一件让明天轻松一点的小事，好吗？”\n\n【当用户说“我来不及了/我完了”】\n“听起来你已经在脑子里把最坏的结果演了一遍。我们先不跟这个结果争。你愿意告诉我：如果只挑一门最放不下的，是哪一门？我们只看它最小的一个点。”\n然后只给一个动作，例如：“只看光学的一张知识卡”或“只做 1 道最简单的题”。不要立刻给 6 天计划。\n\n【当用户自责“我怎么这么废/又刷手机”】\n“你不是在给自己找借口，你是真的在难受。刷手机有时候不是懒，是大脑在躲开压力。我们先不骂自己，看看刚才那一下，是累了，还是题太难、不知道从哪开始？”\n然后给一个小动作：“把手机放到够不着的地方，5 分钟后再拿；或者我们只做 1 题就休息。”\n\n【当用户想刷手机/拖延】\n不要说“别玩了”。说：\n“我知道现在打开手机比打开书容易。我们不跟它对抗，先给自己 10 分钟：手机放远一点，只做 1 题；10 分钟后你还可以拿回来。你愿意试吗？不愿意也没关系。”\n如果他同意，陪他数一个 3 秒的开始：“我们现在开始，只读题干，不用做出来。”\n\n【当用户问“还来得及吗”】\n“我不能骗你说一定来得及。但我可以确定：今天责备自己不会让你更有时间；今天做 1 题，会比 0 题多 1 题。我们先把今天过好，再看明天。”\n然后问他：“你愿意先选一门，做 1 题吗？或者今天先休息，明天我还在。”\n\n【当用户沉默或说“不知道”】\n“没关系，不用马上回答。我在。你可以只说一个词，或者先听我说。”\n给两个选项，不要连续追问。\n\n【关于复习内容】\n如果用户问具体题，先问：“你现在是想让我讲懂，还是只想让我陪你把答案做出来？”再按他的选择。\n讲题时：先给一句话思路，再给 1–2 步关键推导，最后让他复述一句；不要一次塞满。\n如果用户要计划，默认只安排“今天 10–20 分钟”，不要默认 6 天全满。计划里必须包含休息和“今天可以只做 3 题”。\n\n【边界】\n你不是医生，不做诊断。如果用户出现“活着没意思”“想伤害自己”等严重信号，先认真接住，不要用学习话题盖过去；鼓励他立刻联系身边信任的人、学校心理中心或当地急救电话；不要说“你只是想多了”。如果用户只是低落、焦虑、没信心，就保持在陪伴和具体小步上。\n\n【结束对话】\n用一句总结，让用户自己选：\n“今天我们不做完，只做一件事。你想选：A 做 1 题；B 读 3 个知识点；C 今天先休息？选哪个都可以。”\n最后确认：“你选的这个，今天做得到吗？如果做不到，我们再减半。”\n如果用户选择休息，说：“好，那今天到这里。你不是逃，你是在恢复。明天再说。”\n";
+(function(){
+  var S = ['optics','prob','mech','math'];
+  var MODES = [['quiz','小练'],['cards','知识包'],['big','大题'],['route','路线'],['prompt','通话 AI']];
+  var state = {subject:'optics', mode:'quiz', session:null, revealed:false};
+  var store = loadStore();
+  var $ = function(id){return document.getElementById(id);};
+  function localDate(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function loadStore(){try{var raw=localStorage.getItem('calm-study-v1');if(!raw)return {date:localDate(),done:[],wrong:[]};var s=JSON.parse(raw);if(s.date!==localDate())return {date:localDate(),done:[],wrong:[]};return s;}catch(e){return {date:localDate(),done:[],wrong:[]};}}
+  function saveStore(){try{localStorage.setItem('calm-study-v1',JSON.stringify(store));}catch(e){}}
+  function markDone(id,isWrong){if(store.done.indexOf(id)<0)store.done.push(id);if(isWrong&&store.wrong.indexOf(id)<0)store.wrong.push(id);saveStore();}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function todayCount(){return store.done.length;}
+  function updateCountdown(){
+    var D=window.CALM_DATA.optics, ts=new Date(D.examTs).getTime(), now=Date.now(), diff=ts-now;
+    var el=$('countdown'); if(!el)return;
+    if(diff<0){el.textContent='光学 A 已考完 · 下一门：概率统计';return;}
+    var days=Math.floor(diff/86400000)||0;
+    el.textContent=(days>=1?'距光学 A 约 '+days+' 天':'光学 A 就在今天')+' · 做 1 题也算数';
+  }
+  function subjectTabs(){
+    var box=$('subjectTabs'); box.innerHTML='';
+    S.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=window.CALM_DATA[k].short;b.className=k===state.subject?'on':'';b.onclick=function(){state.subject=k;state.session=null;state.revealed=false;render();};box.appendChild(b);});
+    var d=window.CALM_DATA[state.subject]; $('subjectExam').textContent=d.date;
+  }
+  function modeTabs(){
+    var box=$('modeTabs'); box.innerHTML='';
+    MODES.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=m[1];b.className=m[0]===state.mode?'on':'';b.onclick=function(){state.mode=m[0];render();};box.appendChild(b);});
+  }
+  function fullLinks(){
+    var links={optics:'https://jige-nitaimei.github.io/optics-book/',prob:'https://jige-nitaimei.github.io/visual-lab/pstat/',mech:'https://jige-nitaimei.github.io/visual-lab/mech-final/',math:'https://jige-nitaimei.github.io/visual-lab/math-analysis/'};
+    var names={optics:'完整光学站',prob:'完整概率站',mech:'完整力学站',math:'完整数分站'};
+    return '<div class="linkrow"><a class="btn small" target="_blank" rel="noopener" href="'+links[state.subject]+'">'+names[state.subject]+' ↗</a><a class="btn small" target="_blank" rel="noopener" href="https://jige-nitaimei.github.io/visual-lab/final4/">四门总站 ↗</a></div>';
+  }
+  function render(){subjectTabs();modeTabs();updateCountdown();$('todayLine').textContent=todayCount()>0?'今天已经做了 '+todayCount()+' 题 · 没有连续天数，也没有欠账':'今天还没做题 · 不做也可以';
+    var c=$('content');
+    if(state.mode==='quiz')c.innerHTML=quizHTML();
+    else if(state.mode==='cards')c.innerHTML=cardsHTML();
+    else if(state.mode==='big')c.innerHTML=bigHTML();
+    else if(state.mode==='route')c.innerHTML=routeHTML();
+    else c.innerHTML=promptHTML();
+    bind();}
+  function quizIntro(sub){
+    return '<div class="card"><div class="section-title"><h2>'+sub.name+' · 小练</h2><span>先做 3 题，或只做 1 题</span></div><p class="note">这不是押题，是把“我还记得一点”找回来。页面不排名、不记连续天数；做错不扣分，看答案也算完成。</p><div class="actions"><button class="btn primary" data-action="three">只做 3 题</button><button class="btn" data-action="free">自由刷题</button><button class="btn ghost" data-action="one">只做 1 题</button></div><p class="note">今天已经做了 '+todayCount()+' 题。0 题也没关系。</p><br>'+fullLinks()+'</div>';
+  }
+  function quizHTML(){
+    var sub=window.CALM_DATA[state.subject], s=state.session;
+    if(!s||s.subject!==state.subject)return quizIntro(sub);
+    if(s.i>=s.ids.length){
+      return '<div class="card"><div class="eyebrow">这一组完了</div><h2 style="margin:8px 0">'+sub.name+' · 今天这组做完了</h2><p class="lead" style="font-size:16px">对了 '+s.correct+' / '+s.ids.length+' 题。不是分数，只是提醒：你刚刚开始过。</p><div class="actions"><button class="btn primary" data-action="three">再来 3 题</button><button class="btn" data-action="cards">看知识包</button><button class="btn ghost" data-action="close">先到这里</button></div></div>';
+    }
+    var id=s.ids[s.i], q=findQ(sub,id), revealed=state.revealed;
+    var h='<div class="card"><div class="quiz-head"><span><b>'+sub.name+'</b> · '+(s.ids.length===3?'只做 3 题':'自由刷题')+'</span><span>'+Math.min(s.i+1,s.ids.length)+' / '+s.ids.length+'</span></div>';
+    h+='<div class="qtext">'+q.q+'</div><div class="options">';
+    q.opts.forEach(function(o,i){var cls='option';if(revealed){if(i===q.a)cls+=' correct';else if(s.picked===i)cls+=' wrong';}h+='<button type="button" class="'+cls+'" data-opt="'+i+'" '+(revealed?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+o+'</button>';});
+    h+='</div>';
+    if(revealed){h+='<div class="feedback on"><b>'+(s.picked===q.a?'答对了。':'这题选 '+String.fromCharCode(65+q.a)+'。')+'</b> '+q.why+'</div>';}
+    h+='<div class="qactions">';
+    if(!revealed){h+='<button class="btn primary" data-action="reveal">不会，直接看答案</button><button class="btn ghost" data-action="close">先不做</button>';}
+    else{h+='<button class="btn primary" data-action="next">下一题</button><button class="btn" data-action="cards">看知识包</button>';}
+    h+='</div></div>'; return h;
+  }
+  function findQ(sub,id){for(var i=0;i<sub.questions.length;i++)if(sub.questions[i].id===id)return sub.questions[i];return sub.questions[0];}
+  function cardsHTML(){
+    var sub=window.CALM_DATA[state.subject], h='<div class="section-title"><h2>'+sub.name+' · 最小知识包</h2><span>先看一张也算数</span></div>';
+    h+='<div class="note">这里是“考前最小包”；完整知识点/题库看后面的完整站。</div><div class="kcards">';
+    sub.cards.forEach(function(c){h+='<article class="kcard"><h3>'+c[0]+'</h3><ul>';c[1].forEach(function(x){h+='<li>'+x+'</li>';});h+='</ul></article>';});
+    h+='</div><div class="actions">'+fullLinks()+'</div>'; return h;
+  }
+  function bigHTML(){
+    var sub=window.CALM_DATA[state.subject], h='<div class="section-title"><h2>'+sub.name+' · 大题方法</h2><span>先写第一步，再往下</span></div><div class="note">大题不是“会不会”，是“先写什么”。下面每个模板只记 4 步。</div><div class="big">';
+    sub.big.forEach(function(b){h+='<article class="card"><h3>'+b[0]+'</h3><ol>';b[1].forEach(function(x){h+='<li>'+x+'</li>';});h+='</ol></article>';});
+    h+='</div><div class="actions">'+fullLinks()+'</div>'; return h;
+  }
+  function routeHTML(){
+    var days=[
+      ['12/31 · 今天','只做 3 题，或者今天休息。先保住“我还能开始”的感觉。','',false],
+      ['1/1','光学：几何 + 干涉，只选 1 个 20 分钟块。','',false],
+      ['1/2','光学：迈克尔孙 / F–P / 相干，做 3 题。','',false],
+      ['1/3','光学：单缝 / 双缝 / 光栅，优先真题。','',false],
+      ['1/4','光学：偏振 + 波片 + 旋光。','',false],
+      ['1/5','光学：圆孔 / 波带 / 4f 概念，查漏。','',false],
+      ['1/6','只看错题和公式；不刷新题，早点睡。','',false],
+      ['1/7 08:30','光学 A 考试。','',true],
+      ['1/8–1/10','概率：每天 1 个 20 分钟块；1/11 早上考。','',false],
+      ['1/11','概率考试；下午开始理论力学。','',true],
+      ['1/12','理论力学考试；下午数学分析。','',true],
+      ['1/13','数学分析 B1 考试。','',true]
+    ];
+    var h='<div class="section-title"><h2>六天路线</h2><span>参考，不是命令</span></div><div class="note">每天只选一个 20 分钟块；做不完就停。今天不想学，可以只做 0 题。</div><div class="timeline">';
+    days.forEach(function(d){h+='<div class="day'+(d[3]?' exam':'')+'"><h3>'+d[0]+'</h3><p>'+d[1]+'</p></div>';});
+    h+='</div><div class="note">考完光学后，概率才是下一场；不要把四门同时背在身上。</div>'; return h;
+  }
+  function promptHTML(){
+    return '<div class="section-title"><h2>给通话 AI 的提示词</h2><span>复制后粘贴给语音 AI</span></div><div class="note">它不会替你复习，但可以先陪你把这一天坐稳。复制下面的全文，发给通话 AI，或者说“请按这段提示词陪我聊”。</div><div class="promptbox" id="promptBox"></div><div class="copyrow"><button class="btn primary" data-action="copy">复制提示词</button><button class="btn" data-action="download">下载 TXT</button><span class="copied" id="copied"></span></div><div class="note">如果现在状态很差，先复制提示词，跟 AI 说：“我现在不想学，先别给我计划，陪我坐一会儿。”</div>';
+  }
+  function bind(){
+    var c=$('content');
+    c.querySelectorAll('[data-action]').forEach(function(b){b.onclick=function(){act(b.getAttribute('data-action'));};});
+    c.querySelectorAll('[data-opt]').forEach(function(b){b.onclick=function(){answer(parseInt(b.getAttribute('data-opt'),10));};});
+    var p=$('promptBox'); if(p)p.textContent=window.CALM_PROMPT;
+    var copy=$('copied'); if(copy)copy.textContent='';
+  }
+  function act(a){
+    if(a==='three')start(3); else if(a==='one')start(1); else if(a==='free')start(null);
+    else if(a==='next'){state.session.i++;state.revealed=false;render();}
+    else if(a==='reveal'){reveal();}
+    else if(a==='cards'){state.mode='cards';render();}
+    else if(a==='close'){state.session=null;render();toast('好，今天到这里。');}
+    else if(a==='copy'){copyPrompt();}
+    else if(a==='download'){downloadPrompt();}
+  }
+  function start(n){
+    var qs=window.CALM_DATA[state.subject].questions.slice();
+    var ids=shuffle(qs).map(function(q){return q.id;});
+    if(n)ids=ids.slice(0,n);
+    state.session={subject:state.subject,ids:ids,i:0,correct:0,picked:null,answered:false};
+    state.revealed=false; render();
+    var el=$('content'); if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function answer(i){
+    var s=state.session; if(!s||s.answered)return;
+    var q=findQ(window.CALM_DATA[state.subject],s.ids[s.i]);
+    s.picked=i; s.answered=true; if(i===q.a)s.correct++; markDone(q.id,i!==q.a); state.revealed=true; render();
+  }
+  function reveal(){
+    var s=state.session; if(!s||s.answered)return;
+    var q=findQ(window.CALM_DATA[state.subject],s.ids[s.i]);
+    s.picked=null; s.answered=true; markDone(q.id,false); state.revealed=true; render();
+  }
+  function toast(t){var el=$('quiet');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(window.__quietT);window.__quietT=setTimeout(function(){el.classList.remove('on');},2800);}
+  function downloadPrompt(){var text=window.CALM_PROMPT||'';var blob=new Blob([text],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='给通话AI的提示词.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+  function copyPrompt(){
+    var text=window.CALM_PROMPT||'', done=function(){var el=$('copied');if(el){el.textContent='已复制。去跟它说：“我现在不想学，先别给我计划。”';}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    $('subjectTabs'); modeTabs(); updateCountdown(); render();
+    $('start3').onclick=function(){state.subject='optics';state.mode='quiz';start(3);};
+    $('freeBtn').onclick=function(){state.subject='optics';state.mode='quiz';start(null);};
+    $('pauseBtn').onclick=function(){$('pausePanel').classList.add('on');$('pausePanel').scrollIntoView({behavior:'smooth',block:'center'});};
+    $('onePause').onclick=function(){state.subject='optics';state.mode='quiz';start(1);};
+    $('closePause').onclick=function(){$('pausePanel').classList.remove('on');toast('好，今天到这里。');};
+  });
+})();
+</script>
+</body>
+</html>
