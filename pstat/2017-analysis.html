@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050908"><title>2017 概率 B 期末 · 考试分析</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050908'/%3E%3Ctext x='4' y='24' font-family='monospace' font-size='22' font-weight='bold' fill='%233dff8b'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#050908;--panel:#07130f;--panel2:#0a1a14;--line:#173a2a;--green:#3dff8b;--green2:#9dffc2;--dim:#6d8f7e;--text:#d8f4e5;--amber:#ffd23f;--red:#ff5470;--cyan:#38e8ff;--mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 85% -10%,rgba(56,232,255,.08),transparent 60%),radial-gradient(900px 600px at 0 100%,rgba(255,79,216,.05),transparent 55%),var(--bg);color:var(--text);font:14px/1.8 var(--mono);letter-spacing:.01em}
+a{color:var(--green2)}.scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 80px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}.brand{font-size:15px;color:var(--green);text-shadow:0 0 10px rgba(61,255,139,.55)}.brand span{opacity:.55}.back{font-size:12px;text-decoration:none;border:1px solid var(--line);padding:7px 10px;border-radius:3px;background:#06110c}
+.kicker{color:var(--amber);font-size:11px;letter-spacing:.14em}.h1{font-size:clamp(24px,5vw,38px);line-height:1.25;margin:10px 0 8px;color:#eafff3;font-weight:700}.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.panel{background:linear-gradient(180deg,rgba(10,26,20,.92),rgba(7,19,15,.92));border:1px solid var(--line);padding:16px 17px;margin:14px 0;position:relative}.panel:before{content:"";position:absolute;top:-1px;left:-1px;width:12px;height:12px;border-top:2px solid var(--green);border-left:2px solid var(--green)}.panel:after{content:"";position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-bottom:2px solid var(--green);border-right:2px solid var(--green)}
+.phead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px;color:var(--green2);font-size:11px;letter-spacing:.08em}.phead .d{color:var(--dim)}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.stat{border:1px solid var(--line);background:#06110c;padding:11px 12px}.stat b{display:block;color:var(--green);font-size:22px;line-height:1.3}.stat span{font-size:11px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.mini{border:1px solid var(--line);background:#06110c;padding:12px}.mini h3{margin:0 0 5px;font-size:13px;color:var(--green2)}.mini p{margin:0;color:#a5c8b5;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 4px}th,td{border:1px solid #173a2a;padding:7px 8px;text-align:left;vertical-align:top}th{background:#0a2118;color:var(--green2);font-weight:600;white-space:nowrap}td{color:#c5e3d3}tr:nth-child(even) td{background:rgba(61,255,139,.025)}
+.tag{display:inline-block;font-size:10px;border:1px solid #235840;color:var(--green2);padding:1px 6px;margin:0 3px 3px 0;border-radius:2px}.tag.warn{border-color:#6e5a1f;color:var(--amber)}.tag.hot{border-color:#7a2337;color:#ff8ca2}
+.note{color:#9dc0ac;font-size:12.5px;border-left:2px solid var(--green-dim);padding:4px 0 4px 10px;margin:9px 0}.warnbox{border-left-color:var(--amber);color:#e9d692}.hotbox{border-left-color:var(--red);color:#ffc0ca}
+ul{margin:5px 0 5px 18px;padding:0;color:#b6d6c4}li{margin:2px 0}.small{font-size:12px;color:var(--dim)}.accent{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.cyan{color:var(--cyan)}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.ans{border:1px solid var(--line);background:#06110c;padding:10px 12px;font-size:12.5px}.ans b{color:var(--green2)}
+.btn{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--green-dim);background:#06110c;color:var(--green2);padding:9px 12px;text-decoration:none;font:12px var(--mono);cursor:pointer;border-radius:2px}.btn:hover{background:#0b2418}.btn.p{background:rgba(61,255,139,.1)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.foot{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;color:var(--dim);font-size:11.5px}
+@media(max-width:560px){.wrap{padding:16px 12px 70px}.panel{padding:13px}table{font-size:11px}th,td{padding:6px 5px}.h1{font-size:26px}}
+</style></head><body><div class="scan"></div><div class="wrap">
+<div class="top"><div class="brand">P<span>//</span>STAT <span>· 2017 卷分析</span></div><a class="back" href="./">← 返回刷题</a></div>
+<div class="kicker">2016–2017 第一学期 · 2017-01-03 · 08:30–10:30</div><h1>2017 概率 B 期末<br>考试分析</h1><p class="sub">10 道填空/单选（30 分）+ 6 道计算（70 分） · 100 分 · 2 小时 · 可用计算器</p>
+
+<div class="panel"><div class="phead"><span>&gt; 先看结论</span><span class="d">把这份卷子当“题型体检”</span></div>
+<div class="statrow"><div class="stat"><b>45</b><span>概率部分（事件/分布/多维/变换）</span></div><div class="stat"><b>55</b><span>统计部分（抽样/估计/检验/卡方）</span></div><div class="stat"><b>70</b><span>计算题总分</span></div><div class="stat"><b>6</b><span>计算题题数</span></div></div>
+<ul><li><b class="accent">统计重于概率</b>：后面 6 道大题里，估计、检验、卡方共占 43 分；但概率基础不牢，前面 45 分也拿不稳。</li><li><b>计算题 6 题</b>：II 11 / III 16 / IV 15 / V 18 / VI 10；没有回归（第 9 章），非参数只考卡方（第 8 章）。</li><li><b>高频模型</b>：独立/条件概率、常见分布、联合密度与条件密度、随机变量变换、MLE、两样本 F/t 检验、卡方拟合优度。</li><li><b>风格</b>：不绕弯，但计算量扎实；第 V 题（电视寿命）和第 VI 题（总统星座）是“读完要自己判断用什么检验”的题。</li></ul>
+<div class="note warnbox"><b>不要背答案当复习。</b>这份卷子的价值是：用它确认“哪些题型你会写第一步”。2017 没有考第 9 章回归，不代表今年不考；第 9 章仍按题库过一遍。</div></div>
+
+<div class="panel"><div class="phead"><span>&gt; 卷面结构</span><span class="d">100 分 / 120 分钟</span></div>
+<table><tr><th>部分</th><th>题型</th><th>题数</th><th>分值</th><th>建议时间</th></tr><tr><td>一</td><td>填空/单选</td><td>10</td><td>30</td><td>25–30 min</td></tr><tr><td>二</td><td>二维密度 + 条件概率</td><td>1</td><td>11</td><td>12 min</td></tr><tr><td>三</td><td>独立变量 + 和的分布</td><td>1</td><td>16</td><td>18 min</td></tr><tr><td>四</td><td>绝对误差 + 矩估计 + MLE</td><td>1</td><td>15</td><td>15 min</td></tr><tr><td>五</td><td>两样本方差/均值检验</td><td>1</td><td>18</td><td>25 min</td></tr><tr><td>六</td><td>卡方拟合优度</td><td>1</td><td>10</td><td>15 min</td></tr></table></div>
+
+<div class="panel"><div class="phead"><span>&gt; 逐题考点</span><span class="d">题号 / 章节 / 一句话</span></div>
+<table><tr><th>题</th><th>分值</th><th>章节</th><th>考点</th></tr>
+<tr><td>I.1</td><td>3</td><td>1</td><td>P(A|B)=P(A) ⇒ 独立；与互斥区分</td></tr>
+<tr><td>I.2</td><td>3</td><td>1</td><td>“领先 2 分终止”的网球赛；递推/条件化</td></tr>
+<tr><td>I.3</td><td>3</td><td>2</td><td>Poisson：P(X=1)=P(X=2) 求 λ</td></tr>
+<tr><td>I.4</td><td>3</td><td>2/4</td><td>二维正态/对称性；P(X&gt;2,Y&gt;-2)</td></tr>
+<tr><td>I.5</td><td>3</td><td>2</td><td>独立指数分布；P(X&lt;Y)</td></tr>
+<tr><td>I.6</td><td>3</td><td>4</td><td>混合密度的期望/方差比较</td></tr>
+<tr><td>I.7</td><td>3</td><td>7</td><td>拒绝域/接受域的判别</td></tr>
+<tr><td>I.8</td><td>3</td><td>5</td><td>正态样本的平方比 → F(1,1)</td></tr>
+<tr><td>I.9</td><td>3</td><td>4/6</td><td>无偏估计；X̄+kS²</td></tr>
+<tr><td>I.10</td><td>3</td><td>6</td><td>置信区间长度与样本方差</td></tr>
+<tr><td>II</td><td>11</td><td>3</td><td>二维密度归一化；条件密度；条件概率</td></tr>
+<tr><td>III</td><td>16</td><td>2/3</td><td>独立变量；Y 的分布；Z=X+Y 的分布</td></tr>
+<tr><td>IV</td><td>15</td><td>6</td><td>|X−μ| 的密度；矩估计；MLE</td></tr>
+<tr><td>V</td><td>18</td><td>7</td><td>两样本 F 检验（方差）+ t 检验（均值）</td></tr>
+<tr><td>VI</td><td>10</td><td>8</td><td>卡方拟合优度；df=11；结论</td></tr></table>
+<div class="note"><b>分值直觉</b>：第 I 部分每题 3 分，错 3 题=9 分；第 V 题 18 分，等于 6 道小题。**会做 V/VI 的人，优势很大。**</div></div>
+
+<div class="panel"><div class="phead"><span>&gt; 答案速查</span><span class="d">先自己写，再看</span></div>
+<div class="answers"><div class="ans"><b>一、填空/单选</b><br>1 A　2 p²/[p²+(1−p)²]　3 (4/3)e⁻²　4 1/4　5 1/5<br>6 D　7 C　8 B　9 9　10 D</div><div class="ans"><b>二</b><br>A=6；P(X≤1/4 | Y=1/2)=9/16。</div><div class="ans"><b>三</b><br>P(Y≤EY)=4/9；Z 的密度分段：z, 0≤z&lt;1；z−2, 2≤z&lt;3；其余 0（具体端点按分布函数）。</div><div class="ans"><b>四</b><br>Z=|X−μ| 为半正态；矩估计 σ̂=√(2/π)·(1/n)ΣZ_i；MLE σ̂=√((1/n)ΣZ_i²)。</div><div class="ans"><b>五</b><br>F=0.768，方差可认为相等；t=−1.235，|t|&lt;2.101，均值无显著差异。</div><div class="ans"><b>六</b><br>χ²=2.91，df=11，临界值 24.725；不拒绝 H0，没有统计学依据。</div></div>
+<div class="note warnbox"><b>I.9 按参考答案为 9。</b>如果你算成 −1，说明你用的是“均值+方差”的常规无偏性；但这题的标准答案就是 9，先记住答案，回看条件是否把“n”与“样本量”写混。考试时若题面有歧义，写清你的推导。</div></div>
+
+<div class="panel"><div class="phead"><span>&gt; 五个易错点</span><span class="d">这题最爱扣分的地方</span></div>
+<ul><li><b>独立 ≠ 互斥</b>：I.1 用 P(A|B)=P(A) 判独立；若 P(AB)=0 才是互斥。两者可同时成立只在概率为 0 的退化情形。</li><li><b>两样本先看方差</b>：V 先 F 检验方差齐性，再选 t；不要直接上 t。F=0.768 落在 0.248–4.03 内。</li><li><b>卡方 df</b>：VI 是 12 类、只估一个“均等”假设，df=12−1=11；不是 12，也不是 11−1。</li><li><b>绝对值的 MLE</b>：IV 先写 |Z| 的密度，再取对数；不要漏掉因子 2；MLE 是 √(mean Z²)，不是 mean |Z|。</li><li><b>置信区间长度</b>：I.10 在 μ、σ² 未知、n 和置信水平固定时，长度随样本方差变；所以“随不同样本观测值”而变（D），不是固定。</li></ul></div>
+
+<div class="panel"><div class="phead"><span>&gt; 怎么用这份卷</span><span class="d">不同时间预算</span></div>
+<div class="grid"><div class="mini"><h3>只有 30 分钟</h3><p>只做 I.1–I.10，限时 25 分钟；对答案，把错的标“概念/公式/计算”。</p></div><div class="mini"><h3>60 分钟</h3><p>I + II + III；II 练条件密度，III 练“离散+连续”的和分布。</p></div><div class="mini"><h3>120 分钟</h3><p>整卷限时；V、VI 写完整步骤；最后用 15 分钟对答案，只记错因。</p></div></div>
+<div class="note"><b>刷题映射</b>：I.1–2 → 第 1 章；I.3–6 → 第 2/4 章；I.7 → 第 7 章；I.8 → 第 5 章；I.9–10、IV → 第 6 章；II、III → 第 3 章；V、VI → 第 7、8 章。回到“刷题”按章练。</div>
+<div class="row" style="margin-top:10px"><button class="btn p" id="dl">下载 2017 原卷 PDF</button><a class="btn" href="./">回到 P//STAT 刷题</a><span class="small" id="msg"></span></div></div>
+
+<div class="panel"><div class="phead"><span>&gt; 命题观察</span><span class="d">只用于复习，不押题</span></div>
+<ul><li><b>题型稳定</b>：前面 10 个短题、后面 6 个大题；大题按“多维→变换→估计→两样本检验→卡方”排。</li><li><b>统计部分占比高</b>：45/55；如果统计弱，先补“抽样分布 + 估计 + 检验”，再补多维。</li><li><b>没有回归</b>：第 9 章未出现；但你的题库有 9 章，仍要过定义/最小二乘/相关系数。</li><li><b>送分点</b>：I.3/5/10、II 的归一化、IV 的矩估计；把这几类先拿稳。</li><li><b>拉分点</b>：V 的 F→t 两步、VI 的 df 与结论、III 的分段密度。</li></ul>
+<div class="note hotbox"><b>提醒</b>：这只是 2017 年一份 B 卷，不代表 2027 年的命题；不要用它替代知识点和题库。把它当“限时体检”，不是“押题卷”。</div></div>
+
+<div class="foot">P//STAT · 2017 概率 B 期末分析 · 原卷：2016–2017 第一学期概率论与数理统计（B）· 题目/答案据试卷整理，若有 OCR 误差以原卷为准。</div>
+</div>
+<script>
+var msg=document.getElementById("msg");
+document.getElementById("dl").addEventListener("click",async function(){var b=this;b.disabled=true;b.textContent="准备中…";try{var r=await fetch("../hub/files/03_prosta17.b64",{cache:"force-cache"});if(!r.ok)throw 1;var t=await r.text();var bin=atob(t.trim());var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var blob=new Blob([u],{type:"application/pdf"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="2017概率统计B期末.pdf";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);msg.textContent="已开始下载";}catch(e){msg.textContent="下载失败；可稍后再试";}b.disabled=false;b.textContent="下载 2017 原卷 PDF";});
+</script></body></html>
