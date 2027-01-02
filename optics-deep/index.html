@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f2e7"><title>衍射与光栅：光斑是怎么来的</title>
+<link rel="stylesheet" href="../pstat/assets/katex/katex.min.css">
+<style>
+:root{--paper:#f7f2e7;--ink:#19332d;--muted:#6d7b73;--teal:#1f6b5c;--deep:#12453b;--soft:#e7f0ea;--warm:#b86b3a;--line:#dca;--card:#fffdf6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 80px}
+.hero{padding:18px 0 14px;border-bottom:1px solid var(--line)}.kick{font-size:11px;letter-spacing:.18em;color:var(--warm);font-weight:600}.h1{font-size:clamp(32px,7vw,58px);line-height:1.13;margin:10px 0 8px;font-weight:650;letter-spacing:-1px;color:#123b32}.lead{font-size:16px;color:#465a51;max-width:820px}.topbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:999px;font:13px inherit;cursor:pointer;text-decoration:none}.btn.p{background:var(--teal);color:#fff;border-color:var(--teal)}.btn:hover{transform:translateY(-1px)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.nav a{font-size:12px;color:var(--teal);text-decoration:none;border:1px solid var(--line);background:#fffdf8;padding:4px 9px;border-radius:999px}
+.sec{margin:28px 0;scroll-margin-top:12px}.sec h2{font-size:23px;margin:0 0 4px;line-height:1.35}.sec h2 .no{font-size:12px;color:var(--warm);letter-spacing:.1em;display:block;margin-bottom:4px}.sec p{color:#42564d}.sub{color:var(--muted);font-size:13px;margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:12px 0;box-shadow:0 8px 22px rgba(40,60,50,.04)}.key{background:#eef6f0;border-left:4px solid var(--teal);border-radius:10px;padding:10px 13px;margin:10px 0}.warn{background:#fff8ea;border-left:4px solid var(--warm);border-radius:10px;padding:10px 13px;margin:10px 0}.deep{border-left:3px solid #c9d9ce;padding-left:12px;margin:10px 0;color:#3f5248}
+.hide-deep .deep{display:none}.hide-deep .deeplabel{display:none}.deeplabel{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.fig{margin:14px 0;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:8px;overflow-x:auto}.fig svg{display:block;width:100%;height:auto;min-width:520px}.cap{font-size:12px;color:var(--muted);padding:2px 6px 4px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.mini{border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:11px 12px}.mini h3{margin:0 0 4px;font-size:14px;color:var(--deep)}.mini p{margin:0;font-size:12.5px;color:#5d6d64}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}th,td{border:1px solid #dce5dd;padding:7px 8px;text-align:left;vertical-align:top}th{background:#eef5ef;color:var(--deep)}
+.ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}.ctrl label{font-size:12px;color:var(--muted)}.ctrl input[type=range]{width:120px}.val{font-family:ui-monospace,Consolas,monospace;color:var(--teal);font-size:12px}canvas{width:100%;height:auto;background:#fffdf8;border:1px solid var(--line);border-radius:10px}
+.formula{font-size:15px;margin:8px 0}.small{font-size:12.5px;color:var(--muted)}ul,ol{margin:6px 0 6px 18px}li{margin:3px 0}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:12px;color:var(--muted)}@media(max-width:560px){.wrap{padding:16px 12px 70px}.sec h2{font-size:21px}.fig{padding:6px}.fig svg{min-width:460px}}
+</style></head><body><div class="wrap">
+<header class="hero">
+<div class="kick">OPTICS / ULTIMATE / 01</div>
+<h1>衍射与光栅<br>光斑到底怎么来的</h1>
+<p class="lead">这一页只打两个结：<b>缝里的光为什么能“分成两半”互相抵消</b>，以及<b>光栅为什么只在几个方向亮成光斑</b>。从零开始，图比公式多；公式都带条件。</p>
+<div class="topbtns"><button class="btn p" id="modeBtn">只看结论（隐藏深推导）</button><button class="btn" onclick="window.print()">打印 / 存 PDF</button><a class="btn" href="./">专题首页</a></div>
+<nav class="nav"><a href="#s0">0 结论</a><a href="#s1">1 波与相位</a><a href="#s2">2 惠更斯</a><a href="#s3">3 单缝两半</a><a href="#s4">4 单缝公式</a><a href="#s5">5 双缝</a><a href="#s6">6 N缝</a><a href="#s7">7 光栅</a><a href="#s8">8 缺级</a><a href="#s9">9 白光</a><a href="#s10">10 分辨</a><a href="#s11">11 自测</a></nav>
+<p class="small" style="margin-top:10px">这是“衍射/光栅”专题，不是 75 题全集。先把这一个硬骨头讲透；其他专题按同样标准继续。</p>
+</header>
+
+<section class="sec" id="s0"><h2><span class="no">00 / 先给结论</span>先不用公式，先看三句话</h2>
+<div class="grid">
+<div class="mini"><h3>① 单缝为什么暗</h3><p>缝里每个点都发子波。某个方向上，缝的上半和下半的对应点相差 <b>半个波长</b>，一对对抵消，就成了暗纹。</p></div>
+<div class="mini"><h3>② 双缝为什么亮</h3><p>两条缝到屏上某点的<b>光程差</b>是波长的整数倍：两束波同步，亮；差半个波长：反相，暗。</p></div>
+<div class="mini"><h3>③ 光栅为什么是“光斑”</h3><p>不是两条缝，是 N 条缝。只有所有缝的波<b>全部同相</b>的方向才亮；N 越大，这个方向越窄，所以看起来像针尖光斑。</p></div>
+</div>
+<div class="key"><b>最重要的一句：</b>“缝里的光分成两半”不是光真的被刀切成两半；是我们为了算它的相位，把缝按“半波长”划分成两半。你看到的是很多子波叠加后的结果。</div>
+<div class="warn"><b>先记住三个符号：</b>缝宽 \(a\)、缝间距 \(d\)、波长 \(\lambda\)。单缝看 \(a\sin\theta\)；光栅看 \(d\sin\theta\)；单缝的包络压在光栅的条纹上。</div>
+</section>
+
+<section class="sec" id="s1"><h2><span class="no">01 / 波与相位</span>光程差变成相位差</h2>
+<p>把光看成波：\(E=E_0\cos(kx-\omega t)\)。同一时刻，两个点差一个距离 \(\Delta\)，相位就差</p>
+<div class="formula">\[
+\Delta\phi=\frac{2\pi}{\lambda}\Delta.
+\]</div>
+<p>这就是整页的发动机：<b>先找光程差 \(\Delta\)，再看它折成多少个“半波长”</b>。相差 \(2\pi\) 的整数倍：同相；相差 \(\pi\) 的奇数倍：反相。</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="波的相位差示意图"><rect width="760" height="250" fill="#fffdf8"/><line x1="40" y1="130" x2="720" y2="130" stroke="#c9d6cd"/><path d="M60 130 Q110 50 160 130 Q210 210 260 130 Q310 50 360 130 Q410 210 460 130 Q510 50 560 130 Q610 210 660 130" fill="none" stroke="#1f6b5c" stroke-width="2.5"/><line x1="160" y1="60" x2="160" y2="200" stroke="#b86b3a" stroke-dasharray="4 4"/><line x1="310" y1="60" x2="310" y2="200" stroke="#b86b3a" stroke-dasharray="4 4"/><text x="150" y="42" font-size="13" fill="#17302d">同一相位</text><text x="245" y="225" font-size="13" fill="#17302d">相差 \(\pi\) 的两个点</text><text x="520" y="55" font-size="13" fill="#17302d">\(\Delta\) 越大，相位转得越多</text></svg><figcaption class="cap">图 1｜同一条波上，空间距离 Δ 对应相位差 2πΔ/λ。后面所有“亮/暗”，都是这句话的结果。</figcaption></figure>
+<div class="deep"><p class="deeplabel">深一点</p><p>复振幅写法 \(E=E_0e^{i(kx-\omega t)}\) 只是把相位藏进指数。叠加时相加的是复振幅，强度是 \(|E|^2\)；这也是后面画“相量图”的合法理由。</p></div>
+</section>
+
+<section class="sec" id="s2"><h2><span class="no">02 / 惠更斯</span>为什么一条缝会变成很多小光源</h2>
+<p>惠更斯原理：<b>波前上的每一点，都可以看成一个新的球面子波源</b>。所以一条缝不是“一条光线”，而是缝里无穷多个点各自发子波，跑到屏上再叠加。</p>
+<figure class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="惠更斯子波示意图"><rect width="760" height="280" fill="#fffdf8"/><line x1="80" y1="40" x2="80" y2="230" stroke="#1f6b5c" stroke-width="8"/><text x="55" y="25" font-size="13" fill="#17302d">缝 a</text><circle cx="80" cy="70" r="22" fill="none" stroke="#b86b3a" opacity=".7"/><circle cx="80" cy="120" r="25" fill="none" stroke="#b86b3a" opacity=".7"/><circle cx="80" cy="170" r="22" fill="none" stroke="#b86b3a" opacity=".7"/><circle cx="80" cy="215" r="20" fill="none" stroke="#b86b3a" opacity=".7"/><path d="M80 40 C180 40 300 80 600 80" fill="none" stroke="#1f6b5c" stroke-dasharray="6 6"/><path d="M80 230 C180 230 300 200 600 200" fill="none" stroke="#1f6b5c" stroke-dasharray="6 6"/><text x="250" y="70" font-size="13" fill="#17302d">子波前</text><text x="540" y="110" font-size="13" fill="#17302d">屏</text><line x1="600" y1="40" x2="600" y2="240" stroke="#17302d" stroke-width="2"/><text x="160" y="265" font-size="12.5" fill="#6d7b73">每个点都发子波；屏上某点的总振幅 = 所有子波的叠加</text></svg><figcaption class="cap">图 2｜一条缝 = 无穷多个子波源。后面的“分成两半”，就是把这条缝按相位切成很多份。</figcaption></figure>
+<div class="warn"><b>注意：</b>如果缝很宽、波长很短，子波会互相抵消到只剩“直线传播”；只有缝宽与波长可比时，衍射才明显。这就是为什么光栅的缝要很细。</div>
+</section>
+
+<section class="sec" id="s3"><h2><span class="no">03 / 单缝</span>“分成两半”到底怎么分</h2>
+<p>先把缝想成很多条细条。看某个方向 \(\theta\)：相邻细条的光程差是 \(\Delta=a\sin\theta/N\)。当这个方向满足</p>
+<div class="formula">\[
+a\sin\theta=\lambda
+\]</div>
+<p>时，最上端和最下端的子波光程差是 \(\lambda\)，<b>正中间相差 \(\lambda/2\)</b>。于是：</p>
+<ul><li>缝的上半（\(a/2\)）对下半（\(a/2\)）：对应点相差 \(\lambda/2\)，<b>一对一对反相抵消</b>；</li><li>整条缝的振幅变成 0，屏上出现<b>第一暗纹</b>。</li></ul>
+<figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="单缝分成上下两半"><rect width="760" height="300" fill="#fffdf8"/><rect x="100" y="55" width="22" height="200" fill="#17302d"/><text x="55" y="45" font-size="13" fill="#17302d">缝 a</text><line x1="122" y1="55" x2="640" y2="55" stroke="#b86b3a" stroke-width="2"/><line x1="122" y1="155" x2="640" y2="155" stroke="#b86b3a" stroke-width="2"/><line x1="122" y1="255" x2="640" y2="255" stroke="#b86b3a" stroke-width="2"/><line x1="122" y1="155" x2="620" y2="30" stroke="#1f6b5c" stroke-width="2" stroke-dasharray="6 4"/><text x="350" y="35" font-size="13" fill="#17302d">上半与下半对应点：相差 λ/2</text><text x="355" y="150" font-size="13" fill="#b86b3a">中间</text><text x="190" y="90" font-size="12.5" fill="#6d7b73">上缝</text><text x="190" y="215" font-size="12.5" fill="#6d7b73">下缝</text><text x="430" y="285" font-size="13" fill="#17302d">\(a\sin\theta=\lambda\) 时，两半一一抵消</text></svg><figcaption class="cap">图 3｜第一暗纹：整条缝的光程差为 λ，上下两半对应点差 λ/2，反相。注意：是“两半”作为计算单元，不是光被切断。</figcaption></figure>
+<p>再画成相量：上半的振幅画成一个半圆，下半画成另一个半圆；两个半圆的矢量和为 0。</p>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="半圆相量抵消"><rect width="760" height="260" fill="#fffdf8"/><path d="M200 190 A90 90 0 0 1 380 190" fill="none" stroke="#b86b3a" stroke-width="3"/><path d="M200 190 A90 90 0 0 0 380 190" fill="none" stroke="#1f6b5c" stroke-width="3"/><line x1="200" y1="190" x2="380" y2="190" stroke="#17302d" stroke-width="2"/><text x="260" y="70" font-size="13" fill="#b86b3a">上半：半圆</text><text x="260" y="245" font-size="13" fill="#1f6b5c">下半：反向半圆</text><text x="430" y="130" font-size="14" fill="#17302d">矢量和 = 0 → 暗</text><text x="430" y="160" font-size="12.5" fill="#6d7b73">这就是“两半”的图像</text></svg><figcaption class="cap">图 4｜把每一小段看成一个相量；第一暗纹时上下两半各自绕半圈，正好抵消。</figcaption></figure>
+<div class="deep"><p class="deeplabel">深一点｜为什么不是“光真的减半”</p><p>缝里不是两束光；是连续分布的无穷多个子波。把缝分成两半，是因为在 \(a\sin\theta=\lambda\) 时，上半与下半的对应点正好差半个波长，便于成对消去。更一般时，要分成 \(N\) 个半波带；<b>偶数个半波带 → 暗，奇数个 → 亮</b>。这叫“半波带法”。</p></div>
+</section>
+
+<section class="sec" id="s4"><h2><span class="no">04 / 单缝公式</span>为什么是 sinc²，而不是“一条亮线”</h2>
+<p>把缝积分（或把无数小相量相加）：</p>
+<div class="formula">\[
+E(\theta)\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}dx
+=a\,\frac{\sin\left(\frac{\pi a\sin\theta}{\lambda}\right)}{\frac{\pi a\sin\theta}{\lambda}},
+\quad
+I(\theta)=I_0\left[\frac{\sin\beta}{\beta}\right]^2,
+\ \beta=\frac{\pi a\sin\theta}{\lambda}.
+\]</div>
+<ul><li><b>中央极大</b>：\(\theta=0\)，所有子波同相；</li><li><b>暗纹</b>：\(a\sin\theta=m\lambda\)，\(m=\pm1,\pm2,\dots\)；</li><li><b>中央亮纹宽度</b>：从 \(-λ/a\) 到 \(+λ/a\)，角宽 \(2λ/a\)；</li><li>缝越窄，衍射越宽：\(a\downarrow\)，中央 \(\uparrow\)。</li></ul>
+<figure class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="单缝强度曲线"><rect width="760" height="280" fill="#fffdf8"/><line x1="80" y1="220" x2="680" y2="220" stroke="#17302d"/><line x1="380" y1="40" x2="380" y2="220" stroke="#c9d6cd"/><path d="M120 220 C170 40 220 40 270 220 C300 160 320 170 340 220 C365 200 380 200 395 220 C410 240 425 240 445 220 C465 170 485 160 515 220 C560 40 610 40 660 220" fill="none" stroke="#1f6b5c" stroke-width="2.5"/><text x="350" y="28" font-size="13" fill="#17302d">中央极大</text><text x="250" y="262" font-size="12.5" fill="#6d7b73">暗纹 a sinθ=λ</text><text x="520" y="262" font-size="12.5" fill="#6d7b73">暗纹 2λ/a</text></svg><figcaption class="cap">图 5｜单缝强度：中央最宽最亮，两侧是 sinc² 旁瓣；不是等间距的“细线”。</figcaption></figure>
+<div class="key"><b>一句话：</b>单缝的“包络”决定了每一级的高度；后面双缝/光栅的细条纹，都压在这个包络下面。</div>
+</section>
+
+<section class="sec" id="s4b"><h2><span class="no">04b / 动手</span>拖一下：缝宽如何改变单缝图样</h2>
+<p>固定 \(\lambda=600\,\mathrm{nm}\)，拖动缝宽 \(a\)。注意：\(a\) 越小，中央亮纹越宽；\(a\) 越大，亮纹越窄、越像“直线传播”。</p>
+<div class="ctrl"><label>a（μm）<input id="singleA" type="range" min="0.5" max="6" step="0.1" value="2"></label><span class="val" id="singleOut"></span></div>
+<canvas id="singleCanvas" width="900" height="340"></canvas>
+<p class="small">纵轴是相对强度 \(I/I_0\)；横轴是 \(\sin\theta\)。虚线标出第一暗纹 \(a\sin\theta=\lambda\)。</p>
+</section>
+<section class="sec" id="s5"><h2><span class="no">05 / 双缝</span>两条缝：亮暗来自光程差</h2>
+<p>两条缝间距 \(d\)。到屏上某方向 \(\theta\)，两条缝的光程差是</p>
+<div class="formula">\[
+\Delta=d\sin\theta.
+\]</div>
+<p>亮：\(\Delta=m\lambda\)；暗：\(\Delta=(m+\tfrac12)\lambda\)。小角下 \(y\approx D\theta\)，所以相邻亮纹间距 \( \Delta y=\lambda D/d\)。</p>
+<figure class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="双缝几何"><rect width="760" height="280" fill="#fffdf8"/><rect x="130" y="40" width="18" height="200" fill="#17302d"/><rect x="130" y="95" width="18" height="30" fill="#fffdf8"/><rect x="130" y="160" width="18" height="30" fill="#fffdf8"/><text x="70" y="60" font-size="13" fill="#17302d">双缝 d</text><line x1="148" y1="110" x2="600" y2="110" stroke="#b86b3a" stroke-width="2"/><line x1="148" y1="175" x2="600" y2="175" stroke="#b86b3a" stroke-width="2"/><line x1="600" y1="40" x2="600" y2="240" stroke="#17302d"/><text x="615" y="60" font-size="13" fill="#17302d">屏</text><line x1="148" y1="110" x2="600" y2="80" stroke="#1f6b5c" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="148" y1="175" x2="600" y2="80" stroke="#1f6b5c" stroke-width="1.5" stroke-dasharray="5 4"/><text x="330" y="62" font-size="13" fill="#17302d">两条光程差 Δ=d sinθ</text><text x="360" y="255" font-size="13" fill="#17302d">亮：d sinθ=mλ</text></svg><figcaption class="cap">图 6｜双缝：两条缝到同一点的 Δ 决定亮/暗；d 越大，条纹越密。</figcaption></figure>
+<p>真实的双缝不是“两条几何线”，每条缝仍有宽度 \(a\)，所以强度是：</p>
+<div class="formula">\[
+I(\theta)\propto
+\underbrace{\cos^2\left(\frac{\pi d\sin\theta}{\lambda}\right)}_{\text{双缝干涉}}
+\underbrace{\left[\frac{\sin(\pi a\sin\theta/\lambda)}{\pi a\sin\theta/\lambda}\right]^2}_{\text{单缝包络}}.
+\]</div>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="双缝强度与包络"><rect width="760" height="260" fill="#fffdf8"/><line x1="60" y1="210" x2="710" y2="210" stroke="#17302d"/><path d="M190 210 L250 50 L310 210 L370 50 L430 210 L490 50 L550 210" fill="none" stroke="#b86b3a" stroke-width="1.5"/><path d="M90 210 C170 80 260 30 320 25 C380 30 470 80 550 210" fill="none" stroke="#1f6b5c" stroke-width="2.5"/><text x="240" y="35" font-size="13" fill="#b86b3a">双缝细条纹</text><text x="420" y="50" font-size="13" fill="#1f6b5c">单缝包络</text><text x="300" y="250" font-size="13" fill="#17302d">包络压住条纹：包络为零的地方，双缝再亮也黑</text></svg><figcaption class="cap">图 7｜双缝：细的快条纹，被单缝的慢包络“罩住”。</figcaption></figure>
+<div class="key">双缝的“亮/暗”看 \(d\)；双缝的“能不能看见”看 \(a\)。两个参数别混。</div>
+</section>
+
+<section class="sec" id="s6"><h2><span class="no">06 / N 缝</span>为什么缝一多，就成了针尖</h2>
+<p>N 条缝，每条缝发一束波。相邻缝的光程差 \(d\sin\theta\)，相位差</p>
+<div class="formula">\[
+\delta=\frac{2\pi d\sin\theta}{\lambda}.
+\]</div>
+<div class="deep"><p class="deeplabel">完整推导</p><p>把 N 个等幅相量相加：</p>
+\[
+E=E_0\left(1+e^{i\delta}+e^{i2\delta}+\cdots+e^{i(N-1)\delta}\right)
+=E_0\frac{1-e^{iN\delta}}{1-e^{i\delta}}.
+\]
+<p>取模平方：</p>
+\[
+I=I_0\left[\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right]^2.
+\]
+<p>再乘上每条缝自身的单缝因子 \([\sin\beta/\beta]^2\)，就是完整光栅强度。这里 \(\beta=\pi a\sin\theta/\lambda\)。</p></div>
+<p><b>主极大</b>：所有相量都同向，\(\delta=2m\pi\)，即</p>
+<div class="formula">\[
+d\sin\theta=m\lambda\quad(m=0,\pm1,\pm2,\dots).
+\]</div>
+<p>此时每个相量都指同一个方向，总振幅 \(N E_0\)，强度 \(N^2 I_0\)。N 越大，峰越高、越窄。</p>
+<p><b>极小</b>：分子为零而分母不为零：</p>
+<div class="formula">\[
+\delta=\frac{2\pi p}{N},\quad p\ \text{不是 }N\text{ 的整数倍}.
+\]</div>
+<p>相邻两个主极大之间有 \(N-1\) 个极小、\(N-2\) 个次极大。所以 \(N=6\) 时，相邻主极大之间有 \(4\) 个次极大。</p>
+<figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="N=6相量图"><rect width="760" height="300" fill="#fffdf8"/><circle cx="260" cy="170" r="90" fill="none" stroke="#c9d6cd" stroke-dasharray="4 4"/><path d="M260 170 L350 170" stroke="#1f6b5c" stroke-width="2"/><path d="M260 170 L305 88" stroke="#1f6b5c" stroke-width="2"/><path d="M260 170 L210 100" stroke="#1f6b5c" stroke-width="2"/><path d="M260 170 L175 170" stroke="#1f6b5c" stroke-width="2"/><path d="M260 170 L200 230" stroke="#1f6b5c" stroke-width="2"/><path d="M260 170 L285 255" stroke="#1f6b5c" stroke-width="2"/><text x="365" y="60" font-size="13" fill="#17302d">N=6，δ≠0</text><text x="480" y="130" font-size="14" fill="#17302d">相量首尾接成多边形</text><text x="480" y="160" font-size="12.5" fill="#6d7b73">主极大：全部同向</text><text x="480" y="215" font-size="12.5" fill="#6d7b73">极小：首尾闭合</text></svg><figcaption class="cap">图 8｜N=6 的相量图。相量首尾相接；只有 δ=2mπ 时全部同向，才出现主极大。</figcaption></figure>
+<p>下图把 N=2、6、12 的强度放在一起看：N 越大，主极大越尖、越亮，次极大越小。</p>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="N=2,6,12多缝强度"><rect width="760" height="260" fill="#fffdf8"/><line x1="60" y1="210" x2="710" y2="210" stroke="#17302d"/><path d="M100 210 C130 60 160 60 190 210 C220 60 250 60 280 210 C310 60 340 60 370 210 C400 60 430 60 460 210 C490 60 520 60 550 210" fill="none" stroke="#b86b3a" opacity=".5"/><path d="M160 210 L170 45 L180 210 L240 210 L250 45 L260 210 L320 210 L330 45 L340 210 L400 210 L410 45 L420 210 L480 210 L490 45 L500 210" fill="none" stroke="#1f6b5c" stroke-width="2"/><text x="100" y="30" font-size="13" fill="#b86b3a">N 小：峰宽</text><text x="560" y="30" font-size="13" fill="#1f6b5c">N 大：峰尖</text><text x="300" y="250" font-size="13" fill="#17302d">同样 d、a、λ，只改 N</text></svg><figcaption class="cap">图 9｜N 越大，主极大越窄越高；这就是“光斑”变针尖的原因。</figcaption></figure>
+<div class="ctrl"><label>N <input id="nN" type="range" min="2" max="20" value="6"></label><label>d/a <input id="nRatio" type="range" min="1" max="5" step="0.5" value="2"></label><label>λ（nm）<input id="nLam" type="range" min="400" max="700" step="10" value="600"></label><span class="val" id="nOut"></span></div>
+<canvas id="nCanvas" width="900" height="360"></canvas>
+<p class="small">拖动看：N 变大峰变尖；d/a 变整数时，某些级会“缺级”（下一节）。</p>
+<div class="key"><b>“光斑”不是玄学：</b>它是 N 条缝的波在某个方向全部同相，振幅变成 N 倍、强度 N²；稍微偏一点，相量就首尾错开、彼此抵消，所以亮区非常窄。</div>
+</section>
+
+<section class="sec" id="s6b"><h2><span class="no">06b / 动手</span>拖一下：相量为什么能变成尖峰</h2>
+<p>N 个等幅相量，相邻夹角 \(\delta\)。当 \(\delta=0\)，全部同向，合矢量最大；当 \(\delta=2\pi/N\)，首尾闭合，合矢量为 0。</p>
+<div class="ctrl"><label>N <input id="phN" type="range" min="2" max="16" value="6"></label><label>δ（度）<input id="phDeg" type="range" min="0" max="180" step="1" value="30"></label><span class="val" id="phOut"></span></div>
+<canvas id="phCanvas" width="900" height="340"></canvas>
+<p class="small">看合矢量长度：这就是屏上的振幅。N 越大，只有 \(\delta\) 很接近 0 时才大；所以峰更尖。</p>
+</section>
+<section class="sec" id="s7"><h2><span class="no">07 / 光栅</span>把 N 缝排成一行，就是光栅</h2>
+<p>光栅就是很多条平行、等距的缝；缝距 \(d\)。亮斑方向满足</p>
+<div class="formula">\[
+d\sin\theta=m\lambda.
+\]</div>
+<p>\(m\) 叫级次。\(m=0\) 是中央零级（白光的颜色不分开）；\(m=\pm1,\pm2\) 是两侧的级次。</p>
+<figure class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="光栅几何"><rect width="760" height="280" fill="#fffdf8"/><g stroke="#17302d" stroke-width="4"><line x1="120" y1="40" x2="120" y2="58"/><line x1="120" y1="68" x2="120" y2="86"/><line x1="120" y1="96" x2="120" y2="114"/><line x1="120" y1="124" x2="120" y2="142"/><line x1="120" y1="152" x2="120" y2="170"/><line x1="120" y1="180" x2="120" y2="198"/><line x1="120" y1="208" x2="120" y2="226"/></g><text x="60" y="35" font-size="13" fill="#17302d">光栅 d</text><g stroke="#b86b3a" stroke-width="2"><line x1="130" y1="48" x2="610" y2="48"/><line x1="130" y1="78" x2="610" y2="78"/><line x1="130" y1="108" x2="610" y2="108"/></g><line x1="610" y1="30" x2="610" y2="250" stroke="#17302d"/><text x="625" y="50" font-size="13" fill="#17302d">屏</text><text x="220" y="250" font-size="13" fill="#17302d">相邻缝光程差 d sinθ</text></svg><figcaption class="cap">图 10｜光栅：不是两条缝，是 N 条等距缝；亮斑满足 d sinθ=mλ。</figcaption></figure>
+<p>在屏上，每个满足条件的 \(\theta\) 都对应一个亮点；因此光栅的图样是<b>一排离散的光斑</b>，不是连续亮带。亮点之间有暗区；N 越大，亮点越细。</p>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="光栅光斑"><rect width="760" height="260" fill="#111"/><g fill="#3dff8b"><circle cx="100" cy="130" r="9"/><circle cx="220" cy="130" r="13"/><circle cx="380" cy="130" r="22"/><circle cx="540" cy="130" r="13"/><circle cx="660" cy="130" r="9"/></g><text x="300" y="220" font-size="13" fill="#d8f4e5">0 级</text><text x="650" y="220" font-size="13" fill="#d8f4e5">+1</text><text x="80" y="220" font-size="13" fill="#d8f4e5">-1</text><text x="260" y="40" font-size="13" fill="#d8f4e5">亮斑：离散的级次</text></svg><figcaption class="cap">图 11｜光栅屏上的亮点：级次离散、峰很尖；这就是“光斑”的由来。</figcaption></figure>
+<div class="deep"><p class="deeplabel">为什么零级最亮？</p><p>零级 \(m=0\)：所有缝光程差为 0，全部同相；强度 ∝ N²。高级次还要乘单缝包络 \([\sin\beta/\beta]^2\)，所以通常比零级暗。N 越大，主极大越窄，但零级并不因此变“窄得看不见”。</p></div>
+</section>
+
+<section class="sec" id="s8"><h2><span class="no">08 / 缺级</span>为什么有些级次“不见了”</h2>
+<p>光栅的每个缝有宽度 \(a\)。如果某个方向既满足光栅条件 \(d\sin\theta=m\lambda\)，又正好落在单缝的暗纹 \(a\sin\theta=m'\lambda\)，那么“每条缝自己”就发不出这个方向的光，主极大消失，叫<b>缺级</b>。</p>
+<div class="formula">\[
+\frac{m}{m'}=\frac{d}{a}.
+\]</div>
+<p>例如 \(d/a=3\)：\(m=3m'\)，所以 \(m=\pm3,\pm6,\pm9,\dots\) 缺级；\(m=0,\pm1,\pm2,\pm4,\dots\) 还在。</p>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="d/a等于3时光栅缺级"><rect width="760" height="260" fill="#111"/><g fill="#3dff8b"><circle cx="100" cy="130" r="9"/><circle cx="220" cy="130" r="13"/><circle cx="340" cy="130" r="16"/><circle cx="520" cy="130" r="16"/><circle cx="640" cy="130" r="13"/><circle cx="730" cy="130" r="9"/></g><g fill="#ff5470"><text x="330" y="220">3 级缺</text><text x="510" y="220">3 级缺</text></g><text x="220" y="40" font-size="13" fill="#d8f4e5">d/a = 3：3、6… 级缺</text><text x="100" y="220" font-size="13" fill="#d8f4e5">0</text></svg><figcaption class="cap">图 12｜d/a=3 时，3 级、6 级落在单缝暗纹上；它们本应出现的位置空掉。</figcaption></figure>
+<div class="warn"><b>别急着背：</b>“d/a 是整数 k → 缺 k 的倍数”的前提是单缝因子在某级恰好为零；若 d/a 不是整数，可能只是强度被压低，不一定完全缺。题目问“缺级”时，按 \(m=d/a\cdot m'\) 检查整数。</div>
+</section>
+
+<section class="sec" id="s9"><h2><span class="no">09 / 白光</span>为什么光栅会把颜色分开</h2>
+<p>由 \(d\sin\theta=m\lambda\)：同样的 \(m,d\)，\(\lambda\) 越大，\(\theta\) 越大。所以红光比蓝光偏得远，形成彩色光谱。</p>
+<figure class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="白光光栅色散"><rect width="760" height="280" fill="#fffdf8"/><line x1="100" y1="230" x2="660" y2="230" stroke="#17302d"/><line x1="380" y1="40" x2="380" y2="230" stroke="#c9d6cd"/><path d="M380 150 L200 50" stroke="#7b2cff" stroke-width="4"/><path d="M380 150 L160 90" stroke="#1e90ff" stroke-width="4"/><path d="M380 150 L120 130" stroke="#16a34a" stroke-width="4"/><path d="M380 150 L90 170" stroke="#eab308" stroke-width="4"/><path d="M380 150 L70 210" stroke="#ef4444" stroke-width="4"/><text x="70" y="45" font-size="13" fill="#17302d">+1 级：红在外，蓝在内</text><text x="330" y="250" font-size="13" fill="#17302d">同一级，λ 越大 θ 越大</text></svg><figcaption class="cap">图 13｜同一级次，不同波长去不同角度；0 级不分开，所以中央是白光。</figcaption></figure>
+<p><b>级次重叠</b>：\(m=2\) 的红可能和 \(m=3\) 的蓝落在同方向。因此实际光谱有“级次重叠”，需要滤光片/已知谱线来判断。</p>
+<div class="formula">\[
+d\sin\theta=m\lambda,\qquad
+\frac{d\sin\theta}{d\lambda}=\frac{m}{d\cos\theta}.
+\]</div>
+<p>最后一项是角色散；\(d\) 越小，分得越开。</p>
+</section>
+
+<section class="sec" id="s10"><h2><span class="no">10 / 分辨</span>两条谱线靠多近还能分开</h2>
+<p>光栅有 N 条缝，每条贡献一个窄峰；N 越大，峰越窄，越能分开靠得近的两条谱线。瑞利判据给出</p>
+<div class="formula">\[
+R=\frac{\lambda}{\Delta\lambda}=mN.
+\]</div>
+<p>\(m\) 是级次，\(N\) 是总缝数。分辨率与缝宽 \(a\) 无关（只要不是缺级），与 \(mN\) 成正比。</p>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="两条谱线的分辨"><rect width="760" height="240" fill="#fffdf8"/><g fill="none" stroke="#1f6b5c" stroke-width="2"><path d="M100 190 C180 40 260 40 340 190"/><path d="M180 190 C260 40 340 40 420 190"/></g><g stroke="#b86b3a" stroke-width="1.5" stroke-dasharray="5 4"><line x1="180" y1="40" x2="180" y2="195"/><line x1="340" y1="40" x2="340" y2="195"/></g><text x="140" y="35" font-size="13" fill="#17302d">λ₁</text><text x="370" y="35" font-size="13" fill="#17302d">λ₂</text><text x="230" y="230" font-size="13" fill="#17302d">峰越窄，越能分开</text></svg><figcaption class="cap">图 14｜两条谱线的峰；N 越大峰越窄，分辨本领 R=mN 越大。</figcaption></figure>
+<div class="key"><b>一句话：</b>光栅的“亮斑”越尖（N 大），光谱分辨越好；但每个斑也越暗，因为能量集中在更窄的范围。</div>
+</section>
+
+<section class="sec" id="s11"><h2><span class="no">11 / 二维</span>二维光栅为什么是十字/点阵</h2>
+<p>二维光栅有两个周期 \(d_x,d_y\)，亮斑同时满足</p>
+<div class="formula">\[
+d_x\sin\theta_x=m_x\lambda,\qquad
+d_y\sin\theta_y=m_y\lambda.
+\]</div>
+<p>所以屏上是二维点阵；一维光栅只是其中一行。若两个周期相等，就是正方点阵。</p>
+<figure class="fig"><svg viewBox="0 0 760 260" role="img" aria-label="二维光栅点阵"><rect width="760" height="260" fill="#111"/><g fill="#3dff8b"><circle cx="220" cy="70" r="4"/><circle cx="300" cy="70" r="4"/><circle cx="380" cy="70" r="7"/><circle cx="460" cy="70" r="4"/><circle cx="540" cy="70" r="4"/><circle cx="220" cy="110" r="4"/><circle cx="300" cy="110" r="4"/><circle cx="380" cy="110" r="8"/><circle cx="460" cy="110" r="4"/><circle cx="540" cy="110" r="4"/><circle cx="220" cy="150" r="4"/><circle cx="300" cy="150" r="4"/><circle cx="380" cy="150" r="7"/><circle cx="460" cy="150" r="4"/><circle cx="540" cy="150" r="4"/><circle cx="220" cy="190" r="4"/><circle cx="300" cy="190" r="4"/><circle cx="380" cy="190" r="7"/><circle cx="460" cy="190" r="4"/><circle cx="540" cy="190" r="4"/></g><text x="240" y="245" font-size="13" fill="#d8f4e5">二维点阵：x、y 两个条件同时满足</text></svg><figcaption class="cap">图 15｜二维光栅的亮点是点阵；一维光栅就是其中一行。</figcaption></figure>
+</section>
+
+<section class="sec" id="s12"><h2><span class="no">12 / 自测</span>用 5 个问题确认你真的懂了</h2>
+<div class="grid">
+<div class="mini"><h3>1. 为什么中央最亮？</h3><p>θ=0 时所有子波同相。</p></div>
+<div class="mini"><h3>2. 第一暗纹在哪？</h3><p>a sinθ=λ；上下两半差 λ/2。</p></div>
+<div class="mini"><h3>3. N=6 次极大？</h3><p>N−2=4。</p></div>
+<div class="mini"><h3>4. d/a=3 缺哪些级？</h3><p>3、6、9…。</p></div>
+<div class="mini"><h3>5. 光栅为什么是光斑？</h3><p>N 条缝只在 δ=2mπ 全部同相；N 大峰尖。</p></div>
+</div>
+<details class="card"><summary>如果第 2 题答不出，回哪？</summary><p>回第 03 节，先看“上半/下半”图和相量半圆；再回第 04 节看 \(a\sin\theta=\lambda\)。不要直接背 sinc。</p></details>
+<details class="card"><summary>如果第 5 题答不出，回哪？</summary><p>回第 06 节：先只看“全部同相才亮”；再看 N=6 相量图；最后看 N 变大时峰变尖。</p></details>
+</section>
+
+<footer class="footer"><p><b>衍射与光栅 · 专题 01</b> ｜ 从零到光栅光斑：15 张图 + 3 个交互 + 完整推导。这只是第一块硬骨头；其他专题按同样深度继续。</p><p>图是示意，不按比例；公式以条件为准。先看“结论”再看“深一点”，不要求一次读完。</p><p><a href="./">专题首页</a> · <a href="../hub/">总入口</a></p></footer>
+</div>
+<script defer src="../pstat/assets/katex/katex.min.js"></script>
+<script defer src="../pstat/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('modeBtn');
+  if(btn){btn.addEventListener('click',function(){document.body.classList.toggle('hide-deep');btn.textContent=document.body.classList.contains('hide-deep')?'看完整推导':'只看结论（隐藏深推导）';});}
+  function ctx(id,w,h){var c=document.getElementById(id);if(!c)return null;var d=c.getContext('2d');var W=c.width||w,H=c.height||h;return {c:c,x:c.getContext('2d'),w:W,h:H};}
+  function axes(x,W,H,props){x.clearRect(0,0,W,H);x.strokeStyle='#dce5dd';x.lineWidth=1;for(var i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke();}x.strokeStyle='#17302d';x.lineWidth=1.5;x.beginPath();x.moveTo(50,H-40);x.lineTo(W-20,H-40);x.stroke();x.beginPath();x.moveTo(50,20);x.lineTo(50,H-40);x.stroke();x.fillStyle='#6d7b73';x.font='13px Microsoft YaHei';if(props&&props.xl)x.fillText(props.xl,W/2,H-14);if(props&&props.yl)x.save(),x.translate(18,H/2),x.rotate(-Math.PI/2),x.fillText(props.yl,0,0),x.restore();}
+  function sinc(z){return Math.abs(z)<1e-9?1:Math.sin(z)/z;}
+  function drawSingle(){var o=ctx('singleCanvas');if(!o)return;var x=o.x,W=o.w,H=o.h;var a=parseFloat(document.getElementById('singleA').value),lam=600e-9;var s0=lam/(a*1e-6);var xmax=Math.min(0.7,Math.max(0.35,s0*2.6));var Y=function(s){var z=Math.PI*(a*1e-6)*s/lam;var v=sinc(z);return Math.max(0,Math.min(1,v*v));};axes(x,W,H,{xl:'sinθ',yl:'I/I₀'});x.beginPath();for(var i=0;i<=900;i++){var s=-xmax+2*xmax*i/900;var yy=H-40-Y(s)*(H-80);var px=50+(s+xmax)/(2*xmax)*(W-70);if(i===0)x.moveTo(px,yy);else x.lineTo(px,yy);}x.strokeStyle='#1f6b5c';x.lineWidth=2.5;x.stroke();var zx=50+(-s0+xmax)/(2*xmax)*(W-70),zx2=50+(s0+xmax)/(2*xmax)*(W-70);x.strokeStyle='#b86b3a';x.setLineDash([5,5]);x.beginPath();x.moveTo(zx,H-40);x.lineTo(zx,H-80);x.moveTo(zx2,H-40);x.lineTo(zx2,H-80);x.stroke();x.setLineDash([]);x.fillStyle='#17302d';x.font='14px Microsoft YaHei';x.fillText('a='+a.toFixed(1)+' μm',W-250,35);x.fillText('第一暗纹 sinθ=±λ/a',W-300,H-55);document.getElementById('singleOut').textContent='a='+a.toFixed(1)+' μm，λ=600 nm，第一暗纹 sinθ≈'+(s0).toFixed(3);}
+  function drawN(){var o=ctx('nCanvas');if(!o)return;var x=o.x,W=o.w,H=o.h;var N=parseInt(document.getElementById('nN').value),ratio=parseFloat(document.getElementById('nRatio').value),lam=parseFloat(document.getElementById('nLam').value)*1e-9;var a=2e-6,d=a*ratio;var xmax=0.6;var I=function(s){var x1=Math.PI*d*s/lam;var num=N>1?Math.sin(N*x1)/(N*Math.sin(x1)):1;if(Math.abs(Math.sin(x1))<1e-9)num=1;var beta=Math.PI*a*s/lam;return Math.pow(num,2)*Math.pow(sinc(beta),2);};axes(x,W,H,{xl:'sinθ',yl:'I/I₀'});x.beginPath();for(var i=0;i<=1800;i++){var s=-xmax+2*xmax*i/1800;var yy=H-40-Math.min(1,I(s))*(H-80);var px=50+(s+xmax)/(2*xmax)*(W-70);if(i===0)x.moveTo(px,yy);else x.lineTo(px,yy);}x.strokeStyle='#1f6b5c';x.lineWidth=2;x.stroke();x.fillStyle='#17302d';x.font='14px Microsoft YaHei';x.fillText('N='+N+'，d/a='+ratio.toFixed(1)+'，λ='+Math.round(lam*1e9)+' nm',W-380,35);document.getElementById('nOut').textContent='N='+N+'，d/a='+ratio.toFixed(1)+'，λ='+Math.round(lam*1e9)+' nm';}
+  function drawPh(){var o=ctx('phCanvas');if(!o)return;var x=o.x,W=o.w,H=o.h;var N=parseInt(document.getElementById('phN').value),deg=parseFloat(document.getElementById('phDeg').value);var delta=deg*Math.PI/180;var cx=W*0.37,cy=H*0.55,R=Math.min(W,H)*0.3;x.clearRect(0,0,W,H);x.strokeStyle='#dce5dd';x.beginPath();x.arc(cx,cy,R,0,2*Math.PI);x.stroke();var sx=0,sy=0;var px=cx,py=cy;x.beginPath();x.moveTo(px,py);for(var i=0;i<N;i++){var ang=i*delta;px=cx+R*Math.cos(ang);py=cy-R*Math.sin(ang);x.lineTo(px,py);}x.strokeStyle='#1f6b5c';x.lineWidth=2;x.stroke();var sumx=0,sumy=0;for(var j=0;j<N;j++){sumx+=Math.cos(j*delta);sumy+=Math.sin(j*delta);}var amp=Math.sqrt(sumx*sumx+sumy*sumy)/N;x.fillStyle='#b86b3a';x.font='15px Microsoft YaHei';x.fillText('N='+N+'，δ='+deg+'°',W-230,40);x.fillText('合矢量/最大值='+amp.toFixed(3),W-300,75);x.fillText('强度='+(amp*amp).toFixed(3),W-300,110);document.getElementById('phOut').textContent='N='+N+'，δ='+deg+'°；振幅 '+amp.toFixed(3)+'；强度 '+(amp*amp).toFixed(3);}
+  ['singleA','nN','nRatio','nLam','phN','phDeg'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){drawSingle();drawN();drawPh();});});
+  drawSingle();drawN();drawPh();
+  window.addEventListener('DOMContentLoaded',function(){if(window.renderMathInElement){try{renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}catch(e){}}}); 
+})();
+</script></body></html>
